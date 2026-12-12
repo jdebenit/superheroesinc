@@ -11,6 +11,7 @@ export interface Props {
 	modifiedTime?: string;
 	author?: string;
 	alias?: string;
+	noindex?: boolean;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
 	modifiedTime,
 	author = "Superheroes INC.",
 	alias,
+	noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -104,11 +106,15 @@ const fullTitle = `${title} | Superheroes INC.`;
 <!-- Additional SEO -->
 <meta
 	name="robots"
-	content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+	content={noindex
+		? "noindex, nofollow"
+		: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
 />
 <meta
 	name="googlebot"
-	content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+	content={noindex
+		? "noindex, nofollow"
+		: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
 />
 <meta name="language" content="Spanish" />
 <meta name="revisit-after" content="7 days" />
