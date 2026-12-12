@@ -41,6 +41,12 @@ const fullTitle = `${title} | Superheroes INC.`;
 <meta name="keywords" content={keywords} />
 <meta name="author" content={author} />
 <link rel="canonical" href={canonicalURL} />
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title="Superheroes Inc. Blog"
+	href={new URL("rss.xml", Astro.site)}
+/>
 
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="/logo_SHI.png" />

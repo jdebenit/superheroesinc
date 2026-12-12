@@ -29,7 +29,6 @@ export async function GET(context) {
           pubDate: post.data.pubDate,
           description: post.data.description,
           link: `/blog/${post.id}/`,
-          author: post.data.author,
           categories: post.data.tags,
           content: parser.render(rawBody),
           customData: (post.data.image ? `<media:content url="${new URL(post.data.image, context.site).toString()}" medium="image" type="image/jpeg" />` : '') +
