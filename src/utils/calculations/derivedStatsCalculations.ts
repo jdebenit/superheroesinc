@@ -809,6 +809,26 @@ export function formatDerivedStats(stats: any) {
  * Helper to apply a saved override to a StatBreakdown object.
  * Keeps formula (if any), base, origen/habilidades/nivel (if any), and total, and only attaches 'personalizado' if manually modified.
  */
+function isEquivalentJump(savedVal: any, calcVal: any): boolean {
+    if (!savedVal || !calcVal) return false;
+    const clean = (s: any) => String(s).toLowerCase().replace(/\s+/g, '').replace(/m/g, '').replace(/,/g, '.');
+    const sClean = clean(savedVal);
+    const cClean = clean(calcVal);
+    if (sClean === cClean) return true;
+    const sParts = sClean.split('/');
+    const cParts = cClean.split('/');
+    if (sParts.length === 2 && cParts.length === 2) {
+        const sA = parseFloat(sParts[0]);
+        const sL = parseFloat(sParts[1]);
+        const cA = parseFloat(cParts[0]);
+        const cL = parseFloat(cParts[1]);
+        if (!isNaN(sA) && !isNaN(sL) && !isNaN(cA) && !isNaN(cL)) {
+            return Math.abs(sA - cA) <= 1.05 && Math.abs(sL - cL) <= 1.05;
+        }
+    }
+    return false;
+}
+
 export function applyStatBreakdownOverride(baseBreakdown: StatBreakdown, savedValue: any): StatBreakdown {
     const cleanBase: StatBreakdown = {
         ...(baseBreakdown.formula ? { formula: baseBreakdown.formula } : {}),
@@ -871,7 +891,8 @@ export function applyStatBreakdownOverride(baseBreakdown: StatBreakdown, savedVa
     if (
         strVal === String(cleanBase.total) ||
         compactVal === totalCompact ||
-        (bonusDiff !== 0 && compactVal === `${cleanBase.base}+${bonusDiff}`)
+        (bonusDiff !== 0 && compactVal === `${cleanBase.base}+${bonusDiff}`) ||
+        isEquivalentJump(strVal, cleanBase.total)
     ) {
         return cleanBase;
     }
