@@ -18,7 +18,7 @@ const {
 	title,
 	description = "Superheroes INC. Tercera Edición - El juego de rol de superhéroes más completo. Crea personajes únicos, vive aventuras épicas y descubre un sistema de rol completo con poderes, organizaciones y un universo único.",
 	keywords = "juego rol superheroes, juego de rol de superheroes, juego rol superhéroes, juego de rol superhéroes, superheroes inc, manual rol superheroes, sistema rol superheroes, crear personaje superheroe, partidas superheroes, juego mesa superheroes",
-	image = "/logo_SHI.png",
+	image = "/og-default.png",
 	type = "website",
 	publishedTime,
 	modifiedTime,
@@ -67,6 +67,15 @@ const fullTitle = `${title} | Superheroes INC.`;
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={fullTitle} />
+{
+	image === "/og-default.png" && (
+		<>
+			<meta property="og:image:width" content="1200" />
+			<meta property="og:image:height" content="630" />
+		</>
+	)
+}
 <meta property="og:site_name" content="Superheroes INC." />
 <meta property="og:locale" content="es_ES" />
 {

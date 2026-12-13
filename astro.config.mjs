@@ -11,7 +11,10 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/search-index.json'),
+      filter: (page) =>
+        !page.includes('/search-index.json') &&
+        !page.includes('/buscar') &&
+        !page.includes('/recursos/wizard-fullscreen'),
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),

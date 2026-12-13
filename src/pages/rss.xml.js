@@ -4,6 +4,16 @@ import MarkdownIt from 'markdown-it';
 
 const parser = new MarkdownIt();
 
+function getImageMimeType(imagePath = '') {
+  const lower = imagePath.toLowerCase();
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.avif')) return 'image/avif';
+  if (lower.endsWith('.gif')) return 'image/gif';
+  if (lower.endsWith('.svg')) return 'image/svg+xml';
+  return 'image/jpeg';
+}
+
 export async function GET(context) {
   const blog = await getCollection('blog');
   return rss({
@@ -23,6 +33,9 @@ export async function GET(context) {
       .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
       .map((post) => {
         const rawBody = post.body || '';
+        const imageTag = post.data.image
+          ? `<media:content url="${new URL(post.data.image, context.site).toString()}" medium="image" type="${getImageMimeType(post.data.image)}" />`
+          : '';
 
         return {
           title: post.data.title,
@@ -31,8 +44,7 @@ export async function GET(context) {
           link: `/blog/${post.id}/`,
           categories: post.data.tags,
           content: parser.render(rawBody),
-          customData: (post.data.image ? `<media:content url="${new URL(post.data.image, context.site).toString()}" medium="image" type="image/jpeg" />` : '') +
-            `<dc:creator>${post.data.author}</dc:creator>`,
+          customData: imageTag + `<dc:creator>${post.data.author}</dc:creator>`,
         };
       }),
   });

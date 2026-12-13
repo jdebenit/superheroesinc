@@ -87,15 +87,38 @@ const allEvents = [
 ].sort((a, b) => a.date.getTime() - b.date.getTime());
 ---
 
-<Layout title="Timeline | SHI">
-    <main class="min-h-screen pt-20">
+<Layout
+    title="Cronología del Universo (Timeline)"
+    description="Línea temporal interactiva del universo de Superheroes INC. Tercera Edición: explora eventos históricos, nacimientos y acontecimientos por realidad y etiquetas."
+    keywords="timeline superheroes inc, cronologia superheroes inc, historia universo superheroes inc, tierra zero, eventos lore superheroes"
+>
+    <section class="timeline-page">
         <div class="content-container">
-            <h1 class="text-center mb-4">Timeline</h1>
-            <p class="text-center mb-12">
-                Explora los eventos de las diferentes esferas. EN DESARROLLO.
+            <h1 class="timeline-page-title">Timeline</h1>
+            <p class="timeline-page-subtitle">
+                Explora los eventos de las diferentes esferas del universo de Superheroes INC.
             </p>
 
             <TimelineComponent client:only="react" events={allEvents} />
         </div>
-    </main>
+    </section>
 </Layout>
+
+<style>
+    .timeline-page {
+        min-height: 80vh;
+        padding-top: 2rem;
+    }
+
+    .timeline-page-title {
+        display: block;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .timeline-page-subtitle {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: var(--color-text-light);
+    }
+</style>

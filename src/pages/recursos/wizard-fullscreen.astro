@@ -4,6 +4,10 @@ import CharacterWizard from "../../components/wizard/CharacterWizard";
 import "../../components/character/CharacterSheet.css";
 ---
 
-<FullscreenLayout title="Generador de Fichas - SHI">
+<FullscreenLayout
+    title="Generador de Fichas (Pantalla Completa)"
+    description="Modo a pantalla completa del Generador de Fichas de Superheroes INC. Tercera Edición."
+    noindex={true}
+>
     <CharacterWizard client:only="react" />
 </FullscreenLayout>
