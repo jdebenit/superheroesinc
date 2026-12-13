@@ -196,7 +196,7 @@ Con el vórtice abriéndose entre relámpagos violetas, los escombros cayendo de
 
 1. **Regresar al futuro:** estabilizar el portal y cruzar antes del colapso, dejando a Stalingrado —y a los agentes del Reich— a su destino histórico. Si *Schwarze Walküre* o *Eisengeist* intentan impedirlo (o cruzar con ellos), el último intercambio de golpes se resuelve al borde mismo del umbral.
 2. **Cambiar la historia:** usar su ventaja tecnológica y sus poderes del futuro para destruir el asalto soviético y entregar el material genético del año 2000 al Proyecto Schwelle. Advierte a los jugadores (y deja que Krauss o Blinker sientan el primer aviso de **paradoja temporal**: recuerdos que parpadean, heridas que desaparecen por un instante) de que si alteran el curso de la guerra, el futuro del que proceden —y su propia creación por Herman Meyer— podría dejar de existir.
-3. **El salto al vacío *(giro canónico)*:** si la máquina se sobrecarga sin coordenadas estables, el pulso de energía engulle la sala central. Los supervivientes que no logren salir a tiempo quedan atrapados entre esferas… exactamente como recogen los expedientes desclasificados sobre la desaparición de **Heinrich Krauss**.
+3. **El salto al vacío *(giro canónico)*:** si la máquina se sobrecarga sin coordenadas estables, el pulso de energía engulle la sala central. Los supervivientes que no logren salir a tiempo quedan atrapados entre esferas… o viajando entre diferentes periodos temporales, exactamente como recogen los expedientes desclasificados sobre la desaparición de **Heinrich Krauss**.
 
 ---
 
@@ -204,7 +204,7 @@ Con el vórtice abriéndose entre relámpagos violetas, los escombros cayendo de
 
 - **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo del **Proyecto Schwelle** en Stalingrado, Krauss desaparece sin dejar rastro. Nadie encuentra su cuerpo, y la destrucción del Sexto Ejército sepulta la mayoría de los informes. *(Ver archivo de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) y los hitos de la saga en la [Cronología: Guerras Gamadas](/lore/timeline/?tag=guerras-gamadas))*.
 - **1944 — Nacimiento de la Sociedad de los Susurros:** los fragmentos de documentación recuperados entre las ruinas del proyecto alimentan las tramas ocultistas de los años finales de la guerra y el surgimiento de la Sociedad de los Susurros.
-- **Destino del Escuadrón Blitzkrieg:** si logran regresar al año 2000 —o si el salto deja secuelas en Blinker y en el escuadrón—, la historia enlaza directamente con su rastro en los archivos modernos de [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/).
+- **Destino del Escuadrón Blitzkrieg:** si logran regresar al futuro —o si el salto deja secuelas en Blinker y en el escuadrón—, la historia enlaza directamente con su rastro en los archivos modernos de [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/).
 
 ---
 
