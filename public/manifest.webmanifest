@@ -1,0 +1,46 @@
+{
+  "name": "Superheroes INC. Tercera Edición",
+  "short_name": "Superheroes INC.",
+  "description": "Web oficial de Superheroes INC. Tercera Edición: generador y visor de fichas, terminales tácticas, catálogo de poderes y hechizos, lore y blog.",
+  "lang": "es-ES",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#1a1a1a",
+  "icons": [
+    {
+      "src": "/logo_SHI.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Generador de Fichas",
+      "short_name": "Generador",
+      "url": "/recursos/generador-fichas/"
+    },
+    {
+      "name": "Visor de Fichas",
+      "short_name": "Visor",
+      "url": "/recursos/visor-fichas/"
+    },
+    {
+      "name": "Tactic Player Terminal",
+      "short_name": "Player",
+      "url": "/recursos/tactic-player-terminal/"
+    },
+    {
+      "name": "Tactic Master Terminal",
+      "short_name": "Master",
+      "url": "/recursos/tactic-master-terminal/"
+    }
+  ]
+}

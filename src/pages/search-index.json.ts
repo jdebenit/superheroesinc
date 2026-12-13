@@ -65,6 +65,13 @@ const STATIC_TOOLS_AND_GUIDES = [
         url: '/recursos/tactic-player-terminal',
         category: 'Herramientas',
         type: 'tool'
+    },
+    {
+        title: 'Línea Editorial y Contacto',
+        description: 'Dónde comprar Superhéroes INC. Tercera Edición y Héroe Agenda en Suseya Ediciones, contacto y Discord oficial.',
+        url: '/contacto',
+        category: 'Información',
+        type: 'tool'
     }
 ];
 

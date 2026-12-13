@@ -38,6 +38,7 @@ export const GET: APIRoute = async ({ site }) => {
 		`- [Guía Rápida de Reglas](${baseUrl}/recursos/reglas/): Resumen del sistema d100, resolución de acciones, combate, iniciativas y mecánicas clave.`,
 		`- [Preguntas Frecuentes (FAQs)](${baseUrl}/recursos/faqs/): ${faqs.length} respuestas oficiales sobre reglas, creación de personajes y ambientación.`,
 		`- [Anexos y Descargas](${baseUrl}/anexos-shi/): Acuerdo de mesa, guía breve del mundo, preguntas sobre el personaje y mapas descargables.`,
+		`- [Línea Editorial y Contacto](${baseUrl}/contacto/): Dónde comprar los manuales oficiales en Suseya Ediciones y canales de contacto con la comunidad.`,
 		'',
 		'## Herramientas y Catálogos',
 		`- [Índice de Recursos](${baseUrl}/recursos/): Acceso centralizado a todas las herramientas y catálogos interactivos.`,
