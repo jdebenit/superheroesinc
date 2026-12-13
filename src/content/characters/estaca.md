@@ -4,7 +4,7 @@ name: "José"
 description: "Fuerza de choque de la Legión Sangrienta. Combatiente brutal, resistente y totalmente leal a Julián Provencio."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/estaca.png"
+image: "/personajes/estaca.webp"
 rpgId: estaca
 tags:
   - Principal

@@ -3,7 +3,7 @@ name: Jade
 description: Jade es una cazadora maldita por la rosa negra, heredera de un linaje que la obliga a enfrentar las criaturas del mal para proteger a los inocentes.
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
-image: /personajes/jade.png
+image: /personajes/jade.webp
 rpgId: jade
 tags:
   - Principal

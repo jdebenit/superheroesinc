@@ -10,7 +10,7 @@ tags:
 originReality: Tierra Zero
 actualReality: Tierra Zero
 rpgId: balanza
-image: /personajes/balanza.png
+image: /personajes/balanza.webp
 groups:
   - "world-force"
 ---

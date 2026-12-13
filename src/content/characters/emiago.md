@@ -3,7 +3,7 @@ name: "Emiago"
 description: "Agente de Recursos Humanos de la Corte Itinerante. Funciones principales: recopilación de información, vigilancia y análisis de datos."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/emiago.png"
+image: "/personajes/emiago.webp"
 tags:
   - Principal
   - Demonio

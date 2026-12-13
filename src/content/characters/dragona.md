@@ -10,7 +10,7 @@ tags:
   - Guardian
 originReality: Tierra Zero
 actualReality: Tierra Zero
-image: /personajes/dragona.png
+image: /personajes/dragona.webp
 groups:
   - "campeones-de-europa"
 ---

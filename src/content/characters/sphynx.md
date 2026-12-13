@@ -3,7 +3,7 @@ name: "Sphynx"
 description: "Ser mitológico vinculado a Las Siete Torres. Se presume función de guardia de acceso y custodia de conocimientos o puntos de paso."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/sphynx.png"
+image: "/personajes/sphynx.webp"
 tags:
   - Principal
   - Esfinge

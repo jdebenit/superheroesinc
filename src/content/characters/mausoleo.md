@@ -3,7 +3,7 @@ name: "Mausoleo"
 description: "Mausoleo es el nigromante que custodia las Torres del Mal con una lealtad férrea, incluso cuando esa lealtad le ha costado su lugar."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/mausoleo.png"
+image: "/personajes/mausoleo.webp"
 tags:
   - Principal
   - Semidemonio

@@ -3,7 +3,7 @@ name: "Shiafo"
 description: "Integrante de la Legión Sangrienta. Posible conexión con Avalon."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/shiafo.png"
+image: "/personajes/shiafo.webp"
 tags:
   - Principal
   - HibridoMitologico

@@ -4,7 +4,7 @@ name: "Sétanta"
 description: "Entidad mítica irlandesa homónima, vinculada en los archivos a Las Siete Torres."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
-image: /personajes/cu-chulainn.png
+image: /personajes/cu-chulainn.webp
 rpgId: cu-chulainn
 tags:
   - Principal

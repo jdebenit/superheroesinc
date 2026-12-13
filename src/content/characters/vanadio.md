@@ -4,7 +4,7 @@ name: "Julián Ramos"
 description: "Julián Ramos es un técnico convertido en combatiente que usa la tecnología como armadura frente a un pasado que nunca terminó de cerrarse."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/vanadio.png"
+image: "/personajes/vanadio.webp"
 tags:
   - Principal
   - Tecnoarmadura

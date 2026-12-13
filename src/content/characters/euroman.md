@@ -4,7 +4,7 @@ alias: "Euroman"
 description: "Sujeto 02 del Proyecto Euroman y primer portador conocido del título Euroman. Su sangre alterada permitió la activación de EuroKid mediante trasplante de médula."
 source: "Superhéroes INC. Tercera Edición"
 updatedDate: 2025-11-26
-image: "/personajes/euroman.png"
+image: "/personajes/euroman.webp"
 tags:
   - Desaparecido
   - Vigilante

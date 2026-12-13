@@ -3,7 +3,7 @@ name: Eva
 description: Integrante de PSYKOSIS con funciones de choque. Presenta elevadas cotas de fuerza física, resistencia, empatía y capacidad de dominación mental.
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
-image: /personajes/chainsaw.png
+image: /personajes/chainsaw.webp
 alias: Chainsaw
 rpgId: chainsaw
 tags:

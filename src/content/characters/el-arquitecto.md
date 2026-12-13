@@ -4,7 +4,7 @@ alias: "El Arquitecto"
 description: "Responsable de Logística en la Corte Itinerante. Asociado al diseño, mantenimiento y adaptación de la infraestructura de la organización."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
-image: "/personajes/el-arquitecto.png"
+image: "/personajes/el-arquitecto.webp"
 tags:
   - Principal
   - Semidemonio

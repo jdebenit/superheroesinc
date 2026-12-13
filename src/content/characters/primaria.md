@@ -10,7 +10,7 @@ tags:
   - Principal
 originReality: "Tierra Zero - Reinos Divinos"
 actualReality: Tierra Zero
-image: /personajes/primaria.png
+image: /personajes/primaria.webp
 groups:
   - "euroforce"
   - "fuerza-del-futuro"

@@ -4,7 +4,7 @@ alias: Amalgama, antes Arkham
 description: Líder de PSYKOSIS y principal operador místico del grupo. Presenta superinteligencia, empatía mental de amplio alcance y conjuros.
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-08
-image: /personajes/arkham.png
+image: /personajes/arkham.webp
 rpgId: arkham
 tags:
   - Principal

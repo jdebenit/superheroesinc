@@ -3,7 +3,7 @@ id: "los-irregulares"
 title: "Los Irregulares (GOM 28)"
 description: "Grupo Operativo Metahumano de Madrid, formado por superhumanos obligados a servir para redimir daños y delitos menores."
 category: "grupos"
-image: "/lore/los-irregulares.png"
+image: "/lore/los-irregulares.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 ---
@@ -28,12 +28,3 @@ El equipo ha experimentado numerosos cambios en su alineación a lo largo del ti
 
 > “No son héroes. Son una segunda oportunidad con patas.”  
 > — *Inspector Juan Castro*
-
-## Miembros actuales
-
-- [Desertor](/personajes/desertor/)
-- [Reina Mona](/personajes/reina-mona/)
-- Sombra
-- [Vanadio](/personajes/vanadio/)
-- [Hijo de Isis](/personajes/askany/)
-- [Inspector Toro](/personajes/inspector-toro/)

@@ -3,7 +3,7 @@ name: Varn
 description: Campeón atlante y representante diplomático de Atlantis ante la ONU.
 source: Superhéroes INC. Tercera Edición
 updatedDate: 2026-01-25
-image: /personajes/varn.png
+image: /personajes/varn.webp
 tags:
   - Principal
   - Atlante

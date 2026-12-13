@@ -11,7 +11,7 @@ tags:
   - Guardian
 originReality: Tierra Zero
 actualReality: Tierra Zero
-image: /personajes/europa.png
+image: /personajes/europa.webp
 groups:
   - euroforce
   - euromen

@@ -3,7 +3,7 @@ name: Solveig Andersson
 alias: Mjölnir
 description: Lingüista especializada que asume de forma consciente el legado rúnico de Mjölnir, Solveig Andersson es la actual portadora del poder manifestado en guantes de uru y miembro activo de los Campeones de Europa.
 source: "Crossover: Cruce de caminos"
-image: /personajes/mjolnir.png
+image: /personajes/mjolnir.webp
 updatedDate: 2025-12-31
 rpgId: mjölnir
 tags:

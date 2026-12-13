@@ -9,7 +9,7 @@ tags:
   - Alterado
 originReality: Tierra Zero
 actualReality: Tierra Zero
-image: /personajes/siluro.png
+image: /personajes/siluro.webp
 groups:
   - "world-force"
   - "euroforce"

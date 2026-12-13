@@ -4,7 +4,7 @@ alias: "Davenport"
 description: "Miembro de Triángulo Mortal. Alma desterrada en la red que usa como recipiente un cuerpo cyborg."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-12
-image: "/personajes/davenport.png"
+image: "/personajes/davenport.webp"
 tags:
   - Principal
   - Poseído

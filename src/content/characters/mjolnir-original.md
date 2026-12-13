@@ -3,7 +3,7 @@ name: Harald Värkaard
 alias: Mjölnir (original)
 description: Metahumano surgido al pronunciar antiguas runas nórdicas que manifiestan guantes de uru, Mjölnir fue uno de los grandes referentes europeos hasta que, afectado por el desgaste del legado, cedió voluntariamente ese poder a una nueva Mjölnir.
 source: Superhéroes INC. Primera y Segunda Edición
-image: "/personajes/mjolnir-original.png"
+image: "/personajes/mjolnir-original.webp"
 updatedDate: 2025-12-31
 birthDate: 1960-03-04
 tags:

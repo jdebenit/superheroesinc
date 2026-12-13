@@ -4,7 +4,7 @@ alias: "Qital"
 description: "Qital de los Yannin es la encarnación viva de un camino espiritual llevado hasta sus últimas consecuencias."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/qital.png"
+image: "/personajes/qital.webp"
 tags:
   - Principal
   - Liberado

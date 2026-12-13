@@ -11,7 +11,7 @@ tags:
   - Enano
 originReality: "Terra"
 actualReality: "Tierra Zero"
-image: "/personajes/thunder.png"
+image: "/personajes/thunder.webp"
 groups:
   - "fuerza-maxima"
 ---

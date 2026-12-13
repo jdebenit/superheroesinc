@@ -4,7 +4,7 @@ alias: "Hijo de Isis"
 description: "Integrante del GOM 28 'Los Irregulares', metahumano empleado por el Gobierno de España en una unidad operativa con miembros sometidos a régimen de servicio obligatorio en Madrid."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
-image: /personajes/askany.png
+image: /personajes/askany.webp
 rpgId: hijo-de-isis
 autor: Alberto Gonzalez Calvo
 tags:

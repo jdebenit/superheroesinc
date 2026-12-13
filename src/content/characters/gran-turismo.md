@@ -10,7 +10,7 @@ tags:
   - Mutante
 originReality: Tierra Zero
 actualReality: Tierra Zero
-image: /personajes/gran_turismo.png
+image: /personajes/gran_turismo.webp
 rpgId: gran-turismo
 groups:
   - "antiheroes-ltd"

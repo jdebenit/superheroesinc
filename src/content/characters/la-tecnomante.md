@@ -10,7 +10,7 @@ tags:
   - Tecnoarmadura
 originReality: Tierra Zero
 actualReality: Tierra Zero
-image: /personajes/la-tecnomante.png
+image: /personajes/la-tecnomante.webp
 alias: La Tecnomante
 groups:
   - euroforce

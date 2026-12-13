@@ -3,7 +3,7 @@ name: Philipe de Herblay
 description: Mago aristócrata, experto en espíritus y en revelar el pasado mediante un bastón mágico heredado, que se ha unido a los Cazadores de Sombras.
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
-image: /personajes/herblay.png
+image: /personajes/herblay.webp
 rpgId: philipe-de-herblay
 tags:
   - Principal

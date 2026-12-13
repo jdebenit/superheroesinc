@@ -11,7 +11,7 @@ tags:
   - Vigilante
 originReality: Tierra Zero
 actualReality: Tierra Zero
-image: /personajes/epsilon-eridiani.png
+image: /personajes/epsilon-eridiani.webp
 alias: Epsilon Eridiani
 ---
 Epsilon Eridiani es el actual monarca de [Transjastán](/lore/localizaciones/transjastán/), un pequeño país situado al sur de Uzbekistán, una franja de tierra pobre en apariencia pero estratégica por lo que esconde bajo el suelo, un metal de increíbles propiedades conocido como Strenium. Durante décadas fue un lugar irrelevante para el resto del mundo. Eso cambió con él.

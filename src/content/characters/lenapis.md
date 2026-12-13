@@ -4,7 +4,7 @@ alias: "La Ley"
 description: "Lenapis, conocida como La Ley, es la consejera legal de la Corte Itinerante, una medusa capaz de percibir los designios de las Entidades y evitar que la Corte cruce límites que provocarían su destrucción."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
-image: "/personajes/lenapis.png"
+image: "/personajes/lenapis.webp"
 tags:
   - Principal
   - Medusa

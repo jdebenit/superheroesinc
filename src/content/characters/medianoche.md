@@ -3,7 +3,7 @@ name: Medianoche
 description: Medianoche nació en secreto dentro del Nexo de Terra y fue criada por una orden que la protegía, portando en su piel un mapa mágico capaz de abrir el paso entre mundos.
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-08
-image: /personajes/medianoche.png
+image: /personajes/medianoche.webp
 rpgId: medianoche
 tags:
   - Principal

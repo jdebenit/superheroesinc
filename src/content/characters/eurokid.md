@@ -11,7 +11,7 @@ tags:
   - ArtistaMarcial
 originReality: Tierra Zero
 actualReality: Tierra Zero
-image: /personajes/eurokid.png
+image: /personajes/eurokid.webp
 alias: Sujeto 17 / EuroKid
 rpgId: sujeto-17
 groups:

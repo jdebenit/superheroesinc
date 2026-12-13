@@ -2,7 +2,7 @@
 title: Vientos de Erebus
 description: Organización sobrenatural, vinculada a seres sobrenaturales con sede en Valladolid
 category: organizaciones
-image: "/lore/vientos-de-erebus.png"
+image: "/lore/vientos-de-erebus.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 ---

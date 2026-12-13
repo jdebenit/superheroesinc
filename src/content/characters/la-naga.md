@@ -6,7 +6,7 @@ source: Partida Oficial - La Sombra del enroque
 updatedDate: 2026-03-30
 publishedDate: 2025-12-13
 birthDate: 2000-06-12
-image: /personajes/la-naga-tierra-zero.png
+image: /personajes/la-naga-tierra-zero.webp
 rpgId: la-naga-n4
 tags:
   - Principal

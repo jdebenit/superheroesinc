@@ -22,7 +22,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
                     💾 Descargar JSON
                 </button>
                 <button onClick={onExportPdf} className="inline-action-btn pdf-btn" title="Exportar PDF">
-                    <img src="/icons/descargar-pdf.png" alt="PDF" className="btn-icon" />
+                    <img src="/icons/descargar-pdf.webp" alt="PDF" className="btn-icon" />
                     <span>Exportar PDF</span>
                 </button>
             </div>
@@ -36,7 +36,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
                 💾
             </button>
             <button onClick={onExportPdf} className="action-btn pdf-btn" title="Exportar PDF">
-                <img src="/icons/descargar-pdf.png" alt="PDF" className="btn-icon" />
+                <img src="/icons/descargar-pdf.webp" alt="PDF" className="btn-icon" />
             </button>
         </>
     );

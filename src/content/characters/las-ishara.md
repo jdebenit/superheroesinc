@@ -4,7 +4,7 @@ name: "Isacan y Shara"
 description: "Operativo de la Corte Itinerante."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/las-ishara.png"
+image: "/personajes/las-ishara.webp"
 tags:
   - Principal
   - Poseído

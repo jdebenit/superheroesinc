@@ -4,7 +4,7 @@ name: "María Jiménez Fuentes"
 description: "Miembro de la Legión Sangrienta. La designación sugiere que es una posible licántropo."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/little-red-wolf.png"
+image: "/personajes/little-red-wolf.webp"
 tags:
   - Principal
   - Licántropo

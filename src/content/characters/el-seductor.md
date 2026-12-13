@@ -4,7 +4,7 @@ alias: "El Seductor"
 description: "Deaza se encarga de gestionar las interacciones directas con los humanos que buscan asistencia de la Corte o que se ven arrastrados a resolver conflictos relacionados con ella."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/el-seductor.png"
+image: "/personajes/el-seductor.webp"
 tags:
   - Principal
   - HibridoMitologico

@@ -3,7 +3,7 @@ name: "Pesanta"
 description: "Miembro de la Legión Sangrienta. Su alias hace referencia a un espíritu asociado a pesadillas en la tradición catalana."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/pesanta.png"
+image: "/personajes/pesanta.webp"
 tags:
   - Principal
   - Poseído

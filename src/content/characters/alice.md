@@ -4,7 +4,7 @@ description: "La ejecutiva que abre las puertas del infierno… con una sonrisa 
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 rpgId: "alice"
-image: /personajes/alice.png
+image: /personajes/alice.webp
 birthDate: 1985-05-15
 tags:
   - Principal

@@ -3,7 +3,7 @@ name: Desconocido
 description: Arquero místico y cazador de dioses consumido por el odio tras el Segundo Ragnarok.
 source: Superhéroes INC. Tercera Edición
 updatedDate: 2025-11-26
-image: /personajes/zaratustra.png
+image: /personajes/zaratustra.webp
 tags:
   - Principal
   - Arquero

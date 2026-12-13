@@ -2,7 +2,7 @@
 title: "Akatora Co."
 description: "Corporación internacional especializada en tecnología de seguridad y equipamiento no letal, con un largo historial empresarial desde el siglo XIX."
 category: "organizaciones"
-image: "/lore/akatora.png"
+image: "/lore/akatora.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 ---

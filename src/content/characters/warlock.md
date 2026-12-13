@@ -4,7 +4,7 @@ alias: "Warlock"
 description: "Warlock es el pensador que convirtió la herejía en vigilancia eterna."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/warlock.png"
+image: "/personajes/warlock.webp"
 tags:
   - Principal
   - Mago

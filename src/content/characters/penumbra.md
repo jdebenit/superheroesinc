@@ -4,7 +4,7 @@ alias: Penumbra
 description: Joven hechicera formada entre magia oscura y heroísmo que hoy combate junto a Antiheroes Ltd.
 source: Superhéroes INC. Tercera Edición
 updatedDate: 2025-11-26
-image: /personajes/penumbra.png
+image: /personajes/penumbra.webp
 tags:
   - Principal
   - Mago

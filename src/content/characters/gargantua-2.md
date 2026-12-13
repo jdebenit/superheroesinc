@@ -4,7 +4,7 @@ alias: "Gargantua 2"
 description: "Integrante de Triángulo Mortal, un gigante desmemoriado, guardaespaldas de Sylvana"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-12
-image: "/personajes/gargantua-ii.png"
+image: "/personajes/gargantua-ii.webp"
 tags:
   - Principal
   - Maldito

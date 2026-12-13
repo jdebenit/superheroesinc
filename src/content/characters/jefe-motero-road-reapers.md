@@ -2,7 +2,7 @@
 name: Jefe Motero Road Reapers
 description: Miembro con rango de la banda de moteros Road Reapers.
 source: Partida Oficial - La Sombra del enroque
-image: /lore/road-reapers.png
+image: /lore/road-reapers.webp
 updatedDate: 2025-12-04
 rpgId: jefe-motero-road-reapers
 tags:

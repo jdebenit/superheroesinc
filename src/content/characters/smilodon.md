@@ -3,7 +3,7 @@ name: Yorgen
 description: Guerrero tes-khar conocido como Smilodón y principal defensor de su pueblo ante la comunidad internacional.
 source: Superhéroes INC. Tercera Edición
 updatedDate: 2025-11-26
-image: /personajes/smilodon.png
+image: /personajes/smilodon.webp
 tags:
   - Principal
   - Tes-khar

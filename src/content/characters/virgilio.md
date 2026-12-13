@@ -4,7 +4,7 @@ description: Uno de los psíquicos más poderosos de Paraíso y comandante de lo
 source: Superhéroes INC. Tercera Edición
 publishedDate: 2025-11-26
 updatedDate: 2026-06-13
-image: /personajes/virgilio.png
+image: /personajes/virgilio.webp
 tags:
   - Principal
   - Mutante

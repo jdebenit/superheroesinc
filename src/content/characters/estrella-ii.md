@@ -5,7 +5,7 @@ description: Descendiente de Euroman y Europa, criada por su primo David Martín
 source: Superhéroes INC. Tercera Edición
 updatedDate: 2025-11-26
 birthDate: 2004-01-14
-image: /personajes/estrella-ii.png
+image: /personajes/estrella-ii.webp
 tags:
   - Principal
   - Dotado

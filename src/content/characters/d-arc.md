@@ -11,7 +11,7 @@ tags:
 originReality: Tierra Zero
 actualReality: Tierra Zero
 alias: D’Arc
-image: /personajes/darc.png
+image: /personajes/darc.webp
 rpgId: d-arc
 groups:
   - "antiheroes-ltd"

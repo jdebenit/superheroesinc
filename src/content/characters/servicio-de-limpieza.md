@@ -4,7 +4,7 @@ description: "Responsable de campo del equipo encubierto Antihéroes Ltd. de Sup
 source: "Superhéroes INC. Tercera Edición"
 publishedDate: 2025-11-26
 updatedDate: 2026-06-15
-image: "/personajes/servicio-de-limpieza.png"
+image: "/personajes/servicio-de-limpieza.webp"
 tags:
   - Principal
   - Vigilante

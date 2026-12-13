@@ -3,7 +3,7 @@ name: "Kigala"
 description: "Entidad de naturaleza divina seguramente del panteón Sumerio."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2026-01-21
-image: /personajes/kigala.png
+image: /personajes/kigala.webp
 rpgId: kigala
 tags:
   - Principal

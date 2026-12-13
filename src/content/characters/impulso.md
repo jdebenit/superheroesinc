@@ -4,7 +4,7 @@ description: "Miembro de Triángulo Mortal. Elfa mental perseguida por el robo d
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 birthDate: 1401-08-06
 updatedDate: 2025-12-12
-image: "/personajes/impulso.png"
+image: "/personajes/impulso.webp"
 rpgId: impulso
 tags:
   - Principal

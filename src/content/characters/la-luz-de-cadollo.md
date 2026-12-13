@@ -3,7 +3,7 @@ name: "La Luz de Cadollo"
 description: "Entidad adscrita a la sección de Infraestructura de la Corte Itinerante. Vinculada al control de accesos a determinados dominios de la organización."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/la-luz-de-cadollo.png"
+image: "/personajes/la-luz-de-cadollo.webp"
 tags:
   - Principal
   - Ente

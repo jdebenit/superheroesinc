@@ -6,7 +6,7 @@ source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 birthDate: "0555-11-11"
 rpgId: aescotan
-image: /personajes/aescotan.png
+image: /personajes/aescotan.webp
 tags: 
   - Principal
   - Demonio

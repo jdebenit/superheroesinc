@@ -2,16 +2,16 @@ import { useState, useMemo, useCallback } from 'react';
 import { ORIGIN_CATEGORIES } from '../../../../data/originDefinitions';
 
 export const ORIGINS = [
-    { id: 'divinos', name: 'Divino', logo: '/logos/divinos.png', categoryKey: 'Divino' },
-    { id: 'cosmicos', name: 'Cósmico', logo: '/logos/cosmicos.png', categoryKey: 'Cósmico' },
-    { id: 'guardianes', name: 'Guardián', logo: '/logos/guardianes.png', categoryKey: 'Guardian' },
-    { id: 'alterados', name: 'Alterado', logo: '/logos/alterados.png', categoryKey: 'Alterado' },
-    { id: 'sobrenaturales', name: 'Sobrenatural', logo: '/logos/sobrenaturales.png', categoryKey: 'Sobrenatural' },
-    { id: 'arcanos', name: 'Arcano', logo: '/logos/arcanos.png', categoryKey: 'Arcano' },
-    { id: 'parahumanos', name: 'Parahumano', logo: '/logos/parahumanos.png', categoryKey: 'Parahumano' },
-    { id: 'tecnologicos', name: 'Tecnológico', logo: '/logos/tecnologicos.png', categoryKey: 'Tecnológico' },
-    { id: 'mutantes', name: 'Mutante', logo: '/logos/mutantes.png', categoryKey: 'Mutante' },
-    { id: 'vigilantes', name: 'Vigilante', logo: '/logos/vigilantes.png', categoryKey: 'Vigilante' }
+    { id: 'divinos', name: 'Divino', logo: '/logos/divinos.webp', categoryKey: 'Divino' },
+    { id: 'cosmicos', name: 'Cósmico', logo: '/logos/cosmicos.webp', categoryKey: 'Cósmico' },
+    { id: 'guardianes', name: 'Guardián', logo: '/logos/guardianes.webp', categoryKey: 'Guardian' },
+    { id: 'alterados', name: 'Alterado', logo: '/logos/alterados.webp', categoryKey: 'Alterado' },
+    { id: 'sobrenaturales', name: 'Sobrenatural', logo: '/logos/sobrenaturales.webp', categoryKey: 'Sobrenatural' },
+    { id: 'arcanos', name: 'Arcano', logo: '/logos/arcanos.webp', categoryKey: 'Arcano' },
+    { id: 'parahumanos', name: 'Parahumano', logo: '/logos/parahumanos.webp', categoryKey: 'Parahumano' },
+    { id: 'tecnologicos', name: 'Tecnológico', logo: '/logos/tecnologicos.webp', categoryKey: 'Tecnológico' },
+    { id: 'mutantes', name: 'Mutante', logo: '/logos/mutantes.webp', categoryKey: 'Mutante' },
+    { id: 'vigilantes', name: 'Vigilante', logo: '/logos/vigilantes.webp', categoryKey: 'Vigilante' }
 ];
 
 export const SINGLE_SELECTION_ORIGINS = ['divinos', 'cosmicos', 'parahumanos', 'mutantes'];

@@ -3,7 +3,7 @@ name: "Terror"
 description: "Terror es un muerto viviente intangible y silencioso que mata con la precisión fría de una sombra animada por fuerzas oscuras."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-08
-image: "/personajes/terror.png"
+image: "/personajes/terror.webp"
 rpgId: terror
 tags:
   - Principal

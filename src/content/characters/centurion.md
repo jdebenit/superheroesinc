@@ -5,7 +5,7 @@ source: "Héroe Agenda: Sobrenaturales y Arcanos"
 birthDate: "0006-06-06"
 updatedDate: 2025-11-26
 publishDate: 2025-11-26
-image: /personajes/centurion.png
+image: /personajes/centurion.webp
 rpgId: centurion
 alias: Centurión
 tags:

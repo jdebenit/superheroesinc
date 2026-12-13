@@ -2,7 +2,7 @@
 title: "Fundación Divina Mundial (FDM)"
 description: "Organización internacional creada por los dioses para proteger los reinos divinos, gestionar el flujo de almas y supervisar a dioses y semidioses en Tierra Zero."
 category: "organizaciones"
-image: "/lore/fdm.png"
+image: "/lore/fdm.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 ---

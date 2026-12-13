@@ -3,7 +3,7 @@ name: "Motero Road Reapers"
 description: "Miembro estándar de la banda de moteros Road Reapers. Suelen ir armados y son agresivos."
 source: Partida Oficial - La Sombra del enroque
 updatedDate: 2025-12-04
-image: /lore/road-reapers.png
+image: /lore/road-reapers.webp
 rpgId: motero-road-reapers
 tags:
   - Genérico

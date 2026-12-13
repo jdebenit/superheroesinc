@@ -2,7 +2,7 @@
 title: "Carbonari"
 description: "Sociedad secreta transnacional experta en artefactos mágicos, espionaje y manipulación global."
 category: "organizaciones"
-image: "/lore/carbonari.png"
+image: "/lore/carbonari.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-28
 ---

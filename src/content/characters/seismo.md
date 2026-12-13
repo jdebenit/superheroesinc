@@ -5,7 +5,7 @@ description: El Dios Loco.
 source: Superhéroes INC. Primera y Segunda Edición
 pubDate: 2025-12-13
 updatedDate: 2026-05-30
-image: /personajes/seismo.png
+image: /personajes/seismo.webp
 tags:
   - Desaparecido
   - Dios

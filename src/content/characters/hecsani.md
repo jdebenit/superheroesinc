@@ -4,7 +4,7 @@ name: "Hecsani"
 description: "Hecsani es el cerebro logístico de la Corte Itinerante, capaz de imponer orden incluso sobre el caos más absoluto."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/hecsani.png"
+image: "/personajes/hecsani.webp"
 tags:
   - Principal
   - Demonio

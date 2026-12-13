@@ -3,7 +3,7 @@ name: "Julián Provencio"
 description: "Supuesto lider de la Legión Sangrienta. Citado en listados junto a otros activos metahumanos y criaturas."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/julian-provencio.png"
+image: "/personajes/julian-provencio.webp"
 tags:
   - Principal
   - Liberado

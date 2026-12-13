@@ -3,7 +3,7 @@ id: "la-legion-sangrienta"
 title: La Legión Sangrienta
 description: Grupo de inadaptados cuyos objetivos no estan demasiado claros
 category: grupos
-image: "/lore/legion-sangrienta.png"
+image: "/lore/legion-sangrienta.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-04
 ---

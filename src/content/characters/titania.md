@@ -4,7 +4,7 @@ alias: "Titania"
 description: "Entidad de alto rango asociada al reino denominado Isla de Verano. Incluida entre las figuras relevantes de Las Siete Torres."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/titania.png"
+image: "/personajes/titania.webp"
 tags:
   - Principal
   - Dios

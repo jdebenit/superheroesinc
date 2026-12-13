@@ -5,7 +5,7 @@ description: "Lenora es la artífice que se negó a servir a los dioses y acabó
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
 birthDate: "1561-12-20"
-image: "/personajes/la-artifice.png"
+image: "/personajes/la-artifice.webp"
 tags:
   - Principal
   - Enano

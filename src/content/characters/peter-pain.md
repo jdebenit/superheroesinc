@@ -6,7 +6,7 @@ updatedDate: 2025-11-26
 powers:
   - Volar
   - Supervelocidad
-image: /personajes/peter-pain.png
+image: /personajes/peter-pain.webp
 alias: Peter Pain
 rpgId: peter-pain
 tags:

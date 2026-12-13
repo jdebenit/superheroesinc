@@ -6,7 +6,7 @@ source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 publishedDate: 2025-11-26
 birthDate: 1986-02-17
-image: "/personajes/toro.png"
+image: "/personajes/toro.webp"
 rpgId: inspector-toro
 tags:
   - Principal

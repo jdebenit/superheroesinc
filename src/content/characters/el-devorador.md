@@ -3,7 +3,7 @@ name: "El Devorador"
 description: "Operativo infernal asignado a la sección de Cobros de la Corte Itinerante. Especializado en reclamaciones de alta peligrosidad."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
-image: "/personajes/el-devorador.png"
+image: "/personajes/el-devorador.webp"
 tags:
   - Principal
   - Demonio

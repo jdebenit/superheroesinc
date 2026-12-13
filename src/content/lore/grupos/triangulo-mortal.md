@@ -3,7 +3,7 @@ id: "triangulo-mortal"
 title: "Triángulo Mortal"
 description: "Supergrupo de mercenarios, opera desde 1995"
 category: "grupos"
-image: "/lore/triangulo-mortal.png"
+image: "/lore/triangulo-mortal.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-12
 ---
