@@ -8,13 +8,23 @@ export interface Spell {
     options?: string[];
     maxRank: number;
     hasRequirements: boolean;
+    book?: string;
+    page?: number;
 }
+
+export const BOOK_URLS: Record<string, string> = {
+    "Superhéroes INC. Tercera Edición": "https://suseyaediciones.com/producto/superheroes-inc-3a/",
+    "Héroe Agenda: Sobrenaturales y Arcanos": "https://suseyaediciones.com/producto/heroe-agenda-sobrenaturales-y-arcanos/",
+};
 
 export interface SpellDetail {
     description: string;
     ranks: string[];
     mastery?: string;
 }
+
+const BOOK_BASICO = "Superhéroes INC. Tercera Edición";
+const BOOK_HEROE_AGENDA = "Héroe Agenda: Sobrenaturales y Arcanos";
 
 export const SPELLS: Spell[] = [
     {
@@ -23,7 +33,9 @@ export const SPELLS: Spell[] = [
         cost: "35",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 184
     },
     {
         id: "animar_objetos",
@@ -31,7 +43,9 @@ export const SPELLS: Spell[] = [
         cost: "75",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 185
     },
     {
         id: "anular_conjuros",
@@ -39,7 +53,9 @@ export const SPELLS: Spell[] = [
         cost: "100",
         requirements: "No especificado",
         maxRank: 6,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 185
     },
     {
         id: "cadenas_del_tartaro",
@@ -47,7 +63,9 @@ export const SPELLS: Spell[] = [
         cost: "90",
         requirements: "No especificado",
         maxRank: 1,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 186
     },
     {
         id: "consumir_energia_magica",
@@ -55,7 +73,9 @@ export const SPELLS: Spell[] = [
         cost: "85",
         requirements: "Rango 1 en Envejecimiento acelerado y rango 5 en Controlar espíritu.",
         maxRank: 5,
-        hasRequirements: true
+        hasRequirements: true,
+        book: BOOK_HEROE_AGENDA,
+        page: 140
     },
     {
         id: "controlar_espiritu",
@@ -63,7 +83,9 @@ export const SPELLS: Spell[] = [
         cost: "65",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 186
     },
     {
         id: "crear_ilusiones",
@@ -71,7 +93,9 @@ export const SPELLS: Spell[] = [
         cost: "25",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 187
     },
     {
         id: "crear_realidad_periferica",
@@ -79,7 +103,9 @@ export const SPELLS: Spell[] = [
         cost: "75",
         requirements: "Maestría en Escudos místicos y rango 5 en Abrir portales.",
         maxRank: 5,
-        hasRequirements: true
+        hasRequirements: true,
+        book: BOOK_HEROE_AGENDA,
+        page: 140
     },
     {
         id: "curacion",
@@ -87,7 +113,9 @@ export const SPELLS: Spell[] = [
         cost: "50",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 187
     },
     {
         id: "encantar_objetos",
@@ -95,7 +123,9 @@ export const SPELLS: Spell[] = [
         cost: "50",
         requirements: "No especificado",
         maxRank: 10,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 188
     },
     {
         id: "envejecimiento_acelerado",
@@ -103,7 +133,9 @@ export const SPELLS: Spell[] = [
         cost: "300",
         requirements: "No especificado",
         maxRank: 1,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 188
     },
     {
         id: "escudos_misticos",
@@ -111,7 +143,9 @@ export const SPELLS: Spell[] = [
         cost: "25",
         requirements: "No especificado",
         maxRank: 10,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 189
     },
     {
         id: "inmaterializar_cuerpo",
@@ -119,7 +153,9 @@ export const SPELLS: Spell[] = [
         cost: "25",
         requirements: "Al menos rango 3 en Proyección Astral.",
         maxRank: 5,
-        hasRequirements: true
+        hasRequirements: true,
+        book: BOOK_HEROE_AGENDA,
+        page: 141
     },
     {
         id: "invocar_animales",
@@ -127,7 +163,9 @@ export const SPELLS: Spell[] = [
         cost: "35",
         requirements: "No especificado",
         maxRank: 7,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 189
     },
     {
         id: "invocar_elemento",
@@ -136,7 +174,9 @@ export const SPELLS: Spell[] = [
         options: ["Agua", "Fuego", "Clima", "Tierra"],
         requirements: "No especificado",
         maxRank: 4,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 190
     },
     {
         id: "invocar_espiritu",
@@ -144,7 +184,9 @@ export const SPELLS: Spell[] = [
         cost: "35",
         requirements: "No especificado",
         maxRank: 4,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 190
     },
     {
         id: "invocar_espiritu_totemico",
@@ -153,7 +195,9 @@ export const SPELLS: Spell[] = [
         options: ["Fuerza", "Agilidad", "Inteligencia", "Percepción"],
         requirements: "No especificado",
         maxRank: 8,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 191
     },
     {
         id: "levitar",
@@ -161,7 +205,9 @@ export const SPELLS: Spell[] = [
         cost: "25",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 192
     },
     {
         id: "liberar_retonos",
@@ -169,7 +215,9 @@ export const SPELLS: Spell[] = [
         cost: "60",
         requirements: "Al menos rango 1 en Transformación de materiales o rango 2 en Animar objetos.",
         maxRank: 5,
-        hasRequirements: true
+        hasRequirements: true,
+        book: BOOK_HEROE_AGENDA,
+        page: 141
     },
     {
         id: "maldecir",
@@ -177,7 +225,9 @@ export const SPELLS: Spell[] = [
         cost: "80",
         requirements: "Al menos rango 4 en Metamorfosis Oscura y rango 9 en Encantar Objetos.",
         maxRank: 7,
-        hasRequirements: true
+        hasRequirements: true,
+        book: BOOK_HEROE_AGENDA,
+        page: 141
     },
     {
         id: "metamorfosis_oscura",
@@ -185,7 +235,9 @@ export const SPELLS: Spell[] = [
         cost: "85",
         requirements: "No especificado",
         maxRank: 4,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 193
     },
     {
         id: "paralizar",
@@ -193,7 +245,9 @@ export const SPELLS: Spell[] = [
         cost: "35",
         requirements: "No especificado",
         maxRank: 4,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_HEROE_AGENDA,
+        page: 142
     },
     {
         id: "percepcion_magica",
@@ -201,7 +255,9 @@ export const SPELLS: Spell[] = [
         cost: "35",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 193
     },
     {
         id: "proteccion",
@@ -209,7 +265,9 @@ export const SPELLS: Spell[] = [
         cost: "80",
         requirements: "No especificado",
         maxRank: 1,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 194
     },
     {
         id: "proyeccion_de_energia_magica",
@@ -217,7 +275,9 @@ export const SPELLS: Spell[] = [
         cost: "25",
         requirements: "No especificado",
         maxRank: 10,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 194
     },
     {
         id: "proyeccion_del_cuerpo_astral",
@@ -225,7 +285,9 @@ export const SPELLS: Spell[] = [
         cost: "75",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 194
     },
     {
         id: "pseudo_psi",
@@ -233,7 +295,9 @@ export const SPELLS: Spell[] = [
         cost: "35",
         requirements: "No especificado",
         maxRank: 4,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 195
     },
     {
         id: "revivir_muertos",
@@ -241,7 +305,9 @@ export const SPELLS: Spell[] = [
         cost: "75",
         requirements: "No especificado",
         maxRank: 5,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 195
     },
     {
         id: "transformar_materiales",
@@ -249,7 +315,9 @@ export const SPELLS: Spell[] = [
         cost: "100",
         requirements: "No especificado",
         maxRank: 1,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 196
     },
     {
         id: "vedar_entrada",
@@ -257,7 +325,9 @@ export const SPELLS: Spell[] = [
         cost: "75",
         requirements: "No especificado",
         maxRank: 1,
-        hasRequirements: false
+        hasRequirements: false,
+        book: BOOK_BASICO,
+        page: 196
     },
     {
         id: "viajar_en_el_tiempo",
@@ -265,6 +335,8 @@ export const SPELLS: Spell[] = [
         cost: "150",
         requirements: "Se necesita tener al menos Maestría en Abrir Portales. Además para arcanos que no tengan una vinculación con el Cronos Supremo serán necesarios tener todos conjuros del libro básico al máximo rango para poder aprender a dominar este hechizo.",
         maxRank: 4,
-        hasRequirements: true
+        hasRequirements: true,
+        book: BOOK_HEROE_AGENDA,
+        page: 142
     }
 ];

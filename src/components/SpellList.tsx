@@ -1,14 +1,18 @@
 
 import { useState, useMemo, useEffect } from 'react';
 const normalizeSearchText = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-import { SPELLS } from '../data/spells';
+import { SPELLS, BOOK_URLS, type Spell, type SpellDetail } from '../data/spells';
 import { SPELLS_DETAILS } from '../data/spells/index';
+
+interface SelectedSpellState extends Spell {
+    details?: SpellDetail;
+}
 
 export default function SpellList() {
     const [searchTerm, setSearchTerm] = useState("");
     const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
     const [reqFilter, setReqFilter] = useState<'all' | 'with_req' | 'no_req'>('all');
-    const [selectedSpell, setSelectedSpell] = useState<any>(null);
+    const [selectedSpell, setSelectedSpell] = useState<SelectedSpellState | null>(null);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -108,32 +112,38 @@ export default function SpellList() {
 
             {viewMode === 'grid' ? (
                 <div className="spells-grid">
-                    {filteredSpells.map((spell) => (
-                        <div key={spell.name} className="spell-card">
-                            <div className="spell-card-header">
-                                <h3>{spell.name}</h3>
-                                {SPELLS_DETAILS[spell.id] && (
+                    {filteredSpells.map((spell) => {
+                        const hasDetails = Boolean(SPELLS_DETAILS[spell.id]);
+                        return (
+                            <div key={spell.name} className="spell-card">
+                                <div className="spell-card-header">
+                                    <h3>{spell.name}</h3>
                                     <button
-                                        className="spell-info-button"
+                                        className={`spell-info-button ${hasDetails ? 'has-details' : 'book-only'}`}
                                         onClick={() => setSelectedSpell({ ...spell, details: SPELLS_DETAILS[spell.id] })}
-                                        title="Ver detalles"
-                                        aria-label={`Ver detalles de ${spell.name}`}
+                                        title={hasDetails ? "Ver muestra de reglas" : "Ver referencia del libro"}
+                                        aria-label={hasDetails ? `Ver detalles de ${spell.name}` : `Ver referencia del manual para ${spell.name}`}
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                             <circle cx="11" cy="11" r="8"></circle>
                                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                         </svg>
                                     </button>
-                                )}
-                            </div>
-                            <div className="spell-details">
-                                <span className="spell-cost">Coste: {spell.cost} EM por rango</span>
-                                <div className="spell-requirements">
-                                    <strong>Requisitos:</strong> {spell.requirements}
+                                </div>
+                                <div className="spell-details">
+                                    <span className="spell-cost">Coste: {spell.cost} EM por rango</span>
+                                    <div className="spell-requirements">
+                                        <strong>Requisitos:</strong> {spell.requirements}
+                                    </div>
+                                    {spell.book && (
+                                        <div className="spell-source-tag">
+                                            📖 {spell.book}{spell.page ? `, pág. ${spell.page}` : ''}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             ) : (
                 <div className="spells-table-wrapper">
@@ -146,30 +156,31 @@ export default function SpellList() {
                             </tr>
                         </thead>
                         <tbody>
-                            {filteredSpells.map((spell) => (
-                                <tr key={spell.name}>
-                                    <td className="col-name">
-                                        <div className="col-name-container">
-                                            <span>{spell.name}</span>
-                                            {SPELLS_DETAILS[spell.id] && (
+                            {filteredSpells.map((spell) => {
+                                const hasDetails = Boolean(SPELLS_DETAILS[spell.id]);
+                                return (
+                                    <tr key={spell.name}>
+                                        <td className="col-name">
+                                            <div className="col-name-container">
+                                                <span>{spell.name}</span>
                                                 <button
-                                                    className="spell-info-button table-info-btn"
+                                                    className={`spell-info-button table-info-btn ${hasDetails ? 'has-details' : 'book-only'}`}
                                                     onClick={() => setSelectedSpell({ ...spell, details: SPELLS_DETAILS[spell.id] })}
-                                                    title="Ver detalles"
-                                                    aria-label={`Ver detalles de ${spell.name}`}
+                                                    title={hasDetails ? "Ver muestra de reglas" : "Ver referencia del libro"}
+                                                    aria-label={hasDetails ? `Ver detalles de ${spell.name}` : `Ver referencia del manual para ${spell.name}`}
                                                 >
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                                         <circle cx="11" cy="11" r="8"></circle>
                                                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                                     </svg>
                                                 </button>
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td className="col-cost">{spell.cost} EM por rango</td>
-                                    <td className="col-req">{spell.requirements}</td>
-                                </tr>
-                            ))}
+                                            </div>
+                                        </td>
+                                        <td className="col-cost">{spell.cost} EM por rango</td>
+                                        <td className="col-req">{spell.requirements}</td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>
@@ -186,30 +197,96 @@ export default function SpellList() {
                             <div className="spell-modal-meta">
                                 <span className="spell-modal-cost">Coste: {selectedSpell.cost} EM por rango</span>
                                 <span className="spell-modal-req"><strong>Requisitos:</strong> {selectedSpell.requirements}</span>
+                                {selectedSpell.book && (
+                                    <span className="spell-modal-source">
+                                        📖 <strong>Fuente:</strong> {selectedSpell.book}
+                                        {selectedSpell.page ? ` (pág. ${selectedSpell.page})` : ''}
+                                    </span>
+                                )}
                             </div>
-                            
-                            {selectedSpell.details.description && (
-                                <p className="spell-modal-description">{selectedSpell.details.description}</p>
-                            )}
 
-                            {selectedSpell.details.ranks && selectedSpell.details.ranks.length > 0 && (
-                                <div className="spell-modal-ranks-section">
-                                    <h4>Rangos del Hechizo</h4>
-                                    <ol className="spell-modal-ranks-list">
-                                        {selectedSpell.details.ranks.map((rankText: string, idx: number) => (
-                                            <li key={idx} className="spell-modal-rank-item">
-                                                <span className="rank-number">{idx + 1}</span>
-                                                <p className="rank-text">{rankText}</p>
-                                            </li>
-                                        ))}
-                                    </ol>
-                                </div>
-                            )}
+                            {selectedSpell.details ? (
+                                <>
+                                    {selectedSpell.details.description && (
+                                        <div className="spell-modal-description">
+                                            {selectedSpell.details.description.split('\n\n').map((para, i) => (
+                                                <p key={i}>{para}</p>
+                                            ))}
+                                        </div>
+                                    )}
 
-                            {selectedSpell.details.mastery && (
-                                <div className="spell-modal-mastery-section">
-                                    <h4>Maestría</h4>
-                                    <p className="spell-modal-mastery-text">{selectedSpell.details.mastery}</p>
+                                    {selectedSpell.details.ranks && selectedSpell.details.ranks.length > 0 && (
+                                        <div className="spell-modal-ranks-section">
+                                            <h4>Rangos del Hechizo</h4>
+                                            <ol className="spell-modal-ranks-list">
+                                                {selectedSpell.details.ranks.map((rankText: string, idx: number) => (
+                                                    <li key={idx} className="spell-modal-rank-item">
+                                                        <span className="rank-number">{idx + 1}</span>
+                                                        <p className="rank-text">{rankText}</p>
+                                                    </li>
+                                                ))}
+                                            </ol>
+                                        </div>
+                                    )}
+
+                                    {selectedSpell.details.mastery && (
+                                        <div className="spell-modal-mastery-section">
+                                            <h4>Maestría</h4>
+                                            <p className="spell-modal-mastery-text">{selectedSpell.details.mastery}</p>
+                                        </div>
+                                    )}
+
+                                    <div className="spell-modal-book-footer">
+                                        <span>Muestra oficial del manual.</span>
+                                        <a
+                                            href={BOOK_URLS[selectedSpell.book || "Superhéroes INC. Tercera Edición"] || BOOK_URLS["Superhéroes INC. Tercera Edición"]}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="spell-modal-book-link"
+                                        >
+                                            Ver manual oficial →
+                                        </a>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="spell-modal-book-cta">
+                                    <h4>📖 Disponible en el manual oficial</h4>
+                                    <p>
+                                        La descripción completa, los efectos por rango y la maestría de{" "}
+                                        <strong>{selectedSpell.name}</strong> forman parte de los manuales oficiales de{" "}
+                                        <strong>Superhéroes INC.</strong>
+                                    </p>
+                                    <div className="spell-modal-cta-actions">
+                                        {selectedSpell.book && BOOK_URLS[selectedSpell.book] ? (
+                                            <a
+                                                href={BOOK_URLS[selectedSpell.book]}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="spell-modal-cta-btn"
+                                            >
+                                                Conseguir {selectedSpell.book} →
+                                            </a>
+                                        ) : (
+                                            <>
+                                                <a
+                                                    href={BOOK_URLS["Superhéroes INC. Tercera Edición"]}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="spell-modal-cta-btn"
+                                                >
+                                                    Manual Básico (3ª Ed.) →
+                                                </a>
+                                                <a
+                                                    href={BOOK_URLS["Héroe Agenda: Sobrenaturales y Arcanos"]}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="spell-modal-cta-btn secondary"
+                                                >
+                                                    Héroe Agenda: Sobrenaturales y Arcanos →
+                                                </a>
+                                            </>
+                                        )}
+                                    </div>
                                 </div>
                             )}
                         </div>
@@ -666,6 +743,130 @@ export default function SpellList() {
             padding: 1.2rem;
             border-radius: 8px;
             box-shadow: 4px 4px 0px #bbf7d0;
+        }
+
+        .spell-modal-header h2 {
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .spell-modal-description p {
+            margin: 0 0 0.75rem 0;
+        }
+
+        .spell-modal-description p:last-child {
+            margin-bottom: 0;
+        }
+
+        .spell-source-tag {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-top: 0.25rem;
+        }
+
+        .spell-info-button.has-details {
+            background: var(--color-primary, #c41e3a);
+            color: #fff;
+            border-color: var(--color-secondary, #000);
+        }
+
+        .spell-info-button.book-only {
+            background: #f8fafc;
+            color: #475569;
+            border-color: #cbd5e1;
+        }
+
+        .spell-info-button.book-only:hover {
+            background: var(--color-secondary, #000);
+            color: #fff;
+            border-color: var(--color-secondary, #000);
+        }
+
+        .spell-modal-source {
+            font-size: 0.9rem;
+            color: #334155;
+            background: #f1f5f9;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .spell-modal-book-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 0.88rem;
+            color: #475569;
+        }
+
+        .spell-modal-book-link {
+            color: var(--color-primary, #c41e3a);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .spell-modal-book-cta {
+            background: var(--color-background, #f4f1e8);
+            border: 2px solid var(--color-secondary, #000);
+            border-left: 5px solid var(--color-primary, #c41e3a);
+            padding: 1.25rem;
+            border-radius: 6px;
+        }
+
+        .spell-modal-book-cta h4 {
+            margin: 0 0 0.6rem 0;
+            font-family: var(--font-comic, sans-serif);
+            color: var(--color-secondary, #000);
+            font-size: 1.15rem;
+        }
+
+        .spell-modal-book-cta p {
+            margin: 0 0 0.75rem 0;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #1e293b;
+        }
+
+        .spell-modal-book-ref {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        .spell-modal-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .spell-modal-cta-btn {
+            display: inline-block;
+            background: var(--color-primary, #c41e3a);
+            color: #fff;
+            padding: 0.6rem 1.1rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: 2px solid var(--color-secondary, #000);
+            box-shadow: 3px 3px 0px var(--color-secondary, #000);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .spell-modal-cta-btn.secondary {
+            background: var(--color-secondary, #1a1a1a);
+        }
+
+        .spell-modal-cta-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 4px 4px 0px var(--color-secondary, #000);
+            color: #fff;
         }
 
         .spell-modal-mastery-text {
