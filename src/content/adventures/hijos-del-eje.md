@@ -97,7 +97,7 @@ updatedDate: 2026-12-13
 
 ## Sinopsis y Premisa
 
-Año **2000**. El **Escuadrón Blitzkrieg** huye a la desesperada tras un robo de material genético puro que ha salido mal. Acorralados por las fuerzas de seguridad, **Blinker** fuerza un portal de evacuación hacia su base del Pacífico. En cuanto se abre, todos notan que algo no cuadra: el vórtice vibra con un resplandor violáceo enfermizo y huele a ozono quemado y ceniza, pero sin tiempo que perder cruzan igualmente.
+Año **2000**. El **Escuadrón Blitzkrieg** huye a la desesperada tras un robo de unos viales con material genético mutante puro que ha salido mal. Acorralados por las fuerzas de seguridad, **Blinker** fuerza un portal de evacuación hacia su base del Pacífico. En cuanto se abre, todos notan que algo no cuadra: el vórtice vibra con un resplandor violáceo enfermizo y huele a ozono quemado y ceniza, pero sin tiempo que perder cruzan igualmente.
 
 Al otro lado no hay ningún búnker del Pacífico, sino una instalación clandestina de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) en **Stalingrado, el 13 de diciembre de 1942**, en pleno cerco del Sexto Ejército. Su salto ha sido interceptado por **Die Schwelle («el Umbral»)**, la necromáquina del **Proyecto Schwelle** diseñada por **Heinrich Krauss** a partir del **Contenedor de Alma** creado por **Irmgard Weiss (Schwarze Walküre)** —el mismo principio necronáutico que mantiene unida la voluntad de **Klaus Richter (Eisengeist)** a su cuerpo reconstruido—.
 
