@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "53ec31ee7bb141a7",
+        "id": "c1d66c371b5995e9",
         "type": "tabs",
         "children": [
           {
-            "id": "e76761d653046773",
+            "id": "9f1fe19e0c3c1b02",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "blog/heroe-agenda-ganador-ignotus-2026.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "heroe-agenda-ganador-ignotus-2026"
+              "title": "Nueva pestaña"
             }
           }
         ]
@@ -55,7 +51,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "Flecha",
+                "query": "Ahnenerbe",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -185,10 +181,24 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "e76761d653046773",
+  "active": "2bf133c1830a0ce8",
   "lastOpenFiles": [
-    "blog/juego-rol-superheroes-inc-contenido-vivo.md",
+    "lore/organizaciones/ahnenerbe.md",
+    "lore/organizaciones/sociedad-thule.md",
+    "lore/organizaciones/superheroes-inc.md",
+    "lore/organizaciones/tecnored.md",
+    "lore/organizaciones/road-reapers.md",
+    "lore/organizaciones/orden-de-san-jorge.md",
+    "lore/organizaciones/la-orden-de-las-nagas.md",
+    "lore/organizaciones/la-alianza.md",
+    "lore/organizaciones/akatora-co.md",
+    "lore/organizaciones/american-bureau-post-humans.md",
+    "lore/organizaciones/acolitos-de-zeus.md",
+    "lore/criaturas/leon-rojo.md",
+    "adventures/hijos-del-eje.md",
+    "timeline/desaparicion-de-heinrich-krauss.md",
     "blog/heroe-agenda-ganador-ignotus-2026.md",
+    "blog/juego-rol-superheroes-inc-contenido-vivo.md",
     "2026-10-18.md",
     "2026-06-02.md",
     "blog/abrir-las-puertas.md",
@@ -199,20 +209,6 @@
     "faq/28-errata-apariencia-de-los-enanos.md",
     "characters/flecha-roja-II.md",
     "lore/localizaciones/nigalion.md",
-    "Pase a Sueños - Hermanos.md",
-    "Pase a Sueños - Maestros.md",
-    "characters/farfalla.md",
-    "blog/actual-plays-superheroes-inc.md",
-    "characters/aescotan.md",
-    "characters/gargantua-2.md",
-    "lore/eventos/tratado-carmarthen.md",
-    "lore/eventos/proyecto-euroman.md",
-    "lore/eventos/las-guerras-gamadas.md",
-    "lore/eventos/la-revelacion.md",
-    "lore/eventos/bienvenido-al-universo.md",
-    "lore/eventos/cronologia-resumida.md",
-    "lore/eventos/el-colapso-del-nexo.md",
-    "lore/eventos/la-caida-de-la-gran-barrera.md",
     "rpg/eisengeist.json",
     "rpg/schwarze-walküre.json",
     "rpg/flecha-roja-ii.json",

@@ -28,49 +28,161 @@ const publishedCount = sortedAdventures.filter((a) => !a.data.draft).length;
         índice por escenas, fichas de PJs/PNJs conectadas, ayudas de juego y
         checklist de sesión para el Guionista.
       </p>
-      <a href="/recursos" class="back-link">← Volver a Recursos</a>
+      <div class="gm-warning-banner">
+        <strong>🎭 Aviso para jugadores:</strong> esta sección está pensada para{" "}
+        <strong>Guionistas</strong> (directores de juego). Si tienes intención
+        de jugar alguna de estas partidas algún día como jugador, te
+        recomendamos no abrirla para no arruinarte la trama ni las sorpresas.
+      </div>
+      <a href="/recursos" class="back-link">
+        ← Volver a Recursos
+      </a>
     </div>
 
-    {
-      publishedCount === 0 && (
-        <div class="empty-public-notice" data-draft-lock="true">
-          <p>
-            Próximamente publicaremos aquí las primeras aventuras interactivas
-            listas para dirigir en mesa.
-          </p>
-        </div>
-      )
-    }
+    {publishedCount === 0 && (
+      <div class="empty-public-notice" data-draft-lock="true">
+        <p>
+          Próximamente publicaremos aquí las primeras aventuras interactivas
+          listas para dirigir en mesa.
+        </p>
+      </div>
+    )}
 
     <div class="adventures-grid">
-      {
-        sortedAdventures.map((adv) => (
-          <article
-            class={`adventure-card ${adv.data.draft ? "is-draft" : ""}`}
-            data-draft-only={adv.data.draft ? "true" : undefined}
-          >
-            <div class="adventure-badges">
-              {adv.data.draft && <span class="badge badge-draft">BORRADOR</span>}
-              {adv.data.saga && <span class="badge badge-saga">{adv.data.saga}</span>}
-              {adv.data.players && <span class="badge badge-meta">👥 {adv.data.players}</span>}
-              {adv.data.duration && <span class="badge badge-meta">⏱ {adv.data.duration}</span>}
-            </div>
+      {sortedAdventures.map((adv) => (
+        <article
+          class={`adventure-card ${adv.data.draft ? "is-draft" : ""}`}
+          data-draft-only={adv.data.draft ? "true" : undefined}
+        >
+          <div class="adventure-badges">
+            {adv.data.draft && <span class="badge badge-draft">BORRADOR</span>}
+            {adv.data.saga && (
+              <span class="badge badge-saga">{adv.data.saga}</span>
+            )}
+            {adv.data.players && (
+              <span class="badge badge-meta">👥 {adv.data.players}</span>
+            )}
+            {adv.data.duration && (
+              <span class="badge badge-meta">⏱ {adv.data.duration}</span>
+            )}
+          </div>
 
-            <h2>{adv.data.title}</h2>
-            {adv.data.setting && <p class="adventure-setting">📍 {adv.data.setting}</p>}
-            <p class="adventure-desc">{adv.data.description}</p>
+          <h2>{adv.data.title}</h2>
+          {adv.data.setting && (
+            <p class="adventure-setting">📍 {adv.data.setting}</p>
+          )}
+          <p class="adventure-desc">{adv.data.description}</p>
 
-            <div class="adventure-footer">
-              <a href={`/recursos/aventuras/${adv.id}/`} class="comic-button small">
-                ABRIR AVENTURA →
-              </a>
-            </div>
-          </article>
-        ))
-      }
+          <div class="adventure-footer">
+            <a
+              href={`/recursos/aventuras/${adv.id}/`}
+              class="comic-button small open-adventure-trigger"
+              data-adventure-title={adv.data.title}
+            >
+              ABRIR AVENTURA →
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
+
+  <!-- Modal de advertencia de spoilers para Guionistas -->
+  <div
+    id="spoiler-warning-modal"
+    class="spoiler-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="spoiler-modal-title"
+    hidden
+  >
+    <div class="spoiler-modal-card">
+      <div class="spoiler-modal-header">
+        <span class="spoiler-modal-badge">⚠️ ZONA DE GUIONISTAS</span>
+        <button
+          type="button"
+          id="spoiler-modal-close"
+          class="spoiler-modal-close"
+          aria-label="Cerrar aviso"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="spoiler-modal-body">
+        <h2 id="spoiler-modal-title">
+          ¿Seguro que quieres abrir esta aventura?
+        </h2>
+        <p>
+          Estás a punto de entrar en{" "}
+          <strong id="spoiler-adventure-name">esta partida</strong>. Al
+          continuar verás la{" "}
+          <strong>trama completa, giros, enemigos y secretos</strong> preparados
+          para el Guionista.
+        </p>
+        <p class="spoiler-modal-tip">
+          Si crees que algún día podrías jugarla como jugador, mejor cierra este
+          expediente: ¡después ya no será igual de divertida!
+        </p>
+        <div class="spoiler-modal-actions">
+          <button
+            type="button"
+            id="spoiler-cancel-btn"
+            class="spoiler-btn-cancel"
+          >
+            ← Mejor no, volver
+          </button>
+          <a id="spoiler-confirm-btn" href="#" class="spoiler-btn-confirm">
+            Soy el Guionista, abrir aventura →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </Layout>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById("spoiler-warning-modal");
+    const closeBtn = document.getElementById("spoiler-modal-close");
+    const cancelBtn = document.getElementById("spoiler-cancel-btn");
+    const confirmBtn = document.getElementById("spoiler-confirm-btn");
+    const nameEl = document.getElementById("spoiler-adventure-name");
+    const triggers = document.querySelectorAll(".open-adventure-trigger");
+
+    if (!modal || !confirmBtn || !nameEl) return;
+
+    function openModal(href, title) {
+      confirmBtn.setAttribute("href", href);
+      nameEl.textContent = title || "esta partida";
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      cancelBtn?.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    triggers.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const href = link.getAttribute("href") || "#";
+        const title = link.getAttribute("data-adventure-title") || "";
+        openModal(href, title);
+      });
+    });
+
+    closeBtn?.addEventListener("click", closeModal);
+    cancelBtn?.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+  })();
+</script>
 
 <style>
   .adventures-page {
@@ -93,8 +205,133 @@ const publishedCount = sortedAdventures.filter((a) => !a.data.draft).length;
   .intro-text {
     font-size: 1.1rem;
     line-height: 1.6;
-    max-width: 54rem;
+    max-width: 100%;
     margin-bottom: 1.25rem;
+  }
+
+  .gm-warning-banner {
+    background: #fefce8;
+    border: 2px solid var(--color-secondary);
+    border-left: 5px solid var(--color-primary);
+    padding: 0.9rem 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #422006;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.08);
+  }
+
+  .spoiler-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 1rem;
+  }
+
+  .spoiler-modal-overlay[hidden] {
+    display: none !important;
+  }
+
+  .spoiler-modal-card {
+    background: #ffffff;
+    border: 4px solid var(--color-secondary);
+    box-shadow: 10px 10px 0px var(--color-secondary);
+    max-width: 560px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .spoiler-modal-header {
+    background: var(--color-secondary);
+    color: #ffffff;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .spoiler-modal-badge {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+  }
+
+  .spoiler-modal-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.25rem;
+  }
+
+  .spoiler-modal-body {
+    padding: 1.5rem;
+  }
+
+  .spoiler-modal-body h2 {
+    font-size: 1.35rem;
+    margin: 0 0 0.9rem 0;
+    color: var(--color-secondary);
+  }
+
+  .spoiler-modal-body p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 0.9rem 0;
+    color: #1f2937;
+  }
+
+  .spoiler-modal-tip {
+    background: var(--color-background);
+    border-left: 4px solid var(--color-primary);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem !important;
+  }
+
+  .spoiler-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .spoiler-btn-cancel {
+    background: #ffffff;
+    color: var(--color-secondary);
+    border: 2px solid var(--color-secondary);
+    padding: 0.6rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .spoiler-btn-cancel:hover {
+    background: var(--color-background);
+  }
+
+  .spoiler-btn-confirm {
+    background: var(--color-primary);
+    color: #ffffff;
+    border: 2px solid var(--color-secondary);
+    box-shadow: 3px 3px 0px var(--color-secondary);
+    padding: 0.6rem 1.15rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .spoiler-btn-confirm:hover {
+    background: var(--color-primary-dark);
+    color: #ffffff;
   }
 
   .back-link {

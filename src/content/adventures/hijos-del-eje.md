@@ -5,7 +5,7 @@ saga: "Saga Guerras Gamadas"
 description: "Un portal de huida fallido en el año 2000 arroja al Escuadrón Blitzkrieg al Stalingrado del 13 de diciembre de 1942, en mitad de un experimento arcano-tecnológico de Heinrich Krauss y un asalto soviético dieselpunk."
 draft: true
 players: "4–6 jugadores"
-duration: "1 sesión (3–4 h)"
+duration: "1 sesión (2–3 h)"
 tone: "Supervillanos · Pulp bélico / Dieselpunk"
 setting: "Stalingrado, 13 de diciembre de 1942"
 contentWarning: "Partida de supervillanos en clave pulp y ficción histórica ambientada en la Segunda Guerra Mundial. Conviene acordar previamente los límites y el tono de la mesa antes de jugar."
@@ -20,23 +20,23 @@ pregeneratedPjs:
     role: "Escuadrón Blitzkrieg (Año 2000)"
     agenda: "Desprecia a sus compañeros y busca una salida o una ventaja personal; no dudará en sabotear a los agentes del Reich si le estorban."
   - slug: "blinker"
-    role: "Escuadrón Blitzkrieg · Teleportador (Año 2000)"
-    agenda: "Su portal ha provocado el salto temporal; teme la furia de Wirbelsturm y necesita reparar la necromáquina para volver a casa vivo."
+    role: "Escuadrón Blitzkrieg · Teleportadora (Año 2000)"
+    agenda: "Su portal ha provocado el salto temporal; teme la furia de Wirbelsturm y necesita reparar la necromáquina para volver a casa viva."
   - slug: "lowe"
     role: "Escuadrón Blitzkrieg (Año 2000)"
     agenda: "Fuerza bruta del equipo, dividido entre la lealtad a Drache y la fascinación por el combate abierto en Stalingrado."
   - slug: "schwarze-walküre"
-    role: "Agente del Tercer Reich (1942)"
+    role: "Irmgard Weiss · Arcanista del Proyecto Schwelle (1942)"
     optional: true
-    agenda: "Proteger el experimento de Heinrich Krauss y asegurar la victoria en Stalingrado; desconfía de los recién llegados y sus verdaderas lealtades."
+    agenda: "Su magia necronáutica alimenta Die Schwelle (basada en su propio Contenedor de Alma). Quiere sostener el vínculo entre esferas y proteger a Krauss; desconfía de los intrusos del futuro."
   - slug: "eisengeist"
-    role: "Agente del Tercer Reich (1942)"
+    role: "Klaus Richter · Guardia del Proyecto Schwelle (1942)"
     optional: true
-    agenda: "Cumplir las órdenes del mando y contener la brecha; si el Escuadrón Blitzkrieg intenta destruir la máquina o huir sin ayudar al frente, chocará frontalmente con ellos."
+    agenda: "Unido a su cuerpo reconstruido mediante el Contenedor de Alma de Irmgard Weiss. Cumple órdenes para defender el complejo y a Valquiria Negra; chocará frontalmente con Blitzkrieg si intentan sabotear Die Schwelle o huir."
 checklist:
   - "Introducir el robo fallido del año 2000 y el salto por el portal anómalo de Blinker"
   - "Presentación en la instalación secreta de Krauss (13 dic. 1942) con Valquiria Negra y Eisengeist"
-  - "Revelar el estado crítico de la necromáquina y la falta de energía"
+  - "Revelar el estado crítico de Die Schwelle («el Umbral») y la falta de energía necronáutica"
   - "Asalto soviético: infantería, tanques y apoyo aéreo"
   - "Entrada del mecatanque soviético dieselpunk cruzando el Volga (y superequipo soviético si la mesa escala)"
   - "Resolver el dilema final: reparar la máquina y volver al 2000 o alterar la historia"
@@ -53,7 +53,7 @@ updatedDate: 2026-12-13
 
 El **Escuadrón Blitzkrieg** escapa en el año 2000 de un robo de material genético puro que ha salido mal. Al abrir **Blinker** un portal de huida, algo va rematadamente mal: el color y la textura del vórtice no son los habituales, pero con las fuerzas de seguridad pisándoles los talones todos cruzan sin dudarlo.
 
-Al otro lado no está su base del Pacífico, sino una instalación secreta semiderruida en **Stalingrado, el 13 de diciembre de 1942**, en pleno cerco del Sexto Ejército. Su portal ha sido interceptado por la **necromáquina** de **Heinrich Krauss**, que intentaba atraer entidades poderosas de otra esfera para cambiar el curso de la guerra. Un bombardeo soviético ha dañado el aparato a mitad del proceso, dejándolo sin energía y atrapando al grupo en medio del infierno del frente oriental.
+Al otro lado no está su base del Pacífico, sino una instalación secreta semiderruida de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) en **Stalingrado, el 13 de diciembre de 1942**, en pleno cerco del Sexto Ejército. Su portal ha sido interceptado por **Die Schwelle («el Umbral»)**, la necromáquina del **Proyecto Schwelle** diseñada por **Heinrich Krauss** a partir del **Contenedor de Alma** creado por **Irmgard Weiss (Schwarze Walküre)** —la misma necronáutica que mantiene unida la voluntad de **Klaus Richter (Eisengeist)** a su cuerpo reconstruido—. La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para sostener el paso entre esferas, pero un bombardeo soviético ha dañado la máquina a mitad del proceso, dejándola sin energía y atrapando al grupo en medio del frente oriental.
 
 <details>
 <summary>Nota del Guionista: mesas de 5–6 jugadores y conflicto interno</summary>
@@ -61,6 +61,8 @@ Al otro lado no está su base del Pacífico, sino una instalación secreta semid
 Si juegan **4 jugadores**, todos interpretan al **Escuadrón Blitzkrieg** (*Drache*, *Wirbelsturm*, *Blinker* y *Löwe*), mientras que **Schwarze Walküre**, **Eisengeist** y **Heinrich Krauss** actúan como PNJs.
 
 Si se suman **5 o 6 jugadores**, entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**: los agentes de 1942 quieren usar la máquina (y a los recién llegados) para romper el cerco soviético, mientras que el Escuadrón solo quiere volver a su época (o teme borrar su propia existencia si cambia la historia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de los mecatanques y la contraofensiva soviética.
+
+Si juegan **menos de 4 jugadores**, siguen interpretando al **Escuadrón Blitzkrieg** solo que algun miembre del escuadrón ha quedado inconsciente al llegar y tienen ademas como objetivo llevarselo consigo de vuelta..
 
 </details>
 
@@ -72,7 +74,7 @@ Si se suman **5 o 6 jugadores**, entrega las fichas de **Schwarze Walküre** y *
 
 ### Objetivos de la escena
 - **Presentaciones y choque de épocas:** el Escuadrón comprende dónde y cuándo está mientras se encuentra cara a cara con **Heinrich Krauss**, **Schwarze Walküre** y **Eisengeist**.
-- **El problema técnico:** la necromáquina ha quedado severamente dañada y sin energía suficiente para abrir un portal estable de regreso.
+- **El problema técnico:** **Die Schwelle** ha quedado severamente dañada y sin energía suficiente para sostener un portal estable de regreso; además, el dispositivo depende de la magia necronáutica de **Irmgard Weiss (Schwarze Walküre)** —basada en el **Contenedor de Alma** que sustenta a **Eisengeist**— para mantener abierto el vínculo entre esferas.
 - **Tensión inicial:** las sospechas mutuas entre los visitantes del futuro y los defensores del complejo marcan las primeras decisiones antes de que la alarma anuncie la llegada soviética.
 
 *(Espacio reservado para la ayuda visual `Hijos_del_Eje_1.webp` cuando la subas a `public/aventuras/`).*
@@ -104,7 +106,7 @@ Usa el combate como olla a presión para las agendas personales. Si *Schwarze Wa
 El hielo del Volga cruje bajo el peso de un **mecatanque soviético dieselpunk** que avanza directamente hacia las instalaciones de Krauss para borrar el proyecto del mapa.
 
 ### Resolución y dilema final
-Para activar de nuevo la necromáquina hará falta **repararla en pleno combate** y suministrarle una fuente de energía masiva (el reactor del propio mecatanque, un poder energético sobrecargado o un sacrificio arcano de Krauss).
+Para activar de nuevo **Die Schwelle** hará falta **repararla en pleno combate** y suministrarle una fuente de energía masiva (el reactor del propio mecatanque, un poder energético sobrecargado o la magia necronáutica de **Schwarze Walküre** llevada al límite junto a Krauss).
 
 A partir de ahí, el grupo se enfrenta a la decisión definitiva:
 1. **Volver al año 2000:** estabilizar el portal (con ayuda de Blinker) y cruzar antes del colapso, dejando a Krauss y Stalingrado a su destino histórico.
@@ -114,7 +116,7 @@ A partir de ahí, el grupo se enfrenta a la decisión definitiva:
 
 ## Epílogo y Consecuencias en el Lore
 
-- **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo experimental en Stalingrado, Krauss desaparece sin dejar rastro. *(Ver eventos de la saga en la [Cronología: Guerras Gamadas](/lore/timeline/?tag=guerras-gamadas))*.
+- **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo del **Proyecto Schwelle** en Stalingrado, Krauss desaparece sin dejar rastro. *(Ver archivo de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) y eventos de la saga en la [Cronología: Guerras Gamadas](/lore/timeline/?tag=guerras-gamadas))*.
 - **1944 — Nacimiento de la Sociedad de los Susurros:** los restos documentales del proyecto alimentan las tramas ocultistas de los años finales de la guerra y el surgimiento de la Sociedad de los Susurros.
 - **Destino del Escuadrón Blitzkrieg:** si logran regresar (o quedan perdidos entre esferas), enlaza directamente con su misteriosa desaparición tras el incidente de Madrid recogida en el archivo de [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/).
 

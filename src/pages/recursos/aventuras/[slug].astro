@@ -45,23 +45,21 @@ const isDraft = Boolean(adventure.data.draft);
 >
   <DraftModeController />
 
-  {
-    isDraft && (
-      <section class="draft-lock-screen" data-draft-lock="true">
-        <div class="lock-card">
-          <div class="stamp-classified">ACCESO RESTRINGIDO</div>
-          <h1>EXPEDIENTE EN REVISIÓN</h1>
-          <p>
-            Esta aventura se encuentra actualmente en fase de borrador y
-            refinamiento por parte del Guionista.
-          </p>
-          <a href="/recursos/aventuras" class="comic-button small">
-            ← Volver a Aventuras
-          </a>
-        </div>
-      </section>
-    )
-  }
+  {isDraft && (
+    <section class="draft-lock-screen" data-draft-lock="true">
+      <div class="lock-card">
+        <div class="stamp-classified">ACCESO RESTRINGIDO</div>
+        <h1>EXPEDIENTE EN REVISIÓN</h1>
+        <p>
+          Esta aventura se encuentra actualmente en fase de borrador y
+          refinamiento por parte del Guionista.
+        </p>
+        <a href="/recursos/aventuras" class="comic-button small">
+          ← Volver a Aventuras
+        </a>
+      </div>
+    </section>
+  )}
 
   <article
     class="adventure-shell"
@@ -69,9 +67,16 @@ const isDraft = Boolean(adventure.data.draft);
     data-adventure-slug={adventure.id}
   >
     <div class="adventure-topbar">
-      <a href="/recursos/aventuras" class="back-link">← Volver a Aventuras</a>
+      <a href="/recursos/aventuras" class="back-link">
+        ← Volver a Aventuras
+      </a>
       <div class="topbar-actions">
-        <a href="/recursos/tactic-master-terminal" target="_blank" rel="noopener noreferrer" class="tool-btn">
+        <a
+          href="/recursos/tactic-master-terminal"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tool-btn"
+        >
           🎯 Abrir Master Terminal
         </a>
         <button type="button" id="print-adventure-btn" class="tool-btn">
@@ -83,129 +88,148 @@ const isDraft = Boolean(adventure.data.draft);
     <header class="adventure-hero">
       <div class="hero-badges">
         {isDraft && <span class="badge badge-draft">BORRADOR PRIVADO</span>}
-        {adventure.data.saga && <span class="badge badge-saga">{adventure.data.saga}</span>}
+        {adventure.data.saga && (
+          <span class="badge badge-saga">{adventure.data.saga}</span>
+        )}
       </div>
 
       <h1 class="adventure-title">{adventure.data.title}</h1>
-      {adventure.data.subtitle && <p class="adventure-subtitle">{adventure.data.subtitle}</p>}
+      {adventure.data.subtitle && (
+        <p class="adventure-subtitle">{adventure.data.subtitle}</p>
+      )}
 
       <div class="meta-strip">
-        {adventure.data.players && <span><strong>👥 Jugadores:</strong> {adventure.data.players}</span>}
-        {adventure.data.duration && <span><strong>⏱ Duración:</strong> {adventure.data.duration}</span>}
-        {adventure.data.setting && <span><strong>📍 Escenario:</strong> {adventure.data.setting}</span>}
-        {adventure.data.tone && <span><strong>🎭 Tono:</strong> {adventure.data.tone}</span>}
+        {adventure.data.players && (
+          <span>
+            <strong>👥 Jugadores:</strong> {adventure.data.players}
+          </span>
+        )}
+        {adventure.data.duration && (
+          <span>
+            <strong>⏱ Duración:</strong> {adventure.data.duration}
+          </span>
+        )}
+        {adventure.data.setting && (
+          <span>
+            <strong>📍 Escenario:</strong> {adventure.data.setting}
+          </span>
+        )}
+        {adventure.data.tone && (
+          <span>
+            <strong>🎭 Tono:</strong> {adventure.data.tone}
+          </span>
+        )}
       </div>
 
-      {
-        adventure.data.contentWarning && (
-          <div class="content-warning-box">
-            <strong>⚠️ Aviso de tono y Acuerdo de Mesa:</strong>{" "}
-            {adventure.data.contentWarning}{" "}
-            <a href="/anexos-shi">Consultar Acuerdo de Mesa →</a>
-          </div>
-        )
-      }
+      {adventure.data.contentWarning && (
+        <div class="content-warning-box">
+          <strong>⚠️ Aviso de tono y Acuerdo de Mesa:</strong>{" "}
+          {adventure.data.contentWarning}{" "}
+          <a href="/anexos-shi">Consultar Acuerdo de Mesa →</a>
+        </div>
+      )}
     </header>
 
     <div class="adventure-layout">
       <aside class="gm-sidebar">
-        {
-          tocHeadings.length > 0 && (
-            <nav class="sidebar-card" aria-label="Índice de escenas">
-              <h3>Escenas y Secciones</h3>
-              <ul class="toc-list">
-                {tocHeadings.map((h) => (
-                  <li>
-                    <a href={`#${h.slug}`}>{h.text}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )
-        }
+        {tocHeadings.length > 0 && (
+          <nav class="sidebar-card" aria-label="Índice de escenas">
+            <h3>Escenas y Secciones</h3>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
-        {
-          adventure.data.checklist && adventure.data.checklist.length > 0 && (
-            <div class="sidebar-card checklist-card">
-              <div class="checklist-header">
-                <h3>Checklist de Sesión</h3>
-                <button type="button" id="reset-checklist-btn" class="reset-btn">
-                  Reiniciar
-                </button>
-              </div>
-              <ul class="checklist-list" id="adventure-checklist">
-                {adventure.data.checklist.map((item, idx) => (
-                  <li>
-                    <label>
-                      <input type="checkbox" data-check-idx={idx} />
-                      <span>{item}</span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
+        {adventure.data.checklist && adventure.data.checklist.length > 0 && (
+          <div class="sidebar-card checklist-card">
+            <div class="checklist-header">
+              <h3>Checklist de Sesión</h3>
+              <button type="button" id="reset-checklist-btn" class="reset-btn">
+                Reiniciar
+              </button>
             </div>
-          )
-        }
+            <ul class="checklist-list" id="adventure-checklist">
+              {adventure.data.checklist.map((item, idx) => (
+                <li>
+                  <label>
+                    <input type="checkbox" data-check-idx={idx} />
+                    <span>{item}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </aside>
 
       <div class="adventure-main">
-        {
-          resolvedPjs.length > 0 && (
-            <section class="pjs-panel" id="personajes-jugables">
-              <div class="pjs-header">
-                <h2>Personajes Jugables (Pregenerados)</h2>
-                {adventure.data.pregeneratedGroup && (
-                  <a href={adventure.data.pregeneratedGroup.url} class="group-link">
-                    Ver grupo: {adventure.data.pregeneratedGroup.name} →
-                  </a>
-                )}
-              </div>
+        {resolvedPjs.length > 0 && (
+          <section class="pjs-panel" id="personajes-jugables">
+            <div class="pjs-header">
+              <h2>Personajes Jugables (Pregenerados)</h2>
+              {adventure.data.pregeneratedGroup && (
+                <a
+                  href={adventure.data.pregeneratedGroup.url}
+                  class="group-link"
+                >
+                  Ver grupo: {adventure.data.pregeneratedGroup.name} →
+                </a>
+              )}
+            </div>
 
-              <div class="pjs-grid">
-                {resolvedPjs.map((pj) => (
-                  <div class={`pj-card ${pj.optional ? "is-optional" : ""}`}>
-                    <div class="pj-card-top">
-                      {pj.image && (
-                        <img
-                          src={pj.image}
-                          alt={pj.alias || pj.name}
-                          class="pj-avatar"
-                          loading="lazy"
-                        />
-                      )}
-                      <div>
-                        <div class="pj-badges">
-                          <span class={`pj-tag ${pj.optional ? "optional" : "core"}`}>
-                            {pj.optional ? "Opcional (5–6 jug.)" : "Escuadrón Base"}
-                          </span>
-                          {pj.hasRpgSheet && <span class="pj-tag sheet">🎲 Ficha lista</span>}
-                        </div>
-                        <h3>{pj.alias ? `${pj.alias} (${pj.name})` : pj.name}</h3>
-                        {pj.role && <p class="pj-role">{pj.role}</p>}
-                      </div>
-                    </div>
-
-                    {pj.agenda && (
-                      <details class="pj-agenda">
-                        <summary>🔒 Objetivo / Conflicto secreto</summary>
-                        <p>{pj.agenda}</p>
-                      </details>
+            <div class="pjs-grid">
+              {resolvedPjs.map((pj) => (
+                <div class={`pj-card ${pj.optional ? "is-optional" : ""}`}>
+                  <div class="pj-card-top">
+                    {pj.image && (
+                      <img
+                        src={pj.image}
+                        alt={pj.alias || pj.name}
+                        class="pj-avatar"
+                        loading="lazy"
+                      />
                     )}
-
-                    <a
-                      href={`/personajes/${pj.slug}/`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="pj-sheet-link"
-                    >
-                      Abrir ficha completa ↗
-                    </a>
+                    <div>
+                      <div class="pj-badges">
+                        <span
+                          class={`pj-tag ${pj.optional ? "optional" : "core"}`}
+                        >
+                          {pj.optional ? "Opcional (5–6 jug.)" : "Base"}
+                        </span>
+                        {pj.hasRpgSheet && (
+                          <span class="pj-tag sheet">🎲 Ficha lista</span>
+                        )}
+                      </div>
+                      <h3>{pj.alias ? `${pj.alias} (${pj.name})` : pj.name}</h3>
+                      {pj.role && <p class="pj-role">{pj.role}</p>}
+                    </div>
                   </div>
-                ))}
-              </div>
-            </section>
-          )
-        }
+
+                  {pj.agenda && (
+                    <details class="pj-agenda">
+                      <summary>🔒 Objetivo / Conflicto secreto</summary>
+                      <p>{pj.agenda}</p>
+                    </details>
+                  )}
+
+                  <a
+                    href={`/personajes/${pj.slug}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pj-sheet-link"
+                  >
+                    Abrir ficha completa ↗
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div class="adventure-prose">
           <Content />
@@ -221,7 +245,9 @@ const isDraft = Boolean(adventure.data.draft);
     const slug = shell?.getAttribute("data-adventure-slug") || "default";
     const storageKey = `shi_adv_checklist_${slug}`;
 
-    const checkboxes = document.querySelectorAll("#adventure-checklist input[type='checkbox']");
+    const checkboxes = document.querySelectorAll(
+      "#adventure-checklist input[type='checkbox']",
+    );
     if (checkboxes.length > 0) {
       let saved = {};
       try {
