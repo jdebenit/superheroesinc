@@ -29,8 +29,11 @@ export async function getStaticPaths() {
       return {
         ...npc,
         image: charEntry?.data.image,
-        href: npc.loreUrl || (npc.slug ? `/personajes/${npc.slug}/` : undefined),
-        hasRpgSheet: Boolean(charEntry?.data.rpgId || npc.loreUrl?.includes("/criaturas/")),
+        href:
+          npc.loreUrl || (npc.slug ? `/personajes/${npc.slug}/` : undefined),
+        hasRpgSheet: Boolean(
+          charEntry?.data.rpgId || npc.loreUrl?.includes("/criaturas/"),
+        ),
       };
     });
 
@@ -134,8 +137,7 @@ const isDraft = Boolean(adventure.data.draft);
       {adventure.data.contentWarning && (
         <div class="content-warning-box">
           <strong>⚠️ Aviso de tono y Acuerdo de Mesa:</strong>{" "}
-          {adventure.data.contentWarning}{" "}
-          <a href="/anexos-shi">Consultar Acuerdo de Mesa →</a>
+          {adventure.data.contentWarning}
         </div>
       )}
     </header>
@@ -156,13 +158,14 @@ const isDraft = Boolean(adventure.data.draft);
                   <a href="#pnjs-y-amenazas">PNJs y Amenazas</a>
                 </li>
               )}
-              {adventure.data.randomEvents && adventure.data.randomEvents.items.length > 0 && (
-                <li>
-                  <a href="#eventos-aleatorios">
-                    {adventure.data.randomEvents.title || "Tabla de Eventos"}
-                  </a>
-                </li>
-              )}
+              {adventure.data.randomEvents &&
+                adventure.data.randomEvents.items.length > 0 && (
+                  <li>
+                    <a href="#eventos-aleatorios">
+                      {adventure.data.randomEvents.title || "Tabla de Eventos"}
+                    </a>
+                  </li>
+                )}
               {tocHeadings.map((h) => (
                 <li>
                   <a href={`#${h.slug}`}>{h.text}</a>
@@ -258,86 +261,102 @@ const isDraft = Boolean(adventure.data.draft);
           </section>
         )}
 
-        {
-          resolvedNpcs.length > 0 && (
-            <section class="pjs-panel npcs-panel" id="pnjs-y-amenazas">
-              <div class="pjs-header">
-                <h2>PNJs y Amenazas</h2>
-              </div>
+        {resolvedNpcs.length > 0 && (
+          <section class="pjs-panel npcs-panel" id="pnjs-y-amenazas">
+            <div class="pjs-header">
+              <h2>PNJs y Amenazas</h2>
+            </div>
 
-              <div class="pjs-grid">
-                {resolvedNpcs.map((npc) => (
-                  <div class={`pj-card npc-card is-${npc.type} ${npc.optional ? "is-optional" : ""}`}>
-                    <div class="pj-card-top">
-                      {npc.image && (
-                        <img
-                          src={npc.image}
-                          alt={npc.name}
-                          class="pj-avatar"
-                          loading="lazy"
-                        />
-                      )}
-                      <div>
-                        <div class="pj-badges">
-                          <span class={`pj-tag npc-type-${npc.type}`}>
-                            {npc.type === "criatura"
-                              ? "Criatura"
-                              : npc.type === "amenaza"
-                                ? "Amenaza"
-                                : "PNJ"}
-                          </span>
-                          {npc.optional && <span class="pj-tag optional">Opcional</span>}
-                          {npc.hasRpgSheet && <span class="pj-tag sheet">🎲 Ficha lista</span>}
-                        </div>
-                        <h3>{npc.name}</h3>
-                        {npc.role && <p class="pj-role">{npc.role}</p>}
+            <div class="pjs-grid">
+              {resolvedNpcs.map((npc) => (
+                <div
+                  class={`pj-card npc-card is-${npc.type} ${npc.optional ? "is-optional" : ""}`}
+                >
+                  <div class="pj-card-top">
+                    {npc.image && (
+                      <img
+                        src={npc.image}
+                        alt={npc.name}
+                        class="pj-avatar"
+                        loading="lazy"
+                      />
+                    )}
+                    <div>
+                      <div class="pj-badges">
+                        <span class={`pj-tag npc-type-${npc.type}`}>
+                          {npc.type === "criatura"
+                            ? "Criatura"
+                            : npc.type === "amenaza"
+                              ? "Amenaza"
+                              : "PNJ"}
+                        </span>
+                        {npc.optional && (
+                          <span class="pj-tag optional">Opcional</span>
+                        )}
+                        {npc.hasRpgSheet && (
+                          <span class="pj-tag sheet">🎲 Ficha lista</span>
+                        )}
                       </div>
+                      <h3>{npc.name}</h3>
+                      {npc.role && <p class="pj-role">{npc.role}</p>}
                     </div>
-
-                    {npc.stats && (
-                      <div class="npc-stats-pill">{npc.stats}</div>
-                    )}
-
-                    {npc.summary && (
-                      <p class="npc-summary">{npc.summary}</p>
-                    )}
-
-                    {npc.href && (
-                      <a
-                        href={npc.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="pj-sheet-link"
-                      >
-                        Abrir ficha / dossier ↗
-                      </a>
-                    )}
                   </div>
-                ))}
-              </div>
-            </section>
-          )
-        }
+
+                  {npc.stats && <div class="npc-stats-pill">{npc.stats}</div>}
+
+                  {npc.summary && <p class="npc-summary">{npc.summary}</p>}
+
+                  {npc.href && (
+                    <a
+                      href={npc.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pj-sheet-link"
+                    >
+                      Abrir ficha / dossier ↗
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div class="adventure-prose">
           <Content />
         </div>
 
-        {
-          adventure.data.randomEvents && adventure.data.randomEvents.items.length > 0 && (
-            <section class="pjs-panel random-events-panel" id="eventos-aleatorios">
+        {adventure.data.randomEvents &&
+          adventure.data.randomEvents.items.length > 0 && (
+            <section
+              class="pjs-panel random-events-panel"
+              id="eventos-aleatorios"
+            >
               <div class="pjs-header">
                 <h2>
-                  🎲 {adventure.data.randomEvents.title || "Tabla de Eventos Aleatorios"} (1d{adventure.data.randomEvents.items.length})
+                  🎲{" "}
+                  {adventure.data.randomEvents.title ||
+                    "Tabla de Eventos Aleatorios"}{" "}
+                  (1d{adventure.data.randomEvents.items.length})
                 </h2>
-                <button type="button" id="roll-random-event-btn" class="tool-btn roll-event-btn">
+                <button
+                  type="button"
+                  id="roll-random-event-btn"
+                  class="tool-btn roll-event-btn"
+                >
                   🎲 Tirar evento al azar
                 </button>
               </div>
               {adventure.data.randomEvents.intro && (
-                <p class="random-events-intro">{adventure.data.randomEvents.intro}</p>
+                <p class="random-events-intro">
+                  {adventure.data.randomEvents.intro}
+                </p>
               )}
-              <div id="random-event-result" class="random-event-result" hidden></div>
+              <div
+                id="random-event-result"
+                class="random-event-result"
+                hidden
+              ></div>
               <ol class="random-events-table" id="random-events-list">
                 {adventure.data.randomEvents.items.map((ev, idx) => (
                   <li class="random-event-row" data-event-index={idx + 1}>
@@ -349,8 +368,7 @@ const isDraft = Boolean(adventure.data.draft);
                 ))}
               </ol>
             </section>
-          )
-        }
+          )}
       </div>
     </div>
   </article>
@@ -400,7 +418,9 @@ const isDraft = Boolean(adventure.data.draft);
 
     const rollBtn = document.getElementById("roll-random-event-btn");
     const resultBox = document.getElementById("random-event-result");
-    const eventRows = document.querySelectorAll("#random-events-list .random-event-row");
+    const eventRows = document.querySelectorAll(
+      "#random-events-list .random-event-row",
+    );
     if (rollBtn && resultBox && eventRows.length > 0) {
       rollBtn.addEventListener("click", () => {
         const roll = Math.floor(Math.random() * eventRows.length) + 1;
@@ -408,7 +428,8 @@ const isDraft = Boolean(adventure.data.draft);
         const picked = eventRows[roll - 1];
         if (picked) {
           picked.classList.add("is-rolled");
-          const bodyHtml = picked.querySelector(".event-roll-body")?.innerHTML || "";
+          const bodyHtml =
+            picked.querySelector(".event-roll-body")?.innerHTML || "";
           resultBox.innerHTML = `<span class="rolled-badge">Resultado: ${roll}</span><div>${bodyHtml}</div>`;
           resultBox.hidden = false;
         }
@@ -837,7 +858,9 @@ const isDraft = Boolean(adventure.data.draft);
     padding: 0.65rem 0.85rem;
     font-size: 0.9rem;
     line-height: 1.5;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease;
   }
 
   .random-event-row.is-rolled {
