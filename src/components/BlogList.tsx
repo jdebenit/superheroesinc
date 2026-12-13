@@ -1,6 +1,13 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 // Force rebuild
 import ComicCard from './ComicCard';
+
+function normalizeText(value: string = ''): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
 
 interface BlogPost {
   id: string;
@@ -24,6 +31,7 @@ export default function BlogList({ posts }: BlogListProps) {
   const [selectedTag, setSelectedTag] = useState<string>("Todos");
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
+  const isInitialized = useRef(false);
 
   // Extract all unique tags
   const allTags = useMemo(() => {
@@ -36,29 +44,70 @@ export default function BlogList({ posts }: BlogListProps) {
     return ["Todos", ...Array.from(tags).sort()];
   }, [posts]);
 
-  // Filter posts
+  // Restore filters and page from URL query params on mount
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlTag = params.get('tag');
+    const urlQuery = params.get('q');
+    const urlPage = parseInt(params.get('page') || '1', 10);
+
+    if (urlTag && allTags.includes(urlTag)) {
+      setSelectedTag(urlTag);
+    }
+    if (urlQuery) {
+      setSearchTerm(urlQuery);
+    }
+    if (!Number.isNaN(urlPage) && urlPage > 1) {
+      setCurrentPage(urlPage);
+    }
+    isInitialized.current = true;
+  }, [allTags]);
+
+  // Sync filters and page to URL without polluting browser history
+  useEffect(() => {
+    if (!isInitialized.current) return;
+    const params = new URLSearchParams();
+    if (selectedTag !== "Todos") params.set('tag', selectedTag);
+    if (searchTerm.trim()) params.set('q', searchTerm.trim());
+    if (currentPage > 1) params.set('page', String(currentPage));
+
+    const queryString = params.toString();
+    const newUrl = queryString
+      ? `${window.location.pathname}?${queryString}`
+      : window.location.pathname;
+    window.history.replaceState(null, '', newUrl);
+  }, [selectedTag, searchTerm, currentPage]);
+
+  // Filter posts (accent-insensitive)
   const filteredPosts = useMemo(() => {
+    const normalizedQuery = normalizeText(searchTerm.trim());
     return posts.filter(post => {
       const matchesTag = selectedTag === "Todos" || (post.data.tags && post.data.tags.includes(selectedTag));
-      const matchesSearch = searchTerm === "" ||
-        post.data.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        post.data.description.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesSearch = normalizedQuery === "" ||
+        normalizeText(post.data.title).includes(normalizedQuery) ||
+        normalizeText(post.data.description).includes(normalizedQuery);
 
       return matchesTag && matchesSearch;
     });
   }, [posts, selectedTag, searchTerm]);
 
-  // Reset pagination when filters change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedTag, searchTerm]);
-
   // Pagination logic
   const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE);
+  const safePage = totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
   const paginatedPosts = filteredPosts.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
+    (safePage - 1) * ITEMS_PER_PAGE,
+    safePage * ITEMS_PER_PAGE
   );
+
+  const handleTagChange = (tag: string) => {
+    setSelectedTag(tag);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchTerm(value);
+    setCurrentPage(1);
+  };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -72,7 +121,7 @@ export default function BlogList({ posts }: BlogListProps) {
           type="text"
           placeholder="Buscar artículos..."
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e) => handleSearchChange(e.target.value)}
           className="search-bar"
         />
 
@@ -80,7 +129,7 @@ export default function BlogList({ posts }: BlogListProps) {
           {allTags.map(tag => (
             <button
               key={tag}
-              onClick={() => setSelectedTag(tag)}
+              onClick={() => handleTagChange(tag)}
               className={`tag-button ${selectedTag === tag ? 'active' : ''}`}
             >
               {tag}
@@ -115,7 +164,7 @@ export default function BlogList({ posts }: BlogListProps) {
         <div className="no-results">
           <p>No se encontraron artículos con estos filtros.</p>
           <button
-            onClick={() => { setSelectedTag("Todos"); setSearchTerm(""); }}
+            onClick={() => { setSelectedTag("Todos"); setSearchTerm(""); setCurrentPage(1); }}
             className="btn-link"
             style={{ background: 'none', border: 'none', color: 'var(--color-primary)', textDecoration: 'underline', cursor: 'pointer' }}
           >
@@ -127,8 +176,8 @@ export default function BlogList({ posts }: BlogListProps) {
       {totalPages > 1 && (
         <div className="pagination">
           <button
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
+            onClick={() => handlePageChange(safePage - 1)}
+            disabled={safePage === 1}
             className="pagination-btn"
           >
             Anterior
@@ -139,7 +188,7 @@ export default function BlogList({ posts }: BlogListProps) {
               <button
                 key={page}
                 onClick={() => handlePageChange(page)}
-                className={`pagination-page-btn ${currentPage === page ? 'active' : ''}`}
+                className={`pagination-page-btn ${safePage === page ? 'active' : ''}`}
               >
                 {page}
               </button>
@@ -147,8 +196,8 @@ export default function BlogList({ posts }: BlogListProps) {
           </div>
 
           <button
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
+            onClick={() => handlePageChange(safePage + 1)}
+            disabled={safePage === totalPages}
             className="pagination-btn"
           >
             Siguiente

@@ -29,6 +29,18 @@ let schema: any = {
     "@graph": [],
 };
 
+// Organization Schema
+schema["@graph"].push({
+    "@type": "Organization",
+    "@id": `${siteUrl}#organization`,
+    name: "Superheroes INC.",
+    url: siteUrl,
+    logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}logo_SHI.png`,
+    },
+});
+
 // WebSite Schema
 schema["@graph"].push({
     "@type": "WebSite",
@@ -38,13 +50,9 @@ schema["@graph"].push({
     alternateName: "Superheroes INC. Tercera Edición",
     description:
         "Juego de rol de superhéroes completo con generador de fichas, catálogo de poderes, organizaciones y lore del universo. Sistema de reglas para crear héroes y vivir aventuras épicas.",
+    inLanguage: "es-ES",
     publisher: {
-        "@type": "Organization",
-        name: "Superheroes INC.",
-        logo: {
-            "@type": "ImageObject",
-            url: `${siteUrl}logo_SHI.png`,
-        },
+        "@id": `${siteUrl}#organization`,
     },
     potentialAction: {
         "@type": "SearchAction",
@@ -85,7 +93,12 @@ if (type === "article") {
         isPartOf: {
             "@id": `${canonicalURL}#webpage`,
         },
+        mainEntityOfPage: {
+            "@id": `${canonicalURL}#webpage`,
+        },
         headline: title,
+        description: description,
+        inLanguage: "es-ES",
         datePublished: publishDate,
         dateModified: modifiedDate || publishDate,
         author: {
@@ -93,7 +106,7 @@ if (type === "article") {
             name: author,
         },
         publisher: {
-            "@id": `${siteUrl}#website`,
+            "@id": `${siteUrl}#organization`,
         },
         image: image ? new URL(image, Astro.site).toString() : undefined,
     });
@@ -104,10 +117,15 @@ if (Astro.url.pathname === "/" || Astro.url.pathname === "/index.html") {
     schema["@graph"].push({
         "@type": "Game",
         "@id": `${siteUrl}#game`,
+        url: siteUrl,
         name: "Superheroes INC. Tercera Edición",
         description:
             "Juego de rol de superhéroes que permite crear personajes únicos, desde vigilantes urbanos hasta héroes cósmicos. Sistema completo con poderes, organizaciones y un universo épico.",
         genre: ["Juego de Rol", "Superhéroes", "Juego de Mesa"],
+        author: {
+            "@type": "Person",
+            name: "Jorge Francisco de Benito Montoya",
+        },
         gameItem: [
             {
                 "@type": "Thing",
@@ -121,7 +139,7 @@ if (Astro.url.pathname === "/" || Astro.url.pathname === "/index.html") {
             },
         ],
         publisher: {
-            "@id": `${siteUrl}#website`,
+            "@id": `${siteUrl}#organization`,
         },
         inLanguage: "es-ES",
     });

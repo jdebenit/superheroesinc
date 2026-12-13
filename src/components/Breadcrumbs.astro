@@ -18,43 +18,47 @@ const parts = [
 ];
 ---
 
-<nav aria-label="Breadcrumb" class="breadcrumbs">
-    <ol>
-        {
-            parts.map(({ label, href, ...attrs }, index) => (
-                <li class="breadcrumb-item">
-                    {index > 0 && <span class="separator">/</span>}
-                    {index === parts.length - 1 ? (
-                        <span class="current" aria-current="page">
-                            {label}
-                        </span>
-                    ) : (
-                        <a href={href} {...attrs}>
-                            {label}
-                        </a>
-                    )}
-                </li>
-            ))
-        }
-    </ol>
-</nav>
+{
+    paths.length > 0 && (
+        <>
+            <nav aria-label="Breadcrumb" class="breadcrumbs">
+                <ol>
+                    {parts.map(({ label, href, ...attrs }, index) => (
+                        <li class="breadcrumb-item">
+                            {index > 0 && <span class="separator">/</span>}
+                            {index === parts.length - 1 ? (
+                                <span class="current" aria-current="page">
+                                    {label}
+                                </span>
+                            ) : (
+                                <a href={href} {...attrs}>
+                                    {label}
+                                </a>
+                            )}
+                        </li>
+                    ))}
+                </ol>
+            </nav>
 
-<script
-    type="application/ld+json"
-    set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: parts.map((part, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: part.label,
-            item:
-                index < parts.length - 1
-                    ? new URL(part.href, Astro.site)
-                    : undefined,
-        })),
-    })}
-/>
+            <script
+                type="application/ld+json"
+                set:html={JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    itemListElement: parts.map((part, index) => ({
+                        "@type": "ListItem",
+                        position: index + 1,
+                        name: part.label,
+                        item:
+                            index < parts.length - 1
+                                ? new URL(part.href, Astro.site)
+                                : undefined,
+                    })),
+                })}
+            />
+        </>
+    )
+}
 
 <style>
     .breadcrumbs {

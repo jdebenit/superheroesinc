@@ -32,12 +32,17 @@ const isActiveLink = (href: string) => {
         />
         <span class="security-level">NIVEL 7</span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle Menu">
+      <button
+        class="menu-toggle"
+        aria-label="Abrir o cerrar menú de navegación"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
         <span class="hamburger"></span>
       </button>
     </div>
 
-    <div class="nav-content">
+    <div class="nav-content" id="primary-navigation">
       <div class="search-wrapper">
         <Search client:idle />
       </div>
@@ -65,14 +70,28 @@ const isActiveLink = (href: string) => {
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navContent = document.querySelector(".nav-content");
+    const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+    const navContent = document.querySelector<HTMLElement>(".nav-content");
 
     if (menuToggle && navContent) {
+      const setMenuOpen = (isOpen: boolean) => {
+        menuToggle.classList.toggle("active", isOpen);
+        navContent.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      };
+
       menuToggle.addEventListener("click", (e) => {
         e.stopPropagation();
-        menuToggle.classList.toggle("active");
-        navContent.classList.toggle("active");
+        setMenuOpen(!navContent.classList.contains("active"));
+      });
+
+      // Close menu when clicking a nav link
+      navContent.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (navContent.classList.contains("active")) {
+            setMenuOpen(false);
+          }
+        });
       });
 
       // Close menu when clicking outside
@@ -83,8 +102,15 @@ const isActiveLink = (href: string) => {
           !menuToggle.contains(target) &&
           navContent.classList.contains("active")
         ) {
-          menuToggle.classList.remove("active");
-          navContent.classList.remove("active");
+          setMenuOpen(false);
+        }
+      });
+
+      // Close menu on Escape key
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navContent.classList.contains("active")) {
+          setMenuOpen(false);
+          menuToggle.focus();
         }
       });
     }

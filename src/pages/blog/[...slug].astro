@@ -5,14 +5,20 @@ import ShareButtons from "../../components/ShareButtons.astro";
 import { getReadingTime } from "../../utils/readingTime";
 
 export async function getStaticPaths() {
-	const posts = await getCollection("blog");
-	return posts.map((post) => ({
+	const posts = (await getCollection("blog")).sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+	);
+	return posts.map((post, index) => ({
 		params: { slug: post.id },
-		props: post,
+		props: {
+			post,
+			nextPost: index > 0 ? posts[index - 1] : null,
+			prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+		},
 	}));
 }
 
-const post = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content } = await render(post);
 const readingTime = getReadingTime(post.body);
 ---
@@ -61,6 +67,32 @@ const readingTime = getReadingTime(post.body);
 		</div>
 
 		<ShareButtons title={post.data.title} />
+
+		<nav class="post-nav" aria-label="Navegación entre artículos">
+			<div class="post-nav-links">
+				{
+					prevPost ? (
+						<a href={`/blog/${prevPost.id}/`} class="post-nav-card prev">
+							<span class="post-nav-label">← Artículo anterior</span>
+							<span class="post-nav-title">{prevPost.data.title}</span>
+						</a>
+					) : (
+						<div class="post-nav-spacer" />
+					)
+				}
+				{
+					nextPost && (
+						<a href={`/blog/${nextPost.id}/`} class="post-nav-card next">
+							<span class="post-nav-label">Artículo siguiente →</span>
+							<span class="post-nav-title">{nextPost.data.title}</span>
+						</a>
+					)
+				}
+			</div>
+			<div class="post-nav-back">
+				<a href="/blog" class="back-to-blog">← Volver al blog</a>
+			</div>
+		</nav>
 	</article>
 </Layout>
 
@@ -115,5 +147,106 @@ const readingTime = getReadingTime(post.body);
 		list-style-type: disc;
 		padding-left: 2rem;
 		margin-bottom: 1.5rem;
+	}
+
+	.post-nav {
+		margin-top: 2.5rem;
+		padding-top: 2rem;
+		border-top: 2px dashed var(--color-accent);
+	}
+
+	.post-nav-links {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.post-nav-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1rem;
+		border: 2px solid var(--color-secondary);
+		background-color: var(--color-background);
+		text-decoration: none;
+		color: var(--color-secondary);
+		box-shadow: 4px 4px 0px var(--color-secondary);
+		transition: transform 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.post-nav-card:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 6px 6px 0px var(--color-primary);
+	}
+
+	.post-nav-card.next {
+		text-align: right;
+	}
+
+	.post-nav-label {
+		font-family: var(--font-comic);
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		color: var(--color-primary);
+		font-weight: bold;
+	}
+
+	.post-nav-title {
+		font-weight: bold;
+		line-height: 1.3;
+	}
+
+	.post-nav-back {
+		margin-top: 1.5rem;
+		text-align: center;
+	}
+
+	.back-to-blog {
+		display: inline-block;
+		font-family: var(--font-comic);
+		font-weight: bold;
+		color: var(--color-secondary);
+		text-decoration: none;
+		border-bottom: 2px solid var(--color-primary);
+		padding-bottom: 0.15rem;
+	}
+
+	.back-to-blog:hover {
+		color: var(--color-primary);
+	}
+
+	@media (max-width: 768px) {
+		.post-container {
+			padding: 1.25rem;
+			margin: 0 0.75rem;
+			border-width: 3px;
+			box-shadow: 4px 4px 0px var(--color-secondary);
+		}
+
+		.post-title {
+			font-size: 1.9rem;
+			line-height: 1.2;
+		}
+
+		.post-content {
+			font-size: 1rem;
+			line-height: 1.7;
+		}
+
+		.post-content :global(h2) {
+			font-size: 1.5rem;
+		}
+
+		.post-nav-links {
+			grid-template-columns: 1fr;
+		}
+
+		.post-nav-spacer {
+			display: none;
+		}
+
+		.post-nav-card.next {
+			text-align: left;
+		}
 	}
 </style>

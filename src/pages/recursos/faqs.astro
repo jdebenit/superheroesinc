@@ -19,6 +19,16 @@ const sortedFAQs = faqEntries.sort((a, b) => {
 });
 
 // Prepare data for the component by reading the raw markdown file directly
+function stripMarkdown(md: string): string {
+    return md
+        .replace(/!\[.*?\]\(.*?\)/g, "")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/[*_`~#>-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
 const faqs = sortedFAQs.map((entry) => {
     let htmlContent = "";
     try {
@@ -39,9 +49,29 @@ const faqs = sortedFAQs.map((entry) => {
         order: entry.data.order,
     };
 });
+
+const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "es-ES",
+    mainEntity: faqs
+        .filter((faq) => faq.question && faq.answer)
+        .map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: stripMarkdown(faq.answer),
+            },
+        })),
+};
 ---
 
-<Layout title="Preguntas Frecuentes (FAQs) - Superhéroes INC">
+<Layout
+    title="Preguntas Frecuentes (FAQs) - Superhéroes INC"
+    description="Respuestas oficiales a las preguntas más frecuentes sobre reglas, creación de personajes, poderes y ambientación de Superhéroes INC. Tercera Edición."
+>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
     <section class="faq-page">
         <h1 class="page-title">Preguntas Frecuentes</h1>
         <p class="intro-text">
