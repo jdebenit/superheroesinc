@@ -110,19 +110,12 @@ const news = latestPosts.map((post) => ({
   keywords="juego rol superheroes, juego de rol de superheroes, juego rol superhéroes, juego de rol superhéroes, superheroes inc, manual juego rol superheroes, sistema rol superheroes, crear personaje superheroe rol, partidas superheroes rol, juego mesa superheroes, rol superhéroes tercera edición"
 >
   <section class="hero-container">
-    <div
-      class="text-center p-8 max-w-4xl mx-auto border-4 border-double border-secondary bg-white shadow-lg transform rotate-1 relative"
-    >
+    <div class="text-center p-8 max-w-4xl mx-auto border-4 border-double border-secondary bg-white shadow-lg transform rotate-1 relative">
       {/* Paper clip visual */}
-      <div
-        class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-16 h-8 border-t-4 border-l-4 border-r-4 border-gray-400 rounded-t-full"
-      >
-      </div>
+      <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-16 h-8 border-t-4 border-l-4 border-r-4 border-gray-400 rounded-t-full"></div>
 
       <div class="mb-6">
-        <span
-          class="bg-secondary text-white px-4 py-1 text-sm font-mono uppercase tracking-widest"
-        >
+        <span class="bg-secondary text-white px-4 py-1 text-sm font-mono uppercase tracking-widest">
           DOCUMENTO DE ACCESO RESTRINGIDO
         </span>
       </div>
@@ -160,7 +153,10 @@ const news = latestPosts.map((post) => ({
         </div>
 
         <div class="access-option">
-          <a href="/lore" class="comic-button"> ACCEDER AL ARCHIVO </a>
+          <a href="/lore" class="comic-button">
+            {" "}
+            ACCEDER AL ARCHIVO{" "}
+          </a>
           <span class="access-note">Consulta de datos historicos</span>
         </div>
 
@@ -197,36 +193,42 @@ const news = latestPosts.map((post) => ({
   <section class="news-section">
     <h2 class="section-title">Últimas Entradas del Blog</h2>
     <div class="news-grid">
-      {news.map((item) => <ComicCard {...item} client:visible />)}
+      {news.map((item) => (
+        <ComicCard {...item} client:visible />
+      ))}
     </div>
     <div class="section-footer">
-      <a href="/blog" class="comic-button small">Ver todas las entradas</a>
+      <a href="/blog" class="comic-button small">
+        Ver todas las entradas
+      </a>
     </div>
   </section>
 
   <section class="lore-section">
     <h2 class="section-title">Últimos Archivos del Lore</h2>
     <div class="news-grid">
-      {latestLore.map((item) => <ComicCard {...item} client:visible />)}
+      {latestLore.map((item) => (
+        <ComicCard {...item} client:visible />
+      ))}
     </div>
     <div class="section-footer">
-      <a href="/lore" class="comic-button small">Explorar el Archivo</a>
+      <a href="/lore" class="comic-button small">
+        Explorar el Archivo
+      </a>
     </div>
   </section>
 
   <section class="characters-section">
     <h2 class="section-title">Últimos Personajes Subidos</h2>
     <div class="characters-grid">
-      {
-        latestCharacters.map((item) => (
-          <CharacterCard {...item} client:visible />
-        ))
-      }
+      {latestCharacters.map((item) => (
+        <CharacterCard {...item} client:visible />
+      ))}
     </div>
     <div class="section-footer">
-      <a href="/personajes" class="comic-button small"
-        >Ver Galería de Personajes</a
-      >
+      <a href="/personajes" class="comic-button small">
+        Ver Galería de Personajes
+      </a>
     </div>
   </section>
 
@@ -235,20 +237,22 @@ const news = latestPosts.map((post) => ({
       <h2 class="intro-title">El Juego de Rol de Superhéroes Más Completo</h2>
       <div class="intro-text">
         <p>
-          <strong>Superheroes INC. Tercera Edición</strong> es un juego de rol de
-          superhéroes que te permite crear personajes únicos, desde vigilantes urbanos
-          hasta héroes cósmicos. Con un sistema de reglas completo y flexible, podrás
-          vivir aventuras épicas en un universo lleno de organizaciones secretas,
-          villanos legendarios y poderes extraordinarios.
+          <strong>Superheroes INC. Tercera Edición</strong> es un juego de rol
+          de superhéroes que te permite crear personajes únicos, desde
+          vigilantes urbanos hasta héroes cósmicos. Con un sistema de reglas
+          completo y flexible, podrás vivir aventuras épicas en un universo
+          lleno de organizaciones secretas, villanos legendarios y poderes
+          extraordinarios.
         </p>
         <p>
-          En el <strong>manual del juego de rol</strong> y los sumplementos se incluyen
-          todo lo necesario para tus partidas, catálogo completo de poderes y habilidades,
-          información detallada sobre organizaciones y grupos como Los Campeones de
-          Europa o los Irregulares, y un extenso archivo de personajes, localizaciones,
-          eventos y lore del universo SHI. Ademas en la web encontraras información
-          actualizada, personajes de campañas oficiales y diversos recursos útiles
-          como el generador de fichas interactivo o la busqueda de FAQs (y erratas).
+          En el <strong>manual del juego de rol</strong> y los suplementos se
+          incluyen todo lo necesario para tus partidas, catálogo completo de
+          poderes y habilidades, información detallada sobre organizaciones y
+          grupos como Los Campeones de Europa o los Irregulares, y un extenso
+          archivo de personajes, localizaciones, eventos y lore del universo
+          SHI. Ademas en la web encontraras información actualizada, personajes
+          de campañas oficiales y diversos recursos útiles como el generador de
+          fichas interactivo o la busqueda de FAQs (y erratas).
         </p>
         <p>
           Ya seas un jugador experimentado o estés comenzando en el mundo del

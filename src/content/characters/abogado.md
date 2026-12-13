@@ -1,7 +1,7 @@
 ---
 name: "Abogado"
 description: "Abogado estandar."
-source: Superherohes INC. Tercera Edición
+source: Superhéroes INC. Tercera Edición
 updatedDate: 2025-12-17
 rpgId: abogado
 tags:

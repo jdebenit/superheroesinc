@@ -2,7 +2,7 @@
 alias: Coraza
 name: Helena María Herranz
 description: Cadete Junior de los Exploradores del Limbo. Mutante oriunda de Paraíso.
-source: Superherohes INC. Tercera Edición
+source: Superhéroes INC. Tercera Edición
 updatedDate: 2025-12-17
 tags:
   - Principal

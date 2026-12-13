@@ -1,7 +1,7 @@
 ---
 name: "Agente Secreto"
 description: "Agente secreto estandar."
-source: Superherohes INC. Tercera Edición
+source: Superhéroes INC. Tercera Edición
 updatedDate: 2025-12-17
 rpgId: agente-secreto
 tags:
