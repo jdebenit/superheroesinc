@@ -3,7 +3,7 @@ title: "Hijos del Eje"
 subtitle: "Escenario de supervillanos y viaje temporal en la batalla de Stalingrado"
 saga: "Saga Guerras Gamadas"
 description: "Un portal de huida fallido en el año 2000 arroja al Escuadrón Blitzkrieg al Stalingrado del 13 de diciembre de 1942, en mitad de un experimento arcano-tecnológico de Heinrich Krauss y un asalto soviético dieselpunk."
-draft: true
+draft: false
 players: "4–6 jugadores"
 duration: "1 sesión (2–3 h)"
 tone: "Supervillanos · Pulp bélico / Dieselpunk"
@@ -97,18 +97,18 @@ updatedDate: 2026-12-13
 
 ## Sinopsis y Premisa
 
-El **Escuadrón Blitzkrieg** escapa en el año 2000 de un robo de material genético puro que ha salido mal. Al abrir **Blinker** un portal de huida, algo va rematadamente mal: el color y la textura del vórtice no son los habituales, pero con las fuerzas de seguridad pisándoles los talones todos cruzan sin dudarlo.
+Año **2000**. El **Escuadrón Blitzkrieg** huye a la desesperada tras un robo de material genético puro que ha salido mal. Acorralados por las fuerzas de seguridad, **Blinker** fuerza un portal de evacuación hacia su base del Pacífico. En cuanto se abre, todos notan que algo no cuadra: el vórtice vibra con un resplandor violáceo enfermizo y huele a ozono quemado y ceniza, pero sin tiempo que perder cruzan igualmente.
 
-Al otro lado no está su base del Pacífico, sino una instalación secreta semiderruida de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) en **Stalingrado, el 13 de diciembre de 1942**, en pleno cerco del Sexto Ejército. Su portal ha sido interceptado por **Die Schwelle («el Umbral»)**, la necromáquina del **Proyecto Schwelle** diseñada por **Heinrich Krauss** a partir del **Contenedor de Alma** creado por **Irmgard Weiss (Schwarze Walküre)** —la misma necronáutica que mantiene unida la voluntad de **Klaus Richter (Eisengeist)** a su cuerpo reconstruido—. La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para sostener el paso entre esferas, pero un bombardeo soviético ha dañado la máquina a mitad del proceso, dejándola sin energía y atrapando al grupo en medio del frente oriental.
+Al otro lado no hay ningún búnker del Pacífico, sino una instalación clandestina de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) en **Stalingrado, el 13 de diciembre de 1942**, en pleno cerco del Sexto Ejército. Su salto ha sido interceptado por **Die Schwelle («el Umbral»)**, la necromáquina del **Proyecto Schwelle** diseñada por **Heinrich Krauss** a partir del **Contenedor de Alma** creado por **Irmgard Weiss (Schwarze Walküre)** —el mismo principio necronáutico que mantiene unida la voluntad de **Klaus Richter (Eisengeist)** a su cuerpo reconstruido—.
+
+La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para sostener un puente estable entre esferas y traer fuerzas capaces de romper el cerco soviético. Sin embargo, un impacto de artillería rusa ha destrozado parte de la instalación a mitad del ritual: **Die Schwelle** ha quedado dañada y sin energía, y los recién llegados del futuro han caído justo en el ojo del huracán del frente oriental.
 
 <details>
-<summary>Nota del Guionista: mesas de 5–6 jugadores y conflicto interno</summary>
+<summary>Nota del Guionista: mesas de 4, 5–6 o menos jugadores y conflicto interno</summary>
 
-Si juegan **4 jugadores**, todos interpretan al **Escuadrón Blitzkrieg** (*Drache*, *Wirbelsturm*, *Blinker* y *Löwe*), mientras que **Schwarze Walküre**, **Eisengeist** y **Heinrich Krauss** actúan como PNJs.
-
-Si se suman **5 o 6 jugadores**, entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**: los agentes de 1942 quieren usar la máquina (y a los recién llegados) para romper el cerco soviético, mientras que el Escuadrón solo quiere volver a su época (o teme borrar su propia existencia si cambia la historia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de los mecatanques y la contraofensiva soviética.
-
-Si juegan **menos de 4 jugadores**, siguen interpretando al **Escuadrón Blitzkrieg** solo que algun miembre del escuadrón ha quedado inconsciente al llegar y tienen ademas como objetivo llevarselo consigo de vuelta..
+- **Con 4 jugadores:** todos interpretan al **Escuadrón Blitzkrieg** (*Drache*, *Wirbelsturm*, *Blinker* y *Löwe*), mientras que **Schwarze Walküre**, **Eisengeist** y **Heinrich Krauss** actúan como PNJs.
+- **Con 5 o 6 jugadores:** entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**. Los agentes de 1942 quieren aprovechar la máquina —y a estos metahumanos del futuro— para romper el cerco de Stalingrado, mientras que Blitzkrieg solo busca sobrevivir y regresar al año 2000 (sabiendo que alterar la guerra podría borrar su propia existencia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de los mecatanques y la contraofensiva soviética.
+- **Con menos de 4 jugadores:** siguen interpretando al **Escuadrón Blitzkrieg**, pero algún miembro del escuadrón ha quedado inconsciente al cruzar el portal y tienen además como objetivo sacarlo vivo de vuelta.
 
 </details>
 
@@ -116,55 +116,92 @@ Si juegan **menos de 4 jugadores**, siguen interpretando al **Escuadrón Blitzkr
 
 ## Escena 1: Salto a Stalingrado
 
-> El aire helado corta los pulmones nada más cruzar el portal. El olor a ozono del laboratorio del año 2000 desaparece sustituido por pólvora, humo de diésel y hierro quemado. Entre arcos eléctricos moribundos y cables desgarrados, una enorme maquinaria arcano-tecnológica chisporrotea bajo el techo reventado de un búnker. Fuera retumba la artillería.
+> *El último disparo de los guardias del laboratorio se apaga de golpe cuando cruzáis el vórtice. El zumbido limpio de los portales de Blinker se transforma en un aullido metálico que os sacude los dientes. Al caer de rodillas al otro lado, el aire helado os corta los pulmones: el olor aséptico del año 2000 ha desaparecido, sustituido por cordita, diésel quemado y nieve mezclada con ceniza.*
+>
+> *Estáis en la nave semiderruida de un antiguo almacén industrial convertido en búnker. En el centro chisporrotea una mole imposible de acero remachado, bobinas de cobre y placas grabadas con glifos necronáuticos: **Die Schwelle**. Medio techo ha volado por los aires y deja ver un cielo plomizo cruzado por columnas de humo negro. Entre los cables rotos, un hombre de bata manchada de hollín os mira con los ojos desorbitados mientras dos figuras —una mujer envuelta en un aura sombría y un coloso de metal y vendajes— se interponen entre vosotros y la máquina. A lo lejos, el suelo tiembla bajo el retumbar continuo de la artillería.*
 
-### Objetivos de la escena
-- **Presentaciones y choque de épocas:** el Escuadrón comprende dónde y cuándo está mientras se encuentra cara a cara con **Heinrich Krauss**, **Schwarze Walküre** y **Eisengeist**.
-- **El problema técnico:** **Die Schwelle** ha quedado severamente dañada y sin energía suficiente para sostener un portal estable de regreso; además, el dispositivo depende de la magia necronáutica de **Irmgard Weiss (Schwarze Walküre)** —basada en el **Contenedor de Alma** que sustenta a **Eisengeist**— para mantener abierto el vínculo entre esferas.
-- **Tensión inicial:** las sospechas mutuas entre los visitantes del futuro y los defensores del complejo marcan las primeras decisiones antes de que la alarma anuncie la llegada soviética.
+### El escenario: la instalación del Proyecto Schwelle
 
-*(Espacio reservado para la ayuda visual `Hijos_del_Eje_1.webp` cuando la subas a `public/aventuras/`).*
+- **El núcleo de Die Schwelle:** un anillo de casi cuatro metros de diámetro conectado a un **Contenedor de Alma** fracturado que desprende humo violáceo. Los condensadores zumban de forma errática y las agujas de los manómetros oscilan en zona roja.
+- **La mesa de operaciones:** a un lado del búnker, iluminada por una lámpara de campaña parpadeante, hay expedientes de la Ahnenerbe, notas manuscritas de Krauss y un **mapa táctico del frente oriental** clavado con chinchetas. Si algún PJ se acerca, comprenderá de un vistazo la gravedad de la situación: no solo están en 1942, sino atrapados dentro de la bolsa de Stalingrado, completamente rodeados por el Ejército Rojo.
+
+![Mapa táctico clasificado del cerco de Stalingrado, diciembre de 1942](/aventuras/hijos-del-eje-1.webp)
+*Ayuda visual para la mesa: mapa táctico extendido en la mesa de operaciones de Heinrich Krauss (diciembre de 1942).*
+
+### Encuentro, diagnóstico y tensión inicial
+
+1. **Choque de épocas:** **Heinrich Krauss** cree al principio que el experimento ha tenido éxito y que ha invocado «campeones de otra esfera». En cuanto escucha referencias al año 2000 o ve el equipamiento moderno del Escuadrón (y el maletín con material genético puro), su asombro se mezcla con una ambición peligrosa. **Schwarze Walküre** desconfía desde el primer segundo y **Eisengeist** no baja la guardia ni un milímetro.
+2. **Estado crítico de la máquina:** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
+   - **Percepción / Cibernética / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto: hace falta una **fuente de energía masiva** para reactivar el anillo.
+   - **Ocultismo / Magia / Percepción Mágica:** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
+   - **Historia / Cultura General:** el 13 de diciembre de 1942 el cerco de Stalingrado ya es irreversible y la contraofensiva alemana desde el sur (*Operación Tormenta de Invierno*) acabará fracasando. El Sexto Ejército está condenado.
+3. **Presión inmediata:** si los personajes se enzarzan en reproches, discusiones ideológicas o amenazas entre facciones, lanza un resultado de la **Tabla de Eventos Bélicos (1d10)** para recordarles que están en medio de un frente de guerra activo. Cuando la tensión alcance su punto justo, un vigía alemán grita por la radio de campaña antes de que la línea se corte entre explosiones: **los soviéticos acaban de romper el perímetro y avanzan hacia la plaza exterior**.
 
 ---
 
-## Escena 2: Fuego cruzado en las ruinas
+## Escena 2: Fuego cruzado en la Plaza Barmaley
 
-Las posiciones alrededor del complejo colapsan bajo una ofensiva soviética coordinada. Los PJs quedan atrapados en una batalla abierta mientras intentan ganar tiempo para evaluar la máquina o escapar del perímetro.
+> *Un obús impacta contra el muro norte del búnker y hace saltar los sacos terreros por los aires. A través de la brecha se abre una plaza arrasada bajo una nevisca gris. En el centro, intacta de forma casi obscena entre los cráteres y los escombros, se alza una fuente de hormigón: seis niños cogidos de la mano bailan en corro alrededor de un cocodrilo mientras detrás de ellos arden los edificios neoclásicos de Stalingrado.*
+>
+> *Entre las ventanas reventadas asoman destellos de fusiles. Al fondo de la avenida se oye el chirrido inconfundible de las cadenas de los T-34 acercándose entre el humo, y sobre las nubes bajas resuena el rugido de motores de aviación.*
 
-### Oleadas y amenazas
-- **Infantería y francotiradores soviéticos** avanzando entre edificios en ruinas.
-- **Blindados y apoyo aéreo** machacando el patio exterior del complejo.
-- **Superequipo soviético de la Segunda Guerra Mundial** *(opcional para subir la presión o forzar alianzas incómodas entre los dos bandos de PJs)*.
+![Fotografía de archivo de la Plaza Barmaley en Stalingrado, 13 de diciembre de 1942](/aventuras/hijos-del-eje-2.webp)
+*Ayuda visual para la mesa: la Plaza Barmaley en llamas frente al complejo clandestino de la Ahnenerbe.*
+
+### Rasgos tácticos de la plaza
+
+- **La Fuente Barmaley (centro de la plaza):** ofrece **cobertura pesada** frente a fuego de infantería y metralla, pero queda expuesta desde las plantas superiores de los edificios circundantes.
+- **Edificios neoclásicos en llamas (norte y oeste):** sus ventanas vacías sirven de nidos de francotiradores y observadores de artillería. El humo denso y la nieve aplican un **-15 a Percepción y ataques a distancia** a más de 30 metros.
+- **Boquete del búnker (sur):** punto de cuello de botella que comunica la plaza con la sala de **Die Schwelle**. Si los soviéticos lo toman o colocan cargas de demolición dentro, la máquina quedará destruida para siempre.
+
+### Escalonamiento de las oleadas
+
+1. **Primera oleada — Infantería y francotiradores:** dos escuadras del Ejército Rojo avanzan cubriéndose entre escombros mientras tiradores con Mosin-Nagant fijan a cualquiera que salga al descubierto. Es el momento ideal para que los PJs desplieguen sus poderes frente a soldados convencionales… y descubran que el volumen de fuego y los flanqueos siguen siendo peligrosos.
+2. **Segunda oleada — Blindados T-34 y pasada aérea:** dos tanques T-34 entran en la plaza disparando contra el búnker para abrir camino, seguidos de una pasada rasante de cazabombarderos **Il-2 Sturmovik** que barren la plaza con ametralladoras pesadas.
+3. **Tercera oleada *(opcional)* — Superequipo Soviético de 1942:** si la mesa tiene **6 jugadores**, si están barriendo demasiado rápido a las fuerzas convencionales o si Blitzkrieg y los agentes del Reich han empezado a pelear entre sí, haz irrumpir a un **comando metahumano soviético** enviado para capturar el experimento de la Ahnenerbe. Su entrada obliga a improvisar alianzas incómodas bajo fuego cruzado.
 
 <details>
-<summary>Nota del Guionista: ritmo del combate</summary>
+<summary>Nota del Guionista: ritmo del combate y agendas ocultas</summary>
 
-Usa el combate como olla a presión para las agendas personales. Si *Schwarze Walküre* y *Eisengeist* son PJs, deja que el caos del bombardeo les dé oportunidades tanto de colaborar con Blitzkrieg como de intentar someterlos o confiscar el material genético que traen del año 2000.
+Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas personales. Mientras **Krauss** grita desde el interior que necesita tiempo (y piezas o energía) para estabilizar **Die Schwelle**, ofrece oportunidades tentadoras a cada PJ:
+- **Wirbelsturm** puede intentar deshacerse de un compañero molesto o hacerse con el maletín genético en mitad del humo.
+- **Schwarze Walküre** y **Eisengeist** pueden exigir a Blitzkrieg que defiendan la posición a cambio de activar el Contenedor de Alma, o intentar someterlos si descubren que solo planean huir.
+- Recuerda usar la **Tabla de Eventos Bélicos** al final de cualquier asalto en el que el combate se vuelva estático.
 
 </details>
-
-*(Espacio reservado para la ayuda visual `Hijos_del_Eje_2.webp` cuando la subas a `public/aventuras/`).*
 
 ---
 
 ## Escena 3: El Volga y la decisión imposible
 
-El hielo del Volga cruje bajo el peso de un [**mecatanque soviético dieselpunk**](/lore/criaturas/mecatanque/) que avanza directamente hacia las instalaciones de Krauss para borrar el proyecto del mapa.
+> *El estruendo de los fusiles queda ahogado de pronto por un sonido que no pertenece a ningún tanque convencional: el crujido violento de metros de hielo rompiéndose sobre el Volga, seguido de un ritmo pesado y mecánico —**¡CLANG!… ¡CLANG!… ¡CLANG!**— que hace saltar el polvo de los escombros.*
+>
+> *Desde la ribera cubierta de humo emerge una silueta colosal de acero remachado, chimeneas escupiendo vapor negro y una estrella roja pintada a brocha sobre el blindaje frontal. Un [**mecatanque soviético**](/lore/criaturas/mecatanque/) se abre paso aplastando un camión volcado, gira su torreta hacia la Fuente Barmaley y carga su cañón principal directamente sobre el búnker de Krauss.*
 
-### Resolución y dilema final
-Para activar de nuevo **Die Schwelle** hará falta **repararla en pleno combate** y suministrarle una fuente de energía masiva (el reactor del propio mecatanque, un poder energético sobrecargado o la magia necronáutica de **Schwarze Walküre** llevada al límite junto a Krauss).
+### El clímax: reparar Die Schwelle bajo fuego
 
-A partir de ahí, el grupo se enfrenta a la decisión definitiva:
-1. **Volver al año 2000:** estabilizar el portal (con ayuda de Blinker) y cruzar antes del colapso, dejando a Krauss y Stalingrado a su destino histórico.
-2. **Cambiar la historia:** usar su poder del futuro para inclinar la batalla, asumiendo el riesgo real de **paradoja temporal** (si alteran el resultado de la guerra, el futuro del que proceden —y su propia creación por Herman Meyer— podría desaparecer).
+El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poderes energéticos masivos puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, poniendo en peligro la estabilidad de **Eisengeist**).
+
+Para abrir el portal antes de que el complejo se derrumbe, el grupo debe completar **tres hitos** en mitad del combate:
+1. **Reparación física:** puentear las bobinas dañadas de **Die Schwelle** (tirada de Ciencia / Cibernetica / Mecánica o asistencia directa a Krauss durante 2 asaltos sin que reciba daño).
+2. **Aporte de energía:** arrancar y conectar el núcleo del **Mecatanque** abatido (o canalizar una fuente equivalente de energía/necronáutica).
+3. **Sintonización del salto:** coordinar el poder de **Blinker** con los cálculos de **Krauss** y la magia necronáutica de **Schwarze Walküre** para fijar el destino temporal (año 2000).
+
+### La decisión definitiva
+
+Con el vórtice abriéndose entre relámpagos violetas, los escombros cayendo del techo y la plaza ardiendo tras la Fuente Barmaley, los PJs tienen segundos para elegir:
+
+1. **Regresar al futuro:** estabilizar el portal y cruzar antes del colapso, dejando a Stalingrado —y a los agentes del Reich— a su destino histórico. Si *Schwarze Walküre* o *Eisengeist* intentan impedirlo (o cruzar con ellos), el último intercambio de golpes se resuelve al borde mismo del umbral.
+2. **Cambiar la historia:** usar su ventaja tecnológica y sus poderes del futuro para destruir el asalto soviético y entregar el material genético del año 2000 al Proyecto Schwelle. Advierte a los jugadores (y deja que Krauss o Blinker sientan el primer aviso de **paradoja temporal**: recuerdos que parpadean, heridas que desaparecen por un instante) de que si alteran el curso de la guerra, el futuro del que proceden —y su propia creación por Herman Meyer— podría dejar de existir.
+3. **El salto al vacío *(giro canónico)*:** si la máquina se sobrecarga sin coordenadas estables, el pulso de energía engulle la sala central. Los supervivientes que no logren salir a tiempo quedan atrapados entre esferas… exactamente como recogen los expedientes desclasificados sobre la desaparición de **Heinrich Krauss**.
 
 ---
 
 ## Epílogo y Consecuencias en el Lore
 
-- **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo del **Proyecto Schwelle** en Stalingrado, Krauss desaparece sin dejar rastro. *(Ver archivo de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) y eventos de la saga en la [Cronología: Guerras Gamadas](/lore/timeline/?tag=guerras-gamadas))*.
-- **1944 — Nacimiento de la Sociedad de los Susurros:** los restos documentales del proyecto alimentan las tramas ocultistas de los años finales de la guerra y el surgimiento de la Sociedad de los Susurros.
-- **Destino del Escuadrón Blitzkrieg:** si logran regresar (o quedan perdidos entre esferas), enlaza directamente con su misteriosa desaparición tras el incidente de Madrid recogida en el archivo de [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/).
+- **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo del **Proyecto Schwelle** en Stalingrado, Krauss desaparece sin dejar rastro. Nadie encuentra su cuerpo, y la destrucción del Sexto Ejército sepulta la mayoría de los informes. *(Ver archivo de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) y los hitos de la saga en la [Cronología: Guerras Gamadas](/lore/timeline/?tag=guerras-gamadas))*.
+- **1944 — Nacimiento de la Sociedad de los Susurros:** los fragmentos de documentación recuperados entre las ruinas del proyecto alimentan las tramas ocultistas de los años finales de la guerra y el surgimiento de la Sociedad de los Susurros.
+- **Destino del Escuadrón Blitzkrieg:** si logran regresar al año 2000 —o si el salto deja secuelas en Blinker y en el escuadrón—, la historia enlaza directamente con su rastro en los archivos modernos de [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/).
 
 ---
 

@@ -134,43 +134,53 @@ const resources = [
     </p>
 
     <div class="filters">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      {
-        [...new Set(resources.map((r) => r.type))].map((type) => (
-          <button class="filter-btn" data-filter={type}>
-            {type}
-          </button>
-        ))
-      }
+      <button class="filter-btn active" data-filter="all">
+        Todos
+      </button>
+      {[...new Set(resources.map((r) => r.type))].map((type) => (
+        <button class="filter-btn" data-filter={type}>
+          {type}
+        </button>
+      ))}
     </div>
 
     <div class="resources-list">
-      {
-        resources.map((resource) => (
-          <div
-            class="resource-item"
-            data-type={resource.type}
-            data-draft-only={"draftOnly" in resource && resource.draftOnly ? "true" : undefined}
-          >
-            <div class="resource-icon">{resource.icon}</div>
-            <div class="resource-content">
-              <div class="resource-header">
-                <h2>{resource.title}</h2>
-                <span class="resource-type">{resource.type}</span>
-              </div>
-              <p>{resource.description}</p>
-              <a
-                href={resource.link}
-                target={resource.link.startsWith("http") || resource.link.endsWith(".pdf") ? "_blank" : undefined}
-                rel={resource.link.startsWith("http") || resource.link.endsWith(".pdf") ? "noopener noreferrer" : undefined}
-                class="comic-button"
-              >
-                ACCEDER
-              </a>
+      {resources.map((resource) => (
+        <div
+          class="resource-item"
+          data-type={resource.type}
+          data-draft-only={
+            "draftOnly" in resource && resource.draftOnly ? "true" : undefined
+          }
+        >
+          <div class="resource-icon">{resource.icon}</div>
+          <div class="resource-content">
+            <div class="resource-header">
+              <h2>{resource.title}</h2>
+              <span class="resource-type">{resource.type}</span>
             </div>
+            <p>{resource.description}</p>
+            <a
+              href={resource.link}
+              target={
+                resource.link.startsWith("http") ||
+                resource.link.endsWith(".pdf")
+                  ? "_blank"
+                  : undefined
+              }
+              rel={
+                resource.link.startsWith("http") ||
+                resource.link.endsWith(".pdf")
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+              class="comic-button"
+            >
+              ACCEDER
+            </a>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
   </section>
 </Layout>
