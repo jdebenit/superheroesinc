@@ -118,10 +118,12 @@ if (Astro.url.pathname === "/" || Astro.url.pathname === "/index.html") {
         "@type": "Game",
         "@id": `${siteUrl}#game`,
         url: siteUrl,
-        name: "Superheroes INC. Tercera Edición",
+        name: "Superhéroes INC. Tercera Edición",
+        alternateName: "Superheroes INC. 3ª Edición",
         description:
-            "Juego de rol de superhéroes que permite crear personajes únicos, desde vigilantes urbanos hasta héroes cósmicos. Sistema completo con poderes, organizaciones y un universo épico.",
+            "Juego de rol de mesa de superhéroes creado originalmente en español y publicado por Suseya Ediciones. Utiliza un sistema d100 por Puntos de Creación con 10 orígenes, ambientación centrada en España y Europa, y herramientas web gratuitas para crear fichas y dirigir partidas.",
         genre: ["Juego de Rol", "Superhéroes", "Juego de Mesa"],
+        award: "Premio Ignotus 2026 al mejor juego de rol (Héroe Agenda: Sobrenaturales y Arcanos)",
         author: {
             "@type": "Person",
             name: "Jorge Francisco de Benito Montoya",
@@ -131,6 +133,11 @@ if (Astro.url.pathname === "/" || Astro.url.pathname === "/index.html") {
                 "@type": "Thing",
                 name: "Generador de Fichas",
                 url: `${siteUrl}recursos/generador-fichas`,
+            },
+            {
+                "@type": "Thing",
+                name: "Guía Rápida de Reglas",
+                url: `${siteUrl}recursos/reglas`,
             },
             {
                 "@type": "Thing",
