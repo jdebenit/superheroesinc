@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
 import './Timeline.css';
@@ -174,6 +174,61 @@ export const Timeline: React.FC<TimelineProps> = ({ events }) => {
         });
         return ["Todos", ...Array.from(tags).sort()];
     }, [events]);
+
+    const hasInitializedFromUrl = useRef(false);
+
+    // Initialize filters from URL (?tag=foo, ?tags=foo,bar, ?q=texto)
+    useEffect(() => {
+        if (typeof window === 'undefined' || hasInitializedFromUrl.current) return;
+        hasInitializedFromUrl.current = true;
+
+        const params = new URLSearchParams(window.location.search);
+        const rawTagParams = [
+            ...params.getAll('tag'),
+            ...params.getAll('tags'),
+        ];
+
+        const requestedTags = rawTagParams
+            .flatMap(v => v.split(','))
+            .map(v => v.trim())
+            .filter(Boolean);
+
+        if (requestedTags.length > 0) {
+            const normalize = (s: string) =>
+                s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const tagLookup = new Map(
+                allTags.filter(t => t !== 'Todos').map(t => [normalize(t), t])
+            );
+            const matched = Array.from(
+                new Set(
+                    requestedTags
+                        .map(rt => tagLookup.get(normalize(rt)))
+                        .filter((t): t is string => Boolean(t))
+                )
+            );
+            if (matched.length > 0) {
+                setSelectedTags(matched);
+            }
+        }
+
+        const qParam = params.get('q');
+        if (qParam) {
+            setSearchTerm(qParam);
+        }
+    }, [allTags]);
+
+    // Keep URL ?tag= in sync when tags change so filtered timeline links are shareable
+    useEffect(() => {
+        if (typeof window === 'undefined' || !hasInitializedFromUrl.current) return;
+        const url = new URL(window.location.href);
+        url.searchParams.delete('tags');
+        if (selectedTags.length === 1 && selectedTags[0] === 'Todos') {
+            url.searchParams.delete('tag');
+        } else {
+            url.searchParams.set('tag', selectedTags.join(','));
+        }
+        window.history.replaceState({}, '', url.toString());
+    }, [selectedTags]);
 
     const toggleTag = (tag: string) => {
         if (tag === "Todos") {

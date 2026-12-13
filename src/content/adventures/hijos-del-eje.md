@@ -114,7 +114,7 @@ A partir de ahí, el grupo se enfrenta a la decisión definitiva:
 
 ## Epílogo y Consecuencias en el Lore
 
-- **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo experimental en Stalingrado, Krauss desaparece sin dejar rastro. *(Ver evento en la [Cronología del Universo](/lore/timeline/))*.
+- **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo experimental en Stalingrado, Krauss desaparece sin dejar rastro. *(Ver eventos de la saga en la [Cronología: Guerras Gamadas](/lore/timeline/?tag=guerras-gamadas))*.
 - **1944 — Nacimiento de la Sociedad de los Susurros:** los restos documentales del proyecto alimentan las tramas ocultistas de los años finales de la guerra y el surgimiento de la Sociedad de los Susurros.
 - **Destino del Escuadrón Blitzkrieg:** si logran regresar (o quedan perdidos entre esferas), enlaza directamente con su misteriosa desaparición tras el incidente de Madrid recogida en el archivo de [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/).
 
