@@ -14,8 +14,21 @@ import TechModuleList from "../../components/TechModuleList";
             <p class="intro-text">
                 Catálogo completo de módulos para tecnoarmaduras, tecnovehículos
                 y ciborgs. Incluye mejoras generales y de uso interno. Costes
-                revisados por ultima vez el 11/01/2026.
+                revisados por última vez el 11/01/2026.
             </p>
+            <div class="catalog-notice">
+                <strong>Referencia oficial:</strong> todos los módulos y mejoras
+                internas corresponden al capítulo de tecnología del manual{" "}
+                <a
+                    href="https://suseyaediciones.com/producto/superheroes-inc-3a/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Superhéroes INC. Tercera Edición
+                </a>
+                , donde encontrarás las reglas completas de diseño, puntos de
+                estructura y combate tecnológico.
+            </div>
             <a href="/recursos" class="back-link">← Volver a Recursos</a>
         </div>
 
@@ -48,7 +61,25 @@ import TechModuleList from "../../components/TechModuleList";
     .intro-text {
         font-size: 1.2rem;
         max-width: 1200px;
-        margin: 0 auto 2rem;
+        margin: 0 auto 1.25rem;
+    }
+
+    .catalog-notice {
+        background: white;
+        border: 2px solid var(--color-secondary);
+        border-left: 5px solid var(--color-primary);
+        padding: 0.9rem 1.25rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.08);
+    }
+
+    .catalog-notice a {
+        color: var(--color-primary);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 
     .back-link {

@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 const normalizeSearchText = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-import { TECH_MODULES } from '../data/techModules';
+import { TECH_MODULES, type TechModuleDefinition } from '../data/techModules';
+import { TechModuleDetailModal } from './shared/CatalogDetailModals';
 
 const MODULE_TYPES = ["Todos", "General", "Mejora Interna"];
 
@@ -8,6 +9,7 @@ export default function TechModuleList() {
     const [selectedTypes, setSelectedTypes] = useState<string[]>(["Todos"]);
     const [searchTerm, setSearchTerm] = useState("");
     const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+    const [selectedModule, setSelectedModule] = useState<TechModuleDefinition | null>(null);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -113,7 +115,21 @@ export default function TechModuleList() {
                         const type = module.type || 'General';
                         return (
                             <div key={module.id} className="module-card">
-                                <h3>{module.name}</h3>
+                                <div className="module-card-header">
+                                    <h3>{module.name}</h3>
+                                    <button
+                                        type="button"
+                                        className="module-info-button"
+                                        onClick={() => setSelectedModule(module)}
+                                        title="Ver detalles y referencia del libro"
+                                        aria-label={`Ver detalles de ${module.name}`}
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                    </button>
+                                </div>
                                 <div className="module-details">
                                     <span className="module-cost">Coste: {module.cost} PC</span>
 
@@ -128,8 +144,10 @@ export default function TechModuleList() {
                                         )}
                                     </div>
 
-                                    {module.description && (
-                                        <p className="module-description">{module.description}</p>
+                                    {module.book && (
+                                        <div className="module-source-tag">
+                                            📖 {module.book}{module.page ? `, pág. ${module.page}` : ''}
+                                        </div>
                                     )}
                                 </div>
                             </div>
@@ -145,7 +163,6 @@ export default function TechModuleList() {
                                 <th>Coste (PC)</th>
                                 <th>Tipo</th>
                                 <th>Localización</th>
-                                <th>Descripción</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -153,7 +170,23 @@ export default function TechModuleList() {
                                 const type = module.type || 'General';
                                 return (
                                     <tr key={module.id}>
-                                        <td className="col-name">{module.name}</td>
+                                        <td className="col-name">
+                                            <div className="col-name-container">
+                                                <span>{module.name}</span>
+                                                <button
+                                                    type="button"
+                                                    className="module-info-button table-info-btn"
+                                                    onClick={() => setSelectedModule(module)}
+                                                    title="Ver detalles y referencia del libro"
+                                                    aria-label={`Ver detalles de ${module.name}`}
+                                                >
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                        <circle cx="11" cy="11" r="8"></circle>
+                                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
                                         <td className="col-cost">{module.cost}</td>
                                         <td className="col-type">
                                             <span className={`type-tag tiny ${type === 'Mejora Interna' ? 'internal' : ''}`}>
@@ -163,7 +196,6 @@ export default function TechModuleList() {
                                         <td className="col-location">
                                             {module.locations ? module.locations.join(", ") : "-"}
                                         </td>
-                                        <td className="col-description">{module.description}</td>
                                     </tr>
                                 );
                             })}
@@ -172,7 +204,58 @@ export default function TechModuleList() {
                 </div>
             )}
 
+            <TechModuleDetailModal module={selectedModule} onClose={() => setSelectedModule(null)} />
+
             <style>{`
+        .module-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+
+        .module-card-header h3 {
+          margin: 0;
+        }
+
+        .col-name-container {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+
+        .module-info-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          border: 2px solid var(--color-secondary, #000);
+          background: var(--color-primary, #c41e3a);
+          color: #fff;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: all 0.2s ease;
+        }
+
+        .module-info-button.table-info-btn {
+          width: 26px;
+          height: 26px;
+        }
+
+        .module-info-button:hover {
+          background: var(--color-secondary, #000);
+          transform: scale(1.06);
+        }
+
+        .module-source-tag {
+          font-size: 0.78rem;
+          color: #475569;
+          margin-top: 0.5rem;
+        }
+
         .module-list-container {
           font-family: var(--font-body, system-ui, sans-serif);
           max-width: 1200px;

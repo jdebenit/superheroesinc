@@ -1,11 +1,14 @@
-import React from 'react';
-import { TECH_MODULES } from '../../../data/techModules';
+import React, { useState } from 'react';
+import { TECH_MODULES, type TechModuleDefinition } from '../../../data/techModules';
+import { TechModuleDetailModal } from '../../shared/CatalogDetailModals';
 
 interface TechModulesSectionProps {
     techModules: any[];
 }
 
 export const TechModulesSection: React.FC<TechModulesSectionProps> = ({ techModules }) => {
+    const [selectedModule, setSelectedModule] = useState<TechModuleDefinition | null>(null);
+
     if (!techModules || techModules.length === 0) return null;
 
     return (
@@ -26,15 +29,18 @@ export const TechModulesSection: React.FC<TechModulesSectionProps> = ({ techModu
                         <li key={`${module.id}-${idx}`} className="tech-module-item">
                             <div className="tech-module-row">
                                 <span className="tech-module-name">
-                                    <a
-                                        href={`/recursos/modulos-tecnologicos?q=${encodeURIComponent(definition?.name || module.name)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="sheet-catalog-link"
-                                        title={`Ver "${definition?.name || module.name}" en el catálogo de módulos tecnológicos`}
-                                    >
-                                        {module.name}
-                                    </a>
+                                    {definition ? (
+                                        <button
+                                            type="button"
+                                            className="sheet-catalog-link sheet-catalog-btn"
+                                            onClick={() => setSelectedModule(definition)}
+                                            title={`Ver detalles de "${definition.name}"`}
+                                        >
+                                            {module.name}
+                                        </button>
+                                    ) : (
+                                        <span>{module.name}</span>
+                                    )}
                                 </span>
 
                                 <span className={`tech-type-tag ${type === 'Mejora Interna' ? 'tech-type-internal' : 'tech-type-external'}`}>
@@ -57,6 +63,7 @@ export const TechModulesSection: React.FC<TechModulesSectionProps> = ({ techModu
                     );
                 })}
             </ul>
+            <TechModuleDetailModal module={selectedModule} onClose={() => setSelectedModule(null)} />
         </div>
     );
 };

@@ -4,6 +4,7 @@ import type { Power } from '../../data/powers';
 import { POWERS_DETAILS } from '../../data/powers/index';
 import { BOOK_URLS, type Spell } from '../../data/spells';
 import { SPELLS_DETAILS } from '../../data/spells/index';
+import type { TechModuleDefinition } from '../../data/techModules';
 import './CatalogDetailModals.css';
 
 function useModalBehavior(isOpen: boolean, onClose: () => void) {
@@ -226,6 +227,67 @@ export const SpellDetailModal: React.FC<SpellDetailModalProps> = ({ spell, onClo
                             </div>
                         </div>
                     )}
+                </div>
+            </div>
+        </div>,
+        document.body
+    );
+};
+
+interface TechModuleDetailModalProps {
+    module: TechModuleDefinition | null;
+    onClose: () => void;
+}
+
+export const TechModuleDetailModal: React.FC<TechModuleDetailModalProps> = ({ module, onClose }) => {
+    useModalBehavior(Boolean(module), onClose);
+    if (!module || typeof document === 'undefined') return null;
+
+    const bookName = module.book || 'Superhéroes INC. Tercera Edición';
+    const bookUrl = BOOK_URLS[bookName] || BOOK_URLS['Superhéroes INC. Tercera Edición'];
+
+    return createPortal(
+        <div className="catalog-modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={module.name}>
+            <div className="catalog-modal-content" onClick={(e) => e.stopPropagation()}>
+                <div className="catalog-modal-header">
+                    <h2>{module.name}</h2>
+                    <button type="button" className="catalog-modal-close" onClick={onClose} aria-label="Cerrar">
+                        &times;
+                    </button>
+                </div>
+                <div className="catalog-modal-body">
+                    <div className="catalog-modal-meta">
+                        <span className="catalog-modal-cost">Coste: {module.cost} PC</span>
+                        <span className="catalog-modal-extra">
+                            <strong>Tipo:</strong> {module.type || 'General'}
+                        </span>
+                        {module.locations && module.locations.length > 0 && (
+                            <span className="catalog-modal-extra">
+                                <strong>Localización:</strong> {module.locations.join(', ')}
+                            </span>
+                        )}
+                        {module.book && (
+                            <span className="catalog-modal-source">
+                                📖 <strong>Fuente:</strong> {module.book}
+                                {module.page ? ` (pág. ${module.page})` : ''}
+                            </span>
+                        )}
+                    </div>
+
+                    {module.description && (
+                        <div className="catalog-modal-description">
+                            {module.description.split('\n\n').map((para, i) => (
+                                <p key={i}>{para}</p>
+                            ))}
+                        </div>
+                    )}
+
+                    <div className="catalog-modal-book-footer">
+                        <span>Referencia oficial del manual.</span>
+                        <a href={bookUrl} target="_blank" rel="noopener noreferrer" className="catalog-modal-book-link">
+                            Ver manual oficial →
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>,
