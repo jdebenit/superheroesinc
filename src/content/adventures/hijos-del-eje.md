@@ -60,7 +60,7 @@ checklist:
   - "Revelar el estado crítico de Die Schwelle («el Umbral») y la falta de energía necronáutica"
   - "Asalto soviético: infantería, tanques y apoyo aéreo"
   - "Entrada del mecatanque soviético dieselpunk cruzando el Volga (y superequipo soviético si la mesa escala)"
-  - "Resolver el dilema final: reparar la máquina y volver al 2000 o alterar la historia"
+  - "Resolver el dilema final: reparar la máquina y volver al futuro o alterar la historia"
 randomEvents:
   title: "Tabla de Eventos Bélicos (Stalingrado)"
   intro: "Úsala siempre que los personajes se enreden discutiendo, duden demasiado o la escena pierda ritmo. Tira 1d10 o pulsa el botón para lanzar una complicación inmediata."
@@ -97,11 +97,11 @@ updatedDate: 2026-12-13
 
 ## Sinopsis y Premisa
 
-Año **2000**. El **Escuadrón Blitzkrieg** huye a la desesperada tras un robo de unos viales con material genético mutante puro que ha salido mal. Acorralados por las fuerzas de seguridad, **Blinker** fuerza un portal de evacuación hacia su base del Pacífico. En cuanto se abre, todos notan que algo no cuadra: el vórtice vibra con un resplandor violáceo enfermizo y huele a ozono quemado y ceniza, pero sin tiempo que perder cruzan igualmente.
+Año **2000**. El **Escuadrón Blitzkrieg** huye a la desesperada tras un robo de unos viales con material genético mutante puro que ha salido mal. Acorralados por las fuerzas de seguridad, **Blinker** fuerza un portal de evacuación hacia su base del Pacífico. En cuanto se abre, todos notan que algo no cuadra, el vórtice vibra con un resplandor violáceo enfermizo y huele a ozono quemado y ceniza, pero sin tiempo que perder cruzan igualmente.
 
 Al otro lado no hay ningún búnker del Pacífico, sino una instalación clandestina de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) en **Stalingrado, el 13 de diciembre de 1942**, en pleno cerco del Sexto Ejército. Su salto ha sido interceptado por **Die Schwelle («el Umbral»)**, la necromáquina del **Proyecto Schwelle** diseñada por **Heinrich Krauss** a partir del **Contenedor de Alma** creado por **Irmgard Weiss (Schwarze Walküre)** —el mismo principio necronáutico que mantiene unida la voluntad de **Klaus Richter (Eisengeist)** a su cuerpo reconstruido—.
 
-La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para sostener un puente estable entre esferas y traer fuerzas capaces de romper el cerco soviético. Sin embargo, un impacto de artillería rusa ha destrozado parte de la instalación a mitad del ritual: **Die Schwelle** ha quedado dañada y sin energía, y los recién llegados del futuro han caído justo en el ojo del huracán del frente oriental.
+La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para sostener un puente estable entre esferas y traer fuerzas capaces de romper el cerco soviético. Sin embargo, un impacto de artillería rusa ha destrozado parte de la instalación a mitad del ritual. **Die Schwelle** ha quedado dañada y sin energía, y los recién llegados del futuro han caído justo en el ojo del huracán del frente oriental.
 
 <details>
 <summary>Nota del Guionista: mesas de 4, 5–6 o menos jugadores y conflicto interno</summary>
@@ -131,9 +131,9 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 ### Encuentro, diagnóstico y tensión inicial
 
 1. **Choque de épocas:** **Heinrich Krauss** cree al principio que el experimento ha tenido éxito y que ha invocado «campeones de otra esfera». En cuanto escucha referencias al año 2000 o ve el equipamiento moderno del Escuadrón (y el maletín con material genético puro), su asombro se mezcla con una ambición peligrosa. **Schwarze Walküre** desconfía desde el primer segundo y **Eisengeist** no baja la guardia ni un milímetro.
-2. **Estado crítico de la máquina:** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
+2. **Estado crítico de la máquina** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
    - **Mecánica / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto. Hace falta una **fuente de energía masiva** para reactivar el anillo.
-   - **Ocultismo / Magia** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
+   - **Ciencia: Ocultismo / Magia** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
    - **Ciencia: Historia / Conocimientos generales:** el 13 de diciembre de 1942 el cerco de Stalingrado ya es irreversible y la contraofensiva alemana desde el sur (*Operación Tormenta de Invierno*) acabará fracasando. El Sexto Ejército está condenado.
 3. **Presión inmediata:** si los personajes se enzarzan en reproches, discusiones ideológicas o amenazas entre facciones, lanza un resultado de la **Tabla de Eventos Bélicos (1d10)** para recordarles que están en medio de un frente de guerra activo. Cuando la tensión alcance su punto justo, un vigía alemán grita por la radio de campaña antes de que la línea se corte entre explosiones, **los soviéticos acaban de romper el perímetro y avanzan hacia la plaza exterior**.
 
@@ -183,7 +183,7 @@ Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas pe
 
 ### El clímax: reparar Die Schwelle bajo fuego
 
-El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poder de emisión de energía puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, poniendo en peligro la estabilidad de **Eisengeist**).
+El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poder de emisión de energía puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, pudiendo provocar su explosión).
 
 Para abrir el portal antes de que el complejo se derrumbe, el grupo debe completar **tres hitos** en mitad del combate:
 1. **Reparación física:** puentear las bobinas dañadas de **Die Schwelle** (tirada de Ciencia / Mecánica o asistencia directa a Krauss durante 2 asaltos sin que reciba daño).
