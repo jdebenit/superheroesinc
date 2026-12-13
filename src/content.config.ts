@@ -226,6 +226,36 @@ const faqCollection = defineCollection({
     }),
 });
 
+const adventuresCollection = defineCollection({
+    loader: glob({ pattern: '**/[^_]*.md', base: './src/content/adventures' }),
+    schema: z.object({
+        title: z.string(),
+        subtitle: z.string().optional(),
+        saga: z.string().optional(),
+        description: z.string(),
+        draft: z.boolean().optional().default(false),
+        players: z.string().optional(),
+        duration: z.string().optional(),
+        tone: z.string().optional(),
+        setting: z.string().optional(),
+        contentWarning: z.string().optional(),
+        pdfUrl: z.string().optional(),
+        pregeneratedGroup: z.object({
+            name: z.string(),
+            url: z.string(),
+        }).optional(),
+        pregeneratedPjs: z.array(z.object({
+            slug: z.string(),
+            role: z.string().optional(),
+            optional: z.boolean().optional(),
+            agenda: z.string().optional(),
+        })).optional(),
+        checklist: z.array(z.string()).optional(),
+        tags: z.array(z.string()).optional(),
+        updatedDate: z.date().optional(),
+    }),
+});
+
 export const collections = {
     'blog': blogCollection,
     'lore': loreCollection,
@@ -233,4 +263,5 @@ export const collections = {
     'rpg': rpgCollection,
     'faq': faqCollection,
     'timeline': timelineCollection,
+    'adventures': adventuresCollection,
 };

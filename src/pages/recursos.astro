@@ -1,7 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import DraftModeController from "../components/DraftModeController.astro";
+import { getCollection } from "astro:content";
+
+const allAdventures = await getCollection("adventures");
+const hasPublishedAdventures = allAdventures.some((a) => !a.data.draft);
 
 const resources = [
+  {
+    title: "Aventuras Interactivas",
+    description:
+      "Escenarios listos para dirigir en formato web con índice por escenas, checklists y PJs pregenerados.",
+    link: "/recursos/aventuras",
+    type: "Herramienta",
+    icon: "🗺️",
+    draftOnly: !hasPublishedAdventures,
+  },
   {
     title: "Generador de Fichas",
     description:
@@ -112,6 +126,7 @@ const resources = [
   description="Recursos oficiales para Superheroes INC: generador de fichas, lista de poderes, hechizos, módulos tecnológicos, FAQs y material descargable para tus partidas de rol."
   keywords="recursos juego rol superheroes, generador fichas superheroes, poderes superheroes rol, hechizos superheroes, herramientas rol superheroes, material juego rol"
 >
+  <DraftModeController />
   <section class="resources-page">
     <h1 class="page-title">Recursos</h1>
     <p class="intro-text">
@@ -132,7 +147,11 @@ const resources = [
     <div class="resources-list">
       {
         resources.map((resource) => (
-          <div class="resource-item" data-type={resource.type}>
+          <div
+            class="resource-item"
+            data-type={resource.type}
+            data-draft-only={"draftOnly" in resource && resource.draftOnly ? "true" : undefined}
+          >
             <div class="resource-icon">{resource.icon}</div>
             <div class="resource-content">
               <div class="resource-header">

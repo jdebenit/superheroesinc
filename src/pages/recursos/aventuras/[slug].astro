@@ -1,0 +1,704 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import DraftModeController from "../../../components/DraftModeController.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const [adventures, allCharacters] = await Promise.all([
+    getCollection("adventures"),
+    getCollection("characters"),
+  ]);
+
+  const charBySlug = new Map(allCharacters.map((c) => [c.id, c]));
+
+  return adventures.map((adventure) => {
+    const resolvedPjs = (adventure.data.pregeneratedPjs || []).map((pj) => {
+      const charEntry = charBySlug.get(pj.slug);
+      return {
+        ...pj,
+        name: charEntry?.data.name || pj.slug,
+        alias: charEntry?.data.alias,
+        image: charEntry?.data.image,
+        description: charEntry?.data.description,
+        hasRpgSheet: Boolean(charEntry?.data.rpgId),
+      };
+    });
+
+    return {
+      params: { slug: adventure.id },
+      props: { adventure, resolvedPjs },
+    };
+  });
+}
+
+const { adventure, resolvedPjs } = Astro.props;
+const { Content, headings } = await render(adventure);
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const isDraft = Boolean(adventure.data.draft);
+---
+
+<Layout
+  title={`${adventure.data.title} - Aventura`}
+  description={adventure.data.description}
+  keywords={adventure.data.tags?.join(", ")}
+  noindex={isDraft}
+>
+  <DraftModeController />
+
+  {
+    isDraft && (
+      <section class="draft-lock-screen" data-draft-lock="true">
+        <div class="lock-card">
+          <div class="stamp-classified">ACCESO RESTRINGIDO</div>
+          <h1>EXPEDIENTE EN REVISIÓN</h1>
+          <p>
+            Esta aventura se encuentra actualmente en fase de borrador y
+            refinamiento por parte del Guionista.
+          </p>
+          <a href="/recursos/aventuras" class="comic-button small">
+            ← Volver a Aventuras
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  <article
+    class="adventure-shell"
+    data-draft-only={isDraft ? "true" : undefined}
+    data-adventure-slug={adventure.id}
+  >
+    <div class="adventure-topbar">
+      <a href="/recursos/aventuras" class="back-link">← Volver a Aventuras</a>
+      <div class="topbar-actions">
+        <a href="/recursos/tactic-master-terminal" target="_blank" rel="noopener noreferrer" class="tool-btn">
+          🎯 Abrir Master Terminal
+        </a>
+        <button type="button" id="print-adventure-btn" class="tool-btn">
+          🖨️ Imprimir / PDF
+        </button>
+      </div>
+    </div>
+
+    <header class="adventure-hero">
+      <div class="hero-badges">
+        {isDraft && <span class="badge badge-draft">BORRADOR PRIVADO</span>}
+        {adventure.data.saga && <span class="badge badge-saga">{adventure.data.saga}</span>}
+      </div>
+
+      <h1 class="adventure-title">{adventure.data.title}</h1>
+      {adventure.data.subtitle && <p class="adventure-subtitle">{adventure.data.subtitle}</p>}
+
+      <div class="meta-strip">
+        {adventure.data.players && <span><strong>👥 Jugadores:</strong> {adventure.data.players}</span>}
+        {adventure.data.duration && <span><strong>⏱ Duración:</strong> {adventure.data.duration}</span>}
+        {adventure.data.setting && <span><strong>📍 Escenario:</strong> {adventure.data.setting}</span>}
+        {adventure.data.tone && <span><strong>🎭 Tono:</strong> {adventure.data.tone}</span>}
+      </div>
+
+      {
+        adventure.data.contentWarning && (
+          <div class="content-warning-box">
+            <strong>⚠️ Aviso de tono y Acuerdo de Mesa:</strong>{" "}
+            {adventure.data.contentWarning}{" "}
+            <a href="/anexos-shi">Consultar Acuerdo de Mesa →</a>
+          </div>
+        )
+      }
+    </header>
+
+    <div class="adventure-layout">
+      <aside class="gm-sidebar">
+        {
+          tocHeadings.length > 0 && (
+            <nav class="sidebar-card" aria-label="Índice de escenas">
+              <h3>Escenas y Secciones</h3>
+              <ul class="toc-list">
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+
+        {
+          adventure.data.checklist && adventure.data.checklist.length > 0 && (
+            <div class="sidebar-card checklist-card">
+              <div class="checklist-header">
+                <h3>Checklist de Sesión</h3>
+                <button type="button" id="reset-checklist-btn" class="reset-btn">
+                  Reiniciar
+                </button>
+              </div>
+              <ul class="checklist-list" id="adventure-checklist">
+                {adventure.data.checklist.map((item, idx) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" data-check-idx={idx} />
+                      <span>{item}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+
+      <div class="adventure-main">
+        {
+          resolvedPjs.length > 0 && (
+            <section class="pjs-panel" id="personajes-jugables">
+              <div class="pjs-header">
+                <h2>Personajes Jugables (Pregenerados)</h2>
+                {adventure.data.pregeneratedGroup && (
+                  <a href={adventure.data.pregeneratedGroup.url} class="group-link">
+                    Ver grupo: {adventure.data.pregeneratedGroup.name} →
+                  </a>
+                )}
+              </div>
+
+              <div class="pjs-grid">
+                {resolvedPjs.map((pj) => (
+                  <div class={`pj-card ${pj.optional ? "is-optional" : ""}`}>
+                    <div class="pj-card-top">
+                      {pj.image && (
+                        <img
+                          src={pj.image}
+                          alt={pj.alias || pj.name}
+                          class="pj-avatar"
+                          loading="lazy"
+                        />
+                      )}
+                      <div>
+                        <div class="pj-badges">
+                          <span class={`pj-tag ${pj.optional ? "optional" : "core"}`}>
+                            {pj.optional ? "Opcional (5–6 jug.)" : "Escuadrón Base"}
+                          </span>
+                          {pj.hasRpgSheet && <span class="pj-tag sheet">🎲 Ficha lista</span>}
+                        </div>
+                        <h3>{pj.alias ? `${pj.alias} (${pj.name})` : pj.name}</h3>
+                        {pj.role && <p class="pj-role">{pj.role}</p>}
+                      </div>
+                    </div>
+
+                    {pj.agenda && (
+                      <details class="pj-agenda">
+                        <summary>🔒 Objetivo / Conflicto secreto</summary>
+                        <p>{pj.agenda}</p>
+                      </details>
+                    )}
+
+                    <a
+                      href={`/personajes/${pj.slug}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pj-sheet-link"
+                    >
+                      Abrir ficha completa ↗
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <div class="adventure-prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<script is:inline>
+  (function () {
+    const shell = document.querySelector(".adventure-shell");
+    const slug = shell?.getAttribute("data-adventure-slug") || "default";
+    const storageKey = `shi_adv_checklist_${slug}`;
+
+    const checkboxes = document.querySelectorAll("#adventure-checklist input[type='checkbox']");
+    if (checkboxes.length > 0) {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      } catch {}
+
+      checkboxes.forEach((cb) => {
+        const idx = cb.getAttribute("data-check-idx");
+        if (idx && saved[idx]) cb.checked = true;
+        cb.addEventListener("change", () => {
+          saved[idx] = cb.checked;
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(saved));
+          } catch {}
+        });
+      });
+
+      const resetBtn = document.getElementById("reset-checklist-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          checkboxes.forEach((cb) => (cb.checked = false));
+          try {
+            localStorage.removeItem(storageKey);
+          } catch {}
+        });
+      }
+    }
+
+    const printBtn = document.getElementById("print-adventure-btn");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+  })();
+</script>
+
+<style>
+  .draft-lock-screen {
+    max-width: 680px;
+    margin: 4rem auto;
+    padding: 0 1rem;
+  }
+
+  .lock-card {
+    background: #ffffff;
+    border: 3px solid var(--color-secondary);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .adventure-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .adventure-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .back-link {
+    font-weight: 700;
+    color: var(--color-secondary);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--color-primary);
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .tool-btn {
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    color: var(--color-secondary);
+    padding: 0.4rem 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--color-secondary);
+  }
+
+  .tool-btn:hover {
+    background: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .adventure-hero {
+    background: #ffffff;
+    border: 3px solid var(--color-secondary);
+    box-shadow: 6px 6px 0px var(--color-secondary);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .badge-draft {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .badge-saga {
+    background: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .adventure-title {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .adventure-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin: 0 0 1.25rem 0;
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding: 0.85rem 1rem;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .content-warning-box {
+    background: #fefce8;
+    border: 2px solid #ca8a04;
+    border-left: 5px solid var(--color-primary);
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #422006;
+  }
+
+  .content-warning-box a {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .adventure-layout {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .gm-sidebar {
+    position: sticky;
+    top: 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .sidebar-card {
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.12);
+    padding: 1.1rem;
+  }
+
+  .sidebar-card h3 {
+    font-size: 0.95rem;
+    margin: 0 0 0.75rem 0;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.35rem;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .toc-list a {
+    text-decoration: none;
+    color: var(--color-secondary);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .toc-list a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .reset-btn {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .checklist-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .checklist-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .checklist-list input:checked + span {
+    text-decoration: line-through;
+    color: #9ca3af;
+  }
+
+  .pjs-panel {
+    background: #ffffff;
+    border: 3px solid var(--color-secondary);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .pjs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pjs-header h2 {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .group-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .pjs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .pj-card {
+    background: var(--color-background);
+    border: 2px solid var(--color-secondary);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .pj-card.is-optional {
+    border-style: dashed;
+  }
+
+  .pj-card-top {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .pj-avatar {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border: 2px solid var(--color-secondary);
+    flex-shrink: 0;
+  }
+
+  .pj-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .pj-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.12rem 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .pj-tag.core {
+    background: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .pj-tag.optional {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .pj-tag.sheet {
+    background: #ffffff;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+  }
+
+  .pj-card h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .pj-role {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+    margin: 0.2rem 0 0;
+  }
+
+  .pj-agenda {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    padding: 0.45rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .pj-agenda summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .pj-agenda p {
+    margin: 0.45rem 0 0;
+    line-height: 1.45;
+  }
+
+  .pj-sheet-link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .adventure-prose {
+    background: #ffffff;
+    border: 3px solid var(--color-secondary);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    line-height: 1.75;
+  }
+
+  .adventure-prose :global(h2) {
+    font-size: 1.65rem;
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--color-primary);
+    scroll-margin-top: 6rem;
+  }
+
+  .adventure-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .adventure-prose :global(h3) {
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.65rem;
+    color: var(--color-primary);
+  }
+
+  .adventure-prose :global(blockquote) {
+    background: var(--color-background);
+    border-left: 5px solid var(--color-accent);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    font-style: italic;
+  }
+
+  .adventure-prose :global(details) {
+    background: #f8fafc;
+    border: 2px dashed var(--color-secondary);
+    padding: 0.85rem 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .adventure-prose :global(summary) {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+
+  .adventure-prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid var(--color-secondary);
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+    margin: 1.25rem 0;
+  }
+
+  @media (max-width: 960px) {
+    .adventure-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .gm-sidebar {
+      position: static;
+    }
+  }
+
+  @media print {
+    .adventure-topbar,
+    .gm-sidebar {
+      display: none !important;
+    }
+
+    .adventure-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .adventure-hero,
+    .pjs-panel,
+    .adventure-prose {
+      box-shadow: none;
+      border-width: 1px;
+    }
+  }
+</style>

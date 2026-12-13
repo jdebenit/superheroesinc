@@ -1,0 +1,131 @@
+---
+// Client-side draft preview controller (Ctrl+Shift+O or ?drafts=1)
+// Persists in sessionStorage so you can navigate freely between draft pages.
+---
+
+<div id="draft-mode-banner" class="draft-mode-banner" hidden>
+  <span>🔓 <strong>MODO BORRADOR ACTIVO</strong> — Viendo contenido oculto en revisión</span>
+  <button type="button" id="draft-mode-disable" class="draft-banner-btn">
+    Salir (Ctrl+Shift+O)
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    const STORAGE_KEY = "shi_draft_mode";
+
+    function isDraftEnabled() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("drafts") === "1") {
+          sessionStorage.setItem(STORAGE_KEY, "1");
+          return true;
+        }
+        if (params.get("drafts") === "0") {
+          sessionStorage.removeItem(STORAGE_KEY);
+          return false;
+        }
+        return sessionStorage.getItem(STORAGE_KEY) === "1";
+      } catch {
+        return false;
+      }
+    }
+
+    function applyDraftState(enabled) {
+      if (enabled) {
+        document.documentElement.dataset.draftMode = "1";
+      } else {
+        delete document.documentElement.dataset.draftMode;
+      }
+      const banner = document.getElementById("draft-mode-banner");
+      if (banner) {
+        banner.hidden = !enabled;
+      }
+      window.dispatchEvent(new CustomEvent("shi:draft-mode-change", { detail: { enabled } }));
+    }
+
+    function toggleDraftMode() {
+      const next = !isDraftEnabled();
+      try {
+        if (next) sessionStorage.setItem(STORAGE_KEY, "1");
+        else sessionStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      applyDraftState(next);
+    }
+
+    applyDraftState(isDraftEnabled());
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") {
+        e.preventDefault();
+        toggleDraftMode();
+      }
+    });
+
+    const disableBtn = document.getElementById("draft-mode-disable");
+    if (disableBtn) {
+      disableBtn.addEventListener("click", () => {
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+        } catch {}
+        applyDraftState(false);
+      });
+    }
+  })();
+</script>
+
+<style is:global>
+  .draft-mode-banner {
+    background: #7f1d1d;
+    color: #ffffff;
+    padding: 0.55rem 1.25rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #000000;
+  }
+
+  .draft-mode-banner[hidden] {
+    display: none !important;
+  }
+
+  .draft-banner-btn {
+    background: #ffffff;
+    color: #7f1d1d;
+    border: 1px solid #000000;
+    padding: 0.2rem 0.65rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .draft-banner-btn:hover {
+    background: #fee2e2;
+  }
+
+  /* Elements marked draft-only are hidden until Ctrl+Shift+O / ?drafts=1 */
+  [data-draft-only="true"] {
+    display: none !important;
+  }
+
+  html[data-draft-mode="1"] [data-draft-only="true"] {
+    display: revert !important;
+  }
+
+  /* When draft mode is active, hide any draft lock screen */
+  html[data-draft-mode="1"] [data-draft-lock="true"] {
+    display: none !important;
+  }
+
+  @media print {
+    .draft-mode-banner {
+      display: none !important;
+    }
+  }
+</style>

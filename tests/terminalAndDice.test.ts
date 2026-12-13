@@ -1,0 +1,251 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseAndRollDice } from '../src/utils/diceLogic';
+import { extractVitals, calculateStatChange } from '../src/components/terminal/utils/tmtLogic';
+import {
+    getBaseIniciativa,
+    getIniciativa,
+    getAcciones,
+    getStatValue
+} from '../src/components/terminal/utils/tmtUtils';
+import { tmtReducer } from '../src/components/terminal/hooks/tmtReducer';
+import type { TmtStore, TmtCharacterEntry } from '../src/components/terminal/hooks/tmtTypes';
+
+function createEmptyStore(): TmtStore {
+    return {
+        meta: { version: '1.0', savedAt: '2026-01-01T00:00:00.000Z', generator: 'test' },
+        details: { name: '', description: '', notes: '' },
+        characters: [],
+        groups: [],
+        activeCombatGroupIds: [],
+        currentTurn: 0,
+        currentRound: 1,
+    };
+}
+
+function makeEntry(characterData: Record<string, any>, overrides: Partial<TmtCharacterEntry> = {}): TmtCharacterEntry {
+    return {
+        id: 'char_1',
+        role: 'pj',
+        addedAt: '2026-01-01T00:00:00.000Z',
+        characterData,
+        groupIds: [],
+        history: [],
+        maxHealth: 80,
+        currentHealth: 80,
+        maxMental: 60,
+        currentMental: 60,
+        maxWillpower: 50,
+        currentWillpower: 50,
+        ...overrides,
+    };
+}
+
+afterEach(() => {
+    vi.restoreAllMocks();
+});
+
+describe('Lógica de Dados (diceLogic)', () => {
+    it('lanza dados simples y con modificadores deterministas', () => {
+        vi.spyOn(Math, 'random').mockReturnValue(0.5); // En d10 -> 6, en d100 -> 51
+        const simple = parseAndRollDice('1d100');
+        expect(simple).toEqual({ total: 51, detail: '[51]' });
+
+        const withPlus = parseAndRollDice('2d10+15');
+        expect(withPlus).toEqual({ total: 27, detail: '[6, 6] +15' });
+
+        const withChain = parseAndRollDice(' 2D10 - 5 + 10 ');
+        expect(withChain).toEqual({ total: 17, detail: '[6, 6] +5' });
+
+        const withNeg = parseAndRollDice('1d10-4');
+        expect(withNeg).toEqual({ total: 2, detail: '[6] -4' });
+    });
+
+    it('devuelve null ante cadenas inválidas', () => {
+        expect(parseAndRollDice('')).toBeNull();
+        expect(parseAndRollDice('d100')).toBeNull();
+        expect(parseAndRollDice('hola')).toBeNull();
+    });
+});
+
+describe('Utilidades de Vitales (tmtLogic)', () => {
+    it('extrae vitales desde formato legacy (array de strings)', () => {
+        const vitals = extractVitals({
+            combatstats: ['Puntos de Vida: 95', 'Equilibrio Mental: 72'],
+            attributes: { values: { Voluntad: 64 } },
+        });
+        expect(vitals).toEqual({ maxH: 95, maxM: 72, maxV: 64 });
+    });
+
+    it('extrae vitales desde formato objeto con prioridad a personalizado', () => {
+        const vitals = extractVitals({
+            combatstats: {
+                'Puntos de Vida': { total: 80, personalizado: '110' },
+                'Equilibrio Mental': { total: 65 },
+            },
+            otherstats: { Voluntad: '55' },
+        });
+        expect(vitals).toEqual({ maxH: 110, maxM: 65, maxV: 55 });
+    });
+
+    it('calcula fallbacks por atributos cuando faltan combatstats', () => {
+        const normal = extractVitals({
+            attributes: { values: { Constitución: 70, Inteligencia: 60, Voluntad: 50 } },
+        });
+        expect(normal).toEqual({ maxH: 35, maxM: 60, maxV: 50 });
+
+        const superCon = extractVitals({
+            attributes: { values: { Constitución: 140, Inteligencia: 80, Voluntad: 90 } },
+        });
+        expect(superCon).toEqual({ maxH: 95, maxM: 80, maxV: 90 });
+    });
+
+    it('limita cambios de estado entre 0 y el máximo con calculateStatChange', () => {
+        expect(calculateStatChange(50, 80, -20)).toBe(30);
+        expect(calculateStatChange(10, 80, -30)).toBe(0);
+        expect(calculateStatChange(70, 80, 25)).toBe(80);
+    });
+});
+
+describe('Cálculos de Terminal (tmtUtils)', () => {
+    it('calcula iniciativa base con array, objeto y fallback de atributos (incluyendo INT >= 121)', () => {
+        expect(
+            getBaseIniciativa(makeEntry({ combatstats: ['Iniciativa y Reflejos: 42'] }))
+        ).toBe(42);
+
+        expect(
+            getBaseIniciativa(makeEntry({ combatstats: { 'Iniciativa y Reflejos': { total: 35, personalizado: '48' } } }))
+        ).toBe(48);
+
+        // Fallback (AGI + PER) / 4 = (60 + 80) / 4 = 35
+        expect(
+            getBaseIniciativa(makeEntry({ attributes: { values: { Agilidad: 60, Percepción: 80, Inteligencia: 70 } } }))
+        ).toBe(35);
+
+        // Fallback con INT >= 121 sustituyendo al menor entre AGI y PER: (140 + 80) / 4 = 55
+        expect(
+            getBaseIniciativa(makeEntry({ attributes: { values: { Agilidad: 60, Percepción: 80, Inteligencia: 140 } } }))
+        ).toBe(55);
+    });
+
+    it('aplica modificadores de iniciativa en getIniciativa', () => {
+        const entry = makeEntry({}, { initiative: 85, initiativeMod: -30 });
+        expect(getIniciativa(entry)).toBe(55);
+    });
+
+    it('determina acciones por asalto según tabla de Agilidad o combatstats', () => {
+        expect(getAcciones(makeEntry({ combatstats: ['Acciones por asalto: 4'] }))).toBe(4);
+        expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 70 } } }))).toBe(1);
+        expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 85 } } }))).toBe(2);
+        expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 120 } } }))).toBe(3);
+        expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 160 } } }))).toBe(4);
+        expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 195 } } }))).toBe(5);
+        expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 200 } } }))).toBe(6);
+    });
+
+    it('extrae estadísticas ignorando acentos y signos con getStatValue', () => {
+        expect(getStatValue(['Daño Absorbido Físico: 40'], 'Dano Absorbido Fisico')).toBe('40');
+        expect(
+            getStatValue({ 'Iniciativa y Reflejos': { total: 30, personalizado: '45' } }, 'iniciativa y reflejos')
+        ).toBe('45');
+        expect(getStatValue({ Fuerza: 80 }, 'Inexistente')).toBe('-');
+        expect(getStatValue(null, 'Fuerza')).toBe('-');
+    });
+});
+
+describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
+    it('añade, deduplica por rol+nombre y elimina personajes', () => {
+        let state = createEmptyStore();
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'c1',
+            role: 'pj',
+            characterData: { name: 'Euroman', combatstats: { 'Puntos de Vida': 100, 'Equilibrio Mental': 70 } },
+        });
+        expect(state.characters).toHaveLength(1);
+        expect(state.characters[0].maxHealth).toBe(100);
+
+        // Añadir a grupo y luego re-añadir mismo PJ -> actualiza conservando groupIds
+        state = tmtReducer(state, { type: 'TOGGLE_CHARACTER_GROUP', characterId: 'c1', groupId: 'g1' });
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'c1_updated',
+            role: 'pj',
+            characterData: { name: 'Euroman', combatstats: { 'Puntos de Vida': 120, 'Equilibrio Mental': 70 } },
+        });
+        expect(state.characters).toHaveLength(1);
+        expect(state.characters[0].maxHealth).toBe(120);
+        expect(state.characters[0].groupIds).toEqual(['g1']);
+
+        // Eliminar personaje
+        state = tmtReducer(state, { type: 'REMOVE_CHARACTER', id: 'c1_updated' });
+        expect(state.characters).toHaveLength(0);
+    });
+
+    it('actualiza salud/mental/voluntad, registra historial y revierte al borrar entrada', () => {
+        let state = createEmptyStore();
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'c1',
+            role: 'pj',
+            characterData: {
+                name: 'Sombra',
+                combatstats: { 'Puntos de Vida': 80, 'Equilibrio Mental': 60 },
+                attributes: { values: { Voluntad: 50 } },
+            },
+        });
+
+        state = tmtReducer(state, {
+            type: 'UPDATE_CHARACTER_STAT',
+            charId: 'c1',
+            statType: 'health',
+            change: -25,
+            notes: '  Rayo láser  ',
+        });
+        expect(state.characters[0].currentHealth).toBe(55);
+        const history = state.characters[0].history ?? [];
+        expect(history).toHaveLength(1);
+        expect(history[0].notes).toBe('Rayo láser');
+
+        // Revertir entrada del historial
+        const entryToDelete = history[0];
+        state = tmtReducer(state, {
+            type: 'DELETE_CHARACTER_HISTORY_ENTRY',
+            charId: 'c1',
+            entry: entryToDelete,
+        });
+        expect(state.characters[0].currentHealth).toBe(80);
+        expect(state.characters[0].history).toHaveLength(0);
+    });
+
+    it('gestiona grupos, visibilidad, turno/ronda y reseteo de acciones', () => {
+        let state = createEmptyStore();
+        state = tmtReducer(state, { type: 'ADD_GROUP', name: 'Euroforce', color: '#c41e3a' });
+        const groupId = state.groups[0].id;
+
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'c1',
+            role: 'pj',
+            characterData: { name: 'Primaria' },
+        });
+        state = tmtReducer(state, { type: 'TOGGLE_CHARACTER_GROUP', characterId: 'c1', groupId });
+        state = tmtReducer(state, { type: 'TOGGLE_CHARACTER_VISIBILITY', id: 'c1' });
+        state = tmtReducer(state, { type: 'UPDATE_CHARACTER_USED_ACTIONS', id: 'c1', usedActions: 2 });
+        state = tmtReducer(state, { type: 'UPDATE_COMBAT_STATE', turn: 1, round: 3 });
+
+        expect(state.characters[0].groupIds).toEqual([groupId]);
+        expect(state.characters[0].isHidden).toBe(true);
+        expect(state.characters[0].usedActions).toBe(2);
+        expect(state.currentTurn).toBe(1);
+        expect(state.currentRound).toBe(3);
+
+        // Resetear acciones
+        state = tmtReducer(state, { type: 'RESET_ALL_ACTIONS' });
+        expect(state.characters[0].usedActions).toBe(0);
+
+        // Borrar grupo limpia también groupIds en los personajes
+        state = tmtReducer(state, { type: 'DELETE_GROUP', id: groupId });
+        expect(state.groups).toHaveLength(0);
+        expect(state.characters[0].groupIds).toEqual([]);
+    });
+});
