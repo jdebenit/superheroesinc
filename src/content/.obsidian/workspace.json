@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "c1d66c371b5995e9",
+        "id": "c2213d26be189f13",
         "type": "tabs",
         "children": [
           {
-            "id": "9f1fe19e0c3c1b02",
+            "id": "1ecf7728e48e3bce",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "lore/cronicas/del-necronauta-arte-de-obrar-por-medio-de-los-muertos.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Nueva pestaña"
+              "title": "del-necronauta-arte-de-obrar-por-medio-de-los-muertos"
             }
           }
         ]
@@ -181,8 +185,12 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "2bf133c1830a0ce8",
+  "active": "1ecf7728e48e3bce",
   "lastOpenFiles": [
+    "lore/cronicas/nadie-hablo-de-esto-despues.md",
+    "lore/cronicas/del-necronauta-arte-de-obrar-por-medio-de-los-muertos.md",
+    "lore/cronicas/diablo-segador-historia-incomoda.md",
+    "lore/organizaciones/fundacion-divina-mundial.md",
     "lore/organizaciones/ahnenerbe.md",
     "lore/organizaciones/sociedad-thule.md",
     "lore/organizaciones/superheroes-inc.md",
@@ -205,10 +213,6 @@
     "faq/31-que-son-los-hechizos-de-lanzamiento-instantaneo.md",
     "faq/32-como--aplica-invulnerabilidad-ataques-y-daño-combinado.md",
     "faq/30-cuantos-hechizos-puede-lanzar-y-mantener-un-personaje-con-magia.md",
-    "faq/29-como-funciona-barrera-pseudo-psi-rango-3.md",
-    "faq/28-errata-apariencia-de-los-enanos.md",
-    "characters/flecha-roja-II.md",
-    "lore/localizaciones/nigalion.md",
     "rpg/eisengeist.json",
     "rpg/schwarze-walküre.json",
     "rpg/flecha-roja-ii.json",
