@@ -1,0 +1,61 @@
+{
+  "name": "Mecatanque",
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": "37",
+    "Puntos de Vida": "220"
+  },
+  "otherstats": {
+    "Modificador de fuerza": "1d100+40",
+    "Peso Levantado": "40 Toneladas",
+    "Daño absorbido físico": "150",
+    "Parada Fisica": "15"
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 140,
+      "Agilidad": 76,
+      "Inteligencia": 70,
+      "Percepción": 74
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "value": "75%",
+        "math": "(AGI+PER)/2"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Sistemas de Armamento",
+        "value": "70%",
+        "math": "PER/2"
+      }
+    ]
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Cañón principal de 85 mm",
+        "value": "70%",
+        "notes": "Daño 1d100+75 (explosivo, radio 6 m)."
+      },
+      {
+        "name": "Ametralladoras pesadas gemelas",
+        "value": "70%",
+        "notes": "Daño 5d10+40 (ráfaga)."
+      },
+      {
+        "name": "Brazo ariete / Pisotón",
+        "value": "75%",
+        "notes": "Daño 2d10+30+Mod Fue."
+      }
+    ]
+  },
+  "notes": [
+    "Su inteligencia representa la coordinación de su tripulación y sistemas mecánicos auxiliares.",
+    "Su núcleo energético interno puede aprovecharse como fuente de energía de emergencia."
+  ]
+}

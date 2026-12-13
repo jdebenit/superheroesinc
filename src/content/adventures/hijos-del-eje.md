@@ -33,6 +33,27 @@ pregeneratedPjs:
     role: "Klaus Richter · Guardia del Proyecto Schwelle (1942)"
     optional: true
     agenda: "Unido a su cuerpo reconstruido mediante el Contenedor de Alma de Irmgard Weiss. Cumple órdenes para defender el complejo y a Valquiria Negra; chocará frontalmente con Blitzkrieg si intentan sabotear Die Schwelle o huir."
+npcs:
+  - name: "Heinrich Krauss"
+    type: "pnj"
+    role: "Investigador de la Ahnenerbe · Director del Proyecto Schwelle"
+    summary: "Ocultista bávaro obsesionado con abrir un paso estable entre esferas mediante Die Schwelle. No es combatiente, pero es clave para entender y reparar la máquina."
+  - name: "Mecatanque Soviético"
+    type: "criatura"
+    role: "Blindado caminante dieselpunk (Escena 3)"
+    loreUrl: "/lore/criaturas/mecatanque/"
+    stats: "PV 220 · DA Físico 150 · Cañón 1d100+75 · 2 acc."
+    summary: "Cruza el Volga helado en el clímax para arrasar la instalación. Su núcleo energético puede servir para realimentar Die Schwelle."
+  - name: "Tropas y Blindados del Ejército Rojo"
+    type: "amenaza"
+    role: "Asalto convencional (Escena 2)"
+    stats: "Oleadas de infantería, francotiradores, T-34 y apoyo aéreo"
+    summary: "Mantienen la presión constante sobre el complejo y obligan a los PJs a actuar bajo fuego enemigo."
+  - name: "Superequipo Soviético (1942)"
+    type: "amenaza"
+    role: "Refuerzo metahumano opcional (Escenas 2–3)"
+    optional: true
+    summary: "Recurso para escalar el combate si la mesa tiene 6 jugadores o si Blitzkrieg y los agentes del Reich empiezan a pelear entre sí."
 checklist:
   - "Introducir el robo fallido del año 2000 y el salto por el portal anómalo de Blinker"
   - "Presentación en la instalación secreta de Krauss (13 dic. 1942) con Valquiria Negra y Eisengeist"
@@ -40,12 +61,37 @@ checklist:
   - "Asalto soviético: infantería, tanques y apoyo aéreo"
   - "Entrada del mecatanque soviético dieselpunk cruzando el Volga (y superequipo soviético si la mesa escala)"
   - "Resolver el dilema final: reparar la máquina y volver al 2000 o alterar la historia"
+randomEvents:
+  title: "Tabla de Eventos Bélicos (Stalingrado)"
+  intro: "Úsala siempre que los personajes se enreden discutiendo, duden demasiado o la escena pierda ritmo. Tira 1d10 o pulsa el botón para lanzar una complicación inmediata."
+  items:
+    - title: "Descarga de Katyusha"
+      effect: "Un silbido ensordecedor anuncia una salva de cohetes soviéticos sobre el edificio. El techo se resquebraja y caen escombros (tirada de Iniciativa/Reflejos o 3d10+20 de daño contundente; el polvo reduce la visibilidad durante 2 asaltos)."
+    - title: "Francotirador en los escombros"
+      effect: "Un disparo de rifle Mosin-Nagant desde una ventana elevada impacta junto a uno de los PJs (o hiere a Krauss en el hombro si nadie lo cubre). El atacante se oculta en un edificio cercano."
+    - title: "Sobrecarga de Die Schwelle"
+      effect: "La necromáquina escupe un arco de energía violeta descontrolado: los objetos metálicos flotan 1 asalto y todos los presentes escuchan susurros de otra esfera (tirada de EQM o -15 a la siguiente acción)."
+    - title: "Brecha en el muro"
+      effect: "Un proyectil de T-34 abre un boquete en la pared exterior del búnker, dejando entrar el viento helado y exponiendo el interior al fuego cruzado de la plaza."
+    - title: "Asalto de escuadra soviética"
+      effect: "Media docena de soldados del Ejército Rojo irrumpen por los sótanos gritando consignas y lanzando granadas de humo y fragmentación para tomar el complejo."
+    - title: "Pasada de Il-2 Sturmovik"
+      effect: "Dos cazabombarderos soviéticos barren la calle a baja altura con fuego de ametralladora pesada, forzando a todo el que esté al descubierto a buscar cobertura de inmediato."
+    - title: "Fallo del generador auxiliar"
+      effect: "Las luces del complejo mueren entre chispazos. Solo quedan la luz roja de emergencia y el resplandor fantasmal del Contenedor de Alma de Die Schwelle."
+    - title: "Resonancia necronáutica"
+      effect: "La máquina tira momentáneamente del vínculo del Contenedor de Alma: Eisengeist sufre un espasmo eléctrico y Schwarze Walküre percibe una grieta en la Esfera que atrae algo inquietante."
+    - title: "Súplica o pánico de Krauss"
+      effect: "Heinrich Krauss intenta recalibrar un condensador por su cuenta sin esperar a que terminen de discutir, provocando una fuga de vapor ardiente y obligando a alguien a intervenir."
+    - title: "Temblor desde el Volga"
+      effect: "Un rugido metálico y pisadas rítmicas hacen vibrar el suelo: el mecatanque soviético acaba de fijar su cañón en dirección al complejo."
 tags:
   - "guerras-gamadas"
   - "stalingrado"
   - "supervillanos"
   - "viaje-temporal"
   - "escuadron-blitzkrieg"
+  - "one-shot"
 updatedDate: 2026-12-13
 ---
 
@@ -103,7 +149,7 @@ Usa el combate como olla a presión para las agendas personales. Si *Schwarze Wa
 
 ## Escena 3: El Volga y la decisión imposible
 
-El hielo del Volga cruje bajo el peso de un **mecatanque soviético dieselpunk** que avanza directamente hacia las instalaciones de Krauss para borrar el proyecto del mapa.
+El hielo del Volga cruje bajo el peso de un [**mecatanque soviético dieselpunk**](/lore/criaturas/mecatanque/) que avanza directamente hacia las instalaciones de Krauss para borrar el proyecto del mapa.
 
 ### Resolución y dilema final
 Para activar de nuevo **Die Schwelle** hará falta **repararla en pleno combate** y suministrarle una fuente de energía masiva (el reactor del propio mecatanque, un poder energético sobrecargado o la magia necronáutica de **Schwarze Walküre** llevada al límite junto a Krauss).
