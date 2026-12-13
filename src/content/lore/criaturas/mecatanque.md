@@ -2,6 +2,7 @@
 title: Mecatanque
 description: Blindado caminante dieselpunk experimental desplegado por el Ejército Rojo durante la batalla de Stalingrado en 1942.
 category: criaturas
+image: "/aventuras/hijos-del-eje-3.webp"
 source: "Partida Oficial - Hijos del Eje"
 updatedDate: 2026-12-13
 rpgId: mecatanque

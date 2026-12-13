@@ -178,6 +178,9 @@ Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas pe
 >
 > *Desde la ribera cubierta de humo emerge una silueta colosal de acero remachado, chimeneas escupiendo vapor negro y una estrella roja pintada a brocha sobre el blindaje frontal. Un [**mecatanque soviético**](/lore/criaturas/mecatanque/) se abre paso aplastando un camión volcado, gira su torreta hacia la Fuente Barmaley y carga su cañón principal directamente sobre el búnker de Krauss.*
 
+![Anexo fotográfico del Mecatanque Soviético cruzando el Volga helado, 13 de diciembre de 1942](/aventuras/hijos-del-eje-3.webp)
+*Ayuda visual para la mesa: el Mecatanque Soviético avanzando sobre el hielo del Volga hacia las posiciones de la Ahnenerbe.*
+
 ### El clímax: reparar Die Schwelle bajo fuego
 
 El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poderes energéticos masivos puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, poniendo en peligro la estabilidad de **Eisengeist**).
