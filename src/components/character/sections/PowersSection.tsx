@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
     findPowerByNameOrId,
     calculatePowerSkillBase,
     getRankLevel
 } from '../../../utils/calculations/powerCalculations';
+import type { Power } from '../../../data/powers';
+import { PowerDetailModal } from '../../shared/CatalogDetailModals';
 
 interface PowersSectionProps {
     character: any;
 }
 
 export const PowersSection: React.FC<PowersSectionProps> = ({ character }) => {
+    const [selectedPower, setSelectedPower] = useState<Power | null>(null);
+
     if (!character.powers?.selected || character.powers.selected.length === 0) return null;
 
     return (
@@ -26,15 +30,14 @@ export const PowersSection: React.FC<PowersSectionProps> = ({ character }) => {
                         <li key={`${power.id}-${idx}`} className="power-item">
                             <div className="power-row">
                                 <span className="power-name">
-                                    <a
-                                        href={`/recursos/poderes?q=${encodeURIComponent(powerData.name)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="sheet-catalog-link"
-                                        title={`Ver "${powerData.name}" en el catálogo de poderes`}
+                                    <button
+                                        type="button"
+                                        className="sheet-catalog-link sheet-catalog-btn"
+                                        onClick={() => setSelectedPower(powerData)}
+                                        title={`Ver detalles de "${powerData.name}"`}
                                     >
                                         {powerData.name}
-                                    </a>
+                                    </button>
                                     {power.selectedOption && (
                                         <span className="power-option">
                                             ({power.selectedOption})
@@ -66,6 +69,7 @@ export const PowersSection: React.FC<PowersSectionProps> = ({ character }) => {
                     );
                 })}
             </ul>
+            <PowerDetailModal power={selectedPower} onClose={() => setSelectedPower(null)} />
         </div>
     );
 };

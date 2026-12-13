@@ -770,6 +770,16 @@
     transition: border-color 0.2s, opacity 0.2s;
 }
 
+.sheet-catalog-btn {
+    background: none;
+    border: none;
+    border-bottom: 1px dotted transparent;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
 .sheet-catalog-link:hover {
     border-bottom-color: currentColor;
     opacity: 0.85;

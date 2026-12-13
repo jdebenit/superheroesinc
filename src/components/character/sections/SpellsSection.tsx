@@ -1,17 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
     findSpellByNameOrId,
     normalizeCharacterSpells,
     getCharacterMaxEM
 } from '../../../utils/calculations/magicCalculations';
+import type { Spell } from '../../../data/spells';
 import { SheetSection } from '../common/SheetSection';
 import { DetailRow } from '../common/DetailRow';
+import { SpellDetailModal } from '../../shared/CatalogDetailModals';
 
 interface SpellsSectionProps {
     character: any;
 }
 
 export const SpellsSection: React.FC<SpellsSectionProps> = ({ character }) => {
+    const [selectedSpell, setSelectedSpell] = useState<Spell | null>(null);
+
     const selectedSpells = (character.spells?.selected && character.spells.selected.length > 0)
         ? character.spells.selected
         : normalizeCharacterSpells(character.spells);
@@ -57,15 +61,14 @@ export const SpellsSection: React.FC<SpellsSectionProps> = ({ character }) => {
                             <DetailRow
                                 label={
                                     <span className="spell-name">
-                                        <a
-                                            href={`/recursos/hechizos?q=${encodeURIComponent(spellData.name)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="sheet-catalog-link"
-                                            title={`Ver "${spellData.name}" en el catálogo de hechizos`}
+                                        <button
+                                            type="button"
+                                            className="sheet-catalog-link sheet-catalog-btn"
+                                            onClick={() => setSelectedSpell(spellData)}
+                                            title={`Ver detalles de "${spellData.name}"`}
                                         >
                                             {spellData.name}
-                                        </a>
+                                        </button>
                                         {spell.selectedOption && (
                                             <span className="spell-option">
                                                 ({spell.selectedOption})
@@ -83,6 +86,7 @@ export const SpellsSection: React.FC<SpellsSectionProps> = ({ character }) => {
                     );
                 })}
             </ul>
+            <SpellDetailModal spell={selectedSpell} onClose={() => setSelectedSpell(null)} />
         </SheetSection>
     );
 };
