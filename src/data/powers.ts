@@ -15,10 +15,18 @@ export interface Power {
     page?: number;
 }
 
+export interface PowerRank {
+    level: string;
+    text: string;
+}
+
 export interface PowerDetail {
     description: string;
-    ranks?: string[];
-    notes?: string;
+    ranks?: PowerRank[];
+    important?: string;
+    uncontrolled?: string;
+    positiveExamples?: string;
+    negativeExamples?: string;
 }
 
 const BOOK_BASICO = "Superhéroes INC. Tercera Edición";

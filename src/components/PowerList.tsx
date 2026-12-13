@@ -335,12 +335,38 @@ export default function PowerList() {
                   </div>
                   {selectedPower.details.ranks && selectedPower.details.ranks.length > 0 && (
                     <div className="power-modal-ranks">
-                      <h4>Rangos / Efectos</h4>
-                      <ul>
+                      <h4>Rangos</h4>
+                      <ul className="power-modal-ranks-list">
                         {selectedPower.details.ranks.map((r, i) => (
-                          <li key={i}>{r}</li>
+                          <li key={i} className="power-modal-rank-item">
+                            <span className="power-rank-badge">{r.level}</span>
+                            <p className="power-rank-text">{r.text}</p>
+                          </li>
                         ))}
                       </ul>
+                    </div>
+                  )}
+                  {selectedPower.details.important && (
+                    <div className="power-modal-important">
+                      <h4>Importante</h4>
+                      <p>{selectedPower.details.important}</p>
+                    </div>
+                  )}
+                  {selectedPower.details.uncontrolled && (
+                    <div className="power-modal-uncontrolled">
+                      <h4>Descontrol</h4>
+                      <p>{selectedPower.details.uncontrolled}</p>
+                    </div>
+                  )}
+                  {(selectedPower.details.positiveExamples || selectedPower.details.negativeExamples) && (
+                    <div className="power-modal-custom">
+                      <h4>Personalización</h4>
+                      {selectedPower.details.positiveExamples && (
+                        <p><strong>Ejemplos positivos:</strong> {selectedPower.details.positiveExamples}</p>
+                      )}
+                      {selectedPower.details.negativeExamples && (
+                        <p><strong>Ejemplos negativos:</strong> {selectedPower.details.negativeExamples}</p>
+                      )}
                     </div>
                   )}
                   <div className="power-modal-book-footer">
@@ -543,6 +569,110 @@ export default function PowerList() {
         }
 
         .power-modal-description p:last-child {
+          margin-bottom: 0;
+        }
+
+        .power-modal-ranks h4,
+        .power-modal-important h4,
+        .power-modal-uncontrolled h4,
+        .power-modal-custom h4 {
+          margin: 0 0 0.65rem 0;
+          font-family: var(--font-comic, sans-serif);
+          color: var(--color-secondary, #000);
+          font-size: 1.1rem;
+          text-transform: uppercase;
+        }
+
+        .power-modal-ranks-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+
+        .power-modal-rank-item {
+          display: flex;
+          gap: 0.75rem;
+          align-items: flex-start;
+          background: #f8fafc;
+          border: 2px solid #e2e8f0;
+          padding: 0.7rem 0.85rem;
+          border-radius: 6px;
+        }
+
+        .power-rank-badge {
+          background: var(--color-secondary, #1a1a1a);
+          color: #fff;
+          font-weight: 700;
+          font-size: 0.75rem;
+          text-transform: uppercase;
+          padding: 0.2rem 0.55rem;
+          border-radius: 4px;
+          min-width: 72px;
+          text-align: center;
+          flex-shrink: 0;
+        }
+
+        .power-rank-text {
+          margin: 0;
+          font-size: 0.93rem;
+          line-height: 1.5;
+          color: #334155;
+        }
+
+        .power-modal-important {
+          background: #fefce8;
+          border: 2px solid #facc15;
+          padding: 0.9rem 1rem;
+          border-radius: 6px;
+        }
+
+        .power-modal-important p {
+          margin: 0;
+          font-size: 0.93rem;
+          line-height: 1.5;
+          color: #713f12;
+        }
+
+        .power-modal-uncontrolled {
+          background: #fef2f2;
+          border: 2px solid #fca5a5;
+          padding: 0.9rem 1rem;
+          border-radius: 6px;
+        }
+
+        .power-modal-uncontrolled h4 {
+          color: #991b1b;
+        }
+
+        .power-modal-uncontrolled p {
+          margin: 0;
+          font-size: 0.93rem;
+          line-height: 1.5;
+          color: #7f1d1d;
+        }
+
+        .power-modal-custom {
+          background: #f0fdf4;
+          border: 2px solid #bbf7d0;
+          padding: 0.9rem 1rem;
+          border-radius: 6px;
+        }
+
+        .power-modal-custom h4 {
+          color: #166534;
+        }
+
+        .power-modal-custom p {
+          margin: 0 0 0.5rem 0;
+          font-size: 0.92rem;
+          line-height: 1.5;
+          color: #14532d;
+        }
+
+        .power-modal-custom p:last-child {
           margin-bottom: 0;
         }
 
