@@ -11,7 +11,18 @@ export interface Power {
     skillCalc?: string;
     types: PowerType[];
     origins: string[];
+    book?: string;
+    page?: number;
 }
+
+export interface PowerDetail {
+    description: string;
+    ranks?: string[];
+    notes?: string;
+}
+
+const BOOK_BASICO = "Superhéroes INC. Tercera Edición";
+const BOOK_HEROE_AGENDA = "Héroe Agenda: Sobrenaturales y Arcanos";
 
 export const POWERS: Power[] = [
     {
@@ -21,7 +32,9 @@ export const POWERS: Power[] = [
         cost: 6,
         types: ["Energético"],
         skillCalc: "FUE/2",
-        origins: ["Sobrenatural"]
+        origins: ["Sobrenatural"],
+        book: BOOK_HEROE_AGENDA,
+        page: 145
     },
     {
         id: "absorcion_de_energia",
@@ -30,7 +43,9 @@ export const POWERS: Power[] = [
         cost: 5,
         types: ["Energético"],
         options: ["Ejm tipo de energia y habilidad"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 239
     },
     {
         id: "absorcion_de_poderes",
@@ -39,7 +54,9 @@ export const POWERS: Power[] = [
         cost: 10,
         skillCalc: "CON/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Vampírico"]
+        origins: ["Alterado", "Mutante", "Vampírico"],
+        book: BOOK_BASICO,
+        page: 239
     },
     {
         id: "absorcion_de_vida",
@@ -48,7 +65,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(PER+CON)/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 240
     },
     {
         id: "agresion_psionica",
@@ -57,7 +76,9 @@ export const POWERS: Power[] = [
         cost: 8,
         skillCalc: "(VOL+INT)/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"],
+        book: BOOK_BASICO,
+        page: 241
     },
     {
         id: "anulacion_de_poderes",
@@ -66,7 +87,9 @@ export const POWERS: Power[] = [
         cost: 7,
         skillCalc: "CON/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 242
     },
     {
         id: "ataque_especial",
@@ -75,7 +98,9 @@ export const POWERS: Power[] = [
         cost: 5,
         options: ["Arma Natural"],
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 242
     },
     {
         id: "blindaje_natural",
@@ -83,7 +108,9 @@ export const POWERS: Power[] = [
         formula: "10+(Rango/10)",
         cost: 10,
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 246
     },
     {
         id: "cambio_de_estado",
@@ -92,7 +119,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(VOL+CON)/2",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 246
     },
     {
         id: "cambio_de_la_densidad",
@@ -101,7 +130,9 @@ export const POWERS: Power[] = [
         cost: 6,
         skillCalc: "CON/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian"]
+        origins: ["Alterado", "Mutante", "Guardian"],
+        book: BOOK_BASICO,
+        page: 247
     },
     {
         id: "cambio_de_tamano",
@@ -110,7 +141,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "CON",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 248
     },
     {
         id: "campo_de_fuerza",
@@ -119,7 +152,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "VOL",
         types: ["Energético", "Psíquico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Thals"]
+        origins: ["Alterado", "Mutante", "Guardian", "Thals"],
+        book: BOOK_BASICO,
+        page: 249
     },
     {
         id: "congelacion",
@@ -128,7 +163,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "PER/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 251
     },
     {
         id: "control_de_energia",
@@ -138,7 +175,9 @@ export const POWERS: Power[] = [
         skillCalc: "VOL/2",
         options: ["Cinética", "Luz", "Sonido"],
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian"]
+        origins: ["Alterado", "Mutante", "Guardian"],
+        book: BOOK_BASICO,
+        page: 251
     },
     {
         id: "control_de_la_geodinamica",
@@ -147,7 +186,9 @@ export const POWERS: Power[] = [
         cost: 7,
         skillCalc: "(CON+PER)/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"],
+        book: BOOK_BASICO,
+        page: 253
     },
     {
         id: "control_de_la_probabilidad",
@@ -156,7 +197,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(VOL+PER)/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante"]
+        origins: ["Alterado", "Mutante"],
+        book: BOOK_BASICO,
+        page: 254
     },
     {
         id: "control_de_la_vegetacion",
@@ -165,7 +208,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "PER/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"],
+        book: BOOK_BASICO,
+        page: 254
     },
     {
         id: "control_de_moleculas_ajenas",
@@ -174,7 +219,9 @@ export const POWERS: Power[] = [
         cost: 6,
         skillCalc: "PER/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian"]
+        origins: ["Alterado", "Mutante", "Guardian"],
+        book: BOOK_BASICO,
+        page: 255
     },
     {
         id: "control_del_agua",
@@ -183,7 +230,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(PER+AGI)/3",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"],
+        book: BOOK_BASICO,
+        page: 255
     },
     {
         id: "control_del_clima",
@@ -192,7 +241,9 @@ export const POWERS: Power[] = [
         cost: 7,
         skillCalc: "(PER+VOL)/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"],
+        book: BOOK_BASICO,
+        page: 256
     },
     {
         id: "control_del_fuego",
@@ -201,7 +252,9 @@ export const POWERS: Power[] = [
         cost: 6,
         skillCalc: "(PER+INT)/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 256
     },
     {
         id: "control_del_organismo",
@@ -210,7 +263,9 @@ export const POWERS: Power[] = [
         cost: 6,
         skillCalc: "(VOL+PER)/4",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante"]
+        origins: ["Alterado", "Mutante"],
+        book: BOOK_BASICO,
+        page: 257
     },
     {
         id: "conversion_de_materia",
@@ -219,7 +274,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "VOL/2",
         types: ["Energético"],
-        origins: ["Sobrenatural"]
+        origins: ["Sobrenatural"],
+        book: BOOK_HEROE_AGENDA,
+        page: 145
     },
     {
         id: "dominacion_mental",
@@ -228,7 +285,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(VOL+INT)/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"],
+        book: BOOK_BASICO,
+        page: 258
     },
     {
         id: "donacion_de_vida",
@@ -237,7 +296,9 @@ export const POWERS: Power[] = [
         cost: 4,
         skillCalc: "CON",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 259
     },
     {
         id: "elasticidad",
@@ -246,7 +307,9 @@ export const POWERS: Power[] = [
         cost: 7,
         skillCalc: "AGI",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante"]
+        origins: ["Alterado", "Mutante"],
+        book: BOOK_BASICO,
+        page: 259
     },
     {
         id: "emision_de_energia",
@@ -256,7 +319,9 @@ export const POWERS: Power[] = [
         skillCalc: "PER/2",
         options: ["Cinética", "Luz", "Sonido"],
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 260
     },
     {
         id: "empatia_animal",
@@ -265,7 +330,9 @@ export const POWERS: Power[] = [
         cost: 4,
         skillCalc: "PER/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 261
     },
     {
         id: "empatia_mental",
@@ -274,7 +341,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(VOL+INT)/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Vampírico", "Thals"]
+        origins: ["Alterado", "Mutante", "Vampírico", "Thals"],
+        book: BOOK_BASICO,
+        page: 261
     },
     {
         id: "empatia_tecnologica",
@@ -283,7 +352,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "PER/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante"]
+        origins: ["Alterado", "Mutante"],
+        book: BOOK_BASICO,
+        page: 262
     },
     {
         id: "explosividad",
@@ -292,7 +363,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "CON",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian"]
+        origins: ["Alterado", "Mutante", "Guardian"],
+        book: BOOK_BASICO,
+        page: 263
     },
     {
         id: "furia",
@@ -301,7 +374,9 @@ export const POWERS: Power[] = [
         cost: 7,
         skillCalc: "CON/2",
         types: ["Físico"],
-        origins: ["Sobrenatural"]
+        origins: ["Sobrenatural"],
+        book: BOOK_HEROE_AGENDA,
+        page: 146
     },
     {
         id: "fusion",
@@ -310,7 +385,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(CON+FUE)/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian"]
+        origins: ["Alterado", "Mutante", "Guardian"],
+        book: BOOK_BASICO,
+        page: 264
     },
     {
         id: "grito_sonico",
@@ -319,7 +396,9 @@ export const POWERS: Power[] = [
         cost: 6,
         skillCalc: "CON",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian"]
+        origins: ["Alterado", "Mutante", "Guardian"],
+        book: BOOK_BASICO,
+        page: 264
     },
     {
         id: "incremento_vital",
@@ -327,7 +406,9 @@ export const POWERS: Power[] = [
         formula: "5+(Rango/10)",
         cost: 5,
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 265
     },
     {
         id: "invisibilidad",
@@ -336,7 +417,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "CON/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico"],
+        book: BOOK_BASICO,
+        page: 266
     },
     {
         id: "invulnerabilidad",
@@ -345,7 +428,9 @@ export const POWERS: Power[] = [
         cost: 4,
         options: ["Magia", "Temperaturas extremas"],
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 267
     },
     {
         id: "multiformidad",
@@ -355,7 +440,9 @@ export const POWERS: Power[] = [
         options: ["CON", "AGI", "INT", "PER"],
         skillCalc: "(AGI+CON)/2",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 268
     },
     {
         id: "plasticidad",
@@ -364,7 +451,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "CON/2",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 270
     },
     {
         id: "polilocacion",
@@ -373,7 +462,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "CON/2",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 271
     },
     {
         id: "postcognicion",
@@ -382,7 +473,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "PER/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 271
     },
     {
         id: "potenciar",
@@ -391,7 +484,9 @@ export const POWERS: Power[] = [
         cost: 7,
         skillCalc: "PER/2",
         types: ["Energético"],
-        origins: ["Sobrenatural"]
+        origins: ["Sobrenatural"],
+        book: BOOK_HEROE_AGENDA,
+        page: 147
     },
     {
         id: "precognicion",
@@ -400,7 +495,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "PER/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 272
     },
     {
         id: "regeneracion_de_tejidos",
@@ -408,7 +505,9 @@ export const POWERS: Power[] = [
         formula: "5+(Rango/10)",
         cost: 5,
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 273
     },
     {
         id: "superagilidad",
@@ -417,7 +516,9 @@ export const POWERS: Power[] = [
         cost: 0,
         characteristic: "AGI",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 273
     },
     {
         id: "superapariencia",
@@ -426,7 +527,9 @@ export const POWERS: Power[] = [
         cost: 0,
         characteristic: "APA",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 273
     },
     {
         id: "superconstitucion",
@@ -435,7 +538,9 @@ export const POWERS: Power[] = [
         cost: 0,
         characteristic: "CON",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 274
     },
     {
         id: "superfuerza",
@@ -444,7 +549,9 @@ export const POWERS: Power[] = [
         cost: 0,
         characteristic: "FUE",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 274
     },
     {
         id: "superhabilidad",
@@ -453,7 +560,9 @@ export const POWERS: Power[] = [
         cost: 5,
         options: ["Habilidad"],
         types: ["Físico", "Psíquico"],
-        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Vampírico", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 274
     },
     {
         id: "superinteligencia",
@@ -462,7 +571,9 @@ export const POWERS: Power[] = [
         cost: 0,
         characteristic: "INT",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Cósmico", "Divino"]
+        origins: ["Alterado", "Mutante", "Cósmico", "Divino"],
+        book: BOOK_BASICO,
+        page: 274
     },
     {
         id: "superpercepcion",
@@ -471,7 +582,9 @@ export const POWERS: Power[] = [
         cost: 0,
         characteristic: "PER",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"],
+        book: BOOK_BASICO,
+        page: 274
     },
     {
         id: "supervelocidad",
@@ -481,7 +594,9 @@ export const POWERS: Power[] = [
         skillCalc: "AGI",
         characteristic: "AGI",
         types: ["Físico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino"],
+        book: BOOK_BASICO,
+        page: 275
     },
     {
         id: "supervoluntad",
@@ -490,7 +605,9 @@ export const POWERS: Power[] = [
         cost: 0,
         characteristic: "VOL",
         types: ["Psíquico"],
-        origins: ["Sobrenatural"]
+        origins: ["Sobrenatural"],
+        book: BOOK_HEROE_AGENDA,
+        page: 148
     },
     {
         id: "telepatia",
@@ -499,7 +616,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(INT+VOL)/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"],
+        book: BOOK_BASICO,
+        page: 275
     },
     {
         id: "teleportacion",
@@ -508,7 +627,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "PER/2",
         types: ["Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico", "Divino", "Sobrenatural"],
+        book: BOOK_BASICO,
+        page: 276
     },
     {
         id: "telequinesis",
@@ -517,7 +638,9 @@ export const POWERS: Power[] = [
         cost: 7,
         skillCalc: "PER",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Thals"],
+        book: BOOK_BASICO,
+        page: 277
     },
     {
         id: "traduccion_de_lenguas",
@@ -526,7 +649,9 @@ export const POWERS: Power[] = [
         cost: 5,
         skillCalc: "(PER+INT)/2",
         types: ["Psíquico"],
-        origins: ["Alterado", "Mutante", "Guardian", "Cósmico"]
+        origins: ["Alterado", "Mutante", "Guardian", "Cósmico"],
+        book: BOOK_BASICO,
+        page: 277
     },
     {
         id: "vincular",
@@ -535,7 +660,9 @@ export const POWERS: Power[] = [
         cost: 6,
         skillCalc: "(VOL+PER)/3",
         types: ["Energético"],
-        origins: ["Sobrenatural"]
+        origins: ["Sobrenatural"],
+        book: BOOK_HEROE_AGENDA,
+        page: 149
     },
     {
         id: "volar",
@@ -544,6 +671,8 @@ export const POWERS: Power[] = [
         cost: 3,
         skillCalc: "AGI/2",
         types: ["Psíquico", "Físico", "Energético"],
-        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Divino", "Sobrenatural", "Cósmico"]
+        origins: ["Alterado", "Mutante", "Guardian", "Vampírico", "Divino", "Sobrenatural", "Cósmico"],
+        book: BOOK_BASICO,
+        page: 278
     }
 ];

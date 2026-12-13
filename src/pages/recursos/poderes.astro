@@ -14,8 +14,29 @@ import PowerList from "../../components/PowerList";
             <p class="intro-text">
                 Consulta rápida de poderes por origen. Los costes en puntos de
                 creación incluyen las erratas corregidas y estandarizadas.
-                Costes revisados por ultima vez el 14/12/2025.
+                Costes revisados por última vez el 14/12/2025.
             </p>
+            <div class="catalog-notice">
+                <strong>Referencia oficial de poderes:</strong> puedes consultar
+                el coste, tipo, orígenes y manual de cada poder. La descripción
+                completa y reglas detalladas están disponibles en{" "}
+                <a
+                    href="https://suseyaediciones.com/producto/superheroes-inc-3a/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Superhéroes INC. Tercera Edición
+                </a>{" "}
+                y{" "}
+                <a
+                    href="https://suseyaediciones.com/producto/heroe-agenda-sobrenaturales-y-arcanos/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Héroe Agenda: Sobrenaturales y Arcanos
+                </a>
+                .
+            </div>
             <a href="/recursos" class="back-link">← Volver a Recursos</a>
         </div>
 
@@ -46,7 +67,25 @@ import PowerList from "../../components/PowerList";
     .intro-text {
         font-size: 1.2rem;
         max-width: 1200px;
-        margin: 0 auto 2rem;
+        margin: 0 auto 1.25rem;
+    }
+
+    .catalog-notice {
+        background: white;
+        border: 2px solid var(--color-secondary);
+        border-left: 5px solid var(--color-primary);
+        padding: 0.9rem 1.25rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.08);
+    }
+
+    .catalog-notice a {
+        color: var(--color-primary);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 
     .back-link {

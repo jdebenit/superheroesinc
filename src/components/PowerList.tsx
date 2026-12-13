@@ -1,6 +1,12 @@
 import { useState, useMemo, useEffect } from 'react';
 const normalizeSearchText = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-import { POWERS } from '../data/powers';
+import { POWERS, type Power, type PowerDetail } from '../data/powers';
+import { POWERS_DETAILS } from '../data/powers/index';
+import { BOOK_URLS } from '../data/spells';
+
+interface SelectedPowerState extends Power {
+  details?: PowerDetail;
+}
 
 const ORIGINS = ["Todos", "Alterado", "Mutante", "Guardian", "Vampírico", "Cósmico", "Divino", "Thals", "Sobrenatural"];
 const POWER_TYPES = ["Todos", "Físico", "Psíquico", "Energético"];
@@ -11,6 +17,23 @@ export default function PowerList() {
   const [searchTerm, setSearchTerm] = useState("");
   const [showRangeTable, setShowRangeTable] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+  const [selectedPower, setSelectedPower] = useState<SelectedPowerState | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedPower(null);
+      }
+    };
+    if (selectedPower) {
+      window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedPower]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -182,27 +205,48 @@ export default function PowerList() {
 
       {viewMode === 'grid' ? (
         <div className="powers-grid">
-          {filteredPowers.map((power) => (
-            <div key={power.name} className="power-card">
-              <h3>{power.name}</h3>
-              <div className="power-details">
-                <span className="power-cost">PC: {power.formula}</span>
-                {power.skillCalc && <span className="power-skillcalc">Valor: {power.skillCalc}</span>}
-                <div className="power-tags">
-                  <div className="power-types">
-                    {power.types.map(type => (
-                      <span key={type} className="type-tag">{type}</span>
-                    ))}
+          {filteredPowers.map((power) => {
+            const hasDetails = Boolean(POWERS_DETAILS[power.id]);
+            return (
+              <div key={power.name} className="power-card">
+                <div className="power-card-header">
+                  <h3>{power.name}</h3>
+                  <button
+                    className={`power-info-button ${hasDetails ? 'has-details' : 'book-only'}`}
+                    onClick={() => setSelectedPower({ ...power, details: POWERS_DETAILS[power.id] })}
+                    title={hasDetails ? "Ver muestra de reglas" : "Ver referencia del libro"}
+                    aria-label={hasDetails ? `Ver detalles de ${power.name}` : `Ver referencia del manual para ${power.name}`}
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div className="power-details">
+                  <span className="power-cost">PC: {power.formula}</span>
+                  {power.skillCalc && <span className="power-skillcalc">Valor: {power.skillCalc}</span>}
+                  <div className="power-tags">
+                    <div className="power-types">
+                      {power.types.map(type => (
+                        <span key={type} className="type-tag">{type}</span>
+                      ))}
+                    </div>
+                    <div className="power-origins">
+                      {power.origins.map(origin => (
+                        <span key={origin} className="origin-tag">{origin}</span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="power-origins">
-                    {power.origins.map(origin => (
-                      <span key={origin} className="origin-tag">{origin}</span>
-                    ))}
-                  </div>
+                  {power.book && (
+                    <div className="power-source-tag">
+                      📖 {power.book}{power.page ? `, pág. ${power.page}` : ''}
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <div className="powers-table-wrapper">
@@ -217,33 +261,357 @@ export default function PowerList() {
               </tr>
             </thead>
             <tbody>
-              {filteredPowers.map((power) => (
-                <tr key={power.name}>
-                  <td className="col-name">{power.name}</td>
-                  <td className="col-cost">{power.formula}</td>
-                  <td className="col-types">
-                    <div className="table-types">
-                      {power.types.map(type => (
-                        <span key={type} className="type-tag tiny">{type}</span>
-                      ))}
-                    </div>
-                  </td>
-                  <td className="col-origins">
-                    <div className="table-origins">
-                      {power.origins.map(origin => (
-                        <span key={origin} className="origin-tag tiny">{origin}</span>
-                      ))}
-                    </div>
-                  </td>
-                  <td className="col-skillcalc">{power.skillCalc ? power.skillCalc : "N/A"}</td>
-                </tr>
-              ))}
+              {filteredPowers.map((power) => {
+                const hasDetails = Boolean(POWERS_DETAILS[power.id]);
+                return (
+                  <tr key={power.name}>
+                    <td className="col-name">
+                      <div className="col-name-container">
+                        <span>{power.name}</span>
+                        <button
+                          className={`power-info-button table-info-btn ${hasDetails ? 'has-details' : 'book-only'}`}
+                          onClick={() => setSelectedPower({ ...power, details: POWERS_DETAILS[power.id] })}
+                          title={hasDetails ? "Ver muestra de reglas" : "Ver referencia del libro"}
+                          aria-label={hasDetails ? `Ver detalles de ${power.name}` : `Ver referencia del manual para ${power.name}`}
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                    <td className="col-cost">{power.formula}</td>
+                    <td className="col-types">
+                      <div className="table-types">
+                        {power.types.map(type => (
+                          <span key={type} className="type-tag tiny">{type}</span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="col-origins">
+                      <div className="table-origins">
+                        {power.origins.map(origin => (
+                          <span key={origin} className="origin-tag tiny">{origin}</span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="col-skillcalc">{power.skillCalc ? power.skillCalc : "N/A"}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       )}
 
+      {selectedPower && (
+        <div className="power-modal-overlay" onClick={() => setSelectedPower(null)}>
+          <div className="power-modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="power-modal-header">
+              <h2>{selectedPower.name}</h2>
+              <button className="power-modal-close" onClick={() => setSelectedPower(null)}>&times;</button>
+            </div>
+            <div className="power-modal-body">
+              <div className="power-modal-meta">
+                <span className="power-modal-cost">PC: {selectedPower.formula}</span>
+                {selectedPower.skillCalc && (
+                  <span className="power-modal-skill"><strong>Valor:</strong> {selectedPower.skillCalc}</span>
+                )}
+                {selectedPower.book && (
+                  <span className="power-modal-source">
+                    📖 <strong>Fuente:</strong> {selectedPower.book}
+                    {selectedPower.page ? ` (pág. ${selectedPower.page})` : ''}
+                  </span>
+                )}
+              </div>
+
+              {selectedPower.details ? (
+                <>
+                  <div className="power-modal-description">
+                    {selectedPower.details.description.split('\n\n').map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
+                  </div>
+                  {selectedPower.details.ranks && selectedPower.details.ranks.length > 0 && (
+                    <div className="power-modal-ranks">
+                      <h4>Rangos / Efectos</h4>
+                      <ul>
+                        {selectedPower.details.ranks.map((r, i) => (
+                          <li key={i}>{r}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div className="power-modal-book-footer">
+                    <span>Muestra oficial del manual.</span>
+                    <a
+                      href={BOOK_URLS[selectedPower.book || "Superhéroes INC. Tercera Edición"] || BOOK_URLS["Superhéroes INC. Tercera Edición"]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="power-modal-book-link"
+                    >
+                      Ver manual oficial →
+                    </a>
+                  </div>
+                </>
+              ) : (
+                <div className="power-modal-book-cta">
+                  <h4>📖 Disponible en el manual oficial</h4>
+                  <p>
+                    La descripción completa, reglas de aplicación y tabla de efectos de{" "}
+                    <strong>{selectedPower.name}</strong> forman parte de los manuales oficiales de{" "}
+                    <strong>Superhéroes INC.</strong>
+                  </p>
+                  <div className="power-modal-cta-actions">
+                    <a
+                      href={BOOK_URLS[selectedPower.book || "Superhéroes INC. Tercera Edición"] || BOOK_URLS["Superhéroes INC. Tercera Edición"]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="power-modal-cta-btn"
+                    >
+                      Conseguir {selectedPower.book || "Superhéroes INC. Tercera Edición"} →
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       <style>{`
+
+        .power-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 0.75rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .power-card-header h3 {
+          margin: 0;
+        }
+
+        .col-name-container {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+
+        .power-info-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          border: 2px solid #cbd5e1;
+          background: #f8fafc;
+          color: #475569;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: all 0.2s ease;
+        }
+
+        .power-info-button.table-info-btn {
+          width: 26px;
+          height: 26px;
+        }
+
+        .power-info-button.has-details {
+          background: var(--color-primary, #c41e3a);
+          color: #fff;
+          border-color: var(--color-secondary, #000);
+        }
+
+        .power-info-button:hover {
+          background: var(--color-secondary, #000);
+          color: #fff;
+          border-color: var(--color-secondary, #000);
+          transform: scale(1.06);
+        }
+
+        .power-source-tag {
+          font-size: 0.78rem;
+          color: #475569;
+          margin-top: 0.45rem;
+        }
+
+        .power-modal-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.7);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+          padding: 1rem;
+        }
+
+        .power-modal-content {
+          background: #fff;
+          border: 4px solid var(--color-secondary, #000);
+          box-shadow: 10px 10px 0px var(--color-secondary, #000);
+          max-width: 650px;
+          width: 100%;
+          max-height: 90vh;
+          overflow-y: auto;
+          border-radius: 8px;
+        }
+
+        .power-modal-header {
+          background: var(--color-secondary, #1a1a1a);
+          color: #fff;
+          padding: 1.1rem 1.5rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .power-modal-header h2 {
+          color: #ffffff;
+          margin: 0;
+          font-size: 1.5rem;
+        }
+
+        .power-modal-close {
+          background: none;
+          border: none;
+          color: #fff;
+          font-size: 2rem;
+          line-height: 1;
+          cursor: pointer;
+        }
+
+        .power-modal-body {
+          padding: 1.5rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1.25rem;
+        }
+
+        .power-modal-meta {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.75rem;
+          padding-bottom: 1rem;
+          border-bottom: 2px dashed #e2e8f0;
+        }
+
+        .power-modal-cost {
+          font-weight: bold;
+          background: #ffe066;
+          border: 2px solid var(--color-secondary, #000);
+          color: #000;
+          padding: 0.3rem 0.6rem;
+          border-radius: 4px;
+          font-size: 0.9rem;
+          box-shadow: 2px 2px 0px var(--color-secondary, #000);
+        }
+
+        .power-modal-skill {
+          font-size: 0.95rem;
+          color: #334155;
+        }
+
+        .power-modal-source {
+          font-size: 0.9rem;
+          color: #334155;
+          background: #f1f5f9;
+          padding: 0.25rem 0.6rem;
+          border-radius: 4px;
+          border: 1px solid #cbd5e1;
+        }
+
+        .power-modal-description {
+          font-size: 1rem;
+          line-height: 1.6;
+          color: #1e293b;
+          background: #f8fafc;
+          padding: 1rem;
+          border-left: 4px solid var(--color-primary, #c41e3a);
+          border-radius: 0 6px 6px 0;
+        }
+
+        .power-modal-description p {
+          margin: 0 0 0.75rem 0;
+        }
+
+        .power-modal-description p:last-child {
+          margin-bottom: 0;
+        }
+
+        .power-modal-book-footer {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          gap: 0.75rem;
+          padding-top: 0.9rem;
+          border-top: 1px dashed #cbd5e1;
+          font-size: 0.88rem;
+          color: #475569;
+        }
+
+        .power-modal-book-link {
+          color: var(--color-primary, #c41e3a);
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
+        .power-modal-book-cta {
+          background: var(--color-background, #f4f1e8);
+          border: 2px solid var(--color-secondary, #000);
+          border-left: 5px solid var(--color-primary, #c41e3a);
+          padding: 1.25rem;
+          border-radius: 6px;
+        }
+
+        .power-modal-book-cta h4 {
+          margin: 0 0 0.6rem 0;
+          font-family: var(--font-comic, sans-serif);
+          color: var(--color-secondary, #000);
+          font-size: 1.15rem;
+        }
+
+        .power-modal-book-cta p {
+          margin: 0 0 0.75rem 0;
+          font-size: 0.95rem;
+          line-height: 1.55;
+          color: #1e293b;
+        }
+
+        .power-modal-cta-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          margin-top: 1rem;
+        }
+
+        .power-modal-cta-btn {
+          display: inline-block;
+          background: var(--color-primary, #c41e3a);
+          color: #fff;
+          padding: 0.6rem 1.1rem;
+          font-weight: 700;
+          font-size: 0.9rem;
+          text-decoration: none;
+          border: 2px solid var(--color-secondary, #000);
+          box-shadow: 3px 3px 0px var(--color-secondary, #000);
+          transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .power-modal-cta-btn:hover {
+          transform: translateY(-1px);
+          box-shadow: 4px 4px 0px var(--color-secondary, #000);
+          color: #fff;
+        }
 
         .power-list-container {
           font-family: var(--font-body, system-ui, sans-serif);
