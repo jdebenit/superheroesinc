@@ -132,9 +132,9 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 
 1. **Choque de épocas:** **Heinrich Krauss** cree al principio que el experimento ha tenido éxito y que ha invocado «campeones de otra esfera». En cuanto escucha referencias al año 2000 o ve el equipamiento moderno del Escuadrón (y el maletín con material genético puro), su asombro se mezcla con una ambición peligrosa. **Schwarze Walküre** desconfía desde el primer segundo y **Eisengeist** no baja la guardia ni un milímetro.
 2. **Estado crítico de la máquina:** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
-   - **Percepción / Cibernética / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto: hace falta una **fuente de energía masiva** para reactivar el anillo.
-   - **Ocultismo / Magia / Percepción Mágica:** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
-   - **Historia / Cultura General:** el 13 de diciembre de 1942 el cerco de Stalingrado ya es irreversible y la contraofensiva alemana desde el sur (*Operación Tormenta de Invierno*) acabará fracasando. El Sexto Ejército está condenado.
+   - **Mecánica / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto: hace falta una **fuente de energía masiva** para reactivar el anillo.
+   - **Ocultismo / Magia** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
+   - **Ciencia: Historia / Conocimientos generales:** el 13 de diciembre de 1942 el cerco de Stalingrado ya es irreversible y la contraofensiva alemana desde el sur (*Operación Tormenta de Invierno*) acabará fracasando. El Sexto Ejército está condenado.
 3. **Presión inmediata:** si los personajes se enzarzan en reproches, discusiones ideológicas o amenazas entre facciones, lanza un resultado de la **Tabla de Eventos Bélicos (1d10)** para recordarles que están en medio de un frente de guerra activo. Cuando la tensión alcance su punto justo, un vigía alemán grita por la radio de campaña antes de que la línea se corte entre explosiones: **los soviéticos acaban de romper el perímetro y avanzan hacia la plaza exterior**.
 
 ---
@@ -183,7 +183,7 @@ Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas pe
 El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poderes energéticos masivos puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, poniendo en peligro la estabilidad de **Eisengeist**).
 
 Para abrir el portal antes de que el complejo se derrumbe, el grupo debe completar **tres hitos** en mitad del combate:
-1. **Reparación física:** puentear las bobinas dañadas de **Die Schwelle** (tirada de Ciencia / Cibernetica / Mecánica o asistencia directa a Krauss durante 2 asaltos sin que reciba daño).
+1. **Reparación física:** puentear las bobinas dañadas de **Die Schwelle** (tirada de Ciencia / Mecánica o asistencia directa a Krauss durante 2 asaltos sin que reciba daño).
 2. **Aporte de energía:** arrancar y conectar el núcleo del **Mecatanque** abatido (o canalizar una fuente equivalente de energía/necronáutica).
 3. **Sintonización del salto:** coordinar el poder de **Blinker** con los cálculos de **Krauss** y la magia necronáutica de **Schwarze Walküre** para fijar el destino temporal (año 2000).
 

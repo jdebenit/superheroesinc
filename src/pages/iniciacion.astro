@@ -195,6 +195,27 @@ const allInitiationPosts = [
           > para charlar con otros directores de juego (Guionistas) y jugadores.
         </p>
       </div>
+
+      <div class="guide-step guide-step-wide">
+        <div class="step-number step-number-gm">PARA GUIONISTAS</div>
+        <h2>Dirige tu Primera Partida</h2>
+        <p>
+          ¿Te animas a ponerte tras la pantalla y dirigir una sesión de prueba?
+          En nuestra sección de <a href="/recursos/aventuras/">Aventuras Interactivas</a>
+          tienes escenarios listos para llevar directamente a la mesa en formato
+          web: índice por escenas, fichas de personajes pregenerados conectadas,
+          ayudas visuales, checklist de progreso y tablas interactivas.
+        </p>
+        <p>
+          Ya tienes disponible el one-shot <strong>Hijos del Eje</strong> (2–3 h,
+          4–6 jugadores), una aventura de supervillanos y viaje temporal ambientada
+          en Stalingrado (1942) con el Escuadrón Blitzkrieg listo para jugar.
+          <em>Si prefieres jugarla como jugador en el futuro, evita abrirla para no destriparte la trama.</em>
+        </p>
+        <a href="/recursos/aventuras/" class="comic-button gm-cta">
+          IR A AVENTURAS INTERACTIVAS →
+        </a>
+      </div>
     </div>
 
     {
@@ -334,6 +355,30 @@ const allInitiationPosts = [
   .guide-step a {
     font-weight: bold;
     color: var(--color-accent);
+  }
+
+  .guide-step-wide {
+    grid-column: 1 / -1;
+    border-left: 6px solid var(--color-primary);
+  }
+
+  .step-number-gm {
+    background: var(--color-primary);
+    border-color: var(--color-secondary);
+  }
+
+  .guide-step .gm-cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-secondary);
+    text-decoration: none;
+  }
+
+  .guide-step .gm-cta:hover {
+    background: var(--color-secondary);
+    color: #ffffff;
   }
 
   .articles-section {

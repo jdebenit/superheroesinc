@@ -172,7 +172,7 @@
         "value": "53%"
       },
       {
-        "name": "Ciencia: Alemán",
+        "name": "Otro idioma: Alemán",
         "math": "INT/3",
         "value": "21%"
       }
@@ -187,7 +187,7 @@
     },
     "specified": {
       "ciencia_1781807769200": {
-        "skillId": "ciencia",
+        "skillId": "otro_idioma",
         "specification": "Alemán",
         "isFree": false,
         "isRequired": false,

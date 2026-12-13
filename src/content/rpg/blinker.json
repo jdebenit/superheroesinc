@@ -168,7 +168,7 @@
     ],
     "specialItems": [
       {
-        "name": "Computadoras / Comunicaciones",
+        "name": "Mecánica",
         "math": "INT/2",
         "value": "40%"
       },
@@ -194,7 +194,7 @@
       }
     ],
     "selected": {
-      "computadoras": {
+      "mecanica": {
         "isFree": false,
         "isRequired": false,
         "manualMods": 0,
