@@ -116,14 +116,14 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 
 ## Escena 1: Salto a Stalingrado
 
-> *El último disparo de los guardias del laboratorio se apaga de golpe cuando cruzáis el vórtice. El zumbido limpio de los portales de Blinker se transforma en un aullido metálico que os sacude los dientes. Al caer de rodillas al otro lado, el aire helado os corta los pulmones: el olor aséptico del año 2000 ha desaparecido, sustituido por cordita, diésel quemado y nieve mezclada con ceniza.*
+> *El último disparo de los guardias del laboratorio se apaga de golpe cuando cruzáis el vórtice. El zumbido limpio de los portales de Blinker se transforma en un aullido metálico que os sacude los dientes. Al caer de rodillas al otro lado, el aire helado os corta los pulmones. El olor aséptico del año 2000 ha desaparecido, sustituido por cordita, diésel quemado y nieve mezclada con ceniza.*
 >
-> *Estáis en la nave semiderruida de un antiguo almacén industrial convertido en búnker. En el centro chisporrotea una mole imposible de acero remachado, bobinas de cobre y placas grabadas con glifos necronáuticos: **Die Schwelle**. Medio techo ha volado por los aires y deja ver un cielo plomizo cruzado por columnas de humo negro. Entre los cables rotos, un hombre de bata manchada de hollín os mira con los ojos desorbitados mientras dos figuras —una mujer envuelta en un aura sombría y un coloso de metal y vendajes— se interponen entre vosotros y la máquina. A lo lejos, el suelo tiembla bajo el retumbar continuo de la artillería.*
+> *Estáis en la nave semiderruida de un antiguo almacén industrial convertido en búnker. En el centro chisporrotea una mole imposible de acero remachado, bobinas de cobre y placas grabadas con glifos necronáuticos **Die Schwelle**. Medio techo ha volado por los aires y deja ver un cielo plomizo cruzado por columnas de humo negro. Entre los cables rotos, un hombre de bata manchada de hollín os mira con los ojos desorbitados mientras dos figuras —una mujer envuelta en un aura sombría y un coloso de metal y vendajes— se interponen entre vosotros y la máquina. A lo lejos, el suelo tiembla bajo el retumbar continuo de la artillería.*
 
 ### El escenario: la instalación del Proyecto Schwelle
 
 - **El núcleo de Die Schwelle:** un anillo de casi cuatro metros de diámetro conectado a un **Contenedor de Alma** fracturado que desprende humo violáceo. Los condensadores zumban de forma errática y las agujas de los manómetros oscilan en zona roja.
-- **La mesa de operaciones:** a un lado del búnker, iluminada por una lámpara de campaña parpadeante, hay expedientes de la Ahnenerbe, notas manuscritas de Krauss y un **mapa táctico del frente oriental** clavado con chinchetas. Si algún PJ se acerca, comprenderá de un vistazo la gravedad de la situación: no solo están en 1942, sino atrapados dentro de la bolsa de Stalingrado, completamente rodeados por el Ejército Rojo.
+- **La mesa de operaciones:** a un lado del búnker, iluminada por una lámpara de campaña parpadeante, hay expedientes de la Ahnenerbe, notas manuscritas de Krauss y un **mapa táctico del frente oriental** clavado con chinchetas. Si algún PJ se acerca, comprenderá de un vistazo la gravedad de la situación. No solo están en 1942, sino atrapados dentro de la bolsa de Stalingrado, completamente rodeados por el Ejército Rojo.
 
 ![Mapa táctico clasificado del cerco de Stalingrado, diciembre de 1942](/aventuras/hijos-del-eje-1.webp)
 *Ayuda visual para la mesa: mapa táctico extendido en la mesa de operaciones de Heinrich Krauss (diciembre de 1942).*
@@ -132,16 +132,16 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 
 1. **Choque de épocas:** **Heinrich Krauss** cree al principio que el experimento ha tenido éxito y que ha invocado «campeones de otra esfera». En cuanto escucha referencias al año 2000 o ve el equipamiento moderno del Escuadrón (y el maletín con material genético puro), su asombro se mezcla con una ambición peligrosa. **Schwarze Walküre** desconfía desde el primer segundo y **Eisengeist** no baja la guardia ni un milímetro.
 2. **Estado crítico de la máquina:** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
-   - **Mecánica / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto: hace falta una **fuente de energía masiva** para reactivar el anillo.
+   - **Mecánica / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto. Hace falta una **fuente de energía masiva** para reactivar el anillo.
    - **Ocultismo / Magia** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
    - **Ciencia: Historia / Conocimientos generales:** el 13 de diciembre de 1942 el cerco de Stalingrado ya es irreversible y la contraofensiva alemana desde el sur (*Operación Tormenta de Invierno*) acabará fracasando. El Sexto Ejército está condenado.
-3. **Presión inmediata:** si los personajes se enzarzan en reproches, discusiones ideológicas o amenazas entre facciones, lanza un resultado de la **Tabla de Eventos Bélicos (1d10)** para recordarles que están en medio de un frente de guerra activo. Cuando la tensión alcance su punto justo, un vigía alemán grita por la radio de campaña antes de que la línea se corte entre explosiones: **los soviéticos acaban de romper el perímetro y avanzan hacia la plaza exterior**.
+3. **Presión inmediata:** si los personajes se enzarzan en reproches, discusiones ideológicas o amenazas entre facciones, lanza un resultado de la **Tabla de Eventos Bélicos (1d10)** para recordarles que están en medio de un frente de guerra activo. Cuando la tensión alcance su punto justo, un vigía alemán grita por la radio de campaña antes de que la línea se corte entre explosiones, **los soviéticos acaban de romper el perímetro y avanzan hacia la plaza exterior**.
 
 ---
 
 ## Escena 2: Fuego cruzado en la Plaza Barmaley
 
-> *Un obús impacta contra el muro norte del búnker y hace saltar los sacos terreros por los aires. A través de la brecha se abre una plaza arrasada bajo una nevisca gris. En el centro, intacta de forma casi obscena entre los cráteres y los escombros, se alza una fuente de hormigón: seis niños cogidos de la mano bailan en corro alrededor de un cocodrilo mientras detrás de ellos arden los edificios neoclásicos de Stalingrado.*
+> *Un obús impacta contra el muro norte del búnker y hace saltar los sacos terreros por los aires. A través de la brecha se abre una plaza arrasada bajo una nevisca gris. En el centro, intacta de forma casi obscena entre los cráteres y los escombros, se alza una fuente de hormigón, seis niños cogidos de la mano bailan en corro alrededor de un cocodrilo mientras detrás de ellos arden los edificios neoclásicos de Stalingrado.*
 >
 > *Entre las ventanas reventadas asoman destellos de fusiles. Al fondo de la avenida se oye el chirrido inconfundible de las cadenas de los T-34 acercándose entre el humo, y sobre las nubes bajas resuena el rugido de motores de aviación.*
 
@@ -183,7 +183,7 @@ Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas pe
 
 ### El clímax: reparar Die Schwelle bajo fuego
 
-El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poderes energéticos masivos puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, poniendo en peligro la estabilidad de **Eisengeist**).
+El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poder de emisión de energía puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, poniendo en peligro la estabilidad de **Eisengeist**).
 
 Para abrir el portal antes de que el complejo se derrumbe, el grupo debe completar **tres hitos** en mitad del combate:
 1. **Reparación física:** puentear las bobinas dañadas de **Die Schwelle** (tirada de Ciencia / Mecánica o asistencia directa a Krauss durante 2 asaltos sin que reciba daño).
