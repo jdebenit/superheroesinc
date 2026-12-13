@@ -7,6 +7,8 @@ interface ShareButtonsProps {
     className?: string;
 }
 
+const SITE_ORIGIN = (import.meta.env.SITE || 'https://www.superheroes-inc.es').replace(/\/$/, '');
+
 const ShareButtons: React.FC<ShareButtonsProps> = ({
     title,
     url,
@@ -14,10 +16,8 @@ const ShareButtons: React.FC<ShareButtonsProps> = ({
 }) => {
     const [showFeedback, setShowFeedback] = useState(false);
 
-    // Ensure we have a full URL
-    const fullUrl = typeof window !== 'undefined'
-        ? (url.startsWith('http') ? url : `${window.location.origin}${url}`)
-        : url;
+    // Ensure we always have a full absolute URL (both during SSR/SSG and on the client)
+    const fullUrl = new URL(url, `${SITE_ORIGIN}/`).toString();
 
     const shareLinks = {
         twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(fullUrl)}`,

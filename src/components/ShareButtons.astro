@@ -4,10 +4,12 @@ const {
     url = Astro.url,
 } = Astro.props;
 
+const fullUrl = new URL(url, Astro.site || Astro.url).toString();
+
 const shareLinks = {
-    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(title + " " + url)}`,
+    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(fullUrl)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`,
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(title + " " + fullUrl)}`,
 };
 ---
 
