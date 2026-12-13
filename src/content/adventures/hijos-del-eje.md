@@ -107,7 +107,7 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 <summary>Nota del Guionista: mesas de 4, 5–6 o menos jugadores y conflicto interno</summary>
 
 - **Con 4 jugadores:** todos interpretan al **Escuadrón Blitzkrieg** (*Drache*, *Wirbelsturm*, *Blinker* y *Löwe*), mientras que **Schwarze Walküre**, **Eisengeist** y **Heinrich Krauss** actúan como PNJs.
-- **Con 5 o 6 jugadores:** entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**. Los agentes de 1942 quieren aprovechar la máquina —y a estos metahumanos del futuro— para romper el cerco de Stalingrado, mientras que Blitzkrieg solo busca sobrevivir y regresar al año 2000 (sabiendo que alterar la guerra podría borrar su propia existencia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de los mecatanques y la contraofensiva soviética.
+- **Con 5 o 6 jugadores:** entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**. Los agentes de 1942 quieren aprovechar la máquina —y a estos metahumanos del futuro— para romper el cerco de Stalingrado, mientras que Blitzkrieg solo busca sobrevivir y regresar al año 2000 (sabiendo que alterar la guerra podría borrar su propia existencia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de del mecatanque y la contraofensiva soviética.
 - **Con menos de 4 jugadores:** siguen interpretando al **Escuadrón Blitzkrieg**, pero algún miembro del escuadrón ha quedado inconsciente al cruzar el portal y tienen además como objetivo sacarlo vivo de vuelta.
 
 </details>
