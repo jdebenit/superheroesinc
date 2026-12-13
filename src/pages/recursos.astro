@@ -5,7 +5,7 @@ const resources = [
   {
     title: "Generador de Fichas",
     description:
-      "Crea tus propios personajes y expórtalos en JSON para la web. Esta actualmente en desarrollo y estamos ajustando cosas, pero pruebala si quieres. Puedes darnos feedback en el canal de Discord.",
+      "Crea tus propios personajes y expórtalos en JSON para la web. Está actualmente en desarrollo y estamos ajustando cosas, pero pruébala si quieres. Puedes darnos feedback en el canal de Discord.",
     link: "/recursos/generador-fichas",
     type: "Herramienta",
     icon: "⚡",
@@ -105,16 +105,6 @@ const resources = [
     icon: "📚",
   },
 ];
-const hidenresources = [
-  {
-    title: "Kit de Iniciación",
-    description:
-      "Todo lo que necesitas para empezar a jugar: reglas básicas y una aventura lista para usar.",
-    link: "#",
-    type: "Descarga",
-    icon: "🎲",
-  },
-];
 ---
 
 <Layout
@@ -156,33 +146,7 @@ const hidenresources = [
                 rel={resource.link.startsWith("http") || resource.link.endsWith(".pdf") ? "noopener noreferrer" : undefined}
                 class="comic-button"
               >
-                {resource.link === "#" ? "Próximamente" : "ACCEDER"}
-              </a>
-            </div>
-          </div>
-        ))
-      }
-      {
-        hidenresources.map((resource) => (
-          <div
-            class="resource-item hidden-resource"
-            data-type={resource.type}
-            style="display: none;"
-          >
-            <div class="resource-icon">{resource.icon}</div>
-            <div class="resource-content">
-              <div class="resource-header">
-                <h2>{resource.title}</h2>
-                <span class="resource-type">{resource.type}</span>
-              </div>
-              <p>{resource.description}</p>
-              <a
-                href={resource.link}
-                target={resource.link.startsWith("http") || resource.link.endsWith(".pdf") ? "_blank" : undefined}
-                rel={resource.link.startsWith("http") || resource.link.endsWith(".pdf") ? "noopener noreferrer" : undefined}
-                class="comic-button"
-              >
-                {resource.link === "#" ? "Próximamente" : "ACCEDER"}
+                ACCEDER
               </a>
             </div>
           </div>
@@ -195,58 +159,25 @@ const hidenresources = [
 <script>
   const filterBtns = document.querySelectorAll(".filter-btn");
   const resourceItems = document.querySelectorAll(".resource-item");
-  const hiddenResources = document.querySelectorAll(".hidden-resource");
-  let hiddenResourcesVisible = false;
 
   // Filter functionality
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      // Remove active class from all buttons
       filterBtns.forEach((b) => b.classList.remove("active"));
-      // Add active class to clicked button
       btn.classList.add("active");
 
       const filterValue = btn.getAttribute("data-filter");
 
       resourceItems.forEach((item) => {
         const itemType = item.getAttribute("data-type");
-        const isHidden = item.classList.contains("hidden-resource");
 
-        // Only show hidden resources if they are toggled on
-        if (isHidden && !hiddenResourcesVisible) {
-          (item as HTMLElement).style.display = "none";
-        } else if (filterValue === "all" || filterValue === itemType) {
+        if (filterValue === "all" || filterValue === itemType) {
           (item as HTMLElement).style.display = "flex";
         } else {
           (item as HTMLElement).style.display = "none";
         }
       });
     });
-  });
-
-  // Keyboard shortcut to toggle hidden resources (Ctrl+H)
-  document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && e.key === "h") {
-      e.preventDefault();
-      hiddenResourcesVisible = !hiddenResourcesVisible;
-
-      const activeFilter = document.querySelector(".filter-btn.active");
-      const filterValue = activeFilter?.getAttribute("data-filter") || "all";
-
-      hiddenResources.forEach((item) => {
-        const itemType = item.getAttribute("data-type");
-
-        if (hiddenResourcesVisible) {
-          // Show hidden resources if they match the current filter
-          if (filterValue === "all" || filterValue === itemType) {
-            (item as HTMLElement).style.display = "flex";
-          }
-        } else {
-          // Hide all hidden resources
-          (item as HTMLElement).style.display = "none";
-        }
-      });
-    }
   });
 </script>
 

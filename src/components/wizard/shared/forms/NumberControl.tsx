@@ -1,4 +1,5 @@
 import React, { type InputHTMLAttributes } from 'react';
+import './NumberControl.css';
 
 interface NumberControlProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
     value: number;
@@ -23,22 +24,22 @@ export const NumberControl: React.FC<NumberControlProps> = ({
     ...props
 }) => {
     return (
-        <div className="flex flex-col items-center gap-1">
-            <div className="flex items-center gap-1">
-                {label && <span className="text-gray-500 font-bold text-xs">{label}</span>}
+        <div className="number-control">
+            <div className="number-control-row">
+                {label && <span className="number-control-label">{label}</span>}
                 <input
                     type="number"
                     value={value}
                     min={min}
                     max={max}
                     onChange={(e) => onChange(parseInt(e.target.value) || 0)}
-                    className={`p-1 border border-gray-300 rounded text-center font-bold text-indigo-600 focus:ring-2 focus:ring-indigo-200 focus:outline-none ${className}`}
+                    className={`number-control-input ${className}`.trim()}
                     style={{ width, ...style }}
                     {...props}
                 />
             </div>
             {description && (
-                <span className="text-[0.65rem] text-gray-500">{description}</span>
+                <span className="number-control-description">{description}</span>
             )}
         </div>
     );

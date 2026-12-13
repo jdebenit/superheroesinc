@@ -3,16 +3,45 @@ import Layout from "../layouts/Layout.astro";
 
 const anexos = [
     {
-        title: "Bienvenidos a Paraiso - Documentos Clasificados",
+        title: "Acuerdo de Mesa - Una Nueva Era",
+        description:
+            "Acuerdo de mesa oficial para las campañas de la nueva era: expectativas, tono y pautas de creación de personajes.",
+        source: "Campaña Una Nueva Era",
+        type: "PDF",
+        icon: "📜",
+        link: "/anexos/ACUERDO%20DE%20MESA%20-%20UNA%20NUEVA%20ERA.pdf",
+    },
+    {
+        title: "Guía Breve del Mundo",
+        description:
+            "Resumen introductorio de la ambientación y el estado actual del universo de Superheroes INC. para nuevos jugadores.",
+        source: "Superheroes INC. Tercera Edición",
+        type: "PDF",
+        icon: "🌍",
+        link: "/anexos/Gu%C3%ADa%20breve%20del%20mundo.pdf",
+    },
+    {
+        title: "Preguntas sobre el Personaje",
+        description:
+            "Cuestionario para profundizar en el trasfondo, motivaciones y relaciones de tu personaje antes de empezar a jugar.",
+        source: "Superheroes INC. Tercera Edición",
+        type: "PDF",
+        icon: "❓",
+        link: "/anexos/Preguntas%20sobre%20el%20personaje.pdf",
+    },
+    {
+        title: "Bienvenidos a Paraíso - Documentos Clasificados",
         description: "Mapa de base de operaciones.",
         source: "Superheroes INC. Tercera Edición",
+        type: "Imagen",
         icon: "📂",
         link: "/anexos/anexo_shi.png",
     },
     {
-        title: "Bienvenidos a Paraiso - Mapas de Operaciones",
+        title: "Bienvenidos a Paraíso - Mapas de Operaciones",
         source: "Superheroes INC. Tercera Edición",
         description: "Cartografía detallada de la zona de conflicto.",
+        type: "Imagen",
         icon: "🗺️",
         link: "/anexos/Paraiso_actualidad.jpg",
     },
@@ -21,7 +50,8 @@ const anexos = [
 
 <Layout
     title="Anexos SHI"
-    description="Anexos y material adicional para Superheroes INC."
+    description="Anexos y material descargable para Superheroes INC.: acuerdo de mesa, guía breve del mundo, cuestionario de personaje y mapas de operaciones."
+    keywords="anexos superheroes inc, acuerdo de mesa superheroes inc, guia breve del mundo, preguntas sobre el personaje, mapas superheroes inc, descargas rol superheroes"
 >
     <section class="anexos-page">
         <h1 class="page-title">Anexos SHI</h1>
@@ -35,6 +65,7 @@ const anexos = [
                     <div class="anexo-item">
                         <div class="anexo-icon">{item.icon}</div>
                         <div class="anexo-content">
+                            <span class="anexo-source">{item.source} · {item.type}</span>
                             <h2>{item.title}</h2>
                             <p>{item.description}</p>
                             <a
@@ -43,7 +74,7 @@ const anexos = [
                                 rel="noopener noreferrer"
                                 class="comic-button small"
                             >
-                                VER ARCHIVO
+                                {item.type === "PDF" ? "DESCARGAR PDF" : "VER ARCHIVO"}
                             </a>
                         </div>
                     </div>
@@ -104,6 +135,25 @@ const anexos = [
         margin-bottom: 1rem;
     }
 
+    .anexo-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+    }
+
+    .anexo-source {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--color-secondary);
+        color: white;
+        padding: 0.2rem 0.6rem;
+        margin-bottom: 0.75rem;
+    }
+
     .anexo-content h2 {
         font-size: 1.5rem;
         margin-bottom: 0.5rem;
@@ -113,6 +163,7 @@ const anexos = [
     .anexo-content p {
         margin-bottom: 1.5rem;
         color: #666;
+        flex: 1;
     }
 
     .comic-button.small {

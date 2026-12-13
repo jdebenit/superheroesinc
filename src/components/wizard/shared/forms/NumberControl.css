@@ -1,0 +1,39 @@
+.number-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.number-control-row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.number-control-label {
+    color: #6b7280;
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+.number-control-input {
+    padding: 0.25rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    text-align: center;
+    font-weight: 700;
+    color: #4f46e5;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.number-control-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px #c7d2fe;
+}
+
+.number-control-description {
+    font-size: 0.65rem;
+    color: #6b7280;
+}

@@ -1,4 +1,5 @@
 import React, { type TextareaHTMLAttributes } from 'react';
+import './ComicTextArea.css';
 
 interface ComicTextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     label?: React.ReactNode;
@@ -11,16 +12,16 @@ export const ComicTextArea: React.FC<ComicTextAreaProps> = ({
     ...props
 }) => {
     return (
-        <div className="flex flex-col gap-3">
+        <div className="comic-textarea-group">
             {label && (
-                <label className="text-lg font-black text-red-900 uppercase font-comic tracking-wide flex items-center gap-2">
+                <label className="comic-textarea-label">
                     {/* Default indicator if label is string, else render passed node */}
-                    <span className="w-2 h-8 bg-red-600 rounded-full inline-block"></span>
+                    <span className="comic-textarea-indicator"></span>
                     {label}
                 </label>
             )}
             <textarea
-                className={`w-full h-32 p-4 border-2 border-red-200 rounded-lg focus:border-red-600 focus:outline-none focus:ring-4 focus:ring-red-100 resize-y font-comic text-gray-700 text-lg leading-relaxed placeholder-red-200 block ${className}`}
+                className={`comic-textarea-input ${className}`.trim()}
                 style={{ minWidth: '100%', maxWidth: '100%', ...style }}
                 {...props}
             />

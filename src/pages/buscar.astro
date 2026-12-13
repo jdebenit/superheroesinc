@@ -3,7 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import Search from "../components/Search";
 ---
 
-<Layout title="Buscar">
+<Layout
+    title="Buscar"
+    description="Buscador interno de Superheroes INC. Tercera Edición: encuentra poderes, hechizos, módulos tecnológicos, FAQs, lore, personajes y artículos del blog."
+    noindex={true}
+>
     <div class="search-page">
         <header class="page-header">
             <h1>Buscar</h1>
@@ -13,7 +17,7 @@ import Search from "../components/Search";
         </header>
 
         <div class="search-section">
-            <Search client:load />
+            <Search mode="page" client:load />
         </div>
 
         <div class="search-tips">

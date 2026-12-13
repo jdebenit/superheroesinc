@@ -24,7 +24,7 @@ export default function MagicalBondsSection({
             color="#4f46e5"
             description="Como Mago, debes elegir al menos una vinculación mágica que canalice tu poder."
             rightContent={
-                <PixelButton onClick={onOpenModal} variant="custom" className="bg-purple-600 text-white hover:bg-purple-700">
+                <PixelButton onClick={onOpenModal} variant="alterado">
                     <span>+</span> Añadir Vinculación
                 </PixelButton>
             }

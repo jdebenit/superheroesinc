@@ -1,0 +1,138 @@
+.pixel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.pixel-button--primary {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+.pixel-button--primary:hover {
+    background-color: #1d4ed8;
+}
+
+.pixel-button--secondary {
+    background-color: #334155;
+    color: #ffffff;
+}
+.pixel-button--secondary:hover {
+    background-color: #1e293b;
+}
+
+.pixel-button--danger {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+.pixel-button--danger:hover {
+    background-color: #b91c1c;
+}
+
+.pixel-button--success {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+.pixel-button--success:hover {
+    background-color: #15803d;
+}
+
+.pixel-button--warning {
+    background-color: #eab308;
+    color: #ffffff;
+}
+.pixel-button--warning:hover {
+    background-color: #ca8a04;
+}
+
+.pixel-button--info,
+.pixel-button--psiquico {
+    background-color: #0891b2;
+    color: #ffffff;
+}
+.pixel-button--info:hover,
+.pixel-button--psiquico:hover {
+    background-color: #0e7490;
+}
+
+.pixel-button--vampirico {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+.pixel-button--vampirico:hover {
+    background-color: #991b1b;
+}
+
+.pixel-button--alterado {
+    background-color: #9333ea;
+    color: #ffffff;
+}
+.pixel-button--alterado:hover {
+    background-color: #7e22ce;
+}
+
+.pixel-button--sobrenatural {
+    background-color: #ea580c;
+    color: #ffffff;
+}
+.pixel-button--sobrenatural:hover {
+    background-color: #c2410c;
+}
+
+.pixel-button--thals {
+    background-color: #0d9488;
+    color: #ffffff;
+}
+.pixel-button--thals:hover {
+    background-color: #0f766e;
+}
+
+.pixel-button--divino {
+    background-color: #f59e0b;
+    color: #ffffff;
+}
+.pixel-button--divino:hover {
+    background-color: #d97706;
+}
+
+.pixel-button--terrano,
+.pixel-button--guardian {
+    background-color: #059669;
+    color: #ffffff;
+}
+.pixel-button--terrano:hover,
+.pixel-button--guardian:hover {
+    background-color: #047857;
+}
+
+.pixel-button--dotado {
+    background-color: #d97706;
+    color: #ffffff;
+}
+.pixel-button--dotado:hover {
+    background-color: #b45309;
+}
+
+.pixel-button--cosmico {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+.pixel-button--cosmico:hover {
+    background-color: #4338ca;
+}
+
+.pixel-button--mutante {
+    background-color: #db2777;
+    color: #ffffff;
+}
+.pixel-button--mutante:hover {
+    background-color: #be185d;
+}
+
+.pixel-button--ente {
+    background-color: #a855f7;
+    color: #ffffff;
+}
+.pixel-button--ente:hover {
+    background-color: #9333ea;
+}

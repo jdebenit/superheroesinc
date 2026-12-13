@@ -152,6 +152,76 @@
   font-size: 0.95rem;
 }
 
+.search-view-all {
+  display: block;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+  background: var(--color-background);
+  border-top: 2px solid var(--color-border);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.search-view-all:hover {
+  background: var(--color-secondary);
+  color: white;
+}
+
+/* Full-page search mode (/buscar) */
+.search-container--page {
+  max-width: 100%;
+}
+
+.search-page-meta {
+  margin-top: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.search-results-count {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  margin: 0 0 0.75rem 0;
+  font-weight: 700;
+}
+
+.search-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-category-pill {
+  background: white;
+  border: 2px solid var(--color-secondary);
+  color: var(--color-secondary);
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.search-category-pill:hover,
+.search-category-pill.active {
+  background: var(--color-secondary);
+  color: white;
+}
+
+.search-results--page {
+  position: static;
+  margin-top: 1rem;
+  max-height: none;
+  overflow-y: visible;
+  box-shadow: var(--shadow-md);
+}
+
 @media (max-width: 768px) {
   .search-container {
     max-width: 100%;
