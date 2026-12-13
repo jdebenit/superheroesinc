@@ -3,6 +3,7 @@ id: "los-irregulares"
 title: "Los Irregulares (GOM 28)"
 description: "Grupo Operativo Metahumano de Madrid, formado por superhumanos obligados a servir para redimir daños y delitos menores."
 category: "grupos"
+image: "/lore/los-irregulares.png"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 ---
@@ -23,18 +24,16 @@ El gobierno, consciente de las posibles resistencias, especialmente de los sindi
 
 Bajo la supervisión del inspector Juan Castro, el GOM 28 se estableció como una fuerza irregular, pero efectiva, en la lucha contra el crimen metahumano en Madrid. A pesar de sus orígenes como un grupo de inadaptados forzados a trabajar juntos, los Irregulares pronto comenzaron a demostrar su valía, usando sus habilidades para proteger a la ciudad, aunque siempre bajo la sombra de su complicado pasado y la constante vigilancia de las autoridades.
 
-El equipo ha experimentado numerosos cambios en su alineación a lo largo del tiempo, una muestra de la naturaleza inestable y dinámica de su composición. Figuras como [Corredor Nocturno](/personajes/corredor-nocturno.md), Impacto, Cenizo, Mortal y Ondina han sido miembros destacados durante largos periodos, dejando su huella en el grupo.
-
-![GOM 28 - Los Irregulares](/lore/los-irregulares.png)
+El equipo ha experimentado numerosos cambios en su alineación a lo largo del tiempo, una muestra de la naturaleza inestable y dinámica de su composición. Figuras como [Corredor Nocturno](/personajes/corredor-nocturno/), Impacto, Cenizo, Mortal y Ondina han sido miembros destacados durante largos periodos, dejando su huella en el grupo.
 
 > “No son héroes. Son una segunda oportunidad con patas.”  
 > — *Inspector Juan Castro*
 
 ## Miembros actuales
 
-- [Desertor](/personajes/desertor.md)
-- [Reina Mona](/personajes/reina-mona.md)
-- [Sombra](/personajes/sombra.md)
-- [Vanadio](/personajes/vanadio.md)
-- [Hijo de Isis](/personajes/askany.md)
-- [Inspector Toro](/personajes/inspector-toro.md)
+- [Desertor](/personajes/desertor/)
+- [Reina Mona](/personajes/reina-mona/)
+- Sombra
+- [Vanadio](/personajes/vanadio/)
+- [Hijo de Isis](/personajes/askany/)
+- [Inspector Toro](/personajes/inspector-toro/)

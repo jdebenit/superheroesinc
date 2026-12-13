@@ -2,6 +2,7 @@
 title: "Akatora Co."
 description: "Corporación internacional especializada en tecnología de seguridad y equipamiento no letal, con un largo historial empresarial desde el siglo XIX."
 category: "organizaciones"
+image: "/lore/akatora.png"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 ---
@@ -9,8 +10,6 @@ updatedDate: 2025-11-26
 **Akatora Co.** es un conglomerado industrial y tecnológico de origen japonés, con presencia global y una larga tradición empresarial que se remonta al **siglo XIX**, cuando comenzó como una empresa de transporte financiada con capital inglés y español. Con el paso de las décadas, la compañía diversificó su actividad, expandiéndose hasta convertirse en una de las corporaciones más influyentes del sector tecnológico.
 
 En la actualidad, Akatora destaca por su capacidad para producir **equipamiento táctico no letal** de alta calidad para gobiernos, fuerzas de seguridad y organizaciones privadas. Su catálogo está diseñado para maximizar la operatividad en entornos urbanos sin violar tratados internacionales sobre armamento, lo que la ha convertido en una empresa extremadamente rentable… y difícil de fiscalizar.
-
-![Akatora Co.](/lore/akatora.png)
 
 ## Historia y Evolución
 

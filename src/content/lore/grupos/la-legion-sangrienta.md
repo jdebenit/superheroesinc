@@ -3,6 +3,7 @@ id: "la-legion-sangrienta"
 title: La Legión Sangrienta
 description: Grupo de inadaptados cuyos objetivos no estan demasiado claros
 category: grupos
+image: "/lore/legion-sangrienta.png"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-04
 ---
@@ -12,8 +13,6 @@ La Legión Sangrienta nació en silencio, lejos del brillo de los grandes superg
 Provencio no buscó héroes ni villanos, sino personas rotas. Individuos que habían sido expulsados de equipos, condenados por sus propios errores o devorados por el mundo sin que nadie tendiera la mano. Él les ofreció exactamente lo que ansiaban, pertenencia, respeto y un propósito al que aferrarse cuando ya no quedaba nada más. Y así, con promesas susurradas y un liderazgo incuestionable, reunió a un grupo que jamás debió existir, pero que jamás volvió a sentirse solo.
 
 La Legión se convirtió en un refugio para quienes habían perdido su lugar, pero también en una herramienta peligrosa. Sus acciones hablan de un grupo que se mueve entre dos sombras, la violencia y la esperanza. En Gibraltar sembraron el caos enfrentándose a bandas criminales. En Santander, en cambio, ayudaron en operaciones de rescate junto a supergrupos establecidos. Para unos, la Legión es una secta. Para otros, un ejército por nacer. Para muchos, un enigma que no deja de reconfigurarse.
-
-![Legión Sangrienta](/lore/legion-sangrienta.png)
 
 ## Modus operandi
 

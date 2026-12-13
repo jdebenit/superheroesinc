@@ -15,7 +15,7 @@ groups:
   - "la-corte-itinerante"
 ---
 
-Lenapis, conocida como La Ley, es una medusa, un ser mitológico que no es originario de Nigalión. Su historia comenzó en el Olimpo, donde fue adquirida por [Alice](/personajes/alice.md), líder de [la Corte Itinerante](/lore/grupos/la-corte-itinerante.md), a cambio de un favor que solo la Corte podía cumplir. Desde entonces, Lenapis ha servido como apoyo y consejera en los asuntos legales más complejos que afectan a las distintas esferas de poder.
+Lenapis, conocida como La Ley, es una medusa, un ser mitológico que no es originario de Nigalión. Su historia comenzó en el Olimpo, donde fue adquirida por [Alice](/personajes/alice/), líder de [la Corte Itinerante](/lore/grupos/la-corte-itinerante/), a cambio de un favor que solo la Corte podía cumplir. Desde entonces, Lenapis ha servido como apoyo y consejera en los asuntos legales más complejos que afectan a las distintas esferas de poder.
 
 Su función dentro de la Corte no se limita a interpretar normas o contratos. Lenapis posee un conocimiento profundo de las alianzas, pactos y rivalidades que existen entre entidades, y utiliza esa experiencia para guiar a la Corte a través de un entramado político y jurídico donde un solo error puede resultar fatal.
 

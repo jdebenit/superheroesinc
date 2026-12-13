@@ -3,6 +3,7 @@ id: "psykosis"
 title: Psykosis
 description: Si el Diablo hubiese querido retratar la locura, el odio, la furia, la muerte y, en general, todas las sombras y deseos insanos que anidan en el corazón humano, no habría logrado un resultado tan perfecto como Psykosis.
 category: grupos
+image: "/lore/psykosis.png"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-08
 ---
@@ -10,8 +11,6 @@ updatedDate: 2025-12-08
 >  La más fuerte y la más antigua emoción de la humanidad es el miedo, y el más fuerte y antiguo tipo de miedo es el miedo a lo desconocido. A menudo los miedos más profundos y aterradores surgen de la propia mente del hombre, ya que la realidad puede ser mucho más aterradora que cualquier fantasía. El horror de lo desconocido, combinado con la creciente disolución de los límites de la cordura, puede llevar a la mente humana a extremos abismales de desesperación y locura.
 > 
 > H.P. Lovecraft
-
-![Psykosis](/lore/psykosis.png)
 
 Si el Diablo hubiese querido retratar la locura, el odio, la furia, la muerte y, en general, todas las sombras y deseos insanos que anidan en el corazón humano, no habría logrado un resultado tan perfecto como **Psykosis**.
 

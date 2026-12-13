@@ -2,6 +2,7 @@
 title: "Carbonari"
 description: "Sociedad secreta transnacional experta en artefactos mágicos, espionaje y manipulación global."
 category: "organizaciones"
+image: "/lore/carbonari.png"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-28
 ---
@@ -9,8 +10,6 @@ updatedDate: 2025-11-28
 Los **Carbonari** son una antigua sociedad secreta italiana transformada, con el paso de los siglos, en una organización global dedicada a la manipulación, el robo de artefactos mágicos y la intervención clandestina en eventos de alto impacto. Su transición desde los movimientos revolucionarios del siglo XIX hacia una red arcano-tecnológica internacional los convierte en uno de los actores más peligrosos e imprevisibles del panorama metahumano.
 
 Su hermetismo es absoluto. Los miembros capturados aparecen con **la mente completamente borrada**, sin lenguaje ni identidad, lo que demuestra una sofisticación extrema en sus métodos de control interno.
-
-![Símbolo de los Carbonari](/lore/carbonari.png)
 
 ## Modus Operandi
 
