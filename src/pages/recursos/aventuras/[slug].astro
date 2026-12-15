@@ -84,6 +84,14 @@ const isDraft = Boolean(adventure.data.draft);
         ← Volver a Aventuras
       </a>
       <div class="topbar-actions">
+        <button
+          type="button"
+          id="open-visual-aids-btn"
+          class="tool-btn visual-aids-topbar-btn"
+          hidden
+        >
+          🖼️ Ayudas visuales
+        </button>
         <a
           href="/recursos/tactic-master-terminal"
           target="_blank"
@@ -145,63 +153,88 @@ const isDraft = Boolean(adventure.data.draft);
     <div class="adventure-layout">
       <aside class="gm-sidebar">
         {tocHeadings.length > 0 && (
-          <nav class="sidebar-card" aria-label="Índice de escenas">
-            <h3>Escenas y Secciones</h3>
-            <ul class="toc-list">
-              {resolvedPjs.length > 0 && (
-                <li>
-                  <a href="#personajes-jugables">PJs Pregenerados</a>
-                </li>
-              )}
-              {resolvedNpcs.length > 0 && (
-                <li>
-                  <a href="#pnjs-y-amenazas">PNJs y Amenazas</a>
-                </li>
-              )}
-              {adventure.data.randomEvents &&
-                adventure.data.randomEvents.items.length > 0 && (
+          <details class="sidebar-card sidebar-collapsible" open>
+            <summary class="sidebar-summary">
+              <span>Escenas y Secciones</span>
+              <span class="collapse-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <nav class="sidebar-body" aria-label="Índice de escenas">
+              <ul class="toc-list">
+                {resolvedPjs.length > 0 && (
                   <li>
-                    <a href="#eventos-aleatorios">
-                      {adventure.data.randomEvents.title || "Tabla de Eventos"}
-                    </a>
+                    <a href="#personajes-jugables">PJs Pregenerados</a>
                   </li>
                 )}
-              {tocHeadings.map((h) => (
-                <li>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+                {resolvedNpcs.length > 0 && (
+                  <li>
+                    <a href="#pnjs-y-amenazas">PNJs y Amenazas</a>
+                  </li>
+                )}
+                {adventure.data.randomEvents &&
+                  adventure.data.randomEvents.items.length > 0 && (
+                    <li>
+                      <a href="#eventos-aleatorios">
+                        {adventure.data.randomEvents.title || "Tabla de Eventos"}
+                      </a>
+                    </li>
+                  )}
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
         )}
 
         {adventure.data.checklist && adventure.data.checklist.length > 0 && (
-          <div class="sidebar-card checklist-card">
-            <div class="checklist-header">
-              <h3>Checklist de Sesión</h3>
-              <button type="button" id="reset-checklist-btn" class="reset-btn">
-                Reiniciar
-              </button>
+          <details class="sidebar-card checklist-card sidebar-collapsible" open>
+            <summary class="sidebar-summary">
+              <span>Checklist de Sesión</span>
+              <span class="collapse-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="sidebar-body">
+              <div class="checklist-actions">
+                <button
+                  type="button"
+                  id="reset-checklist-btn"
+                  class="reset-btn"
+                >
+                  Reiniciar checklist
+                </button>
+              </div>
+              <ul class="checklist-list" id="adventure-checklist">
+                {adventure.data.checklist.map((item, idx) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" data-check-idx={idx} />
+                      <span>{item}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul class="checklist-list" id="adventure-checklist">
-              {adventure.data.checklist.map((item, idx) => (
-                <li>
-                  <label>
-                    <input type="checkbox" data-check-idx={idx} />
-                    <span>{item}</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </details>
         )}
       </aside>
 
       <div class="adventure-main">
         {resolvedPjs.length > 0 && (
-          <section class="pjs-panel" id="personajes-jugables">
+          <section
+            class="pjs-panel"
+            id="personajes-jugables"
+            data-collapsible-panel
+          >
             <div class="pjs-header">
-              <h2>Personajes Jugables (Pregenerados)</h2>
+              <button
+                type="button"
+                class="section-toggle-btn"
+                aria-expanded="true"
+              >
+                <h2>Personajes Jugables (Pregenerados)</h2>
+                <span class="collapse-chevron" aria-hidden="true">▾</span>
+              </button>
               {adventure.data.pregeneratedGroup && (
                 <a
                   href={adventure.data.pregeneratedGroup.url}
@@ -212,112 +245,129 @@ const isDraft = Boolean(adventure.data.draft);
               )}
             </div>
 
-            <div class="pjs-grid">
-              {resolvedPjs.map((pj) => (
-                <div class={`pj-card ${pj.optional ? "is-optional" : ""}`}>
-                  <div class="pj-card-top">
-                    {pj.image && (
-                      <img
-                        src={pj.image}
-                        alt={pj.alias || pj.name}
-                        class="pj-avatar"
-                        loading="lazy"
-                      />
-                    )}
-                    <div>
-                      <div class="pj-badges">
-                        <span
-                          class={`pj-tag ${pj.optional ? "optional" : "core"}`}
-                        >
-                          {pj.optional ? "Opcional (5–6 jug.)" : "Base"}
-                        </span>
-                        {pj.hasRpgSheet && (
-                          <span class="pj-tag sheet">🎲 Ficha lista</span>
-                        )}
+            <div class="panel-body">
+              <div class="pjs-grid">
+                {resolvedPjs.map((pj) => (
+                  <div class={`pj-card ${pj.optional ? "is-optional" : ""}`}>
+                    <div class="pj-card-top">
+                      {pj.image && (
+                        <img
+                          src={pj.image}
+                          alt={pj.alias || pj.name}
+                          class="pj-avatar"
+                          loading="lazy"
+                        />
+                      )}
+                      <div>
+                        <div class="pj-badges">
+                          <span
+                            class={`pj-tag ${pj.optional ? "optional" : "core"}`}
+                          >
+                            {pj.optional ? "Opcional (5–6 jug.)" : "Base"}
+                          </span>
+                          {pj.hasRpgSheet && (
+                            <span class="pj-tag sheet">🎲 Ficha lista</span>
+                          )}
+                        </div>
+                        <h3>
+                          {pj.alias ? `${pj.alias} (${pj.name})` : pj.name}
+                        </h3>
+                        {pj.role && <p class="pj-role">{pj.role}</p>}
                       </div>
-                      <h3>{pj.alias ? `${pj.alias} (${pj.name})` : pj.name}</h3>
-                      {pj.role && <p class="pj-role">{pj.role}</p>}
                     </div>
+
+                    {pj.agenda && (
+                      <details class="pj-agenda">
+                        <summary>🔒 Objetivo / Conflicto secreto</summary>
+                        <p>{pj.agenda}</p>
+                      </details>
+                    )}
+
+                    <a
+                      href={`/personajes/${pj.slug}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pj-sheet-link"
+                    >
+                      Abrir ficha completa ↗
+                    </a>
                   </div>
-
-                  {pj.agenda && (
-                    <details class="pj-agenda">
-                      <summary>🔒 Objetivo / Conflicto secreto</summary>
-                      <p>{pj.agenda}</p>
-                    </details>
-                  )}
-
-                  <a
-                    href={`/personajes/${pj.slug}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="pj-sheet-link"
-                  >
-                    Abrir ficha completa ↗
-                  </a>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </section>
         )}
 
         {resolvedNpcs.length > 0 && (
-          <section class="pjs-panel npcs-panel" id="pnjs-y-amenazas">
+          <section
+            class="pjs-panel npcs-panel"
+            id="pnjs-y-amenazas"
+            data-collapsible-panel
+          >
             <div class="pjs-header">
-              <h2>PNJs y Amenazas</h2>
+              <button
+                type="button"
+                class="section-toggle-btn"
+                aria-expanded="true"
+              >
+                <h2>PNJs y Amenazas</h2>
+                <span class="collapse-chevron" aria-hidden="true">▾</span>
+              </button>
             </div>
 
-            <div class="pjs-grid">
-              {resolvedNpcs.map((npc) => (
-                <div
-                  class={`pj-card npc-card is-${npc.type} ${npc.optional ? "is-optional" : ""}`}
-                >
-                  <div class="pj-card-top">
-                    {npc.image && (
-                      <img
-                        src={npc.image}
-                        alt={npc.name}
-                        class="pj-avatar"
-                        loading="lazy"
-                      />
-                    )}
-                    <div>
-                      <div class="pj-badges">
-                        <span class={`pj-tag npc-type-${npc.type}`}>
-                          {npc.type === "criatura"
-                            ? "Criatura"
-                            : npc.type === "amenaza"
-                              ? "Amenaza"
-                              : "PNJ"}
-                        </span>
-                        {npc.optional && (
-                          <span class="pj-tag optional">Opcional</span>
-                        )}
-                        {npc.hasRpgSheet && (
-                          <span class="pj-tag sheet">🎲 Ficha lista</span>
-                        )}
+            <div class="panel-body">
+              <div class="pjs-grid">
+                {resolvedNpcs.map((npc) => (
+                  <div
+                    class={`pj-card npc-card is-${npc.type} ${npc.optional ? "is-optional" : ""}`}
+                  >
+                    <div class="pj-card-top">
+                      {npc.image && (
+                        <img
+                          src={npc.image}
+                          alt={npc.name}
+                          class="pj-avatar"
+                          loading="lazy"
+                        />
+                      )}
+                      <div>
+                        <div class="pj-badges">
+                          <span class={`pj-tag npc-type-${npc.type}`}>
+                            {npc.type === "criatura"
+                              ? "Criatura"
+                              : npc.type === "amenaza"
+                                ? "Amenaza"
+                                : "PNJ"}
+                          </span>
+                          {npc.optional && (
+                            <span class="pj-tag optional">Opcional</span>
+                          )}
+                          {npc.hasRpgSheet && (
+                            <span class="pj-tag sheet">🎲 Ficha lista</span>
+                          )}
+                        </div>
+                        <h3>{npc.name}</h3>
+                        {npc.role && <p class="pj-role">{npc.role}</p>}
                       </div>
-                      <h3>{npc.name}</h3>
-                      {npc.role && <p class="pj-role">{npc.role}</p>}
                     </div>
+
+                    {npc.stats && <div class="npc-stats-pill">{npc.stats}</div>}
+
+                    {npc.summary && <p class="npc-summary">{npc.summary}</p>}
+
+                    {npc.href && (
+                      <a
+                        href={npc.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="pj-sheet-link"
+                      >
+                        Abrir ficha / dossier ↗
+                      </a>
+                    )}
                   </div>
-
-                  {npc.stats && <div class="npc-stats-pill">{npc.stats}</div>}
-
-                  {npc.summary && <p class="npc-summary">{npc.summary}</p>}
-
-                  {npc.href && (
-                    <a
-                      href={npc.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="pj-sheet-link"
-                    >
-                      Abrir ficha / dossier ↗
-                    </a>
-                  )}
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </section>
         )}
@@ -331,14 +381,22 @@ const isDraft = Boolean(adventure.data.draft);
             <section
               class="pjs-panel random-events-panel"
               id="eventos-aleatorios"
+              data-collapsible-panel
             >
               <div class="pjs-header">
-                <h2>
-                  🎲{" "}
-                  {adventure.data.randomEvents.title ||
-                    "Tabla de Eventos Aleatorios"}{" "}
-                  (1d{adventure.data.randomEvents.items.length})
-                </h2>
+                <button
+                  type="button"
+                  class="section-toggle-btn"
+                  aria-expanded="true"
+                >
+                  <h2>
+                    🎲{" "}
+                    {adventure.data.randomEvents.title ||
+                      "Tabla de Eventos Aleatorios"}{" "}
+                    (1d{adventure.data.randomEvents.items.length})
+                  </h2>
+                  <span class="collapse-chevron" aria-hidden="true">▾</span>
+                </button>
                 <button
                   type="button"
                   id="roll-random-event-btn"
@@ -347,31 +405,91 @@ const isDraft = Boolean(adventure.data.draft);
                   🎲 Tirar evento al azar
                 </button>
               </div>
-              {adventure.data.randomEvents.intro && (
-                <p class="random-events-intro">
-                  {adventure.data.randomEvents.intro}
-                </p>
-              )}
-              <div
-                id="random-event-result"
-                class="random-event-result"
-                hidden
-              ></div>
-              <ol class="random-events-table" id="random-events-list">
-                {adventure.data.randomEvents.items.map((ev, idx) => (
-                  <li class="random-event-row" data-event-index={idx + 1}>
-                    <span class="event-roll-num">{idx + 1}</span>
-                    <div class="event-roll-body">
-                      <strong>{ev.title}:</strong> {ev.effect}
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <div class="panel-body">
+                {adventure.data.randomEvents.intro && (
+                  <p class="random-events-intro">
+                    {adventure.data.randomEvents.intro}
+                  </p>
+                )}
+                <div
+                  id="random-event-result"
+                  class="random-event-result"
+                  hidden
+                ></div>
+                <ol class="random-events-table" id="random-events-list">
+                  {adventure.data.randomEvents.items.map((ev, idx) => (
+                    <li class="random-event-row" data-event-index={idx + 1}>
+                      <span class="event-roll-num">{idx + 1}</span>
+                      <div class="event-roll-body">
+                        <strong>{ev.title}:</strong> {ev.effect}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </section>
           )}
       </div>
     </div>
   </article>
+
+  <div
+    id="visual-aid-lightbox"
+    class="visual-aid-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visor de ayudas visuales para jugadores"
+    hidden
+  >
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+      </div>
+      <div class="lightbox-actions">
+        <button
+          type="button"
+          id="lightbox-fullscreen-btn"
+          class="lightbox-btn"
+          title="Alternar pantalla completa"
+        >
+          ⛶ Pantalla completa
+        </button>
+        <button
+          type="button"
+          id="lightbox-close-btn"
+          class="lightbox-btn lightbox-close"
+          aria-label="Cerrar visor"
+        >
+          ✕ Cerrar
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lightbox-stage">
+      <button
+        type="button"
+        id="lightbox-prev-btn"
+        class="lightbox-nav lightbox-prev"
+        aria-label="Ayuda visual anterior"
+      >
+        ‹
+      </button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <button
+        type="button"
+        id="lightbox-next-btn"
+        class="lightbox-nav lightbox-next"
+        aria-label="Ayuda visual siguiente"
+      >
+        ›
+      </button>
+    </div>
+
+    <div class="lightbox-footer">
+      Modo sin spoilers · Usa ← / → para cambiar de imagen · Esc para cerrar
+    </div>
+  </div>
 </Layout>
 
 <script is:inline>
@@ -416,6 +534,105 @@ const isDraft = Boolean(adventure.data.draft);
       printBtn.addEventListener("click", () => window.print());
     }
 
+    // --- Collapsible panels & prose scenes ---
+    const collapsibleControllers = [];
+
+    function registerCollapsible(container, trigger, body) {
+      const setExpanded = (expanded) => {
+        trigger.setAttribute("aria-expanded", String(expanded));
+        body.hidden = !expanded;
+        container.classList.toggle("is-collapsed", !expanded);
+      };
+
+      trigger.addEventListener("click", () => {
+        const isExpanded = trigger.getAttribute("aria-expanded") !== "false";
+        setExpanded(!isExpanded);
+      });
+
+      const controller = { container, trigger, body, setExpanded };
+      collapsibleControllers.push(controller);
+      return controller;
+    }
+
+    document
+      .querySelectorAll("[data-collapsible-panel]")
+      .forEach((panel) => {
+        const trigger = panel.querySelector(".section-toggle-btn");
+        const body = panel.querySelector(".panel-body");
+        if (trigger && body) {
+          registerCollapsible(panel, trigger, body);
+        }
+      });
+
+    // Wrap each top-level <h2> scene in .adventure-prose into a collapsible block
+    const prose = document.querySelector(".adventure-prose");
+    if (prose) {
+      const children = Array.from(prose.childNodes);
+      const hasH2 = children.some(
+        (node) => node.nodeType === 1 && node.tagName === "H2",
+      );
+
+      if (hasH2) {
+        const fragment = document.createDocumentFragment();
+        let currentBody = null;
+
+        children.forEach((node) => {
+          if (node.nodeType === 1 && node.tagName === "H2") {
+            const section = document.createElement("section");
+            section.className = "scene-section";
+
+            const trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "scene-toggle-btn";
+            trigger.setAttribute("aria-expanded", "true");
+
+            const chevron = document.createElement("span");
+            chevron.className = "collapse-chevron";
+            chevron.setAttribute("aria-hidden", "true");
+            chevron.textContent = "▾";
+
+            trigger.appendChild(node);
+            trigger.appendChild(chevron);
+
+            const body = document.createElement("div");
+            body.className = "scene-body";
+
+            section.appendChild(trigger);
+            section.appendChild(body);
+            fragment.appendChild(section);
+
+            registerCollapsible(section, trigger, body);
+            currentBody = body;
+          } else if (currentBody) {
+            // Skip redundant horizontal rules between scenes
+            if (node.nodeType === 1 && node.tagName === "HR") {
+              return;
+            }
+            currentBody.appendChild(node);
+          } else {
+            fragment.appendChild(node);
+          }
+        });
+
+        prose.innerHTML = "";
+        prose.appendChild(fragment);
+      }
+    }
+
+    // Clicking a TOC link auto-expands the target panel or scene if collapsed
+    document.querySelectorAll(".toc-list a[href^='#']").forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetId = link.getAttribute("href")?.slice(1);
+        if (!targetId) return;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        const match = collapsibleControllers.find(
+          (c) => c.container === targetEl || c.container.contains(targetEl),
+        );
+        if (match) match.setExpanded(true);
+      });
+    });
+
     const rollBtn = document.getElementById("roll-random-event-btn");
     const resultBox = document.getElementById("random-event-result");
     const eventRows = document.querySelectorAll(
@@ -423,6 +640,12 @@ const isDraft = Boolean(adventure.data.draft);
     );
     if (rollBtn && resultBox && eventRows.length > 0) {
       rollBtn.addEventListener("click", () => {
+        const eventsPanel = document.getElementById("eventos-aleatorios");
+        const eventsCtrl = collapsibleControllers.find(
+          (c) => c.container === eventsPanel,
+        );
+        if (eventsCtrl) eventsCtrl.setExpanded(true);
+
         const roll = Math.floor(Math.random() * eventRows.length) + 1;
         eventRows.forEach((row) => row.classList.remove("is-rolled"));
         const picked = eventRows[roll - 1];
@@ -432,6 +655,128 @@ const isDraft = Boolean(adventure.data.draft);
             picked.querySelector(".event-roll-body")?.innerHTML || "";
           resultBox.innerHTML = `<span class="rolled-badge">Resultado: ${roll}</span><div>${bodyHtml}</div>`;
           resultBox.hidden = false;
+        }
+      });
+    }
+
+    // --- Visual aids spoiler-free lightbox ---
+    const lightbox = document.getElementById("visual-aid-lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+    const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
+    const lightboxNextBtn = document.getElementById("lightbox-next-btn");
+    const lightboxFsBtn = document.getElementById("lightbox-fullscreen-btn");
+    const lightboxStage = document.getElementById("lightbox-stage");
+    const openVisualAidsBtn = document.getElementById("open-visual-aids-btn");
+
+    const aidImages = Array.from(
+      document.querySelectorAll(".adventure-prose img"),
+    );
+
+    if (lightbox && lightboxImg && aidImages.length > 0) {
+      let currentIdx = 0;
+
+      const aids = aidImages.map((img, idx) => {
+        const src = img.getAttribute("src") || "";
+        const alt = img.getAttribute("alt") || `Ayuda visual ${idx + 1}`;
+
+        // Wrap image with a discreet "Show to players" button
+        const wrapper = document.createElement("span");
+        wrapper.className = "visual-aid-wrap";
+        img.parentNode?.insertBefore(wrapper, img);
+        wrapper.appendChild(img);
+
+        const triggerBtn = document.createElement("button");
+        triggerBtn.type = "button";
+        triggerBtn.className = "visual-aid-trigger-badge";
+        triggerBtn.innerHTML = "👁️ Mostrar a jugadores";
+        triggerBtn.setAttribute("aria-label", `Mostrar a jugadores: ${alt}`);
+        wrapper.appendChild(triggerBtn);
+
+        const openThis = () => openLightbox(idx);
+        img.addEventListener("click", openThis);
+        triggerBtn.addEventListener("click", openThis);
+
+        return { src, alt };
+      });
+
+      if (openVisualAidsBtn) {
+        openVisualAidsBtn.textContent = `🖼️ Ayudas visuales (${aids.length})`;
+        openVisualAidsBtn.hidden = false;
+        openVisualAidsBtn.addEventListener("click", () => openLightbox(0));
+      }
+
+      const showNav = aids.length > 1;
+      if (lightboxPrevBtn) lightboxPrevBtn.hidden = !showNav;
+      if (lightboxNextBtn) lightboxNextBtn.hidden = !showNav;
+
+      function renderAid(index) {
+        currentIdx = (index + aids.length) % aids.length;
+        const item = aids[currentIdx];
+        lightboxImg.setAttribute("src", item.src);
+        lightboxImg.setAttribute("alt", item.alt);
+        if (lightboxCaption) lightboxCaption.textContent = item.alt;
+        if (lightboxCounter) {
+          lightboxCounter.textContent = `${currentIdx + 1} / ${aids.length}`;
+        }
+      }
+
+      function openLightbox(index) {
+        renderAid(index);
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        lightboxCloseBtn?.focus();
+      }
+
+      function closeLightbox() {
+        if (document.fullscreenElement === lightbox) {
+          document.exitFullscreen?.().catch(() => {});
+        }
+        lightbox.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      lightboxCloseBtn?.addEventListener("click", closeLightbox);
+      lightboxPrevBtn?.addEventListener("click", () =>
+        renderAid(currentIdx - 1),
+      );
+      lightboxNextBtn?.addEventListener("click", () =>
+        renderAid(currentIdx + 1),
+      );
+
+      lightboxStage?.addEventListener("click", (e) => {
+        if (e.target === lightboxStage) closeLightbox();
+      });
+
+      lightboxFsBtn?.addEventListener("click", () => {
+        if (document.fullscreenElement === lightbox) {
+          document.exitFullscreen?.().catch(() => {});
+        } else {
+          lightbox.requestFullscreen?.().catch(() => {});
+        }
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!lightboxFsBtn) return;
+        const isFs = document.fullscreenElement === lightbox;
+        lightboxFsBtn.textContent = isFs
+          ? "✕ Salir de pantalla completa"
+          : "⛶ Pantalla completa";
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === "ArrowLeft" && aids.length > 1) {
+          e.preventDefault();
+          renderAid(currentIdx - 1);
+        } else if (e.key === "ArrowRight" && aids.length > 1) {
+          e.preventDefault();
+          renderAid(currentIdx + 1);
         }
       });
     }
@@ -603,6 +948,86 @@ const isDraft = Boolean(adventure.data.draft);
     margin: 0 0 0.75rem 0;
     border-bottom: 2px solid var(--color-primary);
     padding-bottom: 0.35rem;
+  }
+
+  .sidebar-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.35rem;
+    user-select: none;
+  }
+
+  .sidebar-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sidebar-collapsible:not([open]) .sidebar-summary {
+    border-bottom-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .sidebar-collapsible:not([open]) .collapse-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .sidebar-body {
+    margin-top: 0.75rem;
+  }
+
+  .checklist-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+  }
+
+  .collapse-chevron {
+    display: inline-block;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--color-primary);
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .section-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+
+  .section-toggle-btn:hover h2 {
+    color: var(--color-primary);
+  }
+
+  .pjs-panel.is-collapsed .pjs-header {
+    margin-bottom: 0;
+    border-bottom-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .pjs-panel.is-collapsed .collapse-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .panel-body[hidden] {
+    display: none !important;
   }
 
   .toc-list {
@@ -925,6 +1350,74 @@ const isDraft = Boolean(adventure.data.draft);
     line-height: 1.75;
   }
 
+  .adventure-prose :global(.scene-section) {
+    border-bottom: 2px dashed var(--color-border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .adventure-prose :global(.scene-section:last-child) {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .adventure-prose :global(.scene-section.is-collapsed) {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .adventure-prose :global(.scene-toggle-btn) {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--color-primary);
+    padding: 0 0 0.45rem 0;
+    margin: 0 0 1rem 0;
+    cursor: pointer;
+    text-align: left;
+    color: var(--color-secondary);
+  }
+
+  .adventure-prose :global(.scene-section.is-collapsed .scene-toggle-btn) {
+    margin-bottom: 0;
+    border-bottom-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .adventure-prose :global(.scene-toggle-btn h2) {
+    font-size: 1.6rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+    scroll-margin-top: 6rem;
+  }
+
+  .adventure-prose :global(.scene-toggle-btn:hover h2) {
+    color: var(--color-primary);
+  }
+
+  .adventure-prose :global(.scene-toggle-btn .collapse-chevron) {
+    display: inline-block;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--color-primary);
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .adventure-prose :global(.scene-section.is-collapsed .collapse-chevron) {
+    transform: rotate(-90deg);
+  }
+
+  .adventure-prose :global(.scene-body[hidden]) {
+    display: none !important;
+  }
+
   .adventure-prose :global(h2) {
     font-size: 1.65rem;
     margin-top: 2.25rem;
@@ -968,12 +1461,225 @@ const isDraft = Boolean(adventure.data.draft);
     font-size: 0.9rem;
   }
 
+  .adventure-prose :global(.visual-aid-wrap) {
+    position: relative;
+    display: block;
+    margin: 1.25rem 0;
+  }
+
+  .adventure-prose :global(.visual-aid-wrap img) {
+    display: block;
+    margin: 0;
+    cursor: zoom-in;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .adventure-prose :global(.visual-aid-wrap:hover img) {
+    box-shadow: 6px 6px 0px rgba(196, 30, 58, 0.35);
+  }
+
+  .adventure-prose :global(.visual-aid-trigger-badge) {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(26, 26, 26, 0.9);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 0.35rem 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+    transition: background 0.15s ease;
+  }
+
+  .adventure-prose :global(.visual-aid-trigger-badge:hover) {
+    background: var(--color-primary);
+  }
+
   .adventure-prose :global(img) {
     max-width: 100%;
     height: auto;
     border: 3px solid var(--color-secondary);
     box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
     margin: 1.25rem 0;
+  }
+
+  .visual-aids-topbar-btn {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .visual-aids-topbar-btn:hover {
+    background: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .visual-aids-topbar-btn[hidden] {
+    display: none !important;
+  }
+
+  .visual-aid-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0c0c0e;
+    color: #f4f1e8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .visual-aid-lightbox[hidden] {
+    display: none !important;
+  }
+
+  .lightbox-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: rgba(20, 20, 24, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    flex-wrap: wrap;
+  }
+
+  .lightbox-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .lightbox-counter {
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .lightbox-caption {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f4f1e8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .lightbox-btn {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .lightbox-btn:hover {
+    background: #ffffff;
+    color: #1a1a1a;
+  }
+
+  .lightbox-close {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+
+  .lightbox-close:hover {
+    background: #ffffff;
+    color: var(--color-primary);
+    border-color: #ffffff;
+  }
+
+  .lightbox-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 3.75rem;
+  }
+
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.75);
+    user-select: none;
+  }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 64px;
+    background: rgba(20, 20, 24, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-nav:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .lightbox-nav[hidden] {
+    display: none !important;
+  }
+
+  .lightbox-prev {
+    left: 0.75rem;
+  }
+
+  .lightbox-next {
+    right: 0.75rem;
+  }
+
+  .lightbox-footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(244, 241, 232, 0.65);
+    padding: 0.55rem 1rem;
+    background: rgba(20, 20, 24, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  @media (max-width: 640px) {
+    .lightbox-stage {
+      padding: 0.75rem;
+    }
+
+    .lightbox-nav {
+      width: 36px;
+      height: 48px;
+      font-size: 1.5rem;
+    }
+
+    .lightbox-caption {
+      max-width: 55vw;
+    }
   }
 
   @media (max-width: 960px) {
@@ -1001,6 +1707,18 @@ const isDraft = Boolean(adventure.data.draft);
     .adventure-prose {
       box-shadow: none;
       border-width: 1px;
+    }
+
+    .panel-body[hidden],
+    .adventure-prose :global(.scene-body[hidden]) {
+      display: block !important;
+    }
+
+    .collapse-chevron,
+    .adventure-prose :global(.collapse-chevron),
+    .adventure-prose :global(.visual-aid-trigger-badge),
+    .visual-aid-lightbox {
+      display: none !important;
     }
   }
 </style>
