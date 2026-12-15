@@ -28,6 +28,51 @@ export function buildEmptyStore(): TmtStore {
 }
 
 
+function normalizeTechModulesField(raw: any, legacyLower?: any): any[] {
+    let list: any[] = [];
+    if (Array.isArray(raw)) {
+        list = raw;
+    } else if (Array.isArray(raw?.installed)) {
+        list = raw.installed;
+    } else if (Array.isArray(raw?.items)) {
+        list = raw.items;
+    } else if (Array.isArray(legacyLower?.items)) {
+        list = legacyLower.items;
+    } else if (Array.isArray(legacyLower)) {
+        list = legacyLower;
+    }
+
+    return list
+        .filter((tm) => tm && typeof tm === 'object')
+        .map((tm: any, idx: number) => ({
+            id: tm.id || `tm_${idx}_${(tm.definitionId || tm.name || 'mod').toString().toLowerCase().replace(/[^a-z0-9]/g, '')}`,
+            definitionId: tm.definitionId || tm.id || '',
+            name: tm.name || '',
+            location: tm.location || '',
+            notes: tm.notes || '',
+            pcCost: typeof tm.pcCost === 'number' ? tm.pcCost : (typeof tm.cost === 'number' ? tm.cost : 0)
+        }));
+}
+
+export function normalizeTmtCharacterData(data: any): Record<string, any> {
+    if (!data || typeof data !== 'object') return {};
+
+    const normalized: Record<string, any> = { ...data };
+
+    if ('techModules' in normalized || 'techmodules' in normalized) {
+        normalized.techModules = normalizeTechModulesField(normalized.techModules, normalized.techmodules);
+        delete normalized.techmodules;
+    }
+
+    if (Array.isArray(normalized.transformations)) {
+        normalized.transformations = normalized.transformations.map((form: any) =>
+            form && typeof form === 'object' ? normalizeTmtCharacterData(form) : form
+        );
+    }
+
+    return normalized;
+}
+
 export function sanitizeStore(parsed: any): TmtStore {
     const empty = buildEmptyStore();
     if (!parsed || typeof parsed !== 'object') return empty;
@@ -35,7 +80,8 @@ export function sanitizeStore(parsed: any): TmtStore {
     const sanitized: TmtStore = {
         meta: {
             ...empty.meta,
-            ...(parsed.meta || {})
+            ...(parsed.meta || {}),
+            version: APP_VERSIONS.TACTIC_MASTER_TERMINAL
         },
         characters: Array.isArray(parsed.characters) ? parsed.characters : [],
         groups: Array.isArray(parsed.groups) ? parsed.groups : [],
@@ -50,10 +96,12 @@ export function sanitizeStore(parsed: any): TmtStore {
 
 
     sanitized.characters = sanitized.characters.map(c => {
-        const { maxH, maxM, maxV } = extractVitals(c.characterData);
+        const normalizedCharData = normalizeTmtCharacterData(c.characterData);
+        const { maxH, maxM, maxV } = extractVitals(normalizedCharData);
         
         return {
             ...c,
+            characterData: normalizedCharData,
             groupIds: Array.isArray(c.groupIds) ? c.groupIds : [],
             usedActions: typeof c.usedActions === 'number' ? c.usedActions : 0,
             history: Array.isArray(c.history) ? c.history : [],
@@ -105,14 +153,15 @@ export function pushCharacterToTmt(
     characterData: Record<string, any>,
     role: 'pj' | 'pnj' = 'pj'
 ): string {
+    const normalizedData = normalizeTmtCharacterData(characterData);
     const store = readFromStorage();
 
     // De-duplicate: if same character (same name or alias) already exists as same role, update it
     const existingIdx = store.characters.findIndex(
         (c) =>
             c.role === role &&
-            ((c.characterData?.name && c.characterData.name === characterData?.name) ||
-             (c.characterData?.alias && c.characterData.alias === characterData?.alias))
+            ((c.characterData?.name && c.characterData.name === normalizedData?.name) ||
+             (c.characterData?.alias && c.characterData.alias === normalizedData?.alias))
     );
 
     const id =
@@ -124,13 +173,13 @@ export function pushCharacterToTmt(
         id,
         role,
         addedAt: new Date().toISOString(),
-        characterData,
+        characterData: normalizedData,
         groupIds: existingIdx >= 0 ? store.characters[existingIdx].groupIds : [],
         history: [] // New characters always start with clean history
     };
 
     // Auto-detect max stats for the new entry
-    const { maxH, maxM, maxV } = extractVitals(characterData);
+    const { maxH, maxM, maxV } = extractVitals(normalizedData);
     entry.maxHealth = maxH;
     entry.currentHealth = maxH;
     entry.maxMental = maxM;

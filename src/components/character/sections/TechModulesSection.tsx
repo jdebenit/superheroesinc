@@ -9,7 +9,16 @@ interface TechModulesSectionProps {
 export const TechModulesSection: React.FC<TechModulesSectionProps> = ({ techModules }) => {
     const [selectedModule, setSelectedModule] = useState<TechModuleDefinition | null>(null);
 
-    if (!techModules || techModules.length === 0) return null;
+    const raw: any = techModules;
+    const list = Array.isArray(raw)
+        ? raw
+        : Array.isArray(raw?.installed)
+            ? raw.installed
+            : Array.isArray(raw?.items)
+                ? raw.items
+                : [];
+
+    if (list.length === 0) return null;
 
     return (
         <div className="sheet-section tech-modules">
@@ -17,11 +26,11 @@ export const TechModulesSection: React.FC<TechModulesSectionProps> = ({ techModu
                 <h4>Módulos Tecnológicos</h4>
                 {/* Calculate total cost just for display if needed, though usually included in global total */}
                 <span className="cost">
-                    ({techModules.reduce((acc: number, m: any) => acc + (m.pcCost || 0), 0)} PCs)
+                    ({list.reduce((acc: number, m: any) => acc + (m?.pcCost || 0), 0)} PCs)
                 </span>
             </div>
             <ul className="clean-list">
-                {techModules.map((module: any, idx: number) => {
+                {list.map((module: any, idx: number) => {
                     const definition = TECH_MODULES.find(d => d.id === module.definitionId);
                     const type = definition?.type || 'General';
 

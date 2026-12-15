@@ -82,9 +82,11 @@ export function useTmtStore() {
 
     // Import / Export (kept here for convenience)
     const exportStore = useCallback(() => {
-        const sessionName = store.details?.name || new Date().toISOString().slice(0, 10);
+        const normalizedStore = sanitizeStore(store);
+        normalizedStore.meta.savedAt = new Date().toISOString();
+        const sessionName = normalizedStore.details?.name || new Date().toISOString().slice(0, 10);
         const fileName = `SHI-TMT-${sessionName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.json`;
-        const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(normalizedStore, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url; a.download = fileName;

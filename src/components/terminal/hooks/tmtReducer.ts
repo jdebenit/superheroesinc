@@ -1,5 +1,6 @@
 import { type TmtStore, type TmtCharacterEntry, type TmtGroup, type HistoryEntry } from './tmtTypes';
 import { calculateStatChange, extractVitals } from '../utils/tmtLogic';
+import { normalizeTmtCharacterData } from '../utils/tmtStorage';
 
 export type TmtAction =
     | { type: 'ADD_CHARACTER'; characterData: Record<string, any>; role: 'pj' | 'pnj'; id?: string }
@@ -26,7 +27,8 @@ export type TmtAction =
 export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
     switch (action.type) {
         case 'ADD_CHARACTER': {
-            const { characterData, role, id } = action;
+            const { characterData: rawCharacterData, role, id } = action;
+            const characterData = normalizeTmtCharacterData(rawCharacterData);
             const newId = id || 'tmt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
             // De-duplicate: if same character (same name or alias) already exists as same role, update it

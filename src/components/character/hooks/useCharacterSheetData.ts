@@ -137,7 +137,16 @@ export const useCharacterSheetData = (
     const powersData = formatPowersForDisplay(activeCharacter);
     const spellsData = formatSpellsForDisplay(activeCharacter);
 
-    const techData = (activeCharacter?.techModules || []).map((m: any) => ({
+    const rawTechModules: any = activeCharacter?.techModules;
+    const normalizedTechModules = Array.isArray(rawTechModules)
+        ? rawTechModules
+        : Array.isArray(rawTechModules?.installed)
+            ? rawTechModules.installed
+            : Array.isArray(rawTechModules?.items)
+                ? rawTechModules.items
+                : [];
+
+    const techData = normalizedTechModules.map((m: any) => ({
         name: m.name || m.definitionId || '',
         location: m.location || '',
         notes: m.notes || ''

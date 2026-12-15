@@ -190,11 +190,24 @@ export function calculateCharacterPCBreakdown(character: any): CharacterPCBreakd
         }
     }
 
-    techAndEquipment += (character.equipment?.items || []).reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);
-    techAndEquipment += (character.weapons?.items || []).reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);
-    techAndEquipment += (character.varios?.items || []).reduce((acc: number, item: any) => acc + (parseFloat(item.cost) || 0), 0);
-    techAndEquipment += (character.artifacts?.items || []).reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);
-    techAndEquipment += (character.techModules || []).reduce((acc: number, module: any) => acc + (module.pcCost || 0), 0);
+    const equipmentItems = Array.isArray(character.equipment?.items) ? character.equipment.items : [];
+    const weaponItems = Array.isArray(character.weapons?.items) ? character.weapons.items : [];
+    const variosItems = Array.isArray(character.varios?.items) ? character.varios.items : [];
+    const artifactItems = Array.isArray(character.artifacts?.items) ? character.artifacts.items : [];
+    const rawTechModules: any = character.techModules;
+    const techModulesList = Array.isArray(rawTechModules)
+        ? rawTechModules
+        : Array.isArray(rawTechModules?.installed)
+            ? rawTechModules.installed
+            : Array.isArray(rawTechModules?.items)
+                ? rawTechModules.items
+                : [];
+
+    techAndEquipment += equipmentItems.reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);
+    techAndEquipment += weaponItems.reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);
+    techAndEquipment += variosItems.reduce((acc: number, item: any) => acc + (parseFloat(item.cost) || 0), 0);
+    techAndEquipment += artifactItems.reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);
+    techAndEquipment += techModulesList.reduce((acc: number, module: any) => acc + (module?.pcCost || 0), 0);
 
     if (character.exoskeletonConfig) {
         const config = EXOSKELETON_CONFIGS.find(c => c.id === character.exoskeletonConfig);

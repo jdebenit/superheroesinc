@@ -8,6 +8,7 @@ import {
     getStatValue
 } from '../src/components/terminal/utils/tmtUtils';
 import { tmtReducer } from '../src/components/terminal/hooks/tmtReducer';
+import { sanitizeStore } from '../src/components/terminal/utils/tmtStorage';
 import type { TmtStore, TmtCharacterEntry } from '../src/components/terminal/hooks/tmtTypes';
 
 function createEmptyStore(): TmtStore {
@@ -247,5 +248,55 @@ describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
         state = tmtReducer(state, { type: 'DELETE_GROUP', id: groupId });
         expect(state.groups).toHaveLength(0);
         expect(state.characters[0].groupIds).toEqual([]);
+    });
+
+    it('migra techModules antiguos ({ installed }, { items }, techmodules) al formato final de array al sanitizar', () => {
+        const legacyStore = {
+            meta: { version: '0.1.0', savedAt: '2025-01-01', generator: 'SHI-TMT' },
+            characters: [
+                {
+                    id: 'legacy-1',
+                    role: 'pj',
+                    characterData: {
+                        name: 'Cyborg Viejo',
+                        techModules: {
+                            installed: [
+                                { id: 'sensores', name: 'Sensores', location: 'Cabeza', cost: 2 }
+                            ]
+                        },
+                        transformations: [
+                            {
+                                name: 'Forma Blindada',
+                                techmodules: {
+                                    items: [{ definitionId: 'camuflaje', name: 'Camuflaje', pcCost: 3 }]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        };
+
+        const sanitized = sanitizeStore(legacyStore);
+        const charData = sanitized.characters[0].characterData;
+
+        expect(Array.isArray(charData.techModules)).toBe(true);
+        expect(charData.techModules).toHaveLength(1);
+        expect(charData.techModules[0]).toMatchObject({
+            definitionId: 'sensores',
+            name: 'Sensores',
+            location: 'Cabeza',
+            pcCost: 2
+        });
+        expect(charData.techmodules).toBeUndefined();
+
+        const formData = charData.transformations[0];
+        expect(Array.isArray(formData.techModules)).toBe(true);
+        expect(formData.techModules[0]).toMatchObject({
+            definitionId: 'camuflaje',
+            name: 'Camuflaje',
+            pcCost: 3
+        });
+        expect(formData.techmodules).toBeUndefined();
     });
 });
