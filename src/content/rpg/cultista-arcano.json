@@ -1,0 +1,238 @@
+{
+  "name": "Cultista Arcano",
+  "level": 1,
+  "notes": "Acólitos fanáticos entrenados en saberes ocultistas. Si el Guionista desea un líder capaz de lanzar hechizos, puede añadirle el origen Arcano en el generador de fichas.",
+  "combatstats": {
+    "Acciones por asalto": "1",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 33,
+      "habilidades": 0,
+      "total": 33
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 32,
+      "total": 32,
+      "personalizado": 45
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 80,
+      "total": 80
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3,
+      "personalizado": 4
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 21,
+      "total": "21%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "55kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 15,
+      "habilidades": 0,
+      "total": 15
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/12",
+      "multiplicadorFuerza": 1,
+      "alto": "1,7m",
+      "largo": "5,0m",
+      "total": "1,7m / 5,0m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 55,
+      "Constitución": 65,
+      "Agilidad": 60,
+      "Inteligencia": 80,
+      "Percepción": 75,
+      "Apariencia": 60,
+      "Voluntad": 88
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 55,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "67%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "67%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "26%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "33%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "70%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "80%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "51%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "65%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "40%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "60%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas blancas",
+        "math": "(AGI+PER)/3",
+        "value": "60%"
+      },
+      {
+        "name": "Ciencia: Ocultismo",
+        "math": "INT/3",
+        "value": "80%"
+      },
+      {
+        "name": "Otro idioma: Lenguas antiguas",
+        "math": "INT/3",
+        "value": "70%"
+      }
+    ],
+    "selected": {
+      "armas_blancas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 60
+      }
+    },
+    "specified": {
+      "ciencia_1": {
+        "skillId": "ciencia",
+        "specification": "Ocultismo",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      },
+      "otro_idioma_1": {
+        "skillId": "otro_idioma",
+        "specification": "Lenguas antiguas",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "name": "Vigilante de Seguridad Privada",
+  "level": 1,
+  "notes": "Encargados de custodiar bancos, museos o instalaciones corporativas. Suelen portar porra, radio y, en puestos de alta seguridad, pistola reglamentaria.",
+  "combatstats": {
+    "Acciones por asalto": "1",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 35,
+      "habilidades": 0,
+      "total": 35
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 37,
+      "total": 37,
+      "personalizado": 55
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 60,
+      "total": 60
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3,
+      "personalizado": 5
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 25,
+      "total": "25%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "72kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "-10",
+    "Parada Fisica": {
+      "base": 17,
+      "habilidades": 0,
+      "total": 17
+    },
+    "Parada mental": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/12",
+      "multiplicadorFuerza": 1,
+      "alto": "1,9m",
+      "largo": "5,7m",
+      "total": "1,9m / 5,7m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 72,
+      "Constitución": 75,
+      "Agilidad": 68,
+      "Inteligencia": 60,
+      "Percepción": 72,
+      "Apariencia": 60,
+      "Voluntad": 65
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 72,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 68,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 72,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "70%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "70%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "20%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "35%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "30%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "60%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "60%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "44%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "72%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "30%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "34%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "68%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas cortas",
+        "math": "(2xPER)/3",
+        "value": "65%"
+      },
+      {
+        "name": "Arma Especial: Porra",
+        "math": "(2xPER)/3",
+        "value": "70%"
+      },
+      {
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
+        "value": "65%"
+      }
+    ],
+    "selected": {
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 65
+      }
+    },
+    "specified": {
+      "arma_especial_1": {
+        "skillId": "arma_especial",
+        "specification": "Porra",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      },
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 65
+      }
+    }
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Porra reglamentaria",
+        "value": "70%",
+        "notes": "Daño 1d10+Mod Fue"
+      },
+      {
+        "name": "Pistola ligera",
+        "value": "65%",
+        "notes": "Daño 2d6 Pot 6 - DxA 2 - Car. 12 (en puestos armados)"
+      }
+    ]
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

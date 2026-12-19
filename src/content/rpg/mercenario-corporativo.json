@@ -1,0 +1,276 @@
+{
+  "name": "Mercenario de Organización",
+  "level": 1,
+  "notes": "Suelen operar en escuadras equipadas con comunicaciones cifradas, rifles de asalto y chalecos tácticos (DA físico 25).",
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 41,
+      "habilidades": 0,
+      "total": 41
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 44,
+      "total": 44,
+      "personalizado": 75
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 70,
+      "total": 70
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 7
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 29,
+      "total": "29%"
+    },
+    "Modificador de fuerza": "1d6",
+    "Peso Levantado": "170kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0,
+      "personalizado": "0 (25)"
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "0",
+    "Parada Fisica": {
+      "base": 20,
+      "habilidades": 0,
+      "total": 20
+    },
+    "Parada mental": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/11",
+      "multiplicadorFuerza": 1,
+      "alto": "2,5m",
+      "largo": "7,5m",
+      "total": "2,5m / 7,5m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 85,
+      "Constitución": 88,
+      "Agilidad": 82,
+      "Inteligencia": 70,
+      "Percepción": 82,
+      "Apariencia": 65,
+      "Voluntad": 80
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 85,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 82,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 82,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "82%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "85%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "23%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "41%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "35%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "67%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "70%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "50%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "83%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "35%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "40%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "82%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas cortas",
+        "math": "(2xPER)/3",
+        "value": "75%"
+      },
+      {
+        "name": "Armas largas",
+        "math": "(2xPER)/3",
+        "value": "85%"
+      },
+      {
+        "name": "Armas militares",
+        "math": "PER/3",
+        "value": "70%"
+      },
+      {
+        "name": "Explosivos",
+        "math": "INT/2",
+        "value": "65%"
+      },
+      {
+        "name": "Conducir: Vehículo táctico",
+        "math": "(INT+PER)/4",
+        "value": "70%"
+      }
+    ],
+    "manualBases": {
+      "combate": 85
+    },
+    "selected": {
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      },
+      "armas_largas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 85
+      },
+      "armas_militares": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      },
+      "explosivos": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 65
+      }
+    },
+    "specified": {
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Vehículo táctico",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      }
+    }
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Rifle de asalto",
+        "value": "85%",
+        "notes": "Daño 2d10x2 Pot 24 - DxA 3 - Car. 30"
+      },
+      {
+        "name": "Pistola media",
+        "value": "75%",
+        "notes": "Daño 2d10 Pot 8 - DxA 2 - Car. 15"
+      }
+    ]
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

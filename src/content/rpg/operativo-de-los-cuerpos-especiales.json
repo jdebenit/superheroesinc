@@ -49,8 +49,10 @@
     },
     "Modificador de impacto": {
       "base": 0,
-      "origen": 0,
-      "total": 0
+      "origen": {
+        "Artista Marcial": 30
+      },
+      "total": 30
     },
     "Modificador Psionico": "10",
     "Parada Fisica": {
@@ -133,7 +135,7 @@
       {
         "name": "Acechar/Discrección",
         "math": "(AGI+PER)/2",
-        "value": "93%"
+        "value": "113%"
       },
       {
         "name": "Comb. cuerpo a cuerpo",
@@ -188,7 +190,7 @@
       {
         "name": "Trepar y Saltar",
         "math": "AGI",
-        "value": "92%"
+        "value": "112%"
       }
     ],
     "specialItems": [
@@ -243,7 +245,7 @@
       },
       "artes_marciales": {
         "isFree": false,
-        "isRequired": false,
+        "isRequired": true,
         "manualMods": 0,
         "manualBases": 75
       },
@@ -280,5 +282,14 @@
   "meta": {
     "version": "Beta 0.31.0",
     "generator": "SHI Wizard"
+  },
+  "origin": {
+    "items": [
+      {
+        "Vigilante": [
+          "Artista Marcial"
+        ]
+      }
+    ]
   }
 }

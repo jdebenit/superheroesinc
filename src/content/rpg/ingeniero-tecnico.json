@@ -1,0 +1,247 @@
+{
+  "name": "Ingeniero / Técnico de Campo",
+  "level": 1,
+  "notes": "Personal técnico de apoyo para mantenimiento de vehículos, sistemas de seguridad, generadores o equipamiento avanzado.",
+  "combatstats": {
+    "Acciones por asalto": "1",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 36,
+      "habilidades": 0,
+      "total": 36
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 35,
+      "total": 35,
+      "personalizado": 50
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 90,
+      "total": 90
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3,
+      "personalizado": 5
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 23,
+      "total": "23%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "65kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "0",
+    "Parada Fisica": {
+      "base": 16,
+      "habilidades": 0,
+      "total": 16
+    },
+    "Parada mental": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/12",
+      "multiplicadorFuerza": 1,
+      "alto": "1,8m",
+      "largo": "5,4m",
+      "total": "1,8m / 5,4m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 65,
+      "Constitución": 70,
+      "Agilidad": 65,
+      "Inteligencia": 90,
+      "Percepción": 80,
+      "Apariencia": 60,
+      "Voluntad": 75
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "72%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "72%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "30%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "36%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "45%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "75%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "90%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "56%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "72%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "45%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "38%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "65%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Mecánica",
+        "math": "INT/2",
+        "value": "90%"
+      },
+      {
+        "name": "Cibernética",
+        "math": "INT/2",
+        "value": "80%"
+      },
+      {
+        "name": "Computadoras / Comunicaciones",
+        "math": "INT/2",
+        "value": "75%"
+      },
+      {
+        "name": "Artesanía: Electrónica",
+        "math": "PER/2",
+        "value": "80%"
+      }
+    ],
+    "selected": {
+      "mecanica": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 90
+      },
+      "cibernetica": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      },
+      "computadoras": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      }
+    },
+    "specified": {
+      "artesania_1": {
+        "skillId": "artesania",
+        "specification": "Electrónica",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "name": "Político / Magnate Corporativo",
+  "level": 1,
+  "notes": "Su principal arma es la influencia, los contactos institucionales y el respaldo financiero. Rara vez actúan sin escolta o asesoría legal.",
+  "combatstats": {
+    "Acciones por asalto": "1",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 32,
+      "habilidades": 0,
+      "total": 32
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 30,
+      "total": 30,
+      "personalizado": 45
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 90,
+      "total": 90
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3,
+      "personalizado": 4
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 20,
+      "total": "20%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "50kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 13,
+      "habilidades": 0,
+      "total": 13
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/12",
+      "multiplicadorFuerza": 1,
+      "alto": "1,5m",
+      "largo": "4,6m",
+      "total": "1,5m / 4,6m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 50,
+      "Constitución": 60,
+      "Agilidad": 55,
+      "Inteligencia": 90,
+      "Percepción": 75,
+      "Apariencia": 85,
+      "Voluntad": 85
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 50,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 55,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 85,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 85,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "65%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "65%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "30%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "32%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "45%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "95%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "90%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "55%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "62%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "45%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "40%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "55%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Interpretar: Oratoria",
+        "math": "(APR+PER)/3",
+        "value": "85%"
+      },
+      {
+        "name": "Ciencia: Economía y Política",
+        "math": "INT/3",
+        "value": "80%"
+      },
+      {
+        "name": "Otro idioma: Escoger",
+        "math": "INT/3",
+        "value": "75%"
+      }
+    ],
+    "manualBases": {
+      "influencia": 95
+    },
+    "specified": {
+      "interpretar_1": {
+        "skillId": "interpretar",
+        "specification": "Oratoria",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 85
+      },
+      "ciencia_1": {
+        "skillId": "ciencia",
+        "specification": "Economía y Política",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      },
+      "otro_idioma_1": {
+        "skillId": "otro_idioma",
+        "specification": "Escoger",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}
