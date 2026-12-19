@@ -80,9 +80,12 @@
 .comic-card-meta {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     width: 100%;
+    min-height: 2.25rem;
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
+    padding-right: 7.5rem;
     border-bottom: 1px dashed #d1d5db;
     gap: 0.25rem;
 }
@@ -111,7 +114,7 @@
 
 .comic-card-date-wrap {
     width: 100%;
-    text-align: right;
+    text-align: left;
 }
 
 .comic-card-date {
