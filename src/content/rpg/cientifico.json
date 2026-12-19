@@ -1,0 +1,229 @@
+{
+  "name": "Científico",
+  "level": 1,
+  "notes": "Estas características corresponden al científico que se puede encontrar en los laboratorios de una universidad o fundación privada.",
+  "combatstats": {
+    "Acciones por asalto": "1",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 30,
+      "habilidades": 0,
+      "total": 30
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 30,
+      "total": 30,
+      "personalizado": 50
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 95,
+      "total": 95
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3,
+      "personalizado": 5
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 20,
+      "total": "20%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "55kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 12,
+      "habilidades": 0,
+      "total": 12,
+      "personalizado": 13
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/12",
+      "multiplicadorFuerza": 1,
+      "alto": "1,4m",
+      "largo": "4,2m",
+      "total": "1,4m / 4,2m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 55,
+      "Constitución": 60,
+      "Agilidad": 50,
+      "Inteligencia": 95,
+      "Percepción": 70,
+      "Apariencia": 55,
+      "Voluntad": 88
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 55,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 50,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 95,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 55,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "60%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "60%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "31%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "30%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "70%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "75%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "95%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "55%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "62%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "47%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "39%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "50%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Ciencia: Escoger",
+        "math": "INT/3",
+        "value": "85%"
+      },
+      {
+        "name": "Otro idioma: Escoger",
+        "math": "INT/3",
+        "value": "70%"
+      }
+    ],
+    "manualBases": {
+      "idea": 70
+    },
+    "specified": {
+      "ciencia_1": {
+        "skillId": "ciencia",
+        "specification": "Escoger",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 85
+      },
+      "otro_idioma_1": {
+        "skillId": "otro_idioma",
+        "specification": "Escoger",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

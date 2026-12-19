@@ -1,8 +1,8 @@
 ---
-name: "Agente de Policia"
+name: "Agente de Policía"
 description: "Miembro estándar de los cuerpos policiales."
 source: Superhéroes INC. Tercera Edición
-updatedDate: 2025-12-17
+updatedDate: 2026-12-20
 rpgId: agente-de-policia
 tags:
   - Genérico
@@ -10,4 +10,4 @@ originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 ---
 
-Agente estandar de los cuerpos policiales del estado.
+Agente estándar de los cuerpos policiales del estado.

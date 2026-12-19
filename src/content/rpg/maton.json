@@ -1,0 +1,252 @@
+{
+  "name": "Matón",
+  "level": 1,
+  "notes": "Bajo el nombre genérico de matón, se incluyen los miembros de las diversas bandas de delincuentes que operan en las grandes ciudades. Suelen utilizar armas contundentes o blancas.",
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 38,
+      "habilidades": 0,
+      "total": 38
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 44,
+      "total": 44,
+      "personalizado": 85
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 60,
+      "total": 60
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 8
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 29,
+      "total": "29%"
+    },
+    "Modificador de fuerza": "1d8",
+    "Peso Levantado": "276kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "-10",
+    "Parada Fisica": {
+      "base": 21,
+      "habilidades": 0,
+      "total": 21
+    },
+    "Parada mental": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/11",
+      "multiplicadorFuerza": 1,
+      "alto": "2,5m",
+      "largo": "7,6m",
+      "total": "2,5m / 7,6m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 92,
+      "Constitución": 88,
+      "Agilidad": 84,
+      "Inteligencia": 60,
+      "Percepción": 70,
+      "Apariencia": 65,
+      "Voluntad": 65
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 92,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 84,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "77%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "85%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "20%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "38%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "30%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "62%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "60%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "43%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "81%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "30%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "33%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "84%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas cortas",
+        "math": "(2xPER)/3",
+        "value": "75%"
+      },
+      {
+        "name": "Armas blancas",
+        "math": "(AGI+PER)/3",
+        "value": "80%"
+      },
+      {
+        "name": "Arma Especial: Porra",
+        "math": "(2xPER)/3",
+        "value": "90%"
+      },
+      {
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
+        "value": "70%"
+      }
+    ],
+    "manualBases": {
+      "combate": 85
+    },
+    "selected": {
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      },
+      "armas_blancas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      }
+    },
+    "specified": {
+      "arma_especial_1": {
+        "skillId": "arma_especial",
+        "specification": "Porra",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 90
+      },
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

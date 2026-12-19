@@ -1,25 +1,73 @@
 {
   "name": "Abogado",
+  "level": 1,
+  "notes": "La mayoría de las organizaciones, incluso las relacionadas con superhéroes y supervillanos utilizan los servicios de bufetes de abogados para resolver sus problemas legales.",
   "combatstats": {
     "Acciones por asalto": "1",
-    "Iniciativa y Reflejos": "32",
-    "Puntos de Vida": "55",
-    "Equilibrio Mental": "80"
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 32,
+      "habilidades": 0,
+      "total": 32
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 35,
+      "total": 35,
+      "personalizado": 55
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 80,
+      "total": 80
+    }
   },
   "otherstats": {
-    "Inconsciencia": "5",
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3,
+      "personalizado": 5
+    },
     "Recuperación": "1 PV/h",
-    "Resistencia a gases y venenos": "23%",
-    "Resistencia a prejuicios": "30%",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 23,
+      "total": "23%"
+    },
     "Modificador de fuerza": "1d4",
-    "Peso Levantado": "65 Kg.",
-    "Daño absorbido físico": "0",
-    "Daño absorbido mental": "0",
-    "Modificador de impacto": "0",
+    "Peso Levantado": "65kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
     "Modificador Psionico": "0",
-    "Parada Fisica": "15",
-    "Parada mental": "10",
-    "Salto (alto / largo)": "1,8m/5,4m"
+    "Parada Fisica": {
+      "base": 15,
+      "habilidades": 0,
+      "total": 15
+    },
+    "Parada mental": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/12",
+      "multiplicadorFuerza": 1,
+      "alto": "1,7m",
+      "largo": "5,0m",
+      "total": "1,7m / 5,0m"
+    }
   },
   "attributes": {
     "values": {
@@ -74,107 +122,117 @@
         "specialtyMod": 0,
         "powerMod": 0
       }
-    },
-    "manualBonuses": {
-      "Fuerza": 0,
-      "Agilidad": 0,
-      "Constitución": 0,
-      "Inteligencia": 0,
-      "Percepción": 0,
-      "Voluntad": 0,
-      "Apariencia": 0
     }
   },
   "skills": {
     "generalItems": [
       {
         "name": "Acechar/Discrección",
-        "value": "75%",
-        "math": "(AGI+PER)/2"
+        "math": "(AGI+PER)/2",
+        "value": "65%"
       },
       {
         "name": "Comb. cuerpo a cuerpo",
-        "value": "67%",
-        "math": "(AGI+PER)/2"
+        "math": "(AGI+PER)/2",
+        "value": "65%"
       },
       {
         "name": "Conocimientos generales",
-        "value": "26%",
-        "math": "(INT/3)"
+        "math": "INT/3",
+        "value": "26%"
       },
       {
         "name": "Esconderse",
-        "value": "33%",
-        "math": "(AGI+PER)/4"
+        "math": "(AGI+PER)/4",
+        "value": "32%"
       },
       {
         "name": "Idea",
-        "value": "40%",
-        "math": "(INT)/2"
+        "math": "INT/2",
+        "value": "40%"
       },
       {
         "name": "Influencia",
-        "value": "77%",
-        "math": "(INT+APA)/2"
+        "math": "(INT+APA)/2",
+        "value": "77%"
       },
       {
         "name": "Idioma nativo",
-        "value": "80%",
-        "math": "(INT)"
+        "math": "INT",
+        "value": "80%"
       },
       {
         "name": "Investigar",
-        "value": "50%",
-        "math": "(INT+PER)/3"
+        "math": "(INT+PER)/3",
+        "value": "50%"
       },
       {
         "name": "Lanzar",
-        "value": "67%",
-        "math": "(FUE+PER)/2"
+        "math": "(FUE+PER)/2",
+        "value": "67%"
       },
       {
         "name": "Primeros auxilios",
-        "value": "40%",
-        "math": "(INT)/2"
+        "math": "INT/2",
+        "value": "40%"
       },
       {
         "name": "Suerte",
-        "value": "36%",
-        "math": "(PER+VOL)/4"
+        "math": "(PER+VOL)/4",
+        "value": "36%"
       },
       {
         "name": "Trepar y Saltar",
-        "value": "60%",
-        "math": "(AGI)"
+        "math": "AGI",
+        "value": "60%"
       }
     ],
     "specialItems": [
       {
-        "name": "Derecho",
-        "value": "70%"
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
+        "value": "60%"
       },
       {
-        "name": "Otro idioma",
+        "name": "Otro idioma: Escoger",
+        "math": "INT/3",
         "value": "80%"
       },
       {
-        "name": "Conducir coche",
-        "value": "60%"
+        "name": "Ciencia: Derecho",
+        "math": "INT/3",
+        "value": "70%"
       }
-    ]
-  },
-  "background": {
-    "prejudiceResistance": 30,
-    "economicStatus": "clase_media",
-    "legalStatus": "sin_antecedentes",
-    "socialStatus": "anonimo",
-    "friendsAndAssociates": "conocido"
-  },
-  "level": 1,
-  "spells": {
-    "emFormula": {
-      "divisor": 4,
-      "pcCost": 0
+    ],
+    "specified": {
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 60
+      },
+      "otro_idioma_1": {
+        "skillId": "otro_idioma",
+        "specification": "Escoger",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      },
+      "ciencia_1": {
+        "skillId": "ciencia",
+        "specification": "Derecho",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      }
     }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
   }
 }

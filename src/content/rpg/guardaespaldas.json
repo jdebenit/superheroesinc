@@ -1,0 +1,227 @@
+{
+  "name": "Guardaespaldas",
+  "level": 1,
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 41,
+      "habilidades": 0,
+      "total": 41
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 48,
+      "total": 48,
+      "personalizado": 90
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 70,
+      "total": 70
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 9
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 32,
+      "total": "32%"
+    },
+    "Modificador de fuerza": "1d8",
+    "Peso Levantado": "285kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 21,
+      "habilidades": 0,
+      "total": 21
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/11",
+      "multiplicadorFuerza": 1,
+      "alto": "2,6m",
+      "largo": "7,7m",
+      "total": "2,6m / 7,7m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 95,
+      "Constitución": 96,
+      "Agilidad": 85,
+      "Inteligencia": 70,
+      "Percepción": 80,
+      "Apariencia": 75,
+      "Voluntad": 85
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 95,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 96,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 85,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 85,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "82%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "95%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "23%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "41%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "35%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "72%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "70%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "50%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "87%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "35%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "41%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "85%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas cortas",
+        "math": "(2xPER)/3",
+        "value": "80%"
+      },
+      {
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
+        "value": "60%"
+      }
+    ],
+    "manualBases": {
+      "combate": 95
+    },
+    "selected": {
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      }
+    },
+    "specified": {
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 60
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

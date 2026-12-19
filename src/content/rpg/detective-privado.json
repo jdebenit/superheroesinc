@@ -1,0 +1,241 @@
+{
+  "name": "Detective Privado",
+  "level": 1,
+  "notes": "Los detectives privados suelen ser en muchos casos policías retirados, por lo que conservarán buenos contactos en el Departamento de Policía.",
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 42,
+      "habilidades": 0,
+      "total": 42
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 47,
+      "total": 47,
+      "personalizado": 80
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 80,
+      "total": 80
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 8
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 31,
+      "total": "31%"
+    },
+    "Modificador de fuerza": "1d6",
+    "Peso Levantado": "160kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "0",
+    "Parada Fisica": {
+      "base": 20,
+      "habilidades": 0,
+      "total": 20
+    },
+    "Parada mental": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/11",
+      "multiplicadorFuerza": 1,
+      "alto": "2,4m",
+      "largo": "7,3m",
+      "total": "2,4m / 7,3m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 80,
+      "Constitución": 94,
+      "Agilidad": 80,
+      "Inteligencia": 80,
+      "Percepción": 90,
+      "Apariencia": 70,
+      "Voluntad": 76
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 94,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 76,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "85%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "85%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "26%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "42%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "75%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "80%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "80%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "85%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "41%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "80%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas cortas",
+        "math": "(2xPER)/3",
+        "value": "85%"
+      },
+      {
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
+        "value": "85%"
+      },
+      {
+        "name": "Supervivencia: Bajos fondos",
+        "math": "INT/2",
+        "value": "80%"
+      }
+    ],
+    "manualBases": {
+      "investigar": 80
+    },
+    "selected": {
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 85
+      }
+    },
+    "specified": {
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 85
+      },
+      "supervivencia_1": {
+        "skillId": "supervivencia",
+        "specification": "Bajos fondos",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

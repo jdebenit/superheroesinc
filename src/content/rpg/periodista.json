@@ -1,0 +1,252 @@
+{
+  "name": "Periodista",
+  "level": 1,
+  "notes": "Existen muchos tipos distintos, desde el reportero de guerra, hasta el comentarista de información política, pasando por los reporteros gráficos. El Guionista deberá establecer a qué tipo pertenece el PNJ.",
+  "combatstats": {
+    "Acciones por asalto": "1",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 40,
+      "habilidades": 0,
+      "total": 40
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 35,
+      "total": 35,
+      "personalizado": 60
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 75,
+      "total": 75
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3,
+      "personalizado": 6
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 23,
+      "total": "23%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "75kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "-10",
+    "Parada Fisica": {
+      "base": 17,
+      "habilidades": 0,
+      "total": 17,
+      "personalizado": 18
+    },
+    "Parada mental": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/12",
+      "multiplicadorFuerza": 1,
+      "alto": "1,9m",
+      "largo": "5,8m",
+      "total": "1,9m / 5,8m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 75,
+      "Constitución": 70,
+      "Agilidad": 70,
+      "Inteligencia": 75,
+      "Percepción": 90,
+      "Apariencia": 75,
+      "Voluntad": 70
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 75,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 70,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "80%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "80%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "25%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "40%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "37%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "75%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "75%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "55%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "82%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "37%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "40%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "70%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
+        "value": "80%"
+      },
+      {
+        "name": "Otro idioma: Escoger",
+        "math": "INT/3",
+        "value": "70%"
+      },
+      {
+        "name": "Ciencia: Periodismo",
+        "math": "INT/3",
+        "value": "70%"
+      },
+      {
+        "name": "Artesanía: Fotografía",
+        "math": "PER/2",
+        "value": "75%"
+      }
+    ],
+    "specified": {
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      },
+      "otro_idioma_1": {
+        "skillId": "otro_idioma",
+        "specification": "Escoger",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      },
+      "ciencia_1": {
+        "skillId": "ciencia",
+        "specification": "Periodismo",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      },
+      "artesania_1": {
+        "skillId": "artesania",
+        "specification": "Fotografía",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

@@ -1,7 +1,7 @@
 === INICIANDO ANÁLISIS DE CONTENIDO ===
 
-- Cargadas 54 fichas RPG.
-- Cargados 118 personajes.
+- Cargadas 66 fichas RPG.
+- Cargados 130 personajes.
 - Cargados 96 archivos de lore.
 - Cargados 217 eventos del timeline.
 
@@ -86,11 +86,18 @@
 ## 4. Fichas RPG huérfanas (sin personaje ni lore vinculado) (0):
    Ninguna.
 
-## 5. Personajes con descripción o contenido muy breve/vacío (15):
+## 5. Personajes con descripción o contenido muy breve/vacío (23):
    - [abogado.md]: (24 palabras)
    - [agente-de-policia.md]: (8 palabras)
    - [agente-secreto.md]: (20 palabras)
+   - [cientifico.md]: (18 palabras)
+   - [detective-privado.md]: (21 palabras)
+   - [drogadicto.md]: (13 palabras)
+   - [guardaespaldas.md]: (14 palabras)
    - [jefe-motero-road-reapers.md]: (12 palabras)
+   - [maton.md]: (28 palabras)
+   - [medico.md]: (15 palabras)
+   - [soldado.md]: (26 palabras)
    - [sujeto-03.md]: (19 palabras)
    - [sujeto-04.md]: (19 palabras)
    - [sujeto-05.md]: (25 palabras)
@@ -102,6 +109,7 @@
    - [sujeto-13.md]: (22 palabras)
    - [sujeto-14.md]: (27 palabras)
    - [sujeto-15.md]: (20 palabras)
+   - [trabajador-sexual.md]: (22 palabras)
 
 ## 6. Duplicados del Timeline o nombres sospechosos (0):
    Ninguno.

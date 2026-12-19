@@ -1,8 +1,8 @@
 ---
 name: "Abogado"
-description: "Abogado estandar."
+description: "Abogado estándar."
 source: Superhéroes INC. Tercera Edición
-updatedDate: 2025-12-17
+updatedDate: 2026-12-20
 rpgId: abogado
 tags:
   - Genérico

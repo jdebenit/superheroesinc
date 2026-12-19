@@ -1,8 +1,8 @@
 ---
 name: "Agente Secreto"
-description: "Agente secreto estandar."
+description: "Agente secreto estándar."
 source: Superhéroes INC. Tercera Edición
-updatedDate: 2025-12-17
+updatedDate: 2026-12-20
 rpgId: agente-secreto
 tags:
   - Genérico
@@ -10,4 +10,4 @@ originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 ---
 
-Estos personajes poseen acceso a material y equipamiento avanzado, que va, desde sistemas de escucha, hasta armamento de alta tecnología. 
+Estos personajes poseen acceso a material y equipamiento avanzado, que va, desde sistemas de escucha, hasta armamento de alta tecnología.

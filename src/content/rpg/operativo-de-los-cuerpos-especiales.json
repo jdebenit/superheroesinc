@@ -1,0 +1,284 @@
+{
+  "name": "Operativo de los Cuerpos Especiales",
+  "level": 1,
+  "notes": "Los Operativos de los Cuerpos Especiales, tanto de la Policía como del Ejército, forman la élite de dichos cuerpos. Están entrenados en el uso de casi cualquier tipo de arma, así como en la lucha sin armas. Suelen ir protegidos por chalecos antibalas.",
+  "combatstats": {
+    "Acciones por asalto": "3",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 46,
+      "habilidades": {
+        "Artes Marciales": 20
+      },
+      "total": 66
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 47,
+      "total": 47,
+      "personalizado": 90
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 80,
+      "total": 80
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 9
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 31,
+      "total": "31%"
+    },
+    "Modificador de fuerza": "1d8",
+    "Peso Levantado": "285kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 23,
+      "habilidades": {
+        "Artes Marciales": 20
+      },
+      "total": 43
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/10",
+      "multiplicadorFuerza": 1,
+      "alto": "3,1m",
+      "largo": "9,2m",
+      "total": "3,1m / 9,2m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 95,
+      "Constitución": 95,
+      "Agilidad": 92,
+      "Inteligencia": 80,
+      "Percepción": 95,
+      "Apariencia": 80,
+      "Voluntad": 90
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 95,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 95,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 92,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 95,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "93%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "93%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "26%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "46%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "80%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "80%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "58%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "95%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "46%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "92%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas cortas",
+        "math": "(2xPER)/3",
+        "value": "90%"
+      },
+      {
+        "name": "Armas largas",
+        "math": "(2xPER)/3",
+        "value": "80%"
+      },
+      {
+        "name": "Artes Marciales",
+        "math": "(AGI+PER)/3",
+        "value": "75%"
+      },
+      {
+        "name": "Armas blancas",
+        "math": "(AGI+PER)/3",
+        "value": "70%"
+      },
+      {
+        "name": "Explosivos",
+        "math": "INT/2",
+        "value": "75%"
+      },
+      {
+        "name": "Nadar / Bucear",
+        "math": "(FUE+AGI)/2",
+        "value": "95%"
+      },
+      {
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
+        "value": "85%"
+      }
+    ],
+    "selected": {
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 90
+      },
+      "armas_largas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      },
+      "artes_marciales": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      },
+      "armas_blancas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 70
+      },
+      "explosivos": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      },
+      "nadar": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 95
+      }
+    },
+    "specified": {
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 85
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "name": "Ladrón de Guante Blanco",
+  "level": 1,
+  "notes": "Estos personajes se caracterizan por su refinamiento a la hora de cometer delitos. Muchas veces son personas de fortuna, motivados más por el desafío que por el botín final. Algunos, dejan un objeto o señal a modo de firma en el lugar del delito.",
+  "combatstats": {
+    "Acciones por asalto": "3",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 48,
+      "habilidades": 0,
+      "total": 48
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 40,
+      "total": 40,
+      "personalizado": 65
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 90,
+      "total": 90
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 6
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 26,
+      "total": "26%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "65kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "0",
+    "Parada Fisica": {
+      "base": 24,
+      "habilidades": 0,
+      "total": 24
+    },
+    "Parada mental": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/10",
+      "multiplicadorFuerza": 1,
+      "alto": "3,2m",
+      "largo": "9,6m",
+      "total": "3,2m / 9,6m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 65,
+      "Constitución": 80,
+      "Agilidad": 96,
+      "Inteligencia": 90,
+      "Percepción": 96,
+      "Apariencia": 85,
+      "Voluntad": 80
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 96,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 96,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 85,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "116%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "96%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "30%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "48%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "45%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "87%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "90%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "62%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "80%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "45%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "44%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "116%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Robar",
+        "math": "AGI/2",
+        "value": "85%"
+      },
+      {
+        "name": "Armas cortas",
+        "math": "(2xPER)/3",
+        "value": "75%"
+      }
+    ],
+    "manualBases": {
+      "acechar": 116,
+      "trepar": 116
+    },
+    "selected": {
+      "robar": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 85
+      },
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 75
+      }
+    }
+  },
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

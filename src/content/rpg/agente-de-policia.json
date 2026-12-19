@@ -1,25 +1,73 @@
 {
-  "name": "Agente de Policia",
+  "name": "Agente de Policía",
+  "level": 1,
   "combatstats": {
     "Acciones por asalto": "2",
-    "Iniciativa y Reflejos": "39",
-    "Puntos de Vida": "65",
-    "Equilibrio Mental": "70"
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 39,
+      "habilidades": 0,
+      "total": 39
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 40,
+      "total": 40,
+      "personalizado": 65
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 70,
+      "total": 70
+    }
   },
   "otherstats": {
-    "Inconsciencia": "6",
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 6
+    },
     "Recuperación": "1 PV/h",
-    "Resistencia a gases y venenos": "26%",
-    "Resistencia a prejuicios": "20%",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 26,
+      "total": "26%"
+    },
     "Modificador de fuerza": "1d6",
-    "Peso Levantado": "160 Kg.",
-    "Daño absorbido físico": "0 (20)",
-    "Daño absorbido mental": "0",
-    "Modificador de impacto": "0",
+    "Peso Levantado": "160kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0,
+      "personalizado": "0 (20)"
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
     "Modificador Psionico": "0",
-    "Parada Fisica": "19",
-    "Parada mental": "10",
-    "Salto (alto / largo)": "2,3m/6,9m"
+    "Parada Fisica": {
+      "base": 19,
+      "habilidades": 0,
+      "total": 19
+    },
+    "Parada mental": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/11",
+      "multiplicadorFuerza": 1,
+      "alto": "2,3m",
+      "largo": "6,9m",
+      "total": "2,3m / 6,9m"
+    }
   },
   "attributes": {
     "values": {
@@ -74,94 +122,112 @@
         "specialtyMod": 0,
         "powerMod": 0
       }
-    },
-    "manualBonuses": {
-      "Fuerza": 0,
-      "Agilidad": 0,
-      "Constitución": 0,
-      "Inteligencia": 0,
-      "Percepción": 0,
-      "Voluntad": 0,
-      "Apariencia": 0
     }
   },
   "skills": {
     "generalItems": [
       {
         "name": "Acechar/Discrección",
-        "value": "78%",
-        "math": "(AGI+PER)/2"
+        "math": "(AGI+PER)/2",
+        "value": "78%"
       },
       {
         "name": "Comb. cuerpo a cuerpo",
-        "value": "78%",
-        "math": "(AGI+PER)/2"
+        "math": "(AGI+PER)/2",
+        "value": "78%"
       },
       {
         "name": "Conocimientos generales",
-        "value": "23%",
-        "math": "(INT/3)"
+        "math": "INT/3",
+        "value": "23%"
       },
       {
         "name": "Esconderse",
-        "value": "39%",
-        "math": "(AGI+PER)/4"
+        "math": "(AGI+PER)/4",
+        "value": "39%"
       },
       {
         "name": "Idea",
-        "value": "35%",
-        "math": "(INT)/2"
+        "math": "INT/2",
+        "value": "35%"
       },
       {
         "name": "Influencia",
-        "value": "67%",
-        "math": "(INT+APA)/2"
+        "math": "(INT+APA)/2",
+        "value": "67%"
       },
       {
         "name": "Idioma nativo",
-        "value": "70%",
-        "math": "(INT)"
+        "math": "INT",
+        "value": "70%"
       },
       {
         "name": "Investigar",
-        "value": "50%",
-        "math": "(INT+PER)/3"
+        "math": "(INT+PER)/3",
+        "value": "50%"
       },
       {
         "name": "Lanzar",
-        "value": "80%",
-        "math": "(FUE+PER)/2"
+        "math": "(FUE+PER)/2",
+        "value": "80%"
       },
       {
         "name": "Primeros auxilios",
-        "value": "35%",
-        "math": "(INT)/2"
+        "math": "INT/2",
+        "value": "35%"
       },
       {
         "name": "Suerte",
-        "value": "39%",
-        "math": "(PER+VOL)/4"
+        "math": "(PER+VOL)/4",
+        "value": "39%"
       },
       {
         "name": "Trepar y Saltar",
-        "value": "76%",
-        "math": "(AGI)"
+        "math": "AGI",
+        "value": "76%"
       }
     ],
     "specialItems": [
       {
         "name": "Armas cortas",
+        "math": "(2xPER)/3",
         "value": "80%"
       },
       {
         "name": "Armas largas",
+        "math": "(2xPER)/3",
         "value": "60%"
       },
       {
-        "name": "Conducir coche",
+        "name": "Conducir: Coche",
+        "math": "(INT+PER)/4",
         "value": "80%"
       }
-    ]
+    ],
+    "selected": {
+      "armas_cortas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      },
+      "armas_largas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 60
+      }
+    },
+    "specified": {
+      "conducir_1": {
+        "skillId": "conducir",
+        "specification": "Coche",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      }
+    }
   },
   "weapons": {
     "items": [
@@ -177,18 +243,8 @@
       }
     ]
   },
-  "level": 1,
-  "background": {
-    "prejudiceResistance": 50,
-    "economicStatus": "clase_media",
-    "legalStatus": "sin_antecedentes",
-    "socialStatus": "anonimo",
-    "friendsAndAssociates": "conocido"
-  },
-  "spells": {
-    "emFormula": {
-      "divisor": 4,
-      "pcCost": 0
-    }
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
   }
 }
