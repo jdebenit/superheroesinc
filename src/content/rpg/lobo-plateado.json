@@ -1,0 +1,146 @@
+{
+  "name": "Lobo Plateado",
+  "origin": {
+    "items": [
+      {
+        "Artefacto Mágico": []
+      }
+    ]
+  },
+  "combatstats": {
+    "Acciones por asalto": "3",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 52,
+      "habilidades": 0,
+      "total": 52
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 0,
+      "total": 0,
+      "personalizado": 100
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 30,
+      "total": 30
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 0,
+      "total": 0
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 0,
+      "total": "0%"
+    },
+    "Modificador de fuerza": "1d100+20",
+    "Peso Levantado": "20 t",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0,
+      "personalizado": 100
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "-50",
+    "Parada Fisica": {
+      "base": 25,
+      "habilidades": 0,
+      "total": 25
+    },
+    "Parada mental": {
+      "base": -25,
+      "origen": 0,
+      "total": -25
+    },
+    "Salto (alto / largo)": {
+      "formula": "(AGI/10)*2",
+      "multiplicadorFuerza": 2,
+      "alto": "6,7m",
+      "largo": "20,0m",
+      "total": "6,7m / 20,0m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 120,
+      "Agilidad": 100,
+      "Inteligencia": 30,
+      "Percepción": 110,
+      "Apariencia": 80
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "105%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "105%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "52%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "115%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "100%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Arma Especial: Mordisco",
+        "math": "(2xPER)/3",
+        "value": "66%"
+      }
+    ],
+    "specified": {
+      "arma_especial_1": {
+        "skillId": "arma_especial",
+        "specification": "Mordisco",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 66
+      }
+    }
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Mordisco",
+        "value": "66%",
+        "notes": "Daño 2d6+20 Plata + Mod Fue."
+      }
+    ]
+  },
+  "notes": "Su inteligencia representa su nivel de automatismo, no es un ser consciente.",
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}

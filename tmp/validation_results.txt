@@ -1,8 +1,8 @@
 === INICIANDO ANÁLISIS DE CONTENIDO ===
 
-- Cargadas 76 fichas RPG.
+- Cargadas 81 fichas RPG.
 - Cargados 140 personajes.
-- Cargados 96 archivos de lore.
+- Cargados 101 archivos de lore.
 - Cargados 217 eventos del timeline.
 
 ======================================

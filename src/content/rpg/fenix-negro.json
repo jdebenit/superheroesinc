@@ -1,0 +1,169 @@
+{
+  "name": "Fénix Negro",
+  "origin": {
+    "items": [
+      {
+        "Artefacto Mágico": []
+      }
+    ]
+  },
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 57,
+      "habilidades": 0,
+      "total": 57
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 0,
+      "total": 0,
+      "personalizado": 120
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 30,
+      "total": 30
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 0,
+      "total": 0
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 0,
+      "total": "0%"
+    },
+    "Modificador de fuerza": "3d10+6",
+    "Peso Levantado": "8 t",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0,
+      "personalizado": 100
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Modificador Psionico": "-50",
+    "Parada Fisica": {
+      "base": 30,
+      "habilidades": 0,
+      "total": 30
+    },
+    "Parada mental": {
+      "base": -25,
+      "origen": 0,
+      "total": -25
+    },
+    "Salto (alto / largo)": {
+      "formula": "(AGI/10)*2",
+      "multiplicadorFuerza": 2,
+      "alto": "7,3m",
+      "largo": "22,0m",
+      "total": "7,3m / 22,0m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 110,
+      "Agilidad": 110,
+      "Inteligencia": 30,
+      "Percepción": 120,
+      "Apariencia": 80
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "115%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "115%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "57%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "115%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "110%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Arma Especial: Garras",
+        "math": "(2xPER)/3",
+        "value": "80%"
+      }
+    ],
+    "specified": {
+      "arma_especial_1": {
+        "skillId": "arma_especial",
+        "specification": "Garras",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 80
+      }
+    }
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Garras",
+        "value": "80%",
+        "notes": "Daño 2d10+25 Escama de dragón + Mod Fue."
+      }
+    ]
+  },
+  "powers": {
+    "selected": [
+      {
+        "id": "emision_de_energia",
+        "origin": "Artefacto Mágico",
+        "rank": 41,
+        "skillValue": 60,
+        "customizations": [
+          {
+            "id": "energia_oscura",
+            "description": "Energía oscura",
+            "cost": 0
+          }
+        ]
+      },
+      {
+        "id": "volar",
+        "origin": "Artefacto Mágico",
+        "rank": 1,
+        "skillValue": 55
+      }
+    ]
+  },
+  "notes": "Su inteligencia representa su nivel de automatismo, no es un ser consciente.",
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  }
+}
