@@ -9,7 +9,7 @@ rpgId: chainsaw
 tags:
   - Principal
   - Alterado
-  - Guardian
+  - Guardián
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 groups:

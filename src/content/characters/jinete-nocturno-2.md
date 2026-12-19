@@ -8,9 +8,9 @@ updatedDate: 2026-06-15
 tags:
   - Secundario
   - Vigilante
-  - ArtistaMarcial
+  - Artista Marcial
   - Arquero
-  - Espia/Ladrón
+  - Espía / Ladrón
 originReality: Tierra Zero
 actualReality: Tierra Zero
 rpgId: jinete-nocturno-2

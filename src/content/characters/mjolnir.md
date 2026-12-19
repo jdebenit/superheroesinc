@@ -8,7 +8,7 @@ updatedDate: 2025-12-31
 rpgId: mjölnir
 tags:
   - Principal
-  - Guardian
+  - Guardián
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 groups:

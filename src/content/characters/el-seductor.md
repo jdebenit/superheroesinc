@@ -7,7 +7,7 @@ updatedDate: 2025-12-13
 image: "/personajes/el-seductor.webp"
 tags:
   - Principal
-  - HibridoMitologico
+  - Híbrido Mitológico
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 groups:

@@ -9,7 +9,7 @@ rpgId: cu-chulainn
 tags:
   - Principal
   - Dotado
-  - Espadachin
+  - Espadachín
   - Vigilante
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"

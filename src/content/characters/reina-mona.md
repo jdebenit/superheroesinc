@@ -7,7 +7,7 @@ image: "/personajes/reina-mona.webp"
 tags:
   - Desaparecido
   - Semidios
-  - ArtistaMarcial
+  - Artista Marcial
   - Vigilante
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"

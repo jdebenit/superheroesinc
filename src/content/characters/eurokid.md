@@ -7,8 +7,8 @@ tags:
   - Principal
   - Alterado
   - Vigilante
-  - Espia
-  - ArtistaMarcial
+  - Espía / Ladrón
+  - Artista Marcial
 originReality: Tierra Zero
 actualReality: Tierra Zero
 image: /personajes/eurokid.webp

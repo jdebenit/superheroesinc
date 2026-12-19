@@ -6,7 +6,7 @@ updatedDate: 2026-06-07
 rpgId: flecha-roja-ii
 tags:
   - Principal
-  - HibridoMitologico
+  - Híbrido Mitológico
 originReality: Avalón
 actualReality: Tierra Zero
 alias: Flecha Roja II

@@ -10,7 +10,7 @@ tags:
   - Vigilante
   - Fanático
   - Francotirador
-  - ArtistaMarcial
+  - Artista Marcial
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 rpgId: servicio-de-limpieza

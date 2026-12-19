@@ -7,7 +7,7 @@ updatedDate: 2026-05-24
 rpgId: dragona
 tags:
   - Principal
-  - Guardian
+  - Guardián
 originReality: Tierra Zero
 actualReality: Tierra Zero
 image: /personajes/dragona.webp

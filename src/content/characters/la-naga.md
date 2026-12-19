@@ -12,7 +12,7 @@ tags:
   - Principal
   - Terrano
   - Vigilante
-  - ArtistaMarcial
+  - Artista Marcial
   - Manipulador
 originReality: "Terra"
 actualReality: "Tierra Zero"

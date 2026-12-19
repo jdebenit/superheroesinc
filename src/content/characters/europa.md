@@ -8,7 +8,7 @@ pubDate: 2026-01-01
 birthDate: 1980-06-12
 tags:
   - Desaparecido
-  - Guardian
+  - Guardián
 originReality: Tierra Zero
 actualReality: Tierra Zero
 image: /personajes/europa.webp

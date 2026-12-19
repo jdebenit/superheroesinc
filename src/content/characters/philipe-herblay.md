@@ -8,7 +8,7 @@ rpgId: philipe-de-herblay
 tags:
   - Principal
   - Mago
-  - Guardian
+  - Guardián
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 groups:

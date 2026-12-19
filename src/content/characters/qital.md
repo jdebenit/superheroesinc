@@ -8,7 +8,7 @@ image: "/personajes/qital.webp"
 tags:
   - Principal
   - Liberado
-  - ArtistaMarcial
+  - Artista Marcial
   - Vigilante
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"

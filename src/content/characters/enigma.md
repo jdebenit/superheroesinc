@@ -5,7 +5,7 @@ source: "Crossover: Cruce de caminos"
 updatedDate: 2026-06-08
 tags:
   - Principal
-  - Guardian
+  - Guardián
 originReality: Tierra Zero
 actualReality: Tierra Zero
 groups:

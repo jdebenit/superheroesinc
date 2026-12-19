@@ -9,7 +9,7 @@ tags:
   - Principal
   - Vigilante
   - Vengador
-  - ArtistaMarcial
+  - Artista Marcial
 originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 groups:
