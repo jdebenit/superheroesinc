@@ -1,6 +1,7 @@
 
 import { type TmtCharacterEntry } from '../hooks/useTmtStore';
-import { initials, charName, getBaseIniciativa, getIniciativa, getAcciones, INITIATIVE_MODS, openPlayerTerminal } from '../utils/tmtUtils';
+import { charName, getBaseIniciativa, getIniciativa, getAcciones, INITIATIVE_MODS, openPlayerTerminal } from '../utils/tmtUtils';
+import TerminalAvatar from './TerminalAvatar';
 
 
 interface InitiativeRowProps {
@@ -34,28 +35,13 @@ export default function InitiativeRow({
         <div className={`tmt-initiative-row${isCurrent ? ' current' : ''} ${entry.isHidden ? 'is-hidden-dm' : ''}`}>
             <span className="tmt-initiative-rank">{index + 1}</span>
             <div className="tmt-initiative-main-info">
-                <div className={`tmt-entity-avatar tmt-avatar-mini${isNpc ? ' npc' : ''}`}>
-                    {entry.characterData.icon ? (
-                        <img 
-                            src={entry.characterData.icon.startsWith('http') || entry.characterData.icon.startsWith('/') || entry.characterData.icon.startsWith('data:') 
-                                ? entry.characterData.icon 
-                                : `/${entry.characterData.icon}`} 
-                            alt={displayName} 
-                            onClick={() => openPlayerTerminal(entry)}
-                            style={{ cursor: 'pointer' }}
-                            title="Abrir terminal del jugador"
-                        />
-                    ) : (
-                        <div 
-                            onClick={() => openPlayerTerminal(entry)}
-                            style={{ cursor: 'pointer', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                            title="Abrir terminal del jugador"
-                        >
-                            {initials(displayName)}
-                        </div>
-                    )}
-
-                </div>
+                <TerminalAvatar
+                    icon={entry.characterData.icon}
+                    name={displayName}
+                    className={`tmt-entity-avatar tmt-avatar-mini${isNpc ? ' npc' : ''}`}
+                    onClick={() => openPlayerTerminal(entry)}
+                    title="Abrir terminal del jugador"
+                />
                 <div>
                     <div className="tmt-initiative-name">{displayName} {entry.isHidden && <span className="hidden-label">(Oculto)</span>}</div>
                     <div className="tmt-initiative-actions-tracker">

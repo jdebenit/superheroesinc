@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { type TmtCharacterEntry, type TmtGroup } from '../hooks/useTmtStore';
-import { initials, charName, charSubtitle } from '../utils/tmtUtils';
+import { charName, charSubtitle, openPlayerTerminal } from '../utils/tmtUtils';
 import Modal from './Modal';
+import TerminalAvatar from './TerminalAvatar';
 import CharacterSheet from '../../character/CharacterSheet';
-import Logger from '../../../utils/Logger';
 
 interface EntityRowProps {
     entry: TmtCharacterEntry;
@@ -22,18 +22,11 @@ export default function EntityRow({ entry, groups, onRemove, onToggleRole, onTog
 
     return (
         <div className="tmt-entity-card">
-            <div className={`tmt-entity-avatar${isNpc ? ' npc' : ''}`}>
-                {entry.characterData.icon ? (
-                    <img 
-                        src={entry.characterData.icon.startsWith('http') || entry.characterData.icon.startsWith('/') || entry.characterData.icon.startsWith('data:') 
-                            ? entry.characterData.icon 
-                            : `/${entry.characterData.icon}`} 
-                        alt={displayName} 
-                    />
-                ) : (
-                    initials(displayName)
-                )}
-            </div>
+            <TerminalAvatar
+                icon={entry.characterData.icon}
+                name={displayName}
+                className={`tmt-entity-avatar${isNpc ? ' npc' : ''}`}
+            />
             <div className="tmt-entity-info">
                 <p className="tmt-entity-name">{displayName}</p>
                 <div className="tmt-entity-meta-row">
@@ -50,14 +43,7 @@ export default function EntityRow({ entry, groups, onRemove, onToggleRole, onTog
                 <button
                     className="tmt-icon-btn"
                     title="Abrir en SHI TPT"
-                    onClick={() => {
-                        try {
-                            localStorage.setItem('shi_tpt_character', JSON.stringify(entry.characterData));
-                            window.open('/recursos/tactic-player-terminal', 'shi_tpt_terminal');
-                        } catch (err) {
-                            Logger.error('Error sending character to TPT:', err);
-                        }
-                    }}
+                    onClick={() => openPlayerTerminal(entry)}
                 >
                     🎮
                 </button>

@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
 import { type TmtCharacterEntry, type TmtGroup } from '../hooks/useTmtStore';
-import { charName, initials } from '../utils/tmtUtils';
-import { POWERS } from '../../../data/powers';
+import { charName, getStatValue } from '../utils/tmtUtils';
+import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import GroupFilterBar from './GroupFilterBar';
+import TerminalAvatar from './TerminalAvatar';
 import './ComparativaScreen.css';
 
 interface ComparativaScreenProps {
@@ -10,12 +11,12 @@ interface ComparativaScreenProps {
     groups: TmtGroup[];
 }
 
-type Section = 'attributes' | 'skills' | 'powers' | 'combat' | 'other';
+type Section = 'attributes' | 'skills' | 'powers' | 'spells' | 'tech' | 'combat' | 'other';
 
 export default function ComparativaScreen({ characters, groups }: ComparativaScreenProps) {
     const [selectedRole, setSelectedRole] = useState<'all' | 'pj' | 'pnj'>('all');
     const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>([]);
-    const [visibleSections, setVisibleSections] = useState<Section[]>(['attributes', 'combat', 'other', 'skills', 'powers']);
+    const [visibleSections, setVisibleSections] = useState<Section[]>(['attributes', 'combat', 'other', 'skills', 'powers', 'spells', 'tech']);
 
     // Filters
     const filteredCharacters = useMemo(() => {
@@ -26,70 +27,84 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
         });
     }, [characters, selectedRole, selectedGroupIds]);
 
+    // Centralized projection via CharacterSheet engine (includes modPerLevel, overrides, normalized techModules, spells, powers)
+    const sheetDataById = useMemo(() => {
+        const map = new Map<string, ReturnType<typeof useCharacterSheetData>>();
+        characters.forEach(c => {
+            map.set(c.id, useCharacterSheetData(c.characterData));
+        });
+        return map;
+    }, [characters]);
+
     // Data Extraction
     const allAttributes = useMemo(() => {
         const attrs = new Set<string>();
         characters.forEach(c => {
-            const values = c.characterData?.attributes?.values || {};
+            const values = sheetDataById.get(c.id)?.activeCharacter?.attributes?.values || {};
             Object.keys(values).forEach(k => attrs.add(k));
         });
         return Array.from(attrs).sort();
-    }, [characters]);
+    }, [characters, sheetDataById]);
 
     const allSkills = useMemo(() => {
         const skills = new Set<string>();
         characters.forEach(c => {
-            const general = c.characterData?.skills?.generalItems || [];
-            const special = c.characterData?.skills?.specialItems || [];
-            general.forEach((s: any) => skills.add(s.name));
-            special.forEach((s: any) => skills.add(s.name));
+            const sd = sheetDataById.get(c.id);
+            (sd?.generalSkillItems || []).forEach((s: any) => s?.name && skills.add(s.name));
+            (sd?.specialSkillItems || []).forEach((s: any) => s?.name && skills.add(s.name));
         });
         return Array.from(skills).sort();
-    }, [characters]);
+    }, [characters, sheetDataById]);
 
     const allPowers = useMemo(() => {
         const powers = new Set<string>();
         characters.forEach(c => {
-            const selected = c.characterData?.powers?.selected || [];
-            selected.forEach((p: any) => {
-                const powerDef = POWERS.find(pd => pd.id === p.id);
-                powers.add(powerDef?.name || p.name || p.id);
+            (sheetDataById.get(c.id)?.powersData || []).forEach(p => {
+                if (p.name) powers.add(p.name);
             });
         });
         return Array.from(powers).sort();
-    }, [characters]);
+    }, [characters, sheetDataById]);
+
+    const allSpells = useMemo(() => {
+        const spells = new Set<string>();
+        characters.forEach(c => {
+            (sheetDataById.get(c.id)?.spellsData || []).forEach(s => {
+                if (s.name) spells.add(s.name);
+            });
+        });
+        return Array.from(spells).sort();
+    }, [characters, sheetDataById]);
+
+    const allTechModules = useMemo(() => {
+        const modules = new Set<string>();
+        characters.forEach(c => {
+            (sheetDataById.get(c.id)?.techData || []).forEach(m => {
+                if (m.name) modules.add(m.name);
+            });
+        });
+        return Array.from(modules).sort();
+    }, [characters, sheetDataById]);
 
     const allCombatStats = useMemo(() => {
         const stats = new Set<string>();
         characters.forEach(c => {
-            const combat = c.characterData?.combatstats;
-            if (Array.isArray(combat)) {
-                combat.forEach((s: string) => {
-                    const label = s.split(':')[0]?.trim();
-                    if (label) stats.add(label);
-                });
-            } else if (combat && typeof combat === 'object') {
-                Object.keys(combat).forEach(k => stats.add(k));
-            }
+            (sheetDataById.get(c.id)?.combatStats || []).forEach(s => {
+                if (s.label) stats.add(s.label);
+            });
         });
         return Array.from(stats).sort();
-    }, [characters]);
+    }, [characters, sheetDataById]);
 
     const allOtherStats = useMemo(() => {
         const stats = new Set<string>();
         characters.forEach(c => {
-            const other = c.characterData?.otherstats;
-            if (Array.isArray(other)) {
-                other.forEach((s: string) => {
-                    const label = s.split(':')[0]?.trim();
-                    if (label) stats.add(label);
-                });
-            } else if (other && typeof other === 'object') {
-                Object.keys(other).forEach(k => stats.add(k));
-            }
+            (sheetDataById.get(c.id)?.otherStats || []).forEach(s => {
+                if (s.label) stats.add(s.label);
+            });
         });
         return Array.from(stats).sort();
-    }, [characters]);
+    }, [characters, sheetDataById]);
 
     const toggleGroup = (id: string) => {
         setSelectedGroupIds(curr =>
@@ -124,7 +139,7 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
                 <div className="comparativa-filters-row">
                     <div className="filter-group">
                         <label>ROL:</label>
-                        <select value={selectedRole} onChange={(e) => setSelectedRole(e.target.value as any)}>
+                        <select value={selectedRole} onChange={(e) => setSelectedRole(e.target.value as 'all' | 'pj' | 'pnj')}>
                             <option value="all">Todos los Roles</option>
                             <option value="pj">PJs (Protagonistas)</option>
                             <option value="pnj">PNJs (Antagonistas/Secundarios)</option>
@@ -139,6 +154,12 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
                     <button className={visibleSections.includes('other') ? 'active' : ''} onClick={() => toggleSection('other')}>Otros</button>
                     <button className={visibleSections.includes('skills') ? 'active' : ''} onClick={() => toggleSection('skills')}>Habilidades</button>
                     <button className={visibleSections.includes('powers') ? 'active' : ''} onClick={() => toggleSection('powers')}>Poderes</button>
+                    {allSpells.length > 0 && (
+                        <button className={visibleSections.includes('spells') ? 'active' : ''} onClick={() => toggleSection('spells')}>Hechizos</button>
+                    )}
+                    {allTechModules.length > 0 && (
+                        <button className={visibleSections.includes('tech') ? 'active' : ''} onClick={() => toggleSection('tech')}>Módulos</button>
+                    )}
                 </div>
             </div>
 
@@ -152,49 +173,34 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
                             {visibleSections.includes('other') && allOtherStats.map(s => <th key={s} className="other-header">{s}</th>)}
                             {visibleSections.includes('skills') && allSkills.map(s => <th key={s} className="skill-header">{s}</th>)}
                             {visibleSections.includes('powers') && allPowers.map(p => <th key={p} className="power-header">{p}</th>)}
+                            {visibleSections.includes('spells') && allSpells.map(sp => <th key={sp} className="spell-header">{sp}</th>)}
+                            {visibleSections.includes('tech') && allTechModules.map(tm => <th key={tm} className="tech-header">{tm}</th>)}
                         </tr>
                     </thead>
                     <tbody>
                         {filteredCharacters.map(c => {
-                            const data = c.characterData;
+                            const sd = sheetDataById.get(c.id);
+                            const data = sd?.activeCharacter || c.characterData;
                             const charAttrs = data?.attributes?.values || {};
-                            const charSkills = [...(data?.skills?.generalItems || []), ...(data?.skills?.specialItems || [])];
-                            const charPowers = data?.powers?.selected || [];
-                            const charCombat = data?.combatstats || {};
-                            const charOther = data?.otherstats || {};
-
-                            const getStatValue = (source: any, label: string) => {
-                                if (Array.isArray(source)) {
-                                    const entry = source.find((s: string) => s.startsWith(`${label}:`));
-                                    return entry ? entry.split(':')[1]?.trim() : '-';
-                                }
-                                const val = source[label];
-                                if (val && typeof val === 'object') {
-                                    if (val.personalizado !== undefined && val.personalizado !== null && String(val.personalizado).trim() !== '') {
-                                        return String(val.personalizado);
-                                    }
-                                    return val.total !== undefined && val.total !== null ? String(val.total) : '-';
-                                }
-                                return val || '-';
-                            };
+                            const charSkills = [...(sd?.generalSkillItems || []), ...(sd?.specialSkillItems || [])];
+                            const charPowers = sd?.powersData || [];
+                            const charSpells = sd?.spellsData || [];
+                            const charTech = sd?.techData || [];
+                            const charCombat = sd?.combatStats || [];
+                            const charOther = sd?.otherStats || [];
+                            const displayName = charName(c);
 
                             return (
                                 <tr key={c.id}>
                                     <td className="sticky-col char-name-cell">
                                         <div className="char-name-wrapper">
                                             <span className={`role-indicator ${c.role}`}>{c.role === 'pj' ? 'P' : 'N'}</span>
-                                            <div className="char-avatar-mini">
-                                                {data?.icon ? (
-                                                    <img 
-                                                        src={data.icon.startsWith('http') || data.icon.startsWith('/') || data.icon.startsWith('data:') 
-                                                            ? data.icon : `/${data.icon}`} 
-                                                        alt="" 
-                                                    />
-                                                ) : (
-                                                    <span>{initials(charName(c))}</span>
-                                                )}
-                                            </div>
-                                            <span className="char-name-text">{charName(c)}</span>
+                                            <TerminalAvatar
+                                                icon={data?.icon}
+                                                name={displayName}
+                                                className="char-avatar-mini"
+                                            />
+                                            <span className="char-name-text">{displayName}</span>
                                         </div>
                                     </td>
                                     {visibleSections.includes('attributes') && allAttributes.map(a => (
@@ -211,11 +217,16 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
                                         return <td key={s} className="value-cell skill-cell">{skill ? skill.value : '-'}</td>;
                                     })}
                                     {visibleSections.includes('powers') && allPowers.map(p => {
-                                        const power = charPowers.find((pw: any) => {
-                                            const pd = POWERS.find(def => def.id === pw.id);
-                                            return (pd?.name || pw.name || pw.id) === p;
-                                        });
-                                        return <td key={p} className="value-cell power-cell">{power ? `R${power.rank}` : '-'}</td>;
+                                        const power = charPowers.find(pw => pw.name === p);
+                                        return <td key={p} className="value-cell power-cell">{power ? (power.rank || power.val || '✓') : '-'}</td>;
+                                    })}
+                                    {visibleSections.includes('spells') && allSpells.map(sp => {
+                                        const spell = charSpells.find(item => item.name === sp);
+                                        return <td key={sp} className="value-cell spell-cell">{spell ? (spell.rank || '✓') : '-'}</td>;
+                                    })}
+                                    {visibleSections.includes('tech') && allTechModules.map(tm => {
+                                        const mod = charTech.find(item => item.name === tm);
+                                        return <td key={tm} className="value-cell tech-cell">{mod ? (mod.location || '✓') : '-'}</td>;
                                     })}
                                 </tr>
                             );

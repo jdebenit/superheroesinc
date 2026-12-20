@@ -1,5 +1,7 @@
-import { type TmtCharacterEntry } from '../hooks/useTmtStore';
+import { type TmtCharacterEntry } from '../hooks/tmtTypes';
 import { getInitials, getCharacterDisplayName, getCharacterSubtitle } from '../../../utils/characterDisplay';
+import { getStatDisplayValue } from '../../../utils/characterCalculations';
+import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 
 export const INITIATIVE_MODS = [
     { label: 'Ninguno', value: 0 },
@@ -39,109 +41,78 @@ export function getIniciativa(entry: TmtCharacterEntry): number {
 }
 
 /**
- * Calculate the base initiative from character statistics.
+ * Calculate the base initiative using the centralized CharacterSheet engine.
  */
 export function getBaseIniciativa(entry: TmtCharacterEntry): number {
-    const cd = entry.characterData;
-    
-    // Support for different combat stats formats
-    if (Array.isArray(cd?.combatstats)) {
-        const statStr = cd.combatstats.find((s: any) => typeof s === 'string' && s.includes('Iniciativa y Reflejos'));
-        if (statStr) {
-            const val = parseInt(statStr.split(':')[1]?.trim());
-            if (!isNaN(val)) return val;
-        }
-    } else if (cd?.combatstats && typeof cd.combatstats === 'object') {
-        const rawInit = cd.combatstats['Iniciativa y Reflejos'];
-        const val = (rawInit && typeof rawInit === 'object')
-            ? parseInt(String(rawInit.personalizado !== undefined && rawInit.personalizado !== null && String(rawInit.personalizado).trim() !== '' ? rawInit.personalizado : rawInit.total))
-            : parseInt(rawInit);
-        if (!isNaN(val)) return val;
+    const sheetData = useCharacterSheetData(entry.characterData || {});
+    const initEntry = sheetData.combatStats.find((s) => s.label === 'Iniciativa y Reflejos');
+    if (initEntry) {
+        const parsed = parseInt(initEntry.value, 10);
+        if (!isNaN(parsed)) return parsed;
     }
-
-    // Calculation fallback: (Agility + Perception) / 4 (or INT >= 121 substitution)
-    const agi = cd?.attributes?.values?.Agilidad || 0;
-    const per = cd?.attributes?.values?.Percepción || 0;
-    const int = cd?.attributes?.values?.Inteligencia || 0;
-    if (int >= 121 && int > Math.min(agi, per)) {
-        return Math.floor((int + Math.max(agi, per)) / 4);
-    }
-    return Math.floor((agi + per) / 4);
+    return 0;
 }
 
 /**
- * Determine max actions per round based on Agility.
+ * Determine max actions per round using the centralized CharacterSheet engine
+ * (with explicit support for numeric/breakdown overrides in combatstats).
  */
 export function getAcciones(entry: TmtCharacterEntry): number {
-    const cd = entry.characterData;
-
-    // Support for different combat stats formats
-    if (Array.isArray(cd?.combatstats)) {
-        const statStr = cd.combatstats.find((s: any) => typeof s === 'string' && s.includes('Acciones por asalto'));
-        if (statStr) {
-            const val = parseInt(statStr.split(':')[1]?.trim());
-            if (!isNaN(val)) return val;
-        }
-    } else if (cd?.combatstats && typeof cd.combatstats === 'object') {
-        const val = parseInt(cd.combatstats['Acciones por asalto']);
-        if (!isNaN(val)) return val;
+    const rawOverride = getStatValue(entry.characterData?.combatstats, 'Acciones por asalto');
+    if (rawOverride !== '-') {
+        const parsedOverride = parseInt(rawOverride, 10);
+        if (!isNaN(parsedOverride) && parsedOverride > 0) return parsedOverride;
     }
 
-    // Default table fallback
-    const agi = cd?.attributes?.values?.Agilidad || 0;
-    if (agi <= 75) return 1;
-    if (agi <= 90) return 2;
-    if (agi <= 130) return 3;
-    if (agi <= 175) return 4;
-    if (agi <= 199) return 5;
-    return 6;
+    const sheetData = useCharacterSheetData(entry.characterData || {});
+    const actionsEntry = sheetData.combatStats.find((s) => s.label === 'Acciones por asalto');
+    if (actionsEntry) {
+        const parsed = parseInt(actionsEntry.value, 10);
+        if (!isNaN(parsed) && parsed > 0) return parsed;
+    }
+    return 1;
 }
 
 /**
- * Robustly extract a value from a stat source (Object or Array of "Key: Value" strings).
+ * Robustly extract a value from a stat source (Object, StatItem[] from useCharacterSheetData, or Array of "Key: Value" strings).
  */
 export function getStatValue(source: any, label: string): string {
     if (!source) return '-';
-    
-    const normalize = (str: string) => 
+
+    const normalize = (str: string) =>
         str.toLowerCase()
-           .normalize("NFD")
-           .replace(/[\u0300-\u036f]/g, "") // remove accents
-           .replace(/[^\w\s]/g, "")        // remove punctuation/special chars
-           .trim();
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '') // remove accents
+            .replace(/[^\w\s]/g, '')         // remove punctuation/special chars
+            .trim();
 
     const target = normalize(label);
 
     if (Array.isArray(source)) {
-        const entry = source.find((s: string) => {
-            if (typeof s !== 'string') return false;
-            const parts = s.split(':');
-            return parts[0] && normalize(parts[0]) === target;
-        });
-        if (entry) {
-            return entry.split(':')[1]?.trim() || '0';
+        for (const item of source) {
+            if (typeof item === 'string') {
+                const parts = item.split(':');
+                if (parts[0] && normalize(parts[0]) === target) {
+                    return parts.slice(1).join(':').trim() || '0';
+                }
+            } else if (item && typeof item === 'object' && typeof item.label === 'string') {
+                if (normalize(item.label) === target) {
+                    return getStatDisplayValue(item.value);
+                }
+            }
         }
         return '-';
     }
 
     if (typeof source === 'object') {
         const keys = Object.keys(source);
-        const match = keys.find(k => normalize(k) === target);
+        const match = keys.find((k) => normalize(k) === target);
         if (!match) return '-';
-        const val = source[match];
-        if (val && typeof val === 'object') {
-            if (val.personalizado !== undefined && val.personalizado !== null && String(val.personalizado).trim() !== '') {
-                return String(val.personalizado);
-            }
-            return val.total !== undefined && val.total !== null ? String(val.total) : '-';
-        }
-        return val !== undefined && val !== null ? String(val) : '-';
+        return getStatDisplayValue(source[match]);
     }
-    
+
     return '-';
 }
-
-
 
 /**
  * Opens the Tactic Player Terminal for the given character entry.
@@ -149,21 +120,21 @@ export function getStatValue(source: any, label: string): string {
  */
 export function openPlayerTerminal(entry: TmtCharacterEntry): void {
     if (typeof window === 'undefined') return;
-    
+
     const characterData = entry.characterData;
     if (!characterData) return;
 
     // Prepare data for TPT to pick up on mount
     localStorage.setItem('shi_tpt_character', JSON.stringify(characterData));
-    
+
     // Create a unique window name for this character (to focus if already open)
     const windowId = (characterData.alias || characterData.name || entry.id)
         .replace(/[^a-z0-9]/gi, '_')
         .toLowerCase();
-    
+
     const url = '/recursos/tactic-player-terminal';
     const win = window.open(url, `tpt_${windowId}`);
-    
+
     // Some browsers prevent programmatic focus, but we try
     if (win) {
         win.focus();

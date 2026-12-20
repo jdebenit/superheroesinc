@@ -1,5 +1,8 @@
+import { useMemo } from 'react';
 import { type TmtCharacterEntry } from '../hooks/useTmtStore';
-import { charName, initials, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
+import { charName, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
+import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import TerminalAvatar from './TerminalAvatar';
 
 
 interface CombatTableProps {
@@ -7,8 +10,6 @@ interface CombatTableProps {
     currentTurn: number;
     onOpenEdit: (id: string, type: 'health' | 'mental' | 'willpower') => void;
     onOpenHistory: (id: string, type: 'health' | 'mental' | 'willpower') => void;
-    onToggleVisibility: (id: string) => void;
-
 }
 
 
@@ -16,9 +17,15 @@ export default function CombatTable({
     characters,
     currentTurn,
     onOpenEdit,
-    onOpenHistory,
-    onToggleVisibility: _onToggleVisibility
+    onOpenHistory
 }: CombatTableProps) {
+    const otherStatsById = useMemo(() => {
+        const map = new Map<string, ReturnType<typeof useCharacterSheetData>['otherStats']>();
+        characters.forEach((c) => {
+            map.set(c.id, useCharacterSheetData(c.characterData).otherStats);
+        });
+        return map;
+    }, [characters]);
 
 
 
@@ -60,7 +67,8 @@ export default function CombatTable({
                 <tbody>
                     {characters.map((c, idx) => {
                         const isCurrent = idx === currentTurn;
-                        const os = c.characterData.otherstats;
+                        const os = otherStatsById.get(c.id);
+                        const displayName = charName(c);
 
                         return (
                             <tr key={c.id} className={isCurrent ? 'current-turn-row' : ''}>
@@ -72,18 +80,12 @@ export default function CombatTable({
                                         title="Abrir terminal del jugador"
                                     >
                                         <span className={`role-indicator ${c.role}`}>{c.role === 'pj' ? 'P' : 'N'}</span>
-                                        <div className="char-avatar-mini">
-                                            {c.characterData.icon ? (
-                                                <img
-                                                    src={c.characterData.icon.startsWith('http') || c.characterData.icon.startsWith('/') || c.characterData.icon.startsWith('data:')
-                                                        ? c.characterData.icon : `/${c.characterData.icon}`}
-                                                    alt=""
-                                                />
-                                            ) : (
-                                                <span>{initials(charName(c))}</span>
-                                            )}
-                                        </div>
-                                        <span className="char-name-text">{charName(c)}</span>
+                                        <TerminalAvatar
+                                            icon={c.characterData.icon}
+                                            name={displayName}
+                                            className="char-avatar-mini"
+                                        />
+                                        <span className="char-name-text">{displayName}</span>
                                     </div>
                                 </td>
 

@@ -1,6 +1,14 @@
-import { type TmtStore, type TmtCharacterEntry, type TmtGroup, type HistoryEntry } from './tmtTypes';
-import { calculateStatChange, extractVitals } from '../utils/tmtLogic';
-import { normalizeTmtCharacterData } from '../utils/tmtStorage';
+import { type TmtStore, type TmtGroup, type HistoryEntry } from './tmtTypes';
+import { calculateStatChange } from '../utils/tmtLogic';
+import { upsertTmtCharacter } from '../utils/tmtStorage';
+
+export type TmtStatType = 'health' | 'mental' | 'willpower';
+
+const STAT_FIELD_MAP: Record<TmtStatType, { current: 'currentHealth' | 'currentMental' | 'currentWillpower'; max: 'maxHealth' | 'maxMental' | 'maxWillpower' }> = {
+    health: { current: 'currentHealth', max: 'maxHealth' },
+    mental: { current: 'currentMental', max: 'maxMental' },
+    willpower: { current: 'currentWillpower', max: 'maxWillpower' }
+};
 
 export type TmtAction =
     | { type: 'ADD_CHARACTER'; characterData: Record<string, any>; role: 'pj' | 'pnj'; id?: string }
@@ -27,43 +35,13 @@ export type TmtAction =
 export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
     switch (action.type) {
         case 'ADD_CHARACTER': {
-            const { characterData: rawCharacterData, role, id } = action;
-            const characterData = normalizeTmtCharacterData(rawCharacterData);
-            const newId = id || 'tmt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-
-            // De-duplicate: if same character (same name or alias) already exists as same role, update it
-            const existingIdx = state.characters.findIndex(
-                (c) =>
-                    c.role === role &&
-                    ((c.characterData?.name && c.characterData.name === characterData?.name) ||
-                        (c.characterData?.alias && c.characterData.alias === characterData?.alias))
+            const { characters } = upsertTmtCharacter(
+                state.characters,
+                action.characterData,
+                action.role,
+                action.id
             );
-
-            const { maxH, maxM, maxV } = extractVitals(characterData);
-            const entry: TmtCharacterEntry = {
-                id: newId,
-                role,
-                addedAt: new Date().toISOString(),
-                characterData,
-                groupIds: existingIdx >= 0 ? state.characters[existingIdx].groupIds : [],
-                history: [],
-                maxHealth: maxH,
-                currentHealth: maxH,
-                maxMental: maxM,
-                currentMental: maxM,
-                maxWillpower: maxV,
-                currentWillpower: maxV
-            };
-
-
-            const newCharacters = [...state.characters];
-            if (existingIdx >= 0) {
-                newCharacters[existingIdx] = entry;
-            } else {
-                newCharacters.push(entry);
-            }
-
-            return { ...state, characters: newCharacters };
+            return { ...state, characters };
         }
 
         case 'REMOVE_CHARACTER':
@@ -106,26 +84,8 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
                 ...state,
                 characters: state.characters.map((c) => {
                     if (c.id !== action.charId) return c;
-
-                    let current = 0;
-                    let max = 0;
-                    let field = '';
-
-                    if (action.statType === 'health') {
-                        current = c.currentHealth || 0;
-                        max = c.maxHealth || 0;
-                        field = 'currentHealth';
-                    } else if (action.statType === 'mental') {
-                        current = c.currentMental || 0;
-                        max = c.maxMental || 0;
-                        field = 'currentMental';
-                    } else if (action.statType === 'willpower') {
-                        current = c.currentWillpower || 0;
-                        max = c.maxWillpower || 0;
-                        field = 'currentWillpower';
-                    }
-
-                    const newValue = calculateStatChange(current, max, action.change);
+                    const fields = STAT_FIELD_MAP[action.statType];
+                    const newValue = calculateStatChange(c[fields.current] || 0, c[fields.max] || 0, action.change);
 
                     const entry: HistoryEntry = {
                         timestamp: new Date().toISOString(),
@@ -137,11 +97,10 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
 
                     return {
                         ...c,
-                        [field]: newValue,
+                        [fields.current]: newValue,
                         history: [entry, ...(c.history || [])]
                     };
                 })
-
             };
 
         case 'DELETE_CHARACTER_HISTORY_ENTRY':
@@ -150,24 +109,15 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
                 characters: state.characters.map((c) => {
                     if (c.id !== action.charId) return c;
                     const newHistory = (c.history || []).filter(h => h !== action.entry);
-                    const reverseChange = -action.entry.change;
-                    
-                    if (action.entry.type === 'health') {
+                    const fields = action.entry.type in STAT_FIELD_MAP
+                        ? STAT_FIELD_MAP[action.entry.type as TmtStatType]
+                        : null;
+
+                    if (fields) {
+                        const reverseChange = -action.entry.change;
                         return {
                             ...c,
-                            currentHealth: calculateStatChange(c.currentHealth || 0, c.maxHealth || 0, reverseChange),
-                            history: newHistory
-                        };
-                    } else if (action.entry.type === 'mental') {
-                        return {
-                            ...c,
-                            currentMental: calculateStatChange(c.currentMental || 0, c.maxMental || 0, reverseChange),
-                            history: newHistory
-                        };
-                    } else if (action.entry.type === 'willpower') {
-                        return {
-                            ...c,
-                            currentWillpower: calculateStatChange(c.currentWillpower || 0, c.maxWillpower || 0, reverseChange),
+                            [fields.current]: calculateStatChange(c[fields.current] || 0, c[fields.max] || 0, reverseChange),
                             history: newHistory
                         };
                     }

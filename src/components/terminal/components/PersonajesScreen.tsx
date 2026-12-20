@@ -7,16 +7,12 @@ import Logger from '../../../utils/Logger';
 interface PersonajesScreenProps {
     characters: TmtCharacterEntry[];
     groups: TmtGroup[];
-    onAddCharacter: (data: any, role: 'pj' | 'pnj') => void;
+    onAddCharacter: (data: Record<string, any>, role: 'pj' | 'pnj') => void;
     onRemove: (id: string) => void;
     onToggleRole: (id: string, role: 'pj' | 'pnj') => void;
     onToggleGroup: (charId: string, groupId: string) => void;
     onAddGroup: (name: string, color?: string) => void;
-    onUpdateGroup: (id: string, name: string, color?: string) => void;
     onDeleteGroup: (id: string) => void;
-    onImportStore: (file: File) => void;
-    onExportStore: () => void;
-    onResetStore: () => void;
 }
 
 const PRESET_COLORS = [
@@ -34,11 +30,7 @@ export default function PersonajesScreen({
     onToggleRole,
     onToggleGroup,
     onAddGroup,
-    onUpdateGroup: _onUpdateGroup,
-    onDeleteGroup,
-    onImportStore: _onImportStore,
-    onExportStore: _onExportStore,
-    onResetStore: _onResetStore
+    onDeleteGroup
 }: PersonajesScreenProps) {
     const [showGroupAdmin, setShowGroupAdmin] = useState(false);
     const [newGroupName, setNewGroupName] = useState('');
@@ -56,9 +48,14 @@ export default function PersonajesScreen({
             reader.onload = (ev) => {
                 try {
                     const data = JSON.parse(ev.target?.result as string);
+                    if (!data || typeof data !== 'object' || (!data.name && !data.alias && !data.attributes)) {
+                        alert(`❌ El archivo "${file.name}" no parece una ficha de personaje válida.`);
+                        return;
+                    }
                     onAddCharacter(data, role);
                 } catch (err) {
                     Logger.error('Error parsing character JSON:', err);
+                    alert(`❌ Error al leer el archivo JSON "${file.name}".`);
                 }
             };
             reader.readAsText(file);

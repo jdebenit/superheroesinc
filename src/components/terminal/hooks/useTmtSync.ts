@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { type TmtStore, type TmtCharacterEntry } from './tmtTypes';
-import { TMT_STORAGE_KEY } from '../utils/tmtStorage';
+import { TMT_STORAGE_KEY, TMT_BROADCAST_CHANNEL } from '../utils/tmtStorage';
 
 export function useTmtSync() {
     const [tmtStore, setTmtStore] = useState<TmtStore | null>(null);
@@ -30,7 +30,7 @@ export function useTmtSync() {
         };
 
         // Listen to BroadcastChannel (same-domain sync if storage event is not enough)
-        const channel = new BroadcastChannel('shi_tmt_channel');
+        const channel = new BroadcastChannel(TMT_BROADCAST_CHANNEL);
         channel.onmessage = () => {
             // TMT sends SYNC_CHARACTER or generic updates
             loadTmtStore();
@@ -92,7 +92,7 @@ export function useTmtSync() {
             if (changed) {
                 localStorage.setItem(TMT_STORAGE_KEY, JSON.stringify(currentStore));
                 // Broadcast change so other tabs (like the Master Terminal) see it immediately
-                const channel = new BroadcastChannel('shi_tmt_channel');
+                const channel = new BroadcastChannel(TMT_BROADCAST_CHANNEL);
                 channel.postMessage({ type: 'SYNC_CHARACTER' });
                 channel.close();
                 setTmtStore(currentStore);

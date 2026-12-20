@@ -1,7 +1,10 @@
 
+import { useMemo } from 'react';
 import { type TmtCharacterEntry } from '../hooks/useTmtStore';
-import { initials, charName, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
+import { charName, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
+import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import MiniStatCard from './MiniStatCard';
+import TerminalAvatar from './TerminalAvatar';
 
 interface CombatCardProps {
     entry: TmtCharacterEntry;
@@ -11,32 +14,21 @@ interface CombatCardProps {
 
 
 export default function CombatCard({ entry, onOpenEdit, onOpenHistory }: CombatCardProps) {
-
-
     const isNpc = entry.role === 'pnj';
     const displayName = charName(entry);
-    const os = entry.characterData.otherstats;
+    const sheetData = useMemo(() => useCharacterSheetData(entry.characterData), [entry.characterData]);
+    const os = sheetData.otherStats;
 
     return (
         <div className={`tmt-combat-card`}>
             <div className="tmt-combat-card-header">
-                <div 
+                <TerminalAvatar
+                    icon={entry.characterData.icon}
+                    name={displayName}
                     className={`tmt-entity-avatar${isNpc ? ' npc' : ''}`}
                     onClick={() => openPlayerTerminal(entry)}
-                    style={{ cursor: 'pointer' }}
                     title="Abrir terminal del jugador"
-                >
-                    {entry.characterData.icon ? (
-                        <img 
-                            src={entry.characterData.icon.startsWith('http') || entry.characterData.icon.startsWith('/') || entry.characterData.icon.startsWith('data:') 
-                                ? entry.characterData.icon 
-                                : `/${entry.characterData.icon}`} 
-                            alt={displayName} 
-                        />
-                    ) : (
-                        initials(displayName)
-                    )}
-                </div>
+                />
 
                 <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

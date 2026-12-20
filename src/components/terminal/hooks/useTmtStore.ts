@@ -1,6 +1,13 @@
 import { useEffect, useCallback, useReducer } from 'react';
-import { sanitizeStore, readFromStorage, writeToStorage, TMT_STORAGE_KEY, buildEmptyStore } from '../utils/tmtStorage';
-import { tmtReducer, type TmtAction } from './tmtReducer';
+import {
+    sanitizeStore,
+    readFromStorage,
+    writeToStorage,
+    TMT_STORAGE_KEY,
+    TMT_BROADCAST_CHANNEL,
+    buildEmptyStore
+} from '../utils/tmtStorage';
+import { tmtReducer, type TmtAction, type TmtStatType } from './tmtReducer';
 
 import { 
     type TmtStore, 
@@ -31,7 +38,7 @@ export function useTmtStore() {
             }
         };
 
-        const channel = new BroadcastChannel('shi_tmt_channel');
+        const channel = new BroadcastChannel(TMT_BROADCAST_CHANNEL);
         const handleMessage = (event: MessageEvent) => {
             if (event.data?.type === 'SYNC_CHARACTER') {
                 dispatch({ type: 'SET_STORE', store: readFromStorage() });
@@ -60,13 +67,13 @@ export function useTmtStore() {
         // Cross-tab Terminal sync is already handled by the 'storage' event listener below.
     }, []);
 
-    const addCharacter = (data: any, role: any) => wrapAction({ type: 'ADD_CHARACTER', characterData: data, role });
+    const addCharacter = (data: Record<string, any>, role: 'pj' | 'pnj') => wrapAction({ type: 'ADD_CHARACTER', characterData: data, role });
     const removeCharacter = (id: string) => wrapAction({ type: 'REMOVE_CHARACTER', id });
-    const updateCharacterRole = (id: string, role: any) => wrapAction({ type: 'UPDATE_CHARACTER_ROLE', id, role });
+    const updateCharacterRole = (id: string, role: 'pj' | 'pnj') => wrapAction({ type: 'UPDATE_CHARACTER_ROLE', id, role });
     const updateCharacterInitiative = (id: string, initiative: number, roll?: number) => wrapAction({ type: 'UPDATE_CHARACTER_INITIATIVE', id, initiative, roll });
     const updateCharacterInitiativeMod = (id: string, initiativeMod: number) => wrapAction({ type: 'UPDATE_CHARACTER_INITIATIVE_MOD', id, initiativeMod });
     const updateCharacterUsedActions = (id: string, usedActions: number) => wrapAction({ type: 'UPDATE_CHARACTER_USED_ACTIONS', id, usedActions });
-    const updateCharacterStat = (charId: string, statType: any, change: number, notes: string) => wrapAction({ type: 'UPDATE_CHARACTER_STAT', charId, statType, change, notes });
+    const updateCharacterStat = (charId: string, statType: TmtStatType, change: number, notes: string) => wrapAction({ type: 'UPDATE_CHARACTER_STAT', charId, statType, change, notes });
     const deleteCharacterHistoryEntry = (charId: string, entry: HistoryEntry) => wrapAction({ type: 'DELETE_CHARACTER_HISTORY_ENTRY', charId, entry });
     const toggleCharacterGroup = (characterId: string, groupId: string) => wrapAction({ type: 'TOGGLE_CHARACTER_GROUP', characterId, groupId });
     const toggleCharacterVisibility = (id: string) => wrapAction({ type: 'TOGGLE_CHARACTER_VISIBILITY', id });
@@ -74,7 +81,7 @@ export function useTmtStore() {
     const updateGroup = (id: string, name: string, color?: string) => wrapAction({ type: 'UPDATE_GROUP', id, name, color });
     const deleteGroup = (id: string) => wrapAction({ type: 'DELETE_GROUP', id });
     const updateActiveCombatGroups = (groupIds: string[]) => wrapAction({ type: 'UPDATE_ACTIVE_COMBAT_GROUPS', groupIds });
-    const updateDetails = (details: any) => wrapAction({ type: 'UPDATE_DETAILS', details });
+    const updateDetails = (details: { name: string; description: string; notes: string }) => wrapAction({ type: 'UPDATE_DETAILS', details });
     const updateCombatState = (turn: number, round?: number) => wrapAction({ type: 'UPDATE_COMBAT_STATE', turn, round });
     const resetAllActions = () => wrapAction({ type: 'RESET_ALL_ACTIONS' });
     const resetStore = () => wrapAction({ type: 'RESET_STORE', emptyStore: buildEmptyStore() });

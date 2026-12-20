@@ -97,7 +97,26 @@ describe('Utilidades de Vitales (tmtLogic)', () => {
         const superCon = extractVitals({
             attributes: { values: { Constitución: 140, Inteligencia: 80, Voluntad: 90 } },
         });
-        expect(superCon).toEqual({ maxH: 95, maxM: 80, maxV: 90 });
+        // Según tabla oficial de derivedStatsCalculations (CON 131-140 => CON - 30 = 110)
+        expect(superCon).toEqual({ maxH: 110, maxM: 80, maxV: 90 });
+    });
+
+    it('aplica modPerLevel y StatBreakdown en extractVitals', () => {
+        const leveled = extractVitals({
+            level: 3,
+            attributes: { values: { Constitución: 80, Inteligencia: 60, Voluntad: 50 } },
+            modPerLevel: {
+                '2': { combatstats: { 'Puntos de Vida': 10 } },
+                '3': { combatstats: { 'Puntos de Vida': 5 } },
+            },
+        });
+        expect(leveled).toEqual({ maxH: 55, maxM: 60, maxV: 50 });
+
+        const breakdownVol = extractVitals({
+            combatstats: { 'Puntos de Vida': { total: 75 } },
+            otherstats: { Voluntad: { total: 40, personalizado: '52' } },
+        });
+        expect(breakdownVol.maxV).toBe(52);
     });
 
     it('limita cambios de estado entre 0 y el máximo con calculateStatChange', () => {
@@ -135,6 +154,7 @@ describe('Cálculos de Terminal (tmtUtils)', () => {
 
     it('determina acciones por asalto según tabla de Agilidad o combatstats', () => {
         expect(getAcciones(makeEntry({ combatstats: ['Acciones por asalto: 4'] }))).toBe(4);
+        expect(getAcciones(makeEntry({ combatstats: { 'Acciones por asalto': { total: 3, personalizado: '5' } } }))).toBe(5);
         expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 70 } } }))).toBe(1);
         expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 85 } } }))).toBe(2);
         expect(getAcciones(makeEntry({ attributes: { values: { Agilidad: 120 } } }))).toBe(3);
@@ -149,6 +169,7 @@ describe('Cálculos de Terminal (tmtUtils)', () => {
             getStatValue({ 'Iniciativa y Reflejos': { total: 30, personalizado: '45' } }, 'iniciativa y reflejos')
         ).toBe('45');
         expect(getStatValue({ Fuerza: 80 }, 'Inexistente')).toBe('-');
+        expect(getStatValue([{ label: 'Parada Fisica', value: '62%' }], 'Parada Física')).toBe('62%');
         expect(getStatValue(null, 'Fuerza')).toBe('-');
     });
 });
@@ -180,6 +201,22 @@ describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
         // Eliminar personaje
         state = tmtReducer(state, { type: 'REMOVE_CHARACTER', id: 'c1_updated' });
         expect(state.characters).toHaveLength(0);
+
+        // Si no se pasa id explícito al actualizar un personaje existente, conserva el id original
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'keep_id',
+            role: 'pj',
+            characterData: { name: 'Vértigo', combatstats: { 'Puntos de Vida': 60 } },
+        });
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            role: 'pj',
+            characterData: { name: 'Vértigo', combatstats: { 'Puntos de Vida': 75 } },
+        });
+        expect(state.characters).toHaveLength(1);
+        expect(state.characters[0].id).toBe('keep_id');
+        expect(state.characters[0].maxHealth).toBe(75);
     });
 
     it('actualiza salud/mental/voluntad, registra historial y revierte al borrar entrada', () => {

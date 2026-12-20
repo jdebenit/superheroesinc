@@ -16,10 +16,9 @@ export default function TacticMasterTerminal() {
     const {
         store, characters, groups,
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup,
-        addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
+        addGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
         updateCharacterUsedActions, updateCharacterStat, updateActiveCombatGroups, toggleCharacterVisibility,
         deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetStore,
-
         exportStore, importStore
     } = useTmtStore();
 
@@ -92,11 +91,7 @@ export default function TacticMasterTerminal() {
                         onToggleRole={updateCharacterRole}
                         onToggleGroup={toggleCharacterGroup}
                         onAddGroup={addGroup}
-                        onUpdateGroup={updateGroup}
                         onDeleteGroup={deleteGroup}
-                        onImportStore={importStore}
-                        onExportStore={exportStore}
-                        onResetStore={resetStore}
                     />
                 )}
                 {screen === 'combate' && (

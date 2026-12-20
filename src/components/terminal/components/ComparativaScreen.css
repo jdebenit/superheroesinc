@@ -226,12 +226,16 @@
 .other-cell { color: #0891b2; background: rgba(8, 145, 178, 0.02); }
 .skill-cell { color: #059669; background: rgba(5, 150, 105, 0.02); }
 .power-cell { color: #d97706; background: rgba(217, 119, 6, 0.02); }
+.spell-cell { color: #7c3aed; background: rgba(124, 58, 237, 0.02); }
+.tech-cell { color: #475569; background: rgba(71, 85, 105, 0.02); }
 
 .attr-header { border-top: 3px solid #3b82f6; }
 .combat-header { border-top: 3px solid #ef4444; }
 .other-header { border-top: 3px solid #06b6d4; }
 .skill-header { border-top: 3px solid #10b981; }
 .power-header { border-top: 3px solid #f59e0b; }
+.spell-header { border-top: 3px solid #8b5cf6; }
+.tech-header { border-top: 3px solid #64748b; }
 
 .comparativa-table tr:hover td {
     background: #f1f5f9 !important;

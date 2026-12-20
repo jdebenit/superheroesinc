@@ -1,70 +1,73 @@
-/**
- * Extracts maxHealth and maxMental from character data.
- * Handles both the legacy array format and the new object format.
- */
-export function extractVitals(characterData: any) {
-    const combatStats = characterData?.combatstats;
-    let maxH = 0;
-    let maxM = 0;
+import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { getStatDisplayValue } from '../../../utils/characterCalculations';
 
-    if (Array.isArray(combatStats)) {
-        // Old format: ["Label: Value", ...]
-        const healthLine = combatStats.find((s: any) => typeof s === 'string' && (s.includes('Puntos de Vida') || s.includes('PV')));
-        const mentalLine = combatStats.find((s: any) => typeof s === 'string' && (s.includes('Equilibrio Mental') || s.includes('EQM')));
+function parseStatNumber(value: unknown): number {
+    const display = getStatDisplayValue(value);
+    const parsed = parseInt(display, 10);
+    return isNaN(parsed) ? 0 : parsed;
+}
 
-        maxH = healthLine ? parseInt(healthLine.split(':')[1]?.trim()) : 0;
-        maxM = mentalLine ? parseInt(mentalLine.split(':')[1]?.trim()) : 0;
-    } else if (typeof combatStats === 'object' && combatStats !== null) {
-        // New format: { "Label": "Value" | StatBreakdown, ... }
-        const resolveStat = (val: any) => {
-            if (val && typeof val === 'object') {
-                return val.personalizado !== undefined && val.personalizado !== null && val.personalizado !== ''
-                    ? val.personalizado
-                    : val.total;
-            }
-            return val;
-        };
-        maxH = parseInt(String(resolveStat(combatStats['Puntos de Vida'] ?? combatStats['PV']) ?? '')) || 0;
-        maxM = parseInt(String(resolveStat(combatStats['Equilibrio Mental'] ?? combatStats['EQM']) ?? '')) || 0;
+function findStatInSource(source: any, matchers: string[]): number {
+    if (!source) return 0;
+
+    if (Array.isArray(source)) {
+        const line = source.find(
+            (s: any) =>
+                typeof s === 'string' &&
+                matchers.some((m) => s.toLowerCase().includes(m.toLowerCase()))
+        );
+        return line ? parseInt(line.split(':')[1]?.trim() || '0', 10) || 0 : 0;
     }
 
-    // Fallbacks if not found (basic calculation)
+    if (typeof source === 'object') {
+        const key = Object.keys(source).find((k) =>
+            matchers.some((m) => k.toLowerCase().includes(m.toLowerCase()))
+        );
+        return key ? parseStatNumber(source[key]) : 0;
+    }
+
+    return 0;
+}
+
+/**
+ * Extracts maxHealth, maxMental and maxWillpower from character data
+ * using the centralized CharacterSheet engine (supporting origins, modPerLevel,
+ * StatBreakdown overrides and legacy formats).
+ */
+export function extractVitals(characterData: any, activeFormId: string = 'base') {
+    const sheetData = useCharacterSheetData(characterData || {}, activeFormId);
+    const activeChar = sheetData.activeCharacter || characterData || {};
+
+    const pvEntry = sheetData.combatStats.find((s) => s.label === 'Puntos de Vida');
+    const eqmEntry = sheetData.combatStats.find((s) => s.label === 'Equilibrio Mental');
+
+    let maxH = pvEntry ? parseStatNumber(pvEntry.value) : 0;
+    let maxM = eqmEntry ? parseStatNumber(eqmEntry.value) : 0;
+
+    // Fallback for legacy shorthand keys ('PV', 'EQM') not handled by applyStatsOverrides
     if (maxH === 0) {
-        const con = characterData?.attributes?.values?.Constitución || 0;
-        maxH = con > 0 ? (con <= 100 ? Math.floor(con / 2) : con - 45) : 0;
+        maxH = findStatInSource(activeChar?.combatstats, ['Puntos de Vida', 'PV']);
     }
     if (maxM === 0) {
-        const int = characterData?.attributes?.values?.Inteligencia || 0;
-        maxM = int || 0;
+        maxM = findStatInSource(activeChar?.combatstats, ['Equilibrio Mental', 'EQM']);
     }
 
-    // Willpower (Voluntad) extraction - Very robust
-    let maxV = characterData?.attributes?.values?.Voluntad || characterData?.attributes?.Voluntad || 0;
-    
+    // Willpower (Voluntad): attribute first, then legacy combatstats/otherstats fallback
+    let maxV =
+        Number(activeChar?.attributes?.values?.Voluntad ?? activeChar?.attributes?.Voluntad) || 0;
+
     if (maxV === 0) {
-        // Search in combatstats / otherstats if not in attributes or if it was 0 there
-        const findInAny = (src: any) => {
-            if (!src) return 0;
-            if (Array.isArray(src)) {
-                const line = src.find((s: any) => typeof s === 'string' && s.toLowerCase().includes('voluntad'));
-                return line ? parseInt(line.split(':')[1]?.trim()) : 0;
-            }
-            if (typeof src === 'object') {
-                const key = Object.keys(src).find(k => k.toLowerCase().includes('voluntad'));
-                return key ? parseInt(src[key]) : 0;
-            }
-            return 0;
-        };
-        maxV = findInAny(characterData?.combatstats) || findInAny(characterData?.otherstats) || 0;
+        maxV =
+            findStatInSource(activeChar?.combatstats, ['voluntad']) ||
+            findStatInSource(activeChar?.otherstats, ['voluntad']) ||
+            0;
     }
 
     return { maxH, maxM, maxV };
 }
 
-
-
 /**
- * Calculates current health/mental after a change, considering max values.
+ * Calculates current health/mental/willpower after a change, clamped to [0, max].
  */
 export function calculateStatChange(current: number, max: number, change: number): number {
     return Math.max(0, Math.min(max, current + change));

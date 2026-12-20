@@ -45,7 +45,64 @@ export function normalizeTmtCharacterData(data: any): Record<string, any> {
         );
     }
 
+    if (Array.isArray(normalized.forms)) {
+        normalized.forms = normalized.forms.map((form: any) =>
+            form && typeof form === 'object' ? normalizeTmtCharacterData(form) : form
+        );
+    }
+
     return normalized;
+}
+
+/**
+ * Pure helper shared by tmtReducer and pushCharacterToTmt to add or update a character entry.
+ * Preserves existing groupIds and ID (unless an explicit ID is provided).
+ */
+export function upsertTmtCharacter(
+    characters: TmtCharacterEntry[],
+    rawCharacterData: Record<string, any>,
+    role: 'pj' | 'pnj',
+    explicitId?: string
+): { characters: TmtCharacterEntry[]; entry: TmtCharacterEntry } {
+    const characterData = normalizeTmtCharacterData(rawCharacterData);
+
+    const existingIdx = characters.findIndex(
+        (c) =>
+            c.role === role &&
+            ((c.characterData?.name && c.characterData.name === characterData?.name) ||
+                (c.characterData?.alias && c.characterData.alias === characterData?.alias))
+    );
+
+    const id =
+        explicitId ||
+        (existingIdx >= 0
+            ? characters[existingIdx].id
+            : 'tmt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+
+    const { maxH, maxM, maxV } = extractVitals(characterData);
+    const entry: TmtCharacterEntry = {
+        id,
+        role,
+        addedAt: new Date().toISOString(),
+        characterData,
+        groupIds: existingIdx >= 0 ? characters[existingIdx].groupIds : [],
+        history: [],
+        maxHealth: maxH,
+        currentHealth: maxH,
+        maxMental: maxM,
+        currentMental: maxM,
+        maxWillpower: maxV,
+        currentWillpower: maxV
+    };
+
+    const nextCharacters = [...characters];
+    if (existingIdx >= 0) {
+        nextCharacters[existingIdx] = entry;
+    } else {
+        nextCharacters.push(entry);
+    }
+
+    return { characters: nextCharacters, entry };
 }
 
 export function sanitizeStore(parsed: any): TmtStore {
@@ -128,50 +185,13 @@ export function pushCharacterToTmt(
     characterData: Record<string, any>,
     role: 'pj' | 'pnj' = 'pj'
 ): string {
-    const normalizedData = normalizeTmtCharacterData(characterData);
     const store = readFromStorage();
-
-    // De-duplicate: if same character (same name or alias) already exists as same role, update it
-    const existingIdx = store.characters.findIndex(
-        (c) =>
-            c.role === role &&
-            ((c.characterData?.name && c.characterData.name === normalizedData?.name) ||
-             (c.characterData?.alias && c.characterData.alias === normalizedData?.alias))
-    );
-
-    const id =
-        existingIdx >= 0
-            ? store.characters[existingIdx].id
-            : 'tmt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-
-    const entry: TmtCharacterEntry = {
-        id,
-        role,
-        addedAt: new Date().toISOString(),
-        characterData: normalizedData,
-        groupIds: existingIdx >= 0 ? store.characters[existingIdx].groupIds : [],
-        history: [] // New characters always start with clean history
-    };
-
-    // Auto-detect max stats for the new entry
-    const { maxH, maxM, maxV } = extractVitals(normalizedData);
-    entry.maxHealth = maxH;
-    entry.currentHealth = maxH;
-    entry.maxMental = maxM;
-    entry.currentMental = maxM;
-    entry.maxWillpower = maxV;
-    entry.currentWillpower = maxV;
-
-
-    if (existingIdx >= 0) {
-        store.characters[existingIdx] = entry;
-    } else {
-        store.characters.push(entry);
-    }
+    const { characters, entry } = upsertTmtCharacter(store.characters, characterData, role);
+    store.characters = characters;
 
     writeToStorage(store);
-    broadcastSync(id);
-    return id;
+    broadcastSync(entry.id);
+    return entry.id;
 }
 
 export function broadcastSync(id?: string) {

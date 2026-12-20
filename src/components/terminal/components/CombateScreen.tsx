@@ -183,7 +183,6 @@ export default function CombateScreen({
                         currentTurn={currentTurn}
                         onOpenEdit={openEdit}
                         onOpenHistory={openHistory}
-                        onToggleVisibility={onToggleVisibility}
                     />
                 )}
             </div>
