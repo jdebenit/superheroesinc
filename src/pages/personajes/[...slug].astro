@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ImageLightbox from "../../components/ImageLightbox.astro";
 import { getCollection, render } from "astro:content";
 import CharacterSheet from "../../components/character/CharacterSheet";
 import ShareButtons from "../../components/ShareButtons.astro";
@@ -288,6 +289,8 @@ const characterKeywords = [
             </main>
         </div>
     </article>
+
+    <ImageLightbox selector=".char-image, .char-content img" />
 </Layout>
 
 <style>

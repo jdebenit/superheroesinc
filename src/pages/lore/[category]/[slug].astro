@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
+import ImageLightbox from "../../../components/ImageLightbox.astro";
 import CharacterSheet from "../../../components/character/CharacterSheet";
 import ActualPlayMetadata from "../../../components/ActualPlayMetadata.astro";
 import ReplayModeSelector from "../../../components/ReplayModeSelector.astro";
@@ -204,6 +205,8 @@ const readingTime = getReadingTime(item.body);
       </main>
     </div>
   </article>
+
+  <ImageLightbox selector=".lore-image, .lore-text img" />
 </Layout>
 
 <style>

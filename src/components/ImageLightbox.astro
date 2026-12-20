@@ -1,0 +1,314 @@
+---
+interface Props {
+  selector?: string;
+}
+
+const { selector = "img[data-lightbox]" } = Astro.props;
+---
+
+<div
+  id="shi-image-lightbox"
+  class="shi-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Visor de imagen ampliada"
+  data-selector={selector}
+  hidden
+>
+  <div class="shi-lb-topbar">
+    <span id="shi-lb-caption" class="shi-lb-caption"></span>
+    <div class="shi-lb-actions">
+      <button
+        type="button"
+        id="shi-lb-fs-btn"
+        class="shi-lb-btn"
+        title="Pantalla completa"
+      >
+        ⛶ Pantalla completa
+      </button>
+      <button
+        type="button"
+        id="shi-lb-close-btn"
+        class="shi-lb-btn shi-lb-close"
+        aria-label="Cerrar imagen"
+      >
+        ✕ Cerrar
+      </button>
+    </div>
+  </div>
+
+  <div class="shi-lb-stage" id="shi-lb-stage">
+    <button
+      type="button"
+      id="shi-lb-prev"
+      class="shi-lb-nav shi-lb-prev"
+      aria-label="Imagen anterior"
+      hidden
+    >
+      ‹
+    </button>
+    <img id="shi-lb-img" class="shi-lb-img" src="" alt="" />
+    <button
+      type="button"
+      id="shi-lb-next"
+      class="shi-lb-nav shi-lb-next"
+      aria-label="Imagen siguiente"
+      hidden
+    >
+      ›
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const lightbox = document.getElementById("shi-image-lightbox");
+    if (!lightbox) return;
+
+    const selector = lightbox.getAttribute("data-selector") || "img[data-lightbox]";
+    const lbImg = document.getElementById("shi-lb-img");
+    const lbCaption = document.getElementById("shi-lb-caption");
+    const closeBtn = document.getElementById("shi-lb-close-btn");
+    const fsBtn = document.getElementById("shi-lb-fs-btn");
+    const prevBtn = document.getElementById("shi-lb-prev");
+    const nextBtn = document.getElementById("shi-lb-next");
+    const stage = document.getElementById("shi-lb-stage");
+
+    const targets = Array.from(document.querySelectorAll(selector)).filter(
+      (el) => el.tagName === "IMG" && el.getAttribute("src"),
+    );
+
+    if (!lbImg || targets.length === 0) return;
+
+    let currentIdx = 0;
+
+    const items = targets.map((img, idx) => {
+      img.classList.add("shi-zoomable-img");
+      if (!img.getAttribute("title")) {
+        img.setAttribute("title", "Pulsa para ampliar");
+      }
+      img.addEventListener("click", (e) => {
+        e.preventDefault();
+        openAt(idx);
+      });
+      return {
+        src: img.getAttribute("src") || "",
+        alt: img.getAttribute("alt") || "",
+      };
+    });
+
+    const multi = items.length > 1;
+    if (prevBtn) prevBtn.hidden = !multi;
+    if (nextBtn) nextBtn.hidden = !multi;
+
+    function show(index) {
+      currentIdx = (index + items.length) % items.length;
+      const item = items[currentIdx];
+      lbImg.setAttribute("src", item.src);
+      lbImg.setAttribute("alt", item.alt);
+      if (lbCaption) {
+        lbCaption.textContent = multi
+          ? `${currentIdx + 1} / ${items.length} · ${item.alt}`
+          : item.alt;
+      }
+    }
+
+    function openAt(index) {
+      show(index);
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      closeBtn?.focus();
+    }
+
+    function close() {
+      if (document.fullscreenElement === lightbox) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    closeBtn?.addEventListener("click", close);
+    prevBtn?.addEventListener("click", () => show(currentIdx - 1));
+    nextBtn?.addEventListener("click", () => show(currentIdx + 1));
+    stage?.addEventListener("click", (e) => {
+      if (e.target === stage) close();
+    });
+
+    fsBtn?.addEventListener("click", () => {
+      if (document.fullscreenElement === lightbox) {
+        document.exitFullscreen?.().catch(() => {});
+      } else {
+        lightbox.requestFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!fsBtn) return;
+      fsBtn.textContent =
+        document.fullscreenElement === lightbox
+          ? "✕ Salir de pantalla completa"
+          : "⛶ Pantalla completa";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      } else if (e.key === "ArrowLeft" && multi) {
+        e.preventDefault();
+        show(currentIdx - 1);
+      } else if (e.key === "ArrowRight" && multi) {
+        e.preventDefault();
+        show(currentIdx + 1);
+      }
+    });
+  })();
+</script>
+
+<style>
+  :global(.shi-zoomable-img) {
+    cursor: zoom-in;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  :global(.shi-zoomable-img:hover) {
+    transform: scale(1.015);
+  }
+
+  .shi-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(12, 12, 14, 0.96);
+    color: #f4f1e8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .shi-lightbox[hidden] {
+    display: none !important;
+  }
+
+  .shi-lb-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: rgba(20, 20, 24, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    flex-wrap: wrap;
+  }
+
+  .shi-lb-caption {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f4f1e8;
+  }
+
+  .shi-lb-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .shi-lb-btn {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .shi-lb-btn:hover {
+    background: #ffffff;
+    color: #1a1a1a;
+  }
+
+  .shi-lb-close {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .shi-lb-close:hover {
+    background: #ffffff;
+    color: var(--color-primary);
+    border-color: #ffffff;
+  }
+
+  .shi-lb-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 3.75rem;
+  }
+
+  .shi-lb-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.75);
+    user-select: none;
+  }
+
+  .shi-lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 64px;
+    background: rgba(20, 20, 24, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shi-lb-nav:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .shi-lb-nav[hidden] {
+    display: none !important;
+  }
+
+  .shi-lb-prev {
+    left: 0.75rem;
+  }
+
+  .shi-lb-next {
+    right: 0.75rem;
+  }
+
+  @media (max-width: 640px) {
+    .shi-lb-stage {
+      padding: 0.75rem;
+    }
+
+    .shi-lb-nav {
+      width: 36px;
+      height: 48px;
+      font-size: 1.5rem;
+    }
+  }
+
+  @media print {
+    .shi-lightbox {
+      display: none !important;
+    }
+  }
+</style>
