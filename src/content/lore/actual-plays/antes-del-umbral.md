@@ -182,6 +182,8 @@ GM: Turno de los mercenarios. Tienen 2 acciones por asalto, así que uno de ello
 
 ROLL[Mercenario Corporativo]: Armas largas 85% + 15 (Distancia Corta) - 15 (Objetivo en movimiento) - 20 (Ráfaga 2 blancos) = 65% (contra Drache); 1d100 → 42; ÉXITO.
 
+RULE[SHI p302]: Disparo en ráfagas, Libro SHI 3ª Edición, página 302.
+
 RULE[SHI p300]: Impacto a distancia y alcance de armas de fuego, Libro SHI 3ª Edición, página 300.
 
 ROLL[Mercenario Corporativo]: Daño subfusil medio en ráfaga 1d10x2 + 25 (POT/2); 1d10 → 9 x 2 + 25 = 43 PVs.

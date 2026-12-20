@@ -149,8 +149,8 @@ const characterData = JSON.stringify({
     import Logger from "../utils/Logger";
 
     // Client-side script for mode switching and content detection
-    document.addEventListener("DOMContentLoaded", () => {
-        Logger.log("=== ReplayModeSelector: DOMContentLoaded fired ===");
+    const initReplaySelector = () => {
+        Logger.log("=== ReplayModeSelector: init fired ===");
 
         const buttons = document.querySelectorAll(".mode-btn");
         const replayContent = document.querySelector(".lore-text");
@@ -188,7 +188,7 @@ const characterData = JSON.stringify({
 
                 // Split by tag patterns
                 const parts = html.split(
-                    /(NARR:|CHAR\[[^\]]+\]:|PLAYER\[[^\]]+\]:|GM:|ROLL\[[^\]]+\]:|RULE\[[^\]]+\]:|META:)/,
+                    /(NARR:|CHAR\[[^\]]+\]:|PLAYER\[[^\]]+\]:|GM:|ROLL\[[^\]]+\]:|RULE\[[^\]]+\]:?|META:)/,
                 );
 
                 const newParagraphs = [];
@@ -424,11 +424,39 @@ const characterData = JSON.stringify({
                     }
                 });
 
-                // Process RULE paragraphs to add book icon
+                // Known RULE references mapped to official FAQs
+                const RULE_FAQ_LINKS: Array<{
+                    match: RegExp;
+                    href: string;
+                    title: string;
+                }> = [
+                    {
+                        match: /\bp(124|125|302)\b|potencia|ráfaga|rafaga/i,
+                        href: "/recursos/faqs/#33-como-funciona-potencia-armas-y-disparo-en-rafagas",
+                        title: "Ver FAQ sobre Potencia y disparo en ráfagas",
+                    },
+                    {
+                        match: /\bp293\b|daño absorbido/i,
+                        href: "/recursos/faqs/#24-carga-daño-recibido-daño-absorbido-fisico",
+                        title: "Ver FAQ sobre Daño Absorbido Físico",
+                    },
+                    {
+                        match: /\bp291\b|reserva de acciones/i,
+                        href: "/recursos/faqs/#27-ataque-critico-reflejos-accion-reservada",
+                        title: "Ver FAQ sobre acción reservada y críticos",
+                    },
+                    {
+                        match: /\bp260\b|emisi[oó]n de energ[ií]a/i,
+                        href: "/recursos/faqs/#15-errata-emision-energia-rango-bajo",
+                        title: "Ver FAQ sobre Emisión de Energía",
+                    },
+                ];
+
+                // Process RULE paragraphs to add book icon and optional FAQ link
                 paragraphs.forEach((p) => {
                     if (p.getAttribute("data-type") === "rule") {
                         const text = p.textContent?.trim() || "";
-                        const match = text.match(/^RULE\[([^\]]+)\]:/);
+                        const match = text.match(/^RULE\[([^\]]+)\]:?/);
 
                         if (match) {
                             const ruleRef = match[1].trim();
@@ -448,7 +476,7 @@ const characterData = JSON.stringify({
 
                             p.insertBefore(iconSpan, p.firstChild);
 
-                            // Hide the original RULE[ref]: tag
+                            // Hide the original RULE[ref]: tag (colon optional)
                             const firstChild = p.childNodes[1];
                             if (
                                 firstChild &&
@@ -457,9 +485,24 @@ const characterData = JSON.stringify({
                             ) {
                                 firstChild.textContent =
                                     firstChild.textContent.replace(
-                                        /^RULE\[[^\]]+\]:\s*/,
+                                        /^RULE\[[^\]]+\]:?\s*/,
                                         "",
                                     );
+                            }
+
+                            // Append interactive FAQ pill link if a matching FAQ exists
+                            if (!p.querySelector("a.rule-faq-link")) {
+                                const faqMatch = RULE_FAQ_LINKS.find((entry) =>
+                                    entry.match.test(text),
+                                );
+                                if (faqMatch) {
+                                    const faqLink = document.createElement("a");
+                                    faqLink.className = "rule-faq-link";
+                                    faqLink.href = faqMatch.href;
+                                    faqLink.title = faqMatch.title;
+                                    faqLink.textContent = "📚 Ver FAQ";
+                                    p.appendChild(faqLink);
+                                }
                             }
                         }
                     }
@@ -524,8 +567,8 @@ const characterData = JSON.stringify({
                         Logger.log(
                             "Found paragraph with both markers, splitting...",
                         );
-                        // Split by <br> or <br/> or <br />
-                        const parts = html.split(/<br\s*\/?>/);
+                        // Split by <br> or raw newline (handles markdown without trailing spaces)
+                        const parts = html.split(/<br\s*\/?>|\r?\n/);
 
                         if (parts.length > 1) {
                             // Create new paragraphs for each part
@@ -639,6 +682,16 @@ const characterData = JSON.stringify({
                             p.innerHTML = "";
                             p.appendChild(container);
                             p.setAttribute("data-type", "scene-marker");
+
+                            // Anchor the preceding scene heading (or marker) for sidebar navigation
+                            const prevEl = p.previousElementSibling;
+                            const anchorTarget =
+                                prevEl && /^H[23]$/.test(prevEl.tagName)
+                                    ? prevEl
+                                    : p;
+                            anchorTarget.id = `escena-${sceneNumber}`;
+                            anchorTarget.classList.add("scene-anchor");
+
                             Logger.log(
                                 "Scene badge created for scene",
                                 sceneNumber,
@@ -801,6 +854,15 @@ const characterData = JSON.stringify({
             }
         }
 
+        // Mark replay content ready to reveal without FOUC
+        replayContent.classList.add("replay-ready");
+
         Logger.log("=== Setup complete ===");
-    });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initReplaySelector);
+    } else {
+        initReplaySelector();
+    }
 </script>

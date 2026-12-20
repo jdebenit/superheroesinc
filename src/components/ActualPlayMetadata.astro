@@ -9,6 +9,23 @@ interface Props {
 }
 
 const { item, rpgDataMap = {}, readingTime } = Astro.props;
+
+interface SceneNavItem {
+    number: string;
+    title: string;
+}
+
+const scenes: SceneNavItem[] = [];
+if (typeof item.body === "string") {
+    const sceneRegex = /^##\s+(.+?)\r?\n+@scene:\s*(\d+)/gm;
+    let match: RegExpExecArray | null;
+    while ((match = sceneRegex.exec(item.body)) !== null) {
+        scenes.push({
+            title: match[1].trim(),
+            number: match[2].trim(),
+        });
+    }
+}
 ---
 
 <div class="actual-play-metadata">
@@ -109,13 +126,22 @@ const { item, rpgDataMap = {}, readingTime } = Astro.props;
                                         <div class="dialog-content">
                                             <div class="dialog-header">
                                                 <div class="header-info">
-                                                    <img
-                                                        src={player.icon}
-                                                        alt={player.character}
-                                                        class="dialog-icon"
-                                                        loading="lazy"
-                                                        decoding="async"
-                                                    />
+                                                    {player.icon ? (
+                                                        <img
+                                                            src={player.icon}
+                                                            alt={player.character}
+                                                            class="dialog-icon"
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                        />
+                                                    ) : (
+                                                        <span
+                                                            class="dialog-icon-fallback"
+                                                            aria-hidden="true"
+                                                        >
+                                                            👤
+                                                        </span>
+                                                    )}
                                                     <span class="dialog-title">
                                                         {player.character}
                                                     </span>
@@ -199,13 +225,22 @@ const { item, rpgDataMap = {}, readingTime } = Astro.props;
                                         <div class="dialog-content">
                                             <div class="dialog-header">
                                                 <div class="header-info">
-                                                    <img
-                                                        src={npc.icon}
-                                                        alt={npc.name}
-                                                        class="dialog-icon"
-                                                        loading="lazy"
-                                                        decoding="async"
-                                                    />
+                                                    {npc.icon ? (
+                                                        <img
+                                                            src={npc.icon}
+                                                            alt={npc.name}
+                                                            class="dialog-icon"
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                        />
+                                                    ) : (
+                                                        <span
+                                                            class="dialog-icon-fallback"
+                                                            aria-hidden="true"
+                                                        >
+                                                            👤
+                                                        </span>
+                                                    )}
                                                     <span class="dialog-title">
                                                         {npc.name}
                                                     </span>
@@ -234,6 +269,31 @@ const { item, rpgDataMap = {}, readingTime } = Astro.props;
                     })}
                 </div>
             </div>
+        )
+    }
+
+    {
+        scenes.length > 0 && (
+            <nav class="scenes-nav-section" aria-label="Índice de escenas">
+                <h3 class="participants-title">Escenas</h3>
+                <ol class="scenes-nav-list">
+                    {scenes.map((scene) => (
+                        <li>
+                            <a
+                                href={`#escena-${scene.number}`}
+                                class="scene-nav-link"
+                            >
+                                <span class="scene-nav-num">
+                                    {scene.number}
+                                </span>
+                                <span class="scene-nav-title">
+                                    {scene.title}
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+            </nav>
         )
     }
 
@@ -318,6 +378,72 @@ const { item, rpgDataMap = {}, readingTime } = Astro.props;
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
+    }
+
+    .scenes-nav-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .scenes-nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+    }
+
+    .scene-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.6rem;
+        background: white;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        text-decoration: none;
+        color: var(--color-text);
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    }
+
+    .scene-nav-link:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        transform: translateX(2px);
+    }
+
+    .scene-nav-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .scene-nav-title {
+        line-height: 1.25;
+    }
+
+    .dialog-icon-fallback {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 1rem;
+        flex-shrink: 0;
     }
 
     .participants-title {

@@ -663,7 +663,39 @@ const readingTime = getReadingTime(item.body);
     font-size: 0.9rem;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
+  }
+
+  :global(.rule-faq-link) {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(153, 102, 204, 0.15);
+    border: 1px solid rgba(153, 102, 204, 0.45);
+    color: #663399;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+
+  :global(.rule-faq-link:hover) {
+    background: #9966cc;
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  :global(.scene-anchor) {
+    scroll-margin-top: 150px;
+  }
+
+  :global(.lore-text[data-category="actual-plays"]) {
+    transition: opacity 0.15s ease;
   }
 
   :global(.lore-text p[data-type="rule"] strong:first-child) {

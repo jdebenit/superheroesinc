@@ -53,7 +53,7 @@ El disparo en ráfagas permite impactar a varios blancos con **un mismo disparo 
 | Ametralladora | 5 | `-40` | `POT/5 + 1d10x5` |
 | Ametralladora | 6 | `-80` | `POT/6 + 1d10x5` |
 
-*\*Nota: en la fila de 5 blancos de Fusil de asalto la tabla impresa muestra `POT/4 + 1d10x3`, pero el texto de la regla especifica que la POT del arma se divide siempre entre el número de blancos.*
+**Nota:** En el manual básico hay una errata en la pag. 302 en la fila de 5 blancos de Fusil de asalto, la tabla impresa muestra `POT/4 + 1d10x3`, pero el texto de la regla especifica que la POT del arma se divide siempre entre el número de blancos.
 
 ### 3. Reglas clave al resolver una ráfaga
 
@@ -63,12 +63,12 @@ El disparo en ráfagas permite impactar a varios blancos con **un mismo disparo 
 - **Una tirada de daño por objetivo alcanzado:** se tira el daño por separado para cada blanco impactado, de modo que cada personaje recibe un resultado distinto.
 - **Dispersión:** debido a la dispersión de las ráfagas, el Guionista puede determinar que algún blanco no previsto resulte alcanzado.
 
-### Ejemplo práctico
+### Ejemplo práctico en partida
 
-Un mercenario dispara un **fusil de asalto de Potencia 24** en ráfaga contra **3 objetivos** situados a menos de 2 metros entre sí:
+Puedes ver esta regla aplicada paso a paso en la Escena 2 del actual play [Antes del Umbral, el último golpe del Escuadrón Blitzkrieg](/lore/actual-plays/antes-del-umbral/), donde un mercenario dispara un **subfusil medio (Potencia 50)** en ráfaga contra **Drache y Löwe** (2 blancos situados a menos de 2 metros entre sí):
 
-- Gasta **una sola acción**, pero realiza **3 tiradas de ataque** con un modificador de **`-20`** en cada una.
-- La Potencia se divide entre los 3 blancos: **`24 / 3 = 8`**.
-- Por cada objetivo que reciba impacto, tira el daño por separado aplicando **`8 + 1d10x3`**.
+- Gasta **una sola acción**, pero realiza **2 tiradas de ataque independientes** aplicando un modificador de **`-20`** por ráfaga de subfusil a 2 blancos (además del resto de modificadores de alcance y movimiento).
+- La Potencia del subfusil medio se divide entre los 2 blancos: **`50 / 2 = 25`**.
+- Por cada objetivo impactado, tira el daño por separado aplicando **`25 + 1d10x2`** (obteniendo `43 PVs` contra Drache y `39 PVs` contra Löwe).
 
-**Referencias:** _Superhéroes INC., tercera edición_, página **124**, «Armamento: Armas de fuego»; y página **302**, «Disparo en ráfagas».
+**Referencias:** _Superhéroes INC., tercera edición_, páginas **124–125**, «Armamento: Armas de fuego» y tabla de modelos base; y página **302**, «Disparo en ráfagas».
