@@ -126,7 +126,10 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 - **La mesa de operaciones:** a un lado del búnker, iluminada por una lámpara de campaña parpadeante, hay expedientes de la Ahnenerbe, notas manuscritas de Krauss y un **mapa táctico del frente oriental** clavado con chinchetas. Si algún PJ se acerca, comprenderá de un vistazo la gravedad de la situación. No solo están en 1942, sino atrapados dentro de la bolsa de Stalingrado, completamente rodeados por el Ejército Rojo.
 
 ![Mapa táctico clasificado del cerco de Stalingrado, diciembre de 1942](/aventuras/hijos-del-eje-1.webp)
-*Ayuda visual para la mesa: mapa táctico extendido en la mesa de operaciones de Heinrich Krauss (diciembre de 1942).*
+*Ayuda visual para la mesa: mapa estratégico del frente extendido en la mesa de operaciones de Heinrich Krauss (diciembre de 1942).*
+
+![Plano táctico del búnker de Die Schwelle («El Umbral»), Stalingrado 1942](/aventuras/hijos-del-eje-mapa-umbral.webp)
+*Plano táctico de la instalación subterránea de la Ahnenerbe: Die Schwelle, el Contenedor de Alma, las bobinas dañadas, la mesa de operaciones, el generador auxiliar y el boquete norte hacia la Plaza Barmaley.*
 
 ### Encuentro, diagnóstico y tensión inicial
 
@@ -180,6 +183,9 @@ Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas pe
 
 ![Anexo fotográfico del Mecatanque Soviético cruzando el Volga helado, 13 de diciembre de 1942](/aventuras/hijos-del-eje-3.webp)
 *Ayuda visual para la mesa: el Mecatanque Soviético avanzando sobre el hielo del Volga hacia las posiciones de la Ahnenerbe.*
+
+![Mapa táctico del campo de batalla: Plaza Barmaley, ribera del Volga y despliegue del Mecatanque Soviético](/aventuras/hijos-del-eje-mapa-batalla.webp)
+*Mapa táctico del campo de batalla (Escenas 2 y 3): posiciones del búnker Die Schwelle, la Fuente Barmaley, los nidos de francotiradores, la infantería soviética, los carros T-34, la pasada de Il-2 Sturmovik y el avance del Mecatanque desde el Volga helado.*
 
 ### El clímax: reparar Die Schwelle bajo fuego
 

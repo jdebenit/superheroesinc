@@ -2,6 +2,7 @@
 name: Adolfo Meyer
 alias: Wirbelsturm
 description: Terrorista miembro del Escuadrón Blitzkrieg
+image: "/personajes/wirbelsturm.webp"
 source: Héroe Agenda. Primera Edición
 updatedDate: 2026-02-01
 tags:

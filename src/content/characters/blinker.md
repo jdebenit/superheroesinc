@@ -2,6 +2,7 @@
 name: Angélica Montes
 alias: Blinker
 description: Terrorista miembro del Escuadrón Blitzkrieg
+image: "/personajes/blinker.webp"
 source: Héroe Agenda. Primera Edición
 updatedDate: 2026-02-01
 tags:
