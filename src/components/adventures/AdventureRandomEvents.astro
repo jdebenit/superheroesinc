@@ -1,0 +1,231 @@
+---
+interface RandomEventItem {
+  title: string;
+  effect: string;
+}
+
+interface Props {
+  title?: string;
+  intro?: string;
+  items: RandomEventItem[];
+}
+
+const { title, intro, items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section
+    class="pjs-panel random-events-panel"
+    id="eventos-aleatorios"
+    data-collapsible-panel
+  >
+    <div class="pjs-header">
+      <button type="button" class="section-toggle-btn" aria-expanded="true">
+        <h2>
+          🎲 {title || "Tabla de Eventos Aleatorios"} (1d{items.length})
+        </h2>
+        <span class="collapse-chevron" aria-hidden="true">▾</span>
+      </button>
+      <button
+        type="button"
+        id="roll-random-event-btn"
+        class="roll-event-btn"
+      >
+        🎲 Tirar evento al azar
+      </button>
+    </div>
+
+    <div class="panel-body">
+      {intro && <p class="random-events-intro">{intro}</p>}
+      <div
+        id="random-event-result"
+        class="random-event-result"
+        hidden
+      ></div>
+      <ol class="random-events-table" id="random-events-list">
+        {items.map((ev, idx) => (
+          <li class="random-event-row" data-event-index={idx + 1}>
+            <span class="event-roll-num">{idx + 1}</span>
+            <div class="event-roll-body">
+              <strong>{ev.title}:</strong> {ev.effect}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  .pjs-panel {
+    background: #ffffff;
+    border: 3px solid var(--color-secondary);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+
+  .pjs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pjs-header h2 {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .section-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+
+  .section-toggle-btn:hover h2 {
+    color: var(--color-primary);
+  }
+
+  .collapse-chevron {
+    display: inline-block;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--color-primary);
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .pjs-panel.is-collapsed .pjs-header {
+    margin-bottom: 0;
+    border-bottom-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .pjs-panel.is-collapsed .collapse-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .panel-body[hidden] {
+    display: none !important;
+  }
+
+  .random-events-intro {
+    margin: 0 0 1rem 0;
+    font-size: 0.92rem;
+    color: var(--color-text-light);
+    line-height: 1.55;
+  }
+
+  .roll-event-btn {
+    background: var(--color-primary);
+    border: 2px solid var(--color-secondary);
+    color: #ffffff;
+    padding: 0.4rem 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--color-secondary);
+  }
+
+  .roll-event-btn:hover {
+    background: var(--color-secondary);
+  }
+
+  .random-event-result {
+    background: #fefce8;
+    border: 2px solid var(--color-secondary);
+    border-left: 5px solid var(--color-primary);
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+
+  .random-event-result[hidden] {
+    display: none !important;
+  }
+
+  .random-event-result :global(.rolled-badge) {
+    background: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.55rem;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .random-events-table {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .random-event-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .random-event-row.is-rolled {
+    background: #fef2f2;
+    border: 2px solid var(--color-primary);
+  }
+
+  .event-roll-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: var(--color-secondary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+
+  @media print {
+    .pjs-panel {
+      box-shadow: none;
+      border-width: 1px;
+    }
+
+    .panel-body[hidden] {
+      display: block !important;
+    }
+
+    .collapse-chevron,
+    .roll-event-btn {
+      display: none !important;
+    }
+  }
+</style>

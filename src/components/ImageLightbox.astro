@@ -1,9 +1,19 @@
 ---
 interface Props {
   selector?: string;
+  showTriggerBadge?: boolean;
+  badgeLabel?: string;
+  externalTriggerId?: string;
+  footerHint?: string;
 }
 
-const { selector = "img[data-lightbox]" } = Astro.props;
+const {
+  selector = "img[data-lightbox]",
+  showTriggerBadge = false,
+  badgeLabel = "👁️ Mostrar a jugadores",
+  externalTriggerId = "",
+  footerHint = "",
+} = Astro.props;
 ---
 
 <div
@@ -13,10 +23,16 @@ const { selector = "img[data-lightbox]" } = Astro.props;
   aria-modal="true"
   aria-label="Visor de imagen ampliada"
   data-selector={selector}
+  data-show-badge={showTriggerBadge ? "true" : "false"}
+  data-badge-label={badgeLabel}
+  data-external-trigger={externalTriggerId}
   hidden
 >
   <div class="shi-lb-topbar">
-    <span id="shi-lb-caption" class="shi-lb-caption"></span>
+    <div class="shi-lb-meta">
+      <span id="shi-lb-counter" class="shi-lb-counter" hidden>1 / 1</span>
+      <span id="shi-lb-caption" class="shi-lb-caption"></span>
+    </div>
     <div class="shi-lb-actions">
       <button
         type="button"
@@ -58,6 +74,8 @@ const { selector = "img[data-lightbox]" } = Astro.props;
       ›
     </button>
   </div>
+
+  {footerHint && <div class="shi-lb-footer">{footerHint}</div>}
 </div>
 
 <script is:inline>
@@ -65,9 +83,17 @@ const { selector = "img[data-lightbox]" } = Astro.props;
     const lightbox = document.getElementById("shi-image-lightbox");
     if (!lightbox) return;
 
-    const selector = lightbox.getAttribute("data-selector") || "img[data-lightbox]";
+    const selector =
+      lightbox.getAttribute("data-selector") || "img[data-lightbox]";
+    const showBadge = lightbox.getAttribute("data-show-badge") === "true";
+    const badgeLabel =
+      lightbox.getAttribute("data-badge-label") || "👁️ Mostrar a jugadores";
+    const externalTriggerId =
+      lightbox.getAttribute("data-external-trigger") || "";
+
     const lbImg = document.getElementById("shi-lb-img");
     const lbCaption = document.getElementById("shi-lb-caption");
+    const lbCounter = document.getElementById("shi-lb-counter");
     const closeBtn = document.getElementById("shi-lb-close-btn");
     const fsBtn = document.getElementById("shi-lb-fs-btn");
     const prevBtn = document.getElementById("shi-lb-prev");
@@ -83,33 +109,60 @@ const { selector = "img[data-lightbox]" } = Astro.props;
     let currentIdx = 0;
 
     const items = targets.map((img, idx) => {
+      const src = img.getAttribute("src") || "";
+      const alt = img.getAttribute("alt") || `Imagen ${idx + 1}`;
+
       img.classList.add("shi-zoomable-img");
       if (!img.getAttribute("title")) {
         img.setAttribute("title", "Pulsa para ampliar");
       }
-      img.addEventListener("click", (e) => {
+
+      const openThis = (e) => {
         e.preventDefault();
         openAt(idx);
-      });
-      return {
-        src: img.getAttribute("src") || "",
-        alt: img.getAttribute("alt") || "",
       };
+
+      if (showBadge) {
+        const wrapper = document.createElement("span");
+        wrapper.className = "shi-lb-trigger-wrap";
+        img.parentNode?.insertBefore(wrapper, img);
+        wrapper.appendChild(img);
+
+        const badgeBtn = document.createElement("button");
+        badgeBtn.type = "button";
+        badgeBtn.className = "shi-lb-trigger-badge";
+        badgeBtn.textContent = badgeLabel;
+        badgeBtn.setAttribute("aria-label", `${badgeLabel}: ${alt}`);
+        badgeBtn.addEventListener("click", openThis);
+        wrapper.appendChild(badgeBtn);
+      }
+
+      img.addEventListener("click", openThis);
+      return { src, alt };
     });
+
+    if (externalTriggerId) {
+      const extBtn = document.getElementById(externalTriggerId);
+      if (extBtn) {
+        extBtn.textContent = `🖼️ Ayudas visuales (${items.length})`;
+        extBtn.hidden = false;
+        extBtn.addEventListener("click", () => openAt(0));
+      }
+    }
 
     const multi = items.length > 1;
     if (prevBtn) prevBtn.hidden = !multi;
     if (nextBtn) nextBtn.hidden = !multi;
+    if (lbCounter) lbCounter.hidden = !multi;
 
     function show(index) {
       currentIdx = (index + items.length) % items.length;
       const item = items[currentIdx];
       lbImg.setAttribute("src", item.src);
       lbImg.setAttribute("alt", item.alt);
-      if (lbCaption) {
-        lbCaption.textContent = multi
-          ? `${currentIdx + 1} / ${items.length} · ${item.alt}`
-          : item.alt;
+      if (lbCaption) lbCaption.textContent = item.alt;
+      if (lbCounter && multi) {
+        lbCounter.textContent = `${currentIdx + 1} / ${items.length}`;
       }
     }
 
@@ -170,18 +223,56 @@ const { selector = "img[data-lightbox]" } = Astro.props;
 <style>
   :global(.shi-zoomable-img) {
     cursor: zoom-in;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
   }
 
   :global(.shi-zoomable-img:hover) {
-    transform: scale(1.015);
+    transform: scale(1.01);
+  }
+
+  :global(.shi-lb-trigger-wrap) {
+    position: relative;
+    display: block;
+    margin: 1.25rem 0;
+  }
+
+  :global(.shi-lb-trigger-wrap img) {
+    display: block;
+    margin: 0 !important;
+  }
+
+  :global(.shi-lb-trigger-wrap:hover img) {
+    box-shadow: 6px 6px 0px rgba(196, 30, 58, 0.35);
+    transform: none;
+  }
+
+  :global(.shi-lb-trigger-badge) {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(26, 26, 26, 0.9);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 0.35rem 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+    transition: background 0.15s ease;
+  }
+
+  :global(.shi-lb-trigger-badge:hover) {
+    background: var(--color-primary);
   }
 
   .shi-lightbox {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(12, 12, 14, 0.96);
+    background: #0c0c0e;
     color: #f4f1e8;
     display: flex;
     flex-direction: column;
@@ -203,16 +294,40 @@ const { selector = "img[data-lightbox]" } = Astro.props;
     flex-wrap: wrap;
   }
 
+  .shi-lb-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .shi-lb-counter {
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .shi-lb-counter[hidden] {
+    display: none !important;
+  }
+
   .shi-lb-caption {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 700;
     color: #f4f1e8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .shi-lb-actions {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex-shrink: 0;
   }
 
   .shi-lb-btn {
@@ -249,7 +364,7 @@ const { selector = "img[data-lightbox]" } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.25rem 3.75rem;
+    padding: 1rem 3.75rem;
   }
 
   .shi-lb-img {
@@ -294,6 +409,15 @@ const { selector = "img[data-lightbox]" } = Astro.props;
     right: 0.75rem;
   }
 
+  .shi-lb-footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(244, 241, 232, 0.65);
+    padding: 0.55rem 1rem;
+    background: rgba(20, 20, 24, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
   @media (max-width: 640px) {
     .shi-lb-stage {
       padding: 0.75rem;
@@ -304,10 +428,15 @@ const { selector = "img[data-lightbox]" } = Astro.props;
       height: 48px;
       font-size: 1.5rem;
     }
+
+    .shi-lb-caption {
+      max-width: 55vw;
+    }
   }
 
   @media print {
-    .shi-lightbox {
+    .shi-lightbox,
+    :global(.shi-lb-trigger-badge) {
       display: none !important;
     }
   }

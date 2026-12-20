@@ -1,0 +1,380 @@
+---
+export interface ResolvedPj {
+  slug: string;
+  name: string;
+  alias?: string;
+  role?: string;
+  optional?: boolean;
+  agenda?: string;
+  image?: string;
+  hasRpgSheet: boolean;
+}
+
+export interface ResolvedNpc {
+  name: string;
+  type: "pnj" | "criatura" | "amenaza";
+  role?: string;
+  optional?: boolean;
+  stats?: string;
+  summary?: string;
+  image?: string;
+  href?: string;
+  hasRpgSheet: boolean;
+}
+
+interface Props {
+  pregeneratedGroup?: { name: string; url: string };
+  pjs: ResolvedPj[];
+  npcs: ResolvedNpc[];
+}
+
+const { pregeneratedGroup, pjs, npcs } = Astro.props;
+---
+
+{pjs.length > 0 && (
+  <section class="pjs-panel" id="personajes-jugables" data-collapsible-panel>
+    <div class="pjs-header">
+      <button type="button" class="section-toggle-btn" aria-expanded="true">
+        <h2>Personajes Jugables (Pregenerados)</h2>
+        <span class="collapse-chevron" aria-hidden="true">▾</span>
+      </button>
+      {pregeneratedGroup && (
+        <a href={pregeneratedGroup.url} class="group-link">
+          Ver grupo: {pregeneratedGroup.name} →
+        </a>
+      )}
+    </div>
+
+    <div class="panel-body">
+      <div class="pjs-grid">
+        {pjs.map((pj) => (
+          <div class={`pj-card ${pj.optional ? "is-optional" : ""}`}>
+            <div class="pj-card-top">
+              {pj.image && (
+                <img
+                  src={pj.image}
+                  alt={pj.alias || pj.name}
+                  class="pj-avatar"
+                  loading="lazy"
+                />
+              )}
+              <div>
+                <div class="pj-badges">
+                  <span class={`pj-tag ${pj.optional ? "optional" : "core"}`}>
+                    {pj.optional ? "Opcional (5–6 jug.)" : "Base"}
+                  </span>
+                  {pj.hasRpgSheet && (
+                    <span class="pj-tag sheet">🎲 Ficha lista</span>
+                  )}
+                </div>
+                <h3>{pj.alias ? `${pj.alias} (${pj.name})` : pj.name}</h3>
+                {pj.role && <p class="pj-role">{pj.role}</p>}
+              </div>
+            </div>
+
+            {pj.agenda && (
+              <details class="pj-agenda">
+                <summary>🔒 Objetivo / Conflicto secreto</summary>
+                <p>{pj.agenda}</p>
+              </details>
+            )}
+
+            <a
+              href={`/personajes/${pj.slug}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pj-sheet-link"
+            >
+              Abrir ficha completa ↗
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{npcs.length > 0 && (
+  <section
+    class="pjs-panel npcs-panel"
+    id="pnjs-y-amenazas"
+    data-collapsible-panel
+  >
+    <div class="pjs-header">
+      <button type="button" class="section-toggle-btn" aria-expanded="true">
+        <h2>PNJs y Amenazas</h2>
+        <span class="collapse-chevron" aria-hidden="true">▾</span>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <div class="pjs-grid">
+        {npcs.map((npc) => (
+          <div
+            class={`pj-card npc-card is-${npc.type} ${npc.optional ? "is-optional" : ""}`}
+          >
+            <div class="pj-card-top">
+              {npc.image && (
+                <img
+                  src={npc.image}
+                  alt={npc.name}
+                  class="pj-avatar"
+                  loading="lazy"
+                />
+              )}
+              <div>
+                <div class="pj-badges">
+                  <span class={`pj-tag npc-type-${npc.type}`}>
+                    {npc.type === "criatura"
+                      ? "Criatura"
+                      : npc.type === "amenaza"
+                        ? "Amenaza"
+                        : "PNJ"}
+                  </span>
+                  {npc.optional && <span class="pj-tag optional">Opcional</span>}
+                  {npc.hasRpgSheet && (
+                    <span class="pj-tag sheet">🎲 Ficha lista</span>
+                  )}
+                </div>
+                <h3>{npc.name}</h3>
+                {npc.role && <p class="pj-role">{npc.role}</p>}
+              </div>
+            </div>
+
+            {npc.stats && <div class="npc-stats-pill">{npc.stats}</div>}
+            {npc.summary && <p class="npc-summary">{npc.summary}</p>}
+
+            {npc.href && (
+              <a
+                href={npc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pj-sheet-link"
+              >
+                Abrir ficha / dossier ↗
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .pjs-panel {
+    background: #ffffff;
+    border: 3px solid var(--color-secondary);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .pjs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pjs-header h2 {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .section-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+
+  .section-toggle-btn:hover h2 {
+    color: var(--color-primary);
+  }
+
+  .collapse-chevron {
+    display: inline-block;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--color-primary);
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .pjs-panel.is-collapsed .pjs-header {
+    margin-bottom: 0;
+    border-bottom-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .pjs-panel.is-collapsed .collapse-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .panel-body[hidden] {
+    display: none !important;
+  }
+
+  .group-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .pjs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .pj-card {
+    background: var(--color-background);
+    border: 2px solid var(--color-secondary);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .pj-card.is-optional {
+    border-style: dashed;
+  }
+
+  .pj-card-top {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .pj-avatar {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border: 2px solid var(--color-secondary);
+    flex-shrink: 0;
+  }
+
+  .pj-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .pj-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.12rem 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .pj-tag.core {
+    background: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .pj-tag.optional {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .pj-tag.sheet {
+    background: #ffffff;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+  }
+
+  .pj-tag.npc-type-pnj {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .pj-tag.npc-type-criatura {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .pj-tag.npc-type-amenaza {
+    background: #92400e;
+    color: #ffffff;
+  }
+
+  .npc-stats-pill {
+    background: #ffffff;
+    border: 1px solid var(--color-secondary);
+    border-left: 4px solid var(--color-primary);
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+  }
+
+  .npc-summary {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-text-light);
+  }
+
+  .pj-card h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .pj-role {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+    margin: 0.2rem 0 0;
+  }
+
+  .pj-agenda {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    padding: 0.45rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .pj-agenda summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .pj-agenda p {
+    margin: 0.45rem 0 0;
+    line-height: 1.45;
+  }
+
+  .pj-sheet-link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  @media print {
+    .pjs-panel {
+      box-shadow: none;
+      border-width: 1px;
+    }
+
+    .panel-body[hidden] {
+      display: block !important;
+    }
+
+    .collapse-chevron {
+      display: none !important;
+    }
+  }
+</style>
