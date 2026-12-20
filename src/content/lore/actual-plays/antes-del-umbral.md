@@ -128,7 +128,7 @@ META: Aquí establecemos la dinámica disfuncional canónica del Escuadrón Blit
 @scene: 2
 @location: Complejo Genético BioVanguard, Pasillo hacia el Muelle de Carga
 
-NARR: Antes de que la compuerta del sector se cierre del todo, una escuadra de respuesta privada irrumpe por el cruce principal. Cuatro mercenarios corporativos con chalecos tácticos y rifles de asalto toman posiciones tras los pilares de hormigón.
+NARR: Antes de que la compuerta del sector se cierre del todo, una escuadra de respuesta privada irrumpe por el cruce principal. Cuatro mercenarios corporativos con chalecos tácticos y subfusiles medios toman posiciones tras los pilares de hormigón.
 
 CHAR[Mercenario Corporativo]: "¡Código Negro en el sótano tres! ¡Abrid fuego sobre los objetivos con el maletín!"
 
@@ -150,7 +150,7 @@ GM: Recuerda que tus portales se abren físicamente con las manos y se cierran e
 
 NARR: Angélica separa las palmas con un chasquido eléctrico y abre una brecha brillante de medio metro por la que empuja el maletín directamente hacia las manos de Drache, cerrándola al instante.
 
-PLAYER[Löwe]: Intento avanzar cubriendo a Blinker, pero con las alarmas, los gritos y los fogonazos de los rifles… ¿tengo que tirar por mi secuela de transformación involuntaria?
+PLAYER[Löwe]: Intento avanzar cubriendo a Blinker, pero con las alarmas, los gritos y los fogonazos de los subfusiles… ¿tengo que tirar por mi secuela de transformación involuntaria?
 
 GM: Sí. Estás bajo fuego y en máxima tensión, así que haz una tirada de Voluntad para contener a la bestia. Si fallas, te transformas.
 
@@ -178,19 +178,27 @@ RULE[SHI p293]: Daño Absorbido Físico, Libro SHI 3ª Edición, página 293.
 
 NARR: Las garras de Löwe desgarran las placas de chaleco del mercenario entre chispas y jirones de tela, haciéndolo chocar contra la pared opuesta.
 
-GM: Turno de los mercenarios. Dos disparan ráfagas de rifle de asalto contra Löwe y Drache para frenar el avance hacia la sala de carga.
+GM: Turno de los mercenarios. Tienen 2 acciones por asalto, así que uno de ellos usa la primera para parapetarse tras un pilar y gasta la segunda en un disparo en ráfaga con su subfusil medio (Potencia 50) contra Drache y Löwe, que están a menos de dos metros entre sí. Al ser ráfaga de subfusil a dos blancos aplica un penalizador de 20, realiza una tirada de ataque por objetivo y divide la Potencia entre dos.
 
-ROLL[Mercenario Corporativo]: Armas largas 85% (contra Drache); 1d100 → 42; ÉXITO.
+ROLL[Mercenario Corporativo]: Armas largas 85% + 15 (Distancia Corta) - 15 (Objetivo en movimiento) - 20 (Ráfaga 2 blancos) = 65% (contra Drache); 1d100 → 42; ÉXITO.
 
-ROLL[Mercenario Corporativo]: Daño rifle de asalto 2d10x2 + 24 (Potencia); 2d10 → 14 x 2 + 24 = 52 PVs.
+RULE[SHI p300]: Impacto a distancia y alcance de armas de fuego, Libro SHI 3ª Edición, página 300.
 
-GM: Drache, tu traje de Kevlar absorbe 40 puntos de Daño Absorbido Físico, así que encajas 12 PVs y te quedas en 58. Uno de los proyectiles atraviesa el borde del hombro y te abre un tajo limpio que empieza a empaparte la manga de sangre.
+ROLL[Mercenario Corporativo]: Daño subfusil medio en ráfaga 1d10x2 + 25 (POT/2); 1d10 → 9 x 2 + 25 = 43 PVs.
+
+RULE[SHI p125]: Potencia de armas de fuego (Subfusil medio Pot. 50), Libro SHI 3ª Edición, página 125.
+
+GM: Drache, tu traje de Kevlar absorbe 40 puntos de Daño Absorbido Físico, así que encajas 3 PVs y te quedas en 67. Uno de los proyectiles roza el borde del hombro y te abre un tajo superficial que empieza a mancharte la manga de sangre.
 
 CHAR[Drache]: "¿Eso es todo lo que tienen estos perros? ¡Abrid paso a la sala de carga!"
 
-ROLL[Mercenario Corporativo]: Armas largas 85% (contra Löwe); 1d100 → 19; ÉXITO.
+ROLL[Mercenario Corporativo]: Armas largas 85% + 15 (Distancia Corta) - 35 (Mod. impacto Löwe) - 15 (Objetivo en movimiento) - 20 (Ráfaga 2 blancos) = 30% (contra Löwe); 1d100 → 19; ÉXITO.
 
-ROLL[Mercenario Corporativo]: Daño rifle de asalto 2d10x2 + 24 (Potencia); 2d10 → 17 x 2 + 24 = 58 PVs.
+RULE[SHI p299]: Modificador al impacto en combate a distancia, Libro SHI 3ª Edición, página 299.
+
+META: En combate a distancia se resta el Modificador de impacto propio del defensor (35 en la ficha de Löwe por su agilidad sobrehumana) junto con los modificadores situacionales como objetivo en movimiento (15 menos), la ráfaga de subfusil a dos blancos (20 menos) y el bonificador por alcance (15 más en Distancia Corta).
+
+ROLL[Mercenario Corporativo]: Daño subfusil medio en ráfaga 1d10x2 + 25 (POT/2); 1d10 → 7 x 2 + 25 = 39 PVs.
 
 GM: Löwe tiene 60 de DA Físico en forma de bestia, así que las balas rebotan en su pellejo endurecido sin hacerle ni un rasguño, aunque lo enfurecen aún más.
 
@@ -202,9 +210,11 @@ ROLL[Wirbelsturm]: Control del Clima 65% - 25% (Poca dificultad) = 40%; 1d100 �
 
 NARR: El aliento de todos se vuelve vaho blanco al instante. Una descarga azulada salta desde las manos de Wirbelsturm hasta los conductos eléctricos del techo, haciendo estallar las luminarias en una lluvia de chispas y humo negro que desorienta a la escuadra enemiga.
 
-PLAYER[Drache]: Aprovecho el caos y uso mi Emisión de Energía contra el panel hidráulico y el mercenario que bloquea las puertas dobles de la sala de carga.
+PLAYER[Drache]: Aprovecho el caos y uso mi Emisión de Energía contra el panel hidráulico y el mercenario que bloquea las puertas dobles de la sala de carga, a unos quince metros.
 
-ROLL[Drache]: Emisión de Energía 55%; 1d100 → 47; ÉXITO.
+ROLL[Drache]: Emisión de Energía 55% - 15 (15 metros de distancia) = 40%; 1d100 → 34; ÉXITO.
+
+META: Los poderes de emisión sin tabla de alcance propia pierden un 1% de probabilidad de impacto por cada metro de distancia respecto al objetivo (página 299).
 
 ROLL[Drache]: Daño Emisión de Energía (rango Medio) 50 + 1d100; 1d100 → 38 + 50 = 88 PVs.
 
@@ -230,15 +240,15 @@ CHAR[Drache]: "¡Blinker! ¡Sácanos de aquí! ¡Directos a la base del Pacífic
 
 PLAYER[Löwe]: Con mi última acción del asalto empujo la carretilla elevadora para cruzarla delante de la puerta y dar cobertura a Blinker mientras abre el portal.
 
-GM: Con Fuerza 99 en forma de bestia la mueves sin problemas. La carretilla os proporciona Cobertura Alta frente al pasillo, lo que aplica un penalizador de 75 a los disparos de los refuerzos. Uno de los mercenarios intenta abatir a Blinker antes de que termine.
+GM: Con Fuerza 99 en forma de bestia la mueves sin problemas. La carretilla os proporciona Cobertura Alta frente al pasillo, lo que aplica un penalizador de 75 a los disparos de los refuerzos, compensado en parte por disparar a Distancia Corta. Uno de los mercenarios avanza con su primera acción y gasta la segunda en un disparo de subfusil para intentar abatir a Blinker antes de que termine.
 
-ROLL[Mercenario Corporativo]: Armas largas 85% - 75 (Cobertura Alta) = 10%; 1d100 → 46; FALLO.
+ROLL[Mercenario Corporativo]: Armas largas 85% + 15 (Distancia Corta) - 75 (Cobertura Alta) = 25%; 1d100 → 46; FALLO.
 
 RULE[SHI p294]: Cobertura, Libro SHI 3ª Edición, página 294.
 
 META: A diferencia de las protecciones como el kevlar o la superconstitución, que reducen el daño recibido, la cobertura modifica directamente la puntería del atacante (Ligera 25 menos, Media 50 menos, Alta 75 menos y Completa 100 menos).
 
-NARR: La ráfaga impacta de lleno contra la chapa amarilla de la carretilla en una lluvia de chispas, dejando a Blinker intacta tras el contrapeso metálico.
+NARR: El disparo impacta de lleno contra la chapa amarilla de la carretilla en una lluvia de chispas, dejando a Blinker intacta tras el contrapeso metálico.
 
 PLAYER[Blinker]: Me tiemblan las manos, pero me concentro en las coordenadas de nuestra base del Pacífico y tiro de mi Teleportación para rasgar un portal lo bastante grande como para que crucemos los cuatro a la carrera.
 
@@ -260,7 +270,7 @@ CHAR[Wirbelsturm]: "Si sueltas ese portal antes de que crucemos, te juro que te 
 
 CHAR[Drache]: "¡No hay tiempo para dudar! ¡Löwe, dentro! ¡Todos al portal, ya!"
 
-NARR: Sin otra salida y con las ráfagas acribillando la carretilla que hace de barricada, Löwe salta primero con un rugido, seguido por Drache aferrado al maletín genético y por Wirbelsturm. Blinker aguanta un último segundo manteniendo el vórtice abierto con las manos hasta que se deja arrastrar hacia el interior.
+NARR: Sin otra salida y con los disparos golpeando la carretilla que hace de barricada, Löwe salta primero con un rugido, seguido por Drache aferrado al maletín genético y por Wirbelsturm. Blinker aguanta un último segundo manteniendo el vórtice abierto con las manos hasta que se deja arrastrar hacia el interior.
 
 GM: El último disparo de los mercenarios se apaga de golpe cuando cruzáis el vórtice. El zumbido limpio de los portales de Blinker se transforma en un aullido metálico que os sacude los dientes… y al caer de rodillas al otro lado, un viento helado cargado de cordita y ceniza os corta los pulmones. Bienvenidos a Stalingrado, 13 de diciembre de 1942.
 

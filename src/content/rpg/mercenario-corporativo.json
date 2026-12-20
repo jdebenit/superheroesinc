@@ -1,7 +1,7 @@
 {
   "name": "Mercenario de Organización",
   "level": 1,
-  "notes": "Suelen operar en escuadras equipadas con comunicaciones cifradas, rifles de asalto y chalecos tácticos (DA físico 25).",
+  "notes": "Suelen operar en escuadras equipadas con comunicaciones cifradas, subfusiles medios y chalecos tácticos (DA físico 25).",
   "combatstats": {
     "Acciones por asalto": "2",
     "Iniciativa y Reflejos": {
@@ -258,9 +258,9 @@
   "weapons": {
     "items": [
       {
-        "name": "Rifle de asalto",
+        "name": "Subfusil medio",
         "value": "85%",
-        "notes": "Daño 2d10x2 Pot 24 - DxA 3 - Car. 30"
+        "notes": "Daño 1d10x2 Pot 50 - DxA * - Car. 32"
       },
       {
         "name": "Pistola media",
