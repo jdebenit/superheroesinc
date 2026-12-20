@@ -19,8 +19,22 @@ export default function TacticMasterTerminal() {
         addGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
         updateCharacterUsedActions, updateCharacterStat, updateActiveCombatGroups, toggleCharacterVisibility,
         deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetStore,
-        exportStore, importStore
+        exportStore, importStore, importStoreFromUrl
     } = useTmtStore();
+
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const sessionUrl = params.get('session');
+        if (!sessionUrl) return;
+
+        // Limpia el parámetro de la URL para evitar recargar y sobreescribir al refrescar
+        params.delete('session');
+        const nextQuery = params.toString();
+        const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+        window.history.replaceState({}, '', nextUrl);
+
+        void importStoreFromUrl(sessionUrl);
+    }, [importStoreFromUrl]);
 
     useEffect(() => {
         const sessionName = store.details?.name;

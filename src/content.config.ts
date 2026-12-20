@@ -240,6 +240,7 @@ const adventuresCollection = defineCollection({
         setting: z.string().optional(),
         contentWarning: z.string().optional(),
         pdfUrl: z.string().optional(),
+        tmtSessionUrl: z.string().optional(),
         sceneTimes: z.record(z.string(), z.string()).optional(),
         pregeneratedGroup: z.object({
             name: z.string(),

@@ -1,0 +1,248 @@
+.tmt-catalog-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 75vh;
+}
+
+.tmt-catalog-toolbar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.tmt-catalog-search {
+    flex: 1;
+    min-width: 240px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.tmt-catalog-search:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.tmt-catalog-role-switch {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    gap: 3px;
+}
+
+.tmt-catalog-role-btn {
+    border: none;
+    background: transparent;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.tmt-catalog-role-btn.active.pj {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.tmt-catalog-role-btn.active.pnj {
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+.tmt-catalog-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tmt-catalog-tab {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.tmt-catalog-tab:hover {
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.tmt-catalog-tab.active {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+.tmt-catalog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    min-height: 240px;
+}
+
+.tmt-catalog-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.tmt-catalog-item:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.tmt-catalog-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.tmt-catalog-item-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tmt-catalog-item-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.tmt-catalog-item-meta {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.tmt-catalog-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+}
+
+.tmt-catalog-badge.personaje {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.tmt-catalog-badge.generico {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.tmt-catalog-badge.criatura {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.tmt-catalog-item-desc {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tmt-catalog-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.tmt-catalog-import-btn {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+    background: #2563eb;
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.tmt-catalog-import-btn:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.tmt-catalog-import-btn.tmt-add-btn--npc {
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+.tmt-catalog-import-btn.tmt-add-btn--npc:hover {
+    background: #d97706;
+    color: #ffffff;
+}
+
+.tmt-catalog-added-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+}
+
+.tmt-catalog-copy-btn {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+
+.tmt-catalog-copy-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.tmt-catalog-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.tmt-catalog-state.error {
+    color: #dc2626;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}

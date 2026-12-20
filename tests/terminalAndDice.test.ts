@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { parseAndRollDice } from '../src/utils/diceLogic';
 import { extractVitals, calculateStatChange } from '../src/components/terminal/utils/tmtLogic';
 import {
@@ -8,7 +10,13 @@ import {
     getStatValue
 } from '../src/components/terminal/utils/tmtUtils';
 import { tmtReducer } from '../src/components/terminal/hooks/tmtReducer';
-import { sanitizeStore } from '../src/components/terminal/utils/tmtStorage';
+import { sanitizeStore, isSafeSessionUrl } from '../src/components/terminal/utils/tmtStorage';
+import {
+    filterWebCatalog,
+    countCatalogEntryInSession,
+    buildCopyCharacterData,
+    type WebCatalogEntry
+} from '../src/components/terminal/utils/webCatalog';
 import type { TmtStore, TmtCharacterEntry } from '../src/components/terminal/hooks/tmtTypes';
 
 function createEmptyStore(): TmtStore {
@@ -335,5 +343,71 @@ describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
             pcCost: 3
         });
         expect(formData.techmodules).toBeUndefined();
+    });
+});
+
+describe('Catálogo Web para TMT (webCatalog)', () => {
+    const sampleCatalog: WebCatalogEntry[] = [
+        {
+            id: 'arkham',
+            name: 'Amalgama',
+            alias: 'Arkham',
+            category: 'personaje',
+            description: 'Mago alterado',
+            tags: ['Villano'],
+            groups: ['sindicato'],
+            characterData: { name: 'Amalgama', alias: 'Arkham' },
+        },
+        {
+            id: 'agente-de-policia',
+            name: 'Agente de Policía',
+            category: 'generico',
+            tags: ['Genérico'],
+            characterData: { name: 'Agente de Policía' },
+        },
+        {
+            id: 'leon-rojo',
+            name: 'León Rojo',
+            category: 'criatura',
+            description: 'Artefacto mágico con forma de león',
+            characterData: { name: 'León Rojo' },
+        },
+    ];
+
+    it('filtra por categoría y por texto ignorando acentos', () => {
+        expect(filterWebCatalog(sampleCatalog, '', 'all')).toHaveLength(3);
+        expect(filterWebCatalog(sampleCatalog, '', 'criatura').map(e => e.id)).toEqual(['leon-rojo']);
+        expect(filterWebCatalog(sampleCatalog, 'policia', 'all').map(e => e.id)).toEqual(['agente-de-policia']);
+        expect(filterWebCatalog(sampleCatalog, 'arkham', 'personaje').map(e => e.id)).toEqual(['arkham']);
+        expect(filterWebCatalog(sampleCatalog, 'magico', 'all').map(e => e.id)).toEqual(['leon-rojo']);
+    });
+
+    it('cuenta apariciones en sesión y genera copias numeradas sin sobreescribir', () => {
+        const entry = sampleCatalog[1]; // Agente de Policía
+        const session = [
+            makeEntry({ name: 'Agente de Policía' }, { id: 'p1', role: 'pnj' }),
+            makeEntry({ name: 'Agente de Policía #2' }, { id: 'p2', role: 'pnj' }),
+            makeEntry({ name: 'Agente de Policía' }, { id: 'p3', role: 'pj' }),
+        ];
+
+        expect(countCatalogEntryInSession(entry, session, 'pnj')).toBe(2);
+        expect(countCatalogEntryInSession(entry, session, 'pj')).toBe(1);
+
+        const copy = buildCopyCharacterData(entry, session, 'pnj');
+        expect(copy.name).toBe('Agente de Policía #3');
+    });
+
+    it('valida rutas seguras de sesión TMT (?session=) y sanitiza el JSON real de Hijos del Eje', () => {
+        expect(isSafeSessionUrl('/aventuras/tmt/hijos-del-eje.json')).toBe(true);
+        expect(isSafeSessionUrl('https://evil.example/session.json')).toBe(false);
+        expect(isSafeSessionUrl('//evil.example/session.json')).toBe(false);
+        expect(isSafeSessionUrl('/aventuras/../secret.json')).toBe(false);
+        expect(isSafeSessionUrl('/aventuras/tmt/hijos-del-eje.html')).toBe(false);
+        expect(isSafeSessionUrl('')).toBe(false);
+
+        const raw = readFileSync(resolve('public/aventuras/tmt/hijos-del-eje.json'), 'utf-8');
+        const sanitized = sanitizeStore(JSON.parse(raw));
+        expect(sanitized.characters.length).toBeGreaterThan(0);
+        expect(sanitized.details?.name).toBeTruthy();
     });
 });

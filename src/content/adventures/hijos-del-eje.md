@@ -8,6 +8,7 @@ players: "4–6 jugadores"
 duration: "1 sesión (2–3 h)"
 tone: "Supervillanos · Pulp bélico / Dieselpunk"
 setting: "Stalingrado, 13 de diciembre de 1942"
+tmtSessionUrl: "/aventuras/tmt/hijos-del-eje.json"
 contentWarning: "Partida de supervillanos en clave pulp y ficción histórica ambientada en la Segunda Guerra Mundial. Conviene acordar previamente los límites y el tono de la mesa antes de jugar."
 sceneTimes:
   escena-1-salto-a-stalingrado: "~25 min"

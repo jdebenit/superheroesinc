@@ -1,0 +1,4674 @@
+{
+  "meta": {
+    "version": "Beta 0.7.0",
+    "savedAt": "2026-12-20T18:33:46.847Z",
+    "generator": "SHI-TMT"
+  },
+  "characters": [
+    {
+      "id": "tmt_mxw61ka376wyy",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:14:55.468Z",
+      "characterData": {
+        "name": "Blindado T-34",
+        "alias": "",
+        "notes": "Su inteligencia y percepción representan la coordinación de su tripulación de 4 soldados dentro del habitáculo blindado.\nEn combate urbano sufre -15 a Percepción contra objetivos flanqueando desde pisos altos o ruinas cercanas.",
+        "meta": {
+          "version": "",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": "33",
+          "Puntos de Vida": "140",
+          "Equilibrio Mental": "-"
+        },
+        "otherstats": {
+          "Inconsciencia": "-",
+          "Recuperación": "- PV/h",
+          "Resistencia a gases y venenos": "-",
+          "Modificador de fuerza": "1d100+20",
+          "Peso Levantado": "26 Toneladas",
+          "Daño absorbido físico": "100",
+          "Daño absorbido mental": "-",
+          "Modificador de impacto": "-",
+          "Modificador Psionico": "-",
+          "Parada Fisica": "10",
+          "Parada mental": "-",
+          "Salto (alto / largo)": "-"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 120,
+            "Agilidad": 65,
+            "Inteligencia": 65,
+            "Percepción": 68
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Conducir",
+              "value": "70%",
+              "math": "(AGI+PER)/2"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Sistemas de Armamento",
+              "value": "65%",
+              "math": "PER/2"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {},
+          "specified": {}
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": [
+            {
+              "name": "Cañón de 76,2 mm",
+              "value": "65%",
+              "notes": "Daño 1d100+55 (explosivo, radio 4 m)."
+            },
+            {
+              "name": "Ametralladoras DT de 7,62 mm",
+              "value": "65%",
+              "notes": "Daño 4d10+25 (ráfaga)."
+            },
+            {
+              "name": "Embestida blindada",
+              "value": "60%",
+              "notes": "Daño 2d10+20+Mod Fue."
+            }
+          ]
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {},
+        "icon": "/lore/criaturas/blindado-t-34.webp"
+      },
+      "groupIds": [
+        "grp_mxw6co77"
+      ],
+      "history": [],
+      "maxHealth": 140,
+      "currentHealth": 140,
+      "maxMental": 65,
+      "currentMental": 65,
+      "maxWillpower": 0,
+      "currentWillpower": 0,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw61umvnsxha",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:08.887Z",
+      "characterData": {
+        "name": "Cazabombardero Il-2 Sturmovik",
+        "alias": "",
+        "notes": "Velocidad de crucero en pasada rasante: ~380 km/h. Tras realizar un ataque aéreo necesita 2 asaltos para dar la vuelta y volver a entrar en la plaza.\nLos ataques desde tierra contra el aparato en pleno vuelo sufren un penalizador de -20 salvo con poderes de vuelo o control climático.",
+        "meta": {
+          "version": "",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": "45",
+          "Puntos de Vida": "110",
+          "Equilibrio Mental": "-"
+        },
+        "otherstats": {
+          "Inconsciencia": "-",
+          "Recuperación": "- PV/h",
+          "Resistencia a gases y venenos": "-",
+          "Modificador de fuerza": "1d100",
+          "Peso Levantado": "6 Toneladas",
+          "Daño absorbido físico": "70",
+          "Daño absorbido mental": "-",
+          "Modificador de impacto": "-",
+          "Modificador Psionico": "-",
+          "Parada Fisica": "20",
+          "Parada mental": "-",
+          "Salto (alto / largo)": "-"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 100,
+            "Agilidad": 95,
+            "Inteligencia": 70,
+            "Percepción": 85
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Pilotar",
+              "value": "80%",
+              "math": "(AGI+PER)/2"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Sistemas de Armamento",
+              "value": "72%",
+              "math": "PER/2"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {},
+          "specified": {}
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": [
+            {
+              "name": "Cañones automáticos VYa-23 (x2)",
+              "value": "72%",
+              "notes": "Daño 6d10+45 (ráfaga antiblindaje en pasada rasante)."
+            },
+            {
+              "name": "Ametralladoras ShKAS de 7,62 mm (x2)",
+              "value": "75%",
+              "notes": "Daño 4d10+30 (barrido de área)."
+            },
+            {
+              "name": "Cohetes RS-82 / Bombas de 100 kg",
+              "value": "65%",
+              "notes": "Daño 1d100+65 (explosivo, radio 8 m; carga limitada)."
+            }
+          ]
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {},
+        "icon": "/lore/criaturas/il-2-sturmovik.webp"
+      },
+      "groupIds": [
+        "grp_mxw6cgf9"
+      ],
+      "history": [],
+      "maxHealth": 110,
+      "currentHealth": 110,
+      "maxMental": 70,
+      "currentMental": 70,
+      "maxWillpower": 0,
+      "currentWillpower": 0,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw61wc70pu0v",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:11.095Z",
+      "characterData": {
+        "name": "Blindado T-34 #2",
+        "alias": "",
+        "notes": "Su inteligencia y percepción representan la coordinación de su tripulación de 4 soldados dentro del habitáculo blindado.\nEn combate urbano sufre -15 a Percepción contra objetivos flanqueando desde pisos altos o ruinas cercanas.",
+        "meta": {
+          "version": "",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": "33",
+          "Puntos de Vida": "140",
+          "Equilibrio Mental": "-"
+        },
+        "otherstats": {
+          "Inconsciencia": "-",
+          "Recuperación": "- PV/h",
+          "Resistencia a gases y venenos": "-",
+          "Modificador de fuerza": "1d100+20",
+          "Peso Levantado": "26 Toneladas",
+          "Daño absorbido físico": "100",
+          "Daño absorbido mental": "-",
+          "Modificador de impacto": "-",
+          "Modificador Psionico": "-",
+          "Parada Fisica": "10",
+          "Parada mental": "-",
+          "Salto (alto / largo)": "-"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 120,
+            "Agilidad": 65,
+            "Inteligencia": 65,
+            "Percepción": 68
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Conducir",
+              "value": "70%",
+              "math": "(AGI+PER)/2"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Sistemas de Armamento",
+              "value": "65%",
+              "math": "PER/2"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {},
+          "specified": {}
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": [
+            {
+              "name": "Cañón de 76,2 mm",
+              "value": "65%",
+              "notes": "Daño 1d100+55 (explosivo, radio 4 m)."
+            },
+            {
+              "name": "Ametralladoras DT de 7,62 mm",
+              "value": "65%",
+              "notes": "Daño 4d10+25 (ráfaga)."
+            },
+            {
+              "name": "Embestida blindada",
+              "value": "60%",
+              "notes": "Daño 2d10+20+Mod Fue."
+            }
+          ]
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {},
+        "icon": "/lore/criaturas/blindado-t-34.webp"
+      },
+      "groupIds": [
+        "grp_mxw6co77"
+      ],
+      "history": [],
+      "maxHealth": 140,
+      "currentHealth": 140,
+      "maxMental": 65,
+      "currentMental": 65,
+      "maxWillpower": 0,
+      "currentWillpower": 0,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw62ec4v06ch",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:34.421Z",
+      "characterData": {
+        "name": "Cazabombardero Il-2 Sturmovik #2",
+        "alias": "",
+        "notes": "Velocidad de crucero en pasada rasante: ~380 km/h. Tras realizar un ataque aéreo necesita 2 asaltos para dar la vuelta y volver a entrar en la plaza.\nLos ataques desde tierra contra el aparato en pleno vuelo sufren un penalizador de -20 salvo con poderes de vuelo o control climático.",
+        "meta": {
+          "version": "",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": "45",
+          "Puntos de Vida": "110",
+          "Equilibrio Mental": "-"
+        },
+        "otherstats": {
+          "Inconsciencia": "-",
+          "Recuperación": "- PV/h",
+          "Resistencia a gases y venenos": "-",
+          "Modificador de fuerza": "1d100",
+          "Peso Levantado": "6 Toneladas",
+          "Daño absorbido físico": "70",
+          "Daño absorbido mental": "-",
+          "Modificador de impacto": "-",
+          "Modificador Psionico": "-",
+          "Parada Fisica": "20",
+          "Parada mental": "-",
+          "Salto (alto / largo)": "-"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 100,
+            "Agilidad": 95,
+            "Inteligencia": 70,
+            "Percepción": 85
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Pilotar",
+              "value": "80%",
+              "math": "(AGI+PER)/2"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Sistemas de Armamento",
+              "value": "72%",
+              "math": "PER/2"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {},
+          "specified": {}
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": [
+            {
+              "name": "Cañones automáticos VYa-23 (x2)",
+              "value": "72%",
+              "notes": "Daño 6d10+45 (ráfaga antiblindaje en pasada rasante)."
+            },
+            {
+              "name": "Ametralladoras ShKAS de 7,62 mm (x2)",
+              "value": "75%",
+              "notes": "Daño 4d10+30 (barrido de área)."
+            },
+            {
+              "name": "Cohetes RS-82 / Bombas de 100 kg",
+              "value": "65%",
+              "notes": "Daño 1d100+65 (explosivo, radio 8 m; carga limitada)."
+            }
+          ]
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {},
+        "icon": "/lore/criaturas/il-2-sturmovik.webp"
+      },
+      "groupIds": [
+        "grp_mxw6cgf9"
+      ],
+      "history": [],
+      "maxHealth": 110,
+      "currentHealth": 110,
+      "maxMental": 70,
+      "currentMental": 70,
+      "maxWillpower": 0,
+      "currentWillpower": 0,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw62hldc8zfa",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:38.641Z",
+      "characterData": {
+        "name": "Mecatanque",
+        "alias": "",
+        "notes": "Su inteligencia representa la coordinación de su tripulación y sistemas mecánicos auxiliares.\nSu núcleo energético interno puede aprovecharse como fuente de energía de emergencia.",
+        "meta": {
+          "version": "",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": "37",
+          "Puntos de Vida": "220",
+          "Equilibrio Mental": "-"
+        },
+        "otherstats": {
+          "Inconsciencia": "-",
+          "Recuperación": "- PV/h",
+          "Resistencia a gases y venenos": "-",
+          "Modificador de fuerza": "1d100+40",
+          "Peso Levantado": "40 Toneladas",
+          "Daño absorbido físico": "150",
+          "Daño absorbido mental": "-",
+          "Modificador de impacto": "-",
+          "Modificador Psionico": "-",
+          "Parada Fisica": "15",
+          "Parada mental": "-",
+          "Salto (alto / largo)": "-"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 140,
+            "Agilidad": 76,
+            "Inteligencia": 70,
+            "Percepción": 74
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "value": "75%",
+              "math": "(AGI+PER)/2"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Sistemas de Armamento",
+              "value": "70%",
+              "math": "PER/2"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {},
+          "specified": {}
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": [
+            {
+              "name": "Cañón principal de 85 mm",
+              "value": "70%",
+              "notes": "Daño 1d100+75 (explosivo, radio 6 m)."
+            },
+            {
+              "name": "Ametralladoras pesadas gemelas",
+              "value": "70%",
+              "notes": "Daño 5d10+40 (ráfaga)."
+            },
+            {
+              "name": "Brazo ariete / Pisotón",
+              "value": "75%",
+              "notes": "Daño 2d10+30+Mod Fue."
+            }
+          ]
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {},
+        "icon": "/aventuras/hijos-del-eje-3.webp"
+      },
+      "groupIds": [
+        "grp_mxw6pjuf"
+      ],
+      "history": [],
+      "maxHealth": 220,
+      "currentHealth": 220,
+      "maxMental": 70,
+      "currentMental": 70,
+      "maxWillpower": 0,
+      "currentWillpower": 0,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw62ttubruc2",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:54.499Z",
+      "characterData": {
+        "name": "Soldado",
+        "alias": "",
+        "notes": "Dada la enorme variedad de especialidades del ejército, el Guionista deberá establecer cuál será la del PNJ que vaya a utilizar, para así adaptar sus habilidades.",
+        "meta": {
+          "version": "Beta 0.31.0",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": {
+            "formula": "(AGI+PER)/4",
+            "base": 36,
+            "habilidades": 0,
+            "total": 36
+          },
+          "Puntos de Vida": {
+            "formula": "CON/2",
+            "base": 42,
+            "total": 42,
+            "personalizado": 70
+          },
+          "Equilibrio Mental": {
+            "formula": "INT",
+            "base": 70,
+            "total": 70
+          }
+        },
+        "otherstats": {
+          "Inconsciencia": {
+            "formula": "PV/10",
+            "base": 4,
+            "total": 4,
+            "personalizado": 7
+          },
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": {
+            "formula": "CON/3",
+            "base": 28,
+            "total": "28%"
+          },
+          "Modificador de fuerza": "1d6",
+          "Peso Levantado": "160kg",
+          "Daño absorbido físico": {
+            "base": 0,
+            "total": 0
+          },
+          "Daño absorbido mental": {
+            "base": 0,
+            "total": 0
+          },
+          "Modificador de impacto": {
+            "base": 0,
+            "origen": 0,
+            "total": 0
+          },
+          "Modificador Psionico": "0",
+          "Parada Fisica": {
+            "base": 19,
+            "habilidades": 0,
+            "total": 19
+          },
+          "Parada mental": {
+            "base": 10,
+            "origen": 0,
+            "total": 10
+          },
+          "Salto (alto / largo)": {
+            "formula": "AGI/11",
+            "multiplicadorFuerza": 1,
+            "alto": "2,3m",
+            "largo": "6,9m",
+            "total": "2,3m / 6,9m"
+          }
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 80,
+            "Constitución": 85,
+            "Agilidad": 76,
+            "Inteligencia": 70,
+            "Percepción": 70,
+            "Apariencia": 70,
+            "Voluntad": 75
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 80,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 85,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 76,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 75,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "73%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "80%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "23%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "70%"
+            },
+            {
+              "name": "Idioma nativo",
+              "math": "INT",
+              "value": "70%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "46%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "75%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "76%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "65%"
+            },
+            {
+              "name": "Armas largas",
+              "math": "(2xPER)/3",
+              "value": "70%"
+            },
+            {
+              "name": "Armas militares",
+              "math": "PER/3",
+              "value": "60%"
+            },
+            {
+              "name": "Conducir: Vehículo",
+              "math": "(INT+PER)/4",
+              "value": "70%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {
+            "combate": 80
+          },
+          "selected": {
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 65
+            },
+            "armas_largas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            },
+            "armas_militares": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 60
+            }
+          },
+          "specified": {
+            "conducir_1": {
+              "skillId": "conducir",
+              "specification": "Vehículo",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            }
+          }
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {}
+      },
+      "groupIds": [
+        "grp_mxw6b80w"
+      ],
+      "history": [],
+      "maxHealth": 70,
+      "currentHealth": 70,
+      "maxMental": 70,
+      "currentMental": 70,
+      "maxWillpower": 75,
+      "currentWillpower": 75,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw62ucodx2v1",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:55.177Z",
+      "characterData": {
+        "name": "Soldado #2",
+        "alias": "",
+        "notes": "Dada la enorme variedad de especialidades del ejército, el Guionista deberá establecer cuál será la del PNJ que vaya a utilizar, para así adaptar sus habilidades.",
+        "meta": {
+          "version": "Beta 0.31.0",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": {
+            "formula": "(AGI+PER)/4",
+            "base": 36,
+            "habilidades": 0,
+            "total": 36
+          },
+          "Puntos de Vida": {
+            "formula": "CON/2",
+            "base": 42,
+            "total": 42,
+            "personalizado": 70
+          },
+          "Equilibrio Mental": {
+            "formula": "INT",
+            "base": 70,
+            "total": 70
+          }
+        },
+        "otherstats": {
+          "Inconsciencia": {
+            "formula": "PV/10",
+            "base": 4,
+            "total": 4,
+            "personalizado": 7
+          },
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": {
+            "formula": "CON/3",
+            "base": 28,
+            "total": "28%"
+          },
+          "Modificador de fuerza": "1d6",
+          "Peso Levantado": "160kg",
+          "Daño absorbido físico": {
+            "base": 0,
+            "total": 0
+          },
+          "Daño absorbido mental": {
+            "base": 0,
+            "total": 0
+          },
+          "Modificador de impacto": {
+            "base": 0,
+            "origen": 0,
+            "total": 0
+          },
+          "Modificador Psionico": "0",
+          "Parada Fisica": {
+            "base": 19,
+            "habilidades": 0,
+            "total": 19
+          },
+          "Parada mental": {
+            "base": 10,
+            "origen": 0,
+            "total": 10
+          },
+          "Salto (alto / largo)": {
+            "formula": "AGI/11",
+            "multiplicadorFuerza": 1,
+            "alto": "2,3m",
+            "largo": "6,9m",
+            "total": "2,3m / 6,9m"
+          }
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 80,
+            "Constitución": 85,
+            "Agilidad": 76,
+            "Inteligencia": 70,
+            "Percepción": 70,
+            "Apariencia": 70,
+            "Voluntad": 75
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 80,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 85,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 76,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 75,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "73%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "80%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "23%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "70%"
+            },
+            {
+              "name": "Idioma nativo",
+              "math": "INT",
+              "value": "70%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "46%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "75%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "76%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "65%"
+            },
+            {
+              "name": "Armas largas",
+              "math": "(2xPER)/3",
+              "value": "70%"
+            },
+            {
+              "name": "Armas militares",
+              "math": "PER/3",
+              "value": "60%"
+            },
+            {
+              "name": "Conducir: Vehículo",
+              "math": "(INT+PER)/4",
+              "value": "70%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {
+            "combate": 80
+          },
+          "selected": {
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 65
+            },
+            "armas_largas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            },
+            "armas_militares": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 60
+            }
+          },
+          "specified": {
+            "conducir_1": {
+              "skillId": "conducir",
+              "specification": "Vehículo",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            }
+          }
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {}
+      },
+      "groupIds": [
+        "grp_mxw6b80w"
+      ],
+      "history": [],
+      "maxHealth": 70,
+      "currentHealth": 70,
+      "maxMental": 70,
+      "currentMental": 70,
+      "maxWillpower": 75,
+      "currentWillpower": 75,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw62uioo1tih",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:55.393Z",
+      "characterData": {
+        "name": "Soldado #3",
+        "alias": "",
+        "notes": "Dada la enorme variedad de especialidades del ejército, el Guionista deberá establecer cuál será la del PNJ que vaya a utilizar, para así adaptar sus habilidades.",
+        "meta": {
+          "version": "Beta 0.31.0",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": {
+            "formula": "(AGI+PER)/4",
+            "base": 36,
+            "habilidades": 0,
+            "total": 36
+          },
+          "Puntos de Vida": {
+            "formula": "CON/2",
+            "base": 42,
+            "total": 42,
+            "personalizado": 70
+          },
+          "Equilibrio Mental": {
+            "formula": "INT",
+            "base": 70,
+            "total": 70
+          }
+        },
+        "otherstats": {
+          "Inconsciencia": {
+            "formula": "PV/10",
+            "base": 4,
+            "total": 4,
+            "personalizado": 7
+          },
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": {
+            "formula": "CON/3",
+            "base": 28,
+            "total": "28%"
+          },
+          "Modificador de fuerza": "1d6",
+          "Peso Levantado": "160kg",
+          "Daño absorbido físico": {
+            "base": 0,
+            "total": 0
+          },
+          "Daño absorbido mental": {
+            "base": 0,
+            "total": 0
+          },
+          "Modificador de impacto": {
+            "base": 0,
+            "origen": 0,
+            "total": 0
+          },
+          "Modificador Psionico": "0",
+          "Parada Fisica": {
+            "base": 19,
+            "habilidades": 0,
+            "total": 19
+          },
+          "Parada mental": {
+            "base": 10,
+            "origen": 0,
+            "total": 10
+          },
+          "Salto (alto / largo)": {
+            "formula": "AGI/11",
+            "multiplicadorFuerza": 1,
+            "alto": "2,3m",
+            "largo": "6,9m",
+            "total": "2,3m / 6,9m"
+          }
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 80,
+            "Constitución": 85,
+            "Agilidad": 76,
+            "Inteligencia": 70,
+            "Percepción": 70,
+            "Apariencia": 70,
+            "Voluntad": 75
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 80,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 85,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 76,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 75,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "73%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "80%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "23%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "70%"
+            },
+            {
+              "name": "Idioma nativo",
+              "math": "INT",
+              "value": "70%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "46%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "75%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "76%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "65%"
+            },
+            {
+              "name": "Armas largas",
+              "math": "(2xPER)/3",
+              "value": "70%"
+            },
+            {
+              "name": "Armas militares",
+              "math": "PER/3",
+              "value": "60%"
+            },
+            {
+              "name": "Conducir: Vehículo",
+              "math": "(INT+PER)/4",
+              "value": "70%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {
+            "combate": 80
+          },
+          "selected": {
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 65
+            },
+            "armas_largas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            },
+            "armas_militares": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 60
+            }
+          },
+          "specified": {
+            "conducir_1": {
+              "skillId": "conducir",
+              "specification": "Vehículo",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            }
+          }
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {}
+      },
+      "groupIds": [
+        "grp_mxw6b80w"
+      ],
+      "history": [],
+      "maxHealth": 70,
+      "currentHealth": 70,
+      "maxMental": 70,
+      "currentMental": 70,
+      "maxWillpower": 75,
+      "currentWillpower": 75,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw62un7c264t",
+      "role": "pnj",
+      "addedAt": "2026-12-20T18:15:55.555Z",
+      "characterData": {
+        "name": "Soldado #4",
+        "alias": "",
+        "notes": "Dada la enorme variedad de especialidades del ejército, el Guionista deberá establecer cuál será la del PNJ que vaya a utilizar, para así adaptar sus habilidades.",
+        "meta": {
+          "version": "Beta 0.31.0",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": []
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": {
+            "formula": "(AGI+PER)/4",
+            "base": 36,
+            "habilidades": 0,
+            "total": 36
+          },
+          "Puntos de Vida": {
+            "formula": "CON/2",
+            "base": 42,
+            "total": 42,
+            "personalizado": 70
+          },
+          "Equilibrio Mental": {
+            "formula": "INT",
+            "base": 70,
+            "total": 70
+          }
+        },
+        "otherstats": {
+          "Inconsciencia": {
+            "formula": "PV/10",
+            "base": 4,
+            "total": 4,
+            "personalizado": 7
+          },
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": {
+            "formula": "CON/3",
+            "base": 28,
+            "total": "28%"
+          },
+          "Modificador de fuerza": "1d6",
+          "Peso Levantado": "160kg",
+          "Daño absorbido físico": {
+            "base": 0,
+            "total": 0
+          },
+          "Daño absorbido mental": {
+            "base": 0,
+            "total": 0
+          },
+          "Modificador de impacto": {
+            "base": 0,
+            "origen": 0,
+            "total": 0
+          },
+          "Modificador Psionico": "0",
+          "Parada Fisica": {
+            "base": 19,
+            "habilidades": 0,
+            "total": 19
+          },
+          "Parada mental": {
+            "base": 10,
+            "origen": 0,
+            "total": 10
+          },
+          "Salto (alto / largo)": {
+            "formula": "AGI/11",
+            "multiplicadorFuerza": 1,
+            "alto": "2,3m",
+            "largo": "6,9m",
+            "total": "2,3m / 6,9m"
+          }
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 80,
+            "Constitución": 85,
+            "Agilidad": 76,
+            "Inteligencia": 70,
+            "Percepción": 70,
+            "Apariencia": 70,
+            "Voluntad": 75
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 80,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "constitucion": {
+              "base": 85,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "agilidad": {
+              "base": 76,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "inteligencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "percepcion": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "apariencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            },
+            "voluntad": {
+              "base": 75,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0
+            }
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "73%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "80%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "23%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "70%"
+            },
+            {
+              "name": "Idioma nativo",
+              "math": "INT",
+              "value": "70%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "46%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "75%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "35%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "36%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "76%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "65%"
+            },
+            {
+              "name": "Armas largas",
+              "math": "(2xPER)/3",
+              "value": "70%"
+            },
+            {
+              "name": "Armas militares",
+              "math": "PER/3",
+              "value": "60%"
+            },
+            {
+              "name": "Conducir: Vehículo",
+              "math": "(INT+PER)/4",
+              "value": "70%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {
+            "combate": 80
+          },
+          "selected": {
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 65
+            },
+            "armas_largas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            },
+            "armas_militares": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 60
+            }
+          },
+          "specified": {
+            "conducir_1": {
+              "skillId": "conducir",
+              "specification": "Vehículo",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 70
+            }
+          }
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "clase_media",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "conocido"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": []
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "uiState": {}
+      },
+      "groupIds": [
+        "grp_mxw6b80w"
+      ],
+      "history": [],
+      "maxHealth": 70,
+      "currentHealth": 70,
+      "maxMental": 70,
+      "currentMental": 70,
+      "maxWillpower": 75,
+      "currentWillpower": 75,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw641nge2tki",
+      "role": "pj",
+      "addedAt": "2026-12-20T18:16:51.293Z",
+      "characterData": {
+        "name": "Angélica Montes",
+        "alias": "Blinker",
+        "notes": "Sus poderes de portales funcionan solo cerca de ella, fisicamente abre con sus manos el portal y lo mantiene abierto, cuando quita sus manos este se cierra",
+        "meta": {
+          "version": "Beta 0.15.3",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": [
+            {
+              "Alterado": [
+                "Acceso a poderes de alterados"
+              ]
+            }
+          ]
+        },
+        "combatstats": {
+          "Acciones por asalto": "3",
+          "Iniciativa y Reflejos": "67",
+          "Puntos de Vida": "37",
+          "Equilibrio Mental": "80"
+        },
+        "otherstats": {
+          "Inconsciencia": "3",
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": "25%",
+          "Modificador de fuerza": "1d4",
+          "Peso Levantado": "60kg",
+          "Daño absorbido físico": "0",
+          "Daño absorbido mental": "0",
+          "Modificador de impacto": "0",
+          "Modificador Psionico": "0",
+          "Parada Fisica": "22",
+          "Parada mental": "10",
+          "Salto (alto / largo)": "3,0m / 9,1m"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 60,
+            "Constitución": 75,
+            "Agilidad": 91,
+            "Inteligencia": 80,
+            "Percepción": 180,
+            "Apariencia": 85,
+            "Voluntad": 79
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 60,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "constitucion": {
+              "base": 75,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "agilidad": {
+              "base": 91,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "inteligencia": {
+              "base": 80,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "percepcion": {
+              "base": 100,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 80,
+              "otherMod": 0
+            },
+            "apariencia": {
+              "base": 85,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "voluntad": {
+              "base": 79,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            }
+          },
+          "manualBonuses": {
+            "Fuerza": 0,
+            "Agilidad": 0,
+            "Constitución": 0,
+            "Inteligencia": 0,
+            "Percepción": 0,
+            "Voluntad": 0,
+            "Apariencia": 0
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "135%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "135%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "26%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "67%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "40%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "82%"
+            },
+            {
+              "name": "Idioma nativo (Castellano)",
+              "math": "INT",
+              "value": "80%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "86%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "120%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "40%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "64%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "91%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Mecánica",
+              "math": "INT/2",
+              "value": "40%"
+            },
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "120%"
+            },
+            {
+              "name": "Cerrajería",
+              "math": "INT/2",
+              "value": "40%"
+            },
+            {
+              "name": "Conducir: Avión",
+              "math": "(INT+PER)/4",
+              "value": "65%"
+            },
+            {
+              "name": "Otro idioma: Alemán",
+              "math": "INT/3",
+              "value": "26%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {
+            "mecanica": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "cerrajeria": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "specified": {
+            "conducir_1781806773990": {
+              "skillId": "conducir",
+              "specification": "Avión",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "otro_idioma_1781806803086": {
+              "skillId": "otro_idioma",
+              "specification": "Alemán",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "nativeLanguage": "Castellano"
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 50,
+          "economicStatus": "mendigo",
+          "legalStatus": "terrorista",
+          "socialStatus": "supervillano",
+          "friendsAndAssociates": "solo_familia"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": [
+            {
+              "id": "teleportacion",
+              "origin": "Alterado",
+              "rank": 41,
+              "customizations": [
+                {
+                  "id": "1781806827981",
+                  "description": "portales",
+                  "cost": 0
+                }
+              ],
+              "skillValue": 0,
+              "selectedOption": ""
+            },
+            {
+              "id": "superpercepcion",
+              "origin": "Alterado",
+              "rank": 1,
+              "customizations": [
+                {
+                  "id": "1781806693041",
+                  "description": "Visual",
+                  "cost": 0
+                }
+              ],
+              "skillValue": 0,
+              "powerMod": 80,
+              "selectedOption": ""
+            }
+          ]
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": {
+          "agent": "mutagen"
+        },
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "profession": "Terrorista",
+        "sexualIdentity": "Mujer",
+        "uiState": {},
+        "icon": "/personajes/blinker.webp"
+      },
+      "groupIds": [
+        "grp_mxw69n0a"
+      ],
+      "history": [],
+      "maxHealth": 37,
+      "currentHealth": 37,
+      "maxMental": 80,
+      "currentMental": 80,
+      "maxWillpower": 79,
+      "currentWillpower": 79,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw646pk6b72d",
+      "role": "pj",
+      "addedAt": "2026-12-20T18:16:57.849Z",
+      "characterData": {
+        "name": "Enrique Alvarez",
+        "alias": "Drache",
+        "notes": "",
+        "meta": {
+          "version": "Beta 0.15.3",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 4,
+        "origin": {
+          "items": [
+            {
+              "Alterado": [
+                "Acceso a poderes de alterados"
+              ]
+            }
+          ]
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": "41",
+          "Puntos de Vida": "70",
+          "Equilibrio Mental": "65"
+        },
+        "otherstats": {
+          "Inconsciencia": "7",
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": "33%",
+          "Modificador de fuerza": "1d100+50",
+          "Peso Levantado": "50 t",
+          "Daño absorbido físico": "0",
+          "Daño absorbido mental": "0",
+          "Modificador de impacto": "0",
+          "Modificador Psionico": "-10",
+          "Parada Fisica": "21",
+          "Parada mental": "0",
+          "Salto (alto / largo)": "25,8m / 77,3m"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 150,
+            "Constitución": 99,
+            "Agilidad": 85,
+            "Inteligencia": 65,
+            "Percepción": 80,
+            "Apariencia": 50,
+            "Voluntad": 61
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 100,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 50,
+              "otherMod": 0
+            },
+            "constitucion": {
+              "base": 99,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "agilidad": {
+              "base": 85,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "inteligencia": {
+              "base": 65,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "percepcion": {
+              "base": 80,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "apariencia": {
+              "base": 50,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "voluntad": {
+              "base": 61,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            }
+          },
+          "manualBonuses": {
+            "Fuerza": 0,
+            "Agilidad": 0,
+            "Constitución": 0,
+            "Inteligencia": 0,
+            "Percepción": 0,
+            "Voluntad": 0,
+            "Apariencia": 0
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "82%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "82%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "21%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "41%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "32%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "57%"
+            },
+            {
+              "name": "Idioma nativo (Castellano)",
+              "math": "INT",
+              "value": "65%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "48%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "115%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "32%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "35%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "85%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "53%"
+            },
+            {
+              "name": "Otro idioma: Alemán",
+              "math": "INT/3",
+              "value": "21%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "specified": {
+            "ciencia_1781807769200": {
+              "skillId": "otro_idioma",
+              "specification": "Alemán",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "nativeLanguage": "Castellano"
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 90,
+          "economicStatus": "mendigo",
+          "legalStatus": "terrorista",
+          "socialStatus": "supervillano",
+          "friendsAndAssociates": "solo_familia"
+        },
+        "equipment": {
+          "items": [
+            {
+              "name": "Kevlar",
+              "notes": "+30 DA Físico",
+              "cost": 0
+            }
+          ]
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": [
+            {
+              "id": "volar",
+              "origin": "Alterado",
+              "rank": 71,
+              "skillValue": 53,
+              "selectedOption": ""
+            },
+            {
+              "id": "superfuerza",
+              "origin": "Alterado",
+              "rank": 1,
+              "skillValue": 0,
+              "powerMod": 50,
+              "selectedOption": ""
+            },
+            {
+              "id": "emision_de_energia",
+              "origin": "Alterado",
+              "rank": 41,
+              "skillValue": 55,
+              "selectedOption": ""
+            }
+          ]
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": {
+          "agent": "mutagen"
+        },
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "profession": "Terrorista",
+        "sexualIdentity": "Hombre",
+        "uiState": {
+          "unlockCombatStats": true,
+          "unlockOtherStats": true
+        },
+        "icon": "/personajes/drache.webp"
+      },
+      "groupIds": [
+        "grp_mxw69n0a"
+      ],
+      "history": [],
+      "maxHealth": 70,
+      "currentHealth": 70,
+      "maxMental": 65,
+      "currentMental": 65,
+      "maxWillpower": 61,
+      "currentWillpower": 61,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw648q0v8qj0",
+      "role": "pj",
+      "addedAt": "2026-12-20T18:17:00.457Z",
+      "characterData": {
+        "name": "Klaus Richter",
+        "alias": "Eisengeist",
+        "notes": "",
+        "meta": {
+          "version": "Beta 0.15.3",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": [
+            {
+              "Tecnológico": [
+                "Cyborg"
+              ]
+            },
+            {
+              "Sobrenatural": [
+                "Poseído"
+              ]
+            }
+          ]
+        },
+        "combatstats": {
+          "Acciones por asalto": "3",
+          "Iniciativa y Reflejos": "50",
+          "Puntos de Vida": "65",
+          "Equilibrio Mental": "60"
+        },
+        "otherstats": {
+          "Inconsciencia": "6",
+          "Recuperación": "2 PV/h",
+          "Resistencia a gases y venenos": "36%",
+          "Modificador de fuerza": "3d10+6",
+          "Peso Levantado": "8 t",
+          "Daño absorbido físico": "15",
+          "Daño absorbido mental": "0",
+          "Modificador de impacto": "10",
+          "Modificador Psionico": "25",
+          "Parada Fisica": "30",
+          "Parada mental": "70",
+          "Salto (alto / largo)": "7,3m / 22,0m"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 110,
+            "Constitución": 110,
+            "Agilidad": 110,
+            "Inteligencia": 60,
+            "Percepción": 90,
+            "Apariencia": 30,
+            "Voluntad": 100
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 70
+            },
+            "constitucion": {
+              "base": 40,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 70
+            },
+            "agilidad": {
+              "base": 110,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "inteligencia": {
+              "base": 60,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "percepcion": {
+              "base": 90,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "apariencia": {
+              "base": 30,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "voluntad": {
+              "base": 100,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            }
+          },
+          "manualBonuses": {
+            "Fuerza": 0,
+            "Agilidad": 0,
+            "Constitución": 0,
+            "Inteligencia": 0,
+            "Percepción": 0,
+            "Voluntad": 0,
+            "Apariencia": 0
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "100%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "100%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "20%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "50%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "30%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "45%"
+            },
+            {
+              "name": "Idioma nativo (Alemán)",
+              "math": "INT",
+              "value": "60%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "50%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "100%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "30%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "47%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "110%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "60%"
+            },
+            {
+              "name": "Armas militares",
+              "math": "PER/3",
+              "value": "30%"
+            },
+            {
+              "name": "Armas largas",
+              "math": "(2xPER)/3",
+              "value": "60%"
+            },
+            {
+              "name": "Supervivencia: Campos de Batalla",
+              "math": "INT/2",
+              "value": "30%"
+            },
+            {
+              "name": "Otro idioma: Inglés",
+              "math": "INT/3",
+              "value": "20%"
+            },
+            {
+              "name": "Otro idioma: Español",
+              "math": "INT/3",
+              "value": "20%"
+            },
+            {
+              "name": "Otro idioma: Ruso",
+              "math": "INT/3",
+              "value": "20%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "armas_militares": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "armas_largas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "specified": {
+            "supervivencia_1781810685442": {
+              "skillId": "supervivencia",
+              "specification": "Campos de Batalla",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "otro_idioma_1781810711622": {
+              "skillId": "otro_idioma",
+              "specification": "Inglés",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "otro_idioma_1781810713008": {
+              "skillId": "otro_idioma",
+              "specification": "Español",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "otro_idioma_1781810746077": {
+              "skillId": "otro_idioma",
+              "specification": "Ruso",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "nativeLanguage": "Alemán"
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 80,
+          "economicStatus": "mendigo",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "solitario"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 0
+          },
+          "calculatedEM": 62
+        },
+        "powers": {
+          "selected": [
+            {
+              "id": "absorcion_de_vida",
+              "origin": "Sobrenatural",
+              "rank": 100,
+              "skillValue": 0,
+              "selectedOption": ""
+            }
+          ]
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": "no_humana"
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [
+          {
+            "id": "1781810487303",
+            "definitionId": "endomusculos_avanzados",
+            "name": "Endomúsculos avanzados",
+            "location": "Cuerpo completo",
+            "notes": "",
+            "pcCost": 5
+          },
+          {
+            "id": "1781810488567",
+            "definitionId": "endoesqueleto",
+            "name": "Endoesqueleto",
+            "location": "Cuerpo completo",
+            "notes": "",
+            "pcCost": 3
+          },
+          {
+            "id": "1781810510075",
+            "definitionId": "hiperactividad",
+            "name": "Hiperactividad",
+            "location": "Sistema Nervioso",
+            "notes": "",
+            "pcCost": 5
+          }
+        ],
+        "techParams": {
+          "incomeSource": "agencia_gub"
+        },
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "profession": "Capitán",
+        "sexualIdentity": "Hombre",
+        "uiState": {
+          "unlockManualCharacteristics": true
+        },
+        "icon": "/personajes/eisengeist.webp"
+      },
+      "groupIds": [
+        "grp_mxw66th5"
+      ],
+      "history": [],
+      "maxHealth": 65,
+      "currentHealth": 65,
+      "maxMental": 60,
+      "currentMental": 60,
+      "maxWillpower": 100,
+      "currentWillpower": 100,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw64gxgjvgxd",
+      "role": "pj",
+      "addedAt": "2026-12-20T18:17:11.093Z",
+      "characterData": {
+        "name": "Ignacio Costa",
+        "alias": "Löwe",
+        "notes": "",
+        "meta": {
+          "version": "Beta 0.15.3",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 1,
+        "origin": {
+          "items": [
+            {
+              "Alterado": [
+                "Acceso a poderes de alterados"
+              ]
+            }
+          ]
+        },
+        "combatstats": {
+          "Acciones por asalto": "4",
+          "Iniciativa y Reflejos": "55",
+          "Puntos de Vida": "110",
+          "Equilibrio Mental": "35"
+        },
+        "otherstats": {
+          "Inconsciencia": "11",
+          "Recuperación": "10 PV/h",
+          "Resistencia a gases y venenos": "46%",
+          "Modificador de fuerza": "1d8",
+          "Peso Levantado": "297kg",
+          "Daño absorbido físico": "60",
+          "Daño absorbido mental": "0",
+          "Modificador de impacto": "35",
+          "Modificador Psionico": "0",
+          "Parada Fisica": "50",
+          "Parada mental": "10",
+          "Salto (alto / largo)": "5,0m / 15,0m"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 99,
+            "Constitución": 140,
+            "Agilidad": 135,
+            "Inteligencia": 35,
+            "Percepción": 85,
+            "Apariencia": 60,
+            "Voluntad": 71
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 99,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "constitucion": {
+              "base": 60,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 80,
+              "otherMod": 0
+            },
+            "agilidad": {
+              "base": 90,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 45,
+              "otherMod": 0
+            },
+            "inteligencia": {
+              "base": 35,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "percepcion": {
+              "base": 85,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "apariencia": {
+              "base": 60,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "voluntad": {
+              "base": 71,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            }
+          },
+          "manualBonuses": {
+            "Fuerza": 0,
+            "Agilidad": 0,
+            "Constitución": 0,
+            "Inteligencia": 0,
+            "Percepción": 0,
+            "Voluntad": 0,
+            "Apariencia": 0
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "110%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "110%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "11%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "55%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "17%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "47%"
+            },
+            {
+              "name": "Idioma nativo (Español)",
+              "math": "INT",
+              "value": "35%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "40%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "92%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "17%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "39%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "135%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Trampas",
+              "math": "INT/2",
+              "value": "17%"
+            },
+            {
+              "name": "Computadoras / Comunicaciones",
+              "math": "INT/2",
+              "value": "17%"
+            },
+            {
+              "name": "Arma Especial: Garras",
+              "math": "(2xPER)/3",
+              "value": "56%"
+            },
+            {
+              "name": "Ciencia: Veterinaria",
+              "math": "INT/3",
+              "value": "11%"
+            },
+            {
+              "name": "Otro idioma: Alemán",
+              "math": "INT/3",
+              "value": "11%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {
+            "trampas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "computadoras": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "specified": {
+            "arma_especial_1781807304926": {
+              "skillId": "arma_especial",
+              "specification": "Garras",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "ciencia_1781807313236": {
+              "skillId": "ciencia",
+              "specification": "Veterinaria",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "otro_idioma_1781807319536": {
+              "skillId": "otro_idioma",
+              "specification": "Alemán",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "nativeLanguage": "Español"
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 70,
+          "economicStatus": "mendigo",
+          "legalStatus": "terrorista",
+          "socialStatus": "supervillano",
+          "friendsAndAssociates": "solo_familia"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": [
+            {
+              "name": "Garras",
+              "damage": "3d10+10+Mod Fue",
+              "cost": 0
+            }
+          ]
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": [
+            {
+              "id": "supervelocidad",
+              "origin": "Alterado",
+              "rank": 1,
+              "skillValue": 0,
+              "powerMod": 45,
+              "selectedOption": ""
+            },
+            {
+              "id": "superconstitucion",
+              "origin": "Alterado",
+              "rank": 1,
+              "skillValue": 0,
+              "powerMod": 80,
+              "selectedOption": ""
+            },
+            {
+              "id": "ataque_especial",
+              "origin": "Alterado",
+              "rank": 1,
+              "skillValue": 0,
+              "selectedOption": ""
+            }
+          ]
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": {
+          "agent": "mutagen",
+          "sequels": [
+            {
+              "id": "involuntary_transformation",
+              "description": "Se transforma en medio león medio humano, baja su inteligencia y aparecen sus poderes"
+            }
+          ]
+        },
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "profession": "Terrorista",
+        "sexualIdentity": "Hombre",
+        "uiState": {},
+        "icon": "/personajes/lowe.webp"
+      },
+      "groupIds": [
+        "grp_mxw69n0a"
+      ],
+      "history": [],
+      "maxHealth": 110,
+      "currentHealth": 110,
+      "maxMental": 35,
+      "currentMental": 35,
+      "maxWillpower": 71,
+      "currentWillpower": 71,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw64orgwxki7",
+      "role": "pj",
+      "addedAt": "2026-12-20T18:17:21.245Z",
+      "characterData": {
+        "name": "Irmgard Weiss",
+        "alias": "Schwarze Walküre",
+        "notes": "Valquiria Negra es una joven que aparenta veinticuatro años, alta, esbelta y de porte elegante. Su cabello rubio ceniza y sus ojos azul claro le otorgan una apariencia refinada y serena que contrasta con la firmeza que transmite.\n\nSuele vestir uniformes negros de campaña cuidadosamente adaptados a su figura, abrigos militares largos, botas altas de oficial y guantes de cuero oscuro. Evita las condecoraciones excesivas, pero cada detalle de su indumentaria refleja disciplina, autoridad y una impecable atención al detalle.\n\nHabla con calma, rara vez alza la voz y parece mantener el control de cualquier situación. Lo más llamativo de ella no es su belleza, sino la sensación de que siempre sabe algo que los demás ignoran. Su mirada transmite una inteligencia fría y una confianza absoluta en sí misma que resulta tan fascinante como inquietante.",
+        "meta": {
+          "version": "Beta 0.15.3",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 4,
+        "origin": {
+          "items": [
+            {
+              "Arcano": [
+                "+20 a la parada mental",
+                "Dotado"
+              ]
+            },
+            {
+              "Vigilante": [
+                "Disponibilidad de armamento a dificultad reducida",
+                "Recarga rápida",
+                "Recuerdos dolorosos",
+                "Voluntad férrea",
+                "Fanático/Vengador"
+              ]
+            }
+          ]
+        },
+        "combatstats": {
+          "Acciones por asalto": "3",
+          "Iniciativa y Reflejos": "49",
+          "Puntos de Vida": "230",
+          "Equilibrio Mental": "100"
+        },
+        "otherstats": {
+          "Inconsciencia": "23",
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": "26%",
+          "Modificador de fuerza": "1d4",
+          "Peso Levantado": "65kg",
+          "Daño absorbido físico": "0",
+          "Daño absorbido mental": "0",
+          "Modificador de impacto": "20",
+          "Modificador Psionico": "40",
+          "Parada Fisica": "24",
+          "Parada mental": "85",
+          "Salto (alto / largo)": "3,3m / 9,9m"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 65,
+            "Constitución": 80,
+            "Agilidad": 99,
+            "Inteligencia": 100,
+            "Percepción": 100,
+            "Apariencia": 96,
+            "Voluntad": 170
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 60,
+              "originMod": 0,
+              "specialtyMod": 5,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "constitucion": {
+              "base": 65,
+              "originMod": 0,
+              "specialtyMod": 15,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "agilidad": {
+              "base": 69,
+              "originMod": 0,
+              "specialtyMod": 30,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "inteligencia": {
+              "base": 100,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "percepcion": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 30,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "apariencia": {
+              "base": 96,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "voluntad": {
+              "base": 160,
+              "originMod": 0,
+              "specialtyMod": 10,
+              "powerMod": 0,
+              "otherMod": 0
+            }
+          },
+          "manualBonuses": {
+            "Fuerza": 0,
+            "Agilidad": 0,
+            "Constitución": 0,
+            "Inteligencia": 0,
+            "Percepción": 0,
+            "Voluntad": 0,
+            "Apariencia": 0
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "99%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "99%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "33%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "49%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "50%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "98%"
+            },
+            {
+              "name": "Idioma nativo",
+              "math": "INT",
+              "value": "100%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "66%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "82%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "50%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "67%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "99%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Magia",
+              "math": "(INT+PER)/2",
+              "value": "100%"
+            },
+            {
+              "name": "Contemplación",
+              "math": "VOL/2",
+              "value": "85%"
+            },
+            {
+              "name": "Armas cortas",
+              "math": "(2xPER)/3",
+              "value": "66%"
+            },
+            {
+              "name": "Otro idioma: Inglés",
+              "math": "INT/3",
+              "value": "33%"
+            },
+            {
+              "name": "Otro idioma: Naglo",
+              "math": "INT/3",
+              "value": "33%"
+            },
+            {
+              "name": "Conducir: Coche",
+              "math": "(INT+PER)/4",
+              "value": "50%"
+            },
+            {
+              "name": "Otro idioma: Español",
+              "math": "INT/3",
+              "value": "33%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {
+            "magia": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "contemplacion": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "armas_cortas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "specified": {
+            "otro_idioma_1781809893076": {
+              "skillId": "otro_idioma",
+              "specification": "Inglés",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "otro_idioma_1781809895408": {
+              "skillId": "otro_idioma",
+              "specification": "Naglo",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "conducir_1781809936854": {
+              "skillId": "conducir",
+              "specification": "Coche",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            },
+            "otro_idioma_1781809958333": {
+              "skillId": "otro_idioma",
+              "specification": "Español",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          }
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 100,
+          "economicStatus": "clase_alta",
+          "legalStatus": "sin_antecedentes",
+          "socialStatus": "anonimo",
+          "friendsAndAssociates": "solitario"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": [
+            {
+              "name": "Luger P08",
+              "damage": "2d10 Pot 13",
+              "dxa": "1",
+              "car": "9",
+              "cost": 0
+            }
+          ]
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [
+            {
+              "id": "revivir_muertos",
+              "rank": 5,
+              "selectedOption": ""
+            },
+            {
+              "id": "controlar_espiritu",
+              "rank": 1,
+              "selectedOption": ""
+            },
+            {
+              "id": "invocar_espiritu",
+              "rank": 3,
+              "selectedOption": ""
+            },
+            {
+              "id": "percepcion_magica",
+              "rank": 4,
+              "selectedOption": ""
+            },
+            {
+              "id": "levitar",
+              "rank": 2,
+              "selectedOption": ""
+            }
+          ],
+          "emFormula": {
+            "divisor": 2,
+            "pcCost": 8
+          },
+          "calculatedEM": 185
+        },
+        "powers": {
+          "selected": [
+            {
+              "id": "incremento_vital",
+              "origin": "Sobrenatural",
+              "rank": 100,
+              "skillValue": 0,
+              "selectedOption": ""
+            }
+          ]
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "profession": "Necronauta",
+        "traumas": {
+          "Fanático/Vengador": "considera que la vida y la muerte son límites impuestos a las masas, cadenas que mantienen a la humanidad atrapada en un ciclo interminable de decadencia y reemplazo. Está convencida de que solo unos pocos individuos excepcionales poseen la voluntad, la inteligencia y la disciplina necesarias para trascender esas barreras y convertirse en algo superior. A sus ojos, el futuro pertenece a una nueva élite liberada de las debilidades de la condición humana, destinada a guiar a quienes no son capaces de elevarse por sí mismos."
+        },
+        "uiState": {},
+        "icon": "/personajes/valquiria-negra.webp"
+      },
+      "groupIds": [
+        "grp_mxw66th5"
+      ],
+      "history": [],
+      "maxHealth": 230,
+      "currentHealth": 230,
+      "maxMental": 100,
+      "currentMental": 100,
+      "maxWillpower": 170,
+      "currentWillpower": 170,
+      "usedActions": 0
+    },
+    {
+      "id": "tmt_mxw64sf8154cn",
+      "role": "pj",
+      "addedAt": "2026-12-20T18:17:25.989Z",
+      "characterData": {
+        "name": "Adolfo Meyer",
+        "alias": "Wirbelsturm",
+        "notes": "",
+        "meta": {
+          "version": "Beta 0.15.3",
+          "generator": "SHI Wizard"
+        },
+        "totalCost": "",
+        "level": 4,
+        "origin": {
+          "items": [
+            {
+              "Mutante": [
+                "Energético"
+              ]
+            }
+          ]
+        },
+        "combatstats": {
+          "Acciones por asalto": "2",
+          "Iniciativa y Reflejos": "42",
+          "Puntos de Vida": "63",
+          "Equilibrio Mental": "69"
+        },
+        "otherstats": {
+          "Inconsciencia": "6",
+          "Recuperación": "1 PV/h",
+          "Resistencia a gases y venenos": "30%",
+          "Modificador de fuerza": "1d6",
+          "Peso Levantado": "158kg",
+          "Daño absorbido físico": "0",
+          "Daño absorbido mental": "0",
+          "Modificador de impacto": "0",
+          "Modificador Psionico": "25",
+          "Parada Fisica": "20",
+          "Parada mental": "50",
+          "Salto (alto / largo)": "2,4m / 7,3m"
+        },
+        "attributes": {
+          "values": {
+            "Fuerza": 79,
+            "Constitución": 90,
+            "Agilidad": 80,
+            "Inteligencia": 69,
+            "Percepción": 90,
+            "Apariencia": 70,
+            "Voluntad": 99
+          },
+          "breakdown": {
+            "fuerza": {
+              "base": 79,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "constitucion": {
+              "base": 90,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "agilidad": {
+              "base": 80,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "inteligencia": {
+              "base": 69,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "percepcion": {
+              "base": 90,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "apariencia": {
+              "base": 70,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            },
+            "voluntad": {
+              "base": 99,
+              "originMod": 0,
+              "specialtyMod": 0,
+              "powerMod": 0,
+              "otherMod": 0
+            }
+          },
+          "manualBonuses": {
+            "Fuerza": 0,
+            "Agilidad": 0,
+            "Constitución": 0,
+            "Inteligencia": 0,
+            "Percepción": 0,
+            "Voluntad": 0,
+            "Apariencia": 0
+          }
+        },
+        "skills": {
+          "generalItems": [
+            {
+              "name": "Acechar/Discrección",
+              "math": "(AGI+PER)/2",
+              "value": "85%"
+            },
+            {
+              "name": "Comb. cuerpo a cuerpo",
+              "math": "(AGI+PER)/2",
+              "value": "85%"
+            },
+            {
+              "name": "Conocimientos generales",
+              "math": "INT/3",
+              "value": "23%"
+            },
+            {
+              "name": "Esconderse",
+              "math": "(AGI+PER)/4",
+              "value": "42%"
+            },
+            {
+              "name": "Idea",
+              "math": "INT/2",
+              "value": "34%"
+            },
+            {
+              "name": "Influencia",
+              "math": "(INT+APA)/2",
+              "value": "69%"
+            },
+            {
+              "name": "Idioma nativo",
+              "math": "INT",
+              "value": "69%"
+            },
+            {
+              "name": "Investigar",
+              "math": "(INT+PER)/3",
+              "value": "53%"
+            },
+            {
+              "name": "Lanzar",
+              "math": "(FUE+PER)/2",
+              "value": "84%"
+            },
+            {
+              "name": "Primeros auxilios",
+              "math": "INT/2",
+              "value": "34%"
+            },
+            {
+              "name": "Suerte",
+              "math": "(PER+VOL)/4",
+              "value": "47%"
+            },
+            {
+              "name": "Trepar y Saltar",
+              "math": "AGI",
+              "value": "80%"
+            }
+          ],
+          "specialItems": [
+            {
+              "name": "Armas largas",
+              "math": "(2xPER)/3",
+              "value": "60%"
+            },
+            {
+              "name": "Otro idioma: Alemán",
+              "math": "INT/3",
+              "value": "23%"
+            }
+          ],
+          "generalManualMods": {},
+          "manualBases": {},
+          "selected": {
+            "armas_largas": {
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 0
+            }
+          },
+          "specified": {
+            "otro_idioma_1781808094126": {
+              "skillId": "otro_idioma",
+              "specification": "Alemán",
+              "isFree": false,
+              "isRequired": false,
+              "manualMods": 0,
+              "manualBases": 23
+            }
+          }
+        },
+        "specialskills": {
+          "items": []
+        },
+        "background": {
+          "items": [],
+          "prejudiceResistance": 95,
+          "economicStatus": "mendigo",
+          "legalStatus": "terrorista",
+          "socialStatus": "supervillano",
+          "friendsAndAssociates": "solitario"
+        },
+        "equipment": {
+          "items": []
+        },
+        "varios": {
+          "items": []
+        },
+        "weapons": {
+          "items": []
+        },
+        "artifacts": {
+          "items": []
+        },
+        "magicObjects": {
+          "items": []
+        },
+        "vehicles": {
+          "items": []
+        },
+        "spells": {
+          "selected": [],
+          "emFormula": {
+            "divisor": 4,
+            "pcCost": 0
+          }
+        },
+        "powers": {
+          "selected": [
+            {
+              "id": "control_del_clima",
+              "origin": "Mutante",
+              "rank": 65,
+              "skillValue": 0,
+              "selectedOption": ""
+            },
+            {
+              "id": "volar",
+              "origin": "Mutante",
+              "rank": 65,
+              "skillValue": 55,
+              "selectedOption": ""
+            }
+          ]
+        },
+        "magicalBonds": [],
+        "magicalBondsCustomName": "",
+        "magicalBondsCustomDescription": "",
+        "enteParams": {
+          "formType": null,
+          "visualEffect": null
+        },
+        "malditoParams": {
+          "magnitude": null,
+          "source": null
+        },
+        "poseidoParams": {
+          "formType": null
+        },
+        "alteradoParams": null,
+        "mutanteParams": null,
+        "guardianParams": null,
+        "magicTableRolls": [],
+        "divineParams": null,
+        "techModules": [],
+        "techParams": null,
+        "exoskeletonConfig": null,
+        "exoskeletonArmorConfig": null,
+        "technoSuitStrengthConfig": null,
+        "cyborgImplants": [],
+        "isParahumanoHybrid": false,
+        "liberadoParams": null,
+        "chosenBonusCharacteristic": null,
+        "chosenCharacteristics": {},
+        "werewolfParams": null,
+        "forms": [],
+        "profession": "Terrorista",
+        "sexualIdentity": "Hombre",
+        "uiState": {
+          "unlockCombatStats": true,
+          "unlockOtherStats": true
+        },
+        "icon": "/personajes/wirbelsturm.webp"
+      },
+      "groupIds": [
+        "grp_mxw69n0a"
+      ],
+      "history": [],
+      "maxHealth": 63,
+      "currentHealth": 63,
+      "maxMental": 69,
+      "currentMental": 69,
+      "maxWillpower": 99,
+      "currentWillpower": 99,
+      "usedActions": 0
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp_mxw66th5",
+      "name": "Proyecto Schwelle",
+      "color": "#1e293b"
+    },
+    {
+      "id": "grp_mxw69n0a",
+      "name": "Escuadrón Blitzkrieg",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "grp_mxw6b80w",
+      "name": "Infantería Rusa",
+      "color": "#ef4444"
+    },
+    {
+      "id": "grp_mxw6cgf9",
+      "name": "Apoyo Aereo Ruso",
+      "color": "#06b6d4"
+    },
+    {
+      "id": "grp_mxw6co77",
+      "name": "Blindados Rusos",
+      "color": "#78350f"
+    },
+    {
+      "id": "grp_mxw6pjuf",
+      "name": "Jefe Final",
+      "color": "#84cc16"
+    }
+  ],
+  "activeCombatGroupIds": [
+    "grp_mnn1onp7",
+    "grp_mnn1ows9",
+    "grp_mnn1p0xp"
+  ],
+  "details": {
+    "name": "Hijos del Eje",
+    "description": "Año 2000. Un portal de huida forzado por Blinker arroja al Escuadrón Blitzkrieg al Stalingrado del 13 de diciembre de 1942, justo en mitad del laboratorio secreto donde Heinrich Krauss, Schwarze Walküre y Eisengeist operan Die Schwelle. Atrapados bajo el asalto soviético en la Plaza Barmaley (infantería, T-34, Il-2 Sturmovik y un Mecatanque cruzando el Volga).",
+    "notes": ""
+  },
+  "currentTurn": 0,
+  "currentRound": 1
+}

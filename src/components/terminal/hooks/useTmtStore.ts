@@ -5,7 +5,8 @@ import {
     writeToStorage,
     TMT_STORAGE_KEY,
     TMT_BROADCAST_CHANNEL,
-    buildEmptyStore
+    buildEmptyStore,
+    isSafeSessionUrl
 } from '../utils/tmtStorage';
 import { tmtReducer, type TmtAction, type TmtStatType } from './tmtReducer';
 
@@ -113,12 +114,46 @@ export function useTmtStore() {
         reader.readAsText(file);
     }, [wrapAction]);
 
+    const importStoreFromUrl = useCallback(async (sessionUrl: string) => {
+        if (!isSafeSessionUrl(sessionUrl)) {
+            alert('❌ URL de sesión TMT no válida.');
+            return;
+        }
+        try {
+            const response = await fetch(sessionUrl);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            const parsed = await response.json();
+            const sanitized = sanitizeStore(parsed);
+
+            const current = readFromStorage();
+            const hasExistingData =
+                current.characters.length > 0 ||
+                Boolean(current.details?.name?.trim());
+
+            if (hasExistingData) {
+                const targetName = sanitized.details?.name || 'esta aventura';
+                const currentName = current.details?.name ? ` ("${current.details.name}")` : '';
+                const confirmed = window.confirm(
+                    `¿Cargar la sesión "${targetName}" en el Master Terminal?\n\nEsto reemplazará la sesión actual${currentName} (${current.characters.length} personajes).`
+                );
+                if (!confirmed) return;
+            }
+
+            wrapAction({ type: 'SET_STORE', store: sanitized });
+        } catch (err) {
+            console.error('[TMT] Error loading session from URL:', err);
+            alert('❌ No se pudo cargar la sesión de la aventura.');
+        }
+    }, [wrapAction]);
+
     return {
         store, characters: store.characters, groups: store.groups,
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup, toggleCharacterVisibility,
         addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
         updateCharacterUsedActions, updateCharacterStat, updateActiveCombatGroups,
         deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetStore,
-        exportStore, importStore, reload
+        exportStore, importStore, importStoreFromUrl, reload
     };
 }

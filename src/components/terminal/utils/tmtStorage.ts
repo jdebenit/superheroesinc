@@ -197,3 +197,14 @@ export function pushCharacterToTmt(
 export function broadcastSync(id?: string) {
     tmtChannel?.postMessage({ type: 'SYNC_CHARACTER', id });
 }
+
+/**
+ * Validates that a ?session= URL is a safe same-origin relative path to a JSON file.
+ */
+export function isSafeSessionUrl(url?: string | null): url is string {
+    if (!url || typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return false;
+    if (trimmed.includes('..') || /[\r\n]/.test(trimmed)) return false;
+    return trimmed.toLowerCase().endsWith('.json');
+}

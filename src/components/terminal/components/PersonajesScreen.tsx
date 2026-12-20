@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { type TmtCharacterEntry, type TmtGroup } from '../hooks/useTmtStore';
 import EntityRow from './EntityRow';
 import Modal from './Modal';
+import WebCatalogModal from './WebCatalogModal';
 import Logger from '../../../utils/Logger';
 
 interface PersonajesScreenProps {
@@ -33,6 +34,10 @@ export default function PersonajesScreen({
     onDeleteGroup
 }: PersonajesScreenProps) {
     const [showGroupAdmin, setShowGroupAdmin] = useState(false);
+    const [webCatalogModal, setWebCatalogModal] = useState<{ isOpen: boolean; role: 'pj' | 'pnj' }>({
+        isOpen: false,
+        role: 'pnj'
+    });
     const [newGroupName, setNewGroupName] = useState('');
     const [selectedColor, setSelectedColor] = useState(PRESET_COLORS[0]);
     const pjInputRef = useRef<HTMLInputElement>(null);
@@ -98,7 +103,17 @@ export default function PersonajesScreen({
             <div className="tmt-section">
                 <div className="tmt-section-header">
                     <span className="tmt-section-title">🧑‍🦸 PJs ({pjs.length})</span>
-                    <button className="tmt-add-btn" onClick={() => pjInputRef.current?.click()}>👤 Cargar Personajes</button>
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <button
+                            className="tmt-add-btn"
+                            onClick={() => setWebCatalogModal({ isOpen: true, role: 'pj' })}
+                        >
+                            🌐 Desde la Web
+                        </button>
+                        <button className="tmt-add-btn" onClick={() => pjInputRef.current?.click()}>
+                            📂 Cargar JSON
+                        </button>
+                    </div>
                     <input ref={pjInputRef} type="file" multiple hidden onChange={(e) => handleImport(e, 'pj')} />
                 </div>
                 <div className="tmt-entity-list">
@@ -113,7 +128,17 @@ export default function PersonajesScreen({
             <div className="tmt-section">
                 <div className="tmt-section-header">
                     <span className="tmt-section-title">👾 PNJs ({pnjs.length})</span>
-                    <button className="tmt-add-btn tmt-add-btn--npc" onClick={() => pnjInputRef.current?.click()}>👤 Cargar Personajes</button>
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <button
+                            className="tmt-add-btn tmt-add-btn--npc"
+                            onClick={() => setWebCatalogModal({ isOpen: true, role: 'pnj' })}
+                        >
+                            🌐 Desde la Web
+                        </button>
+                        <button className="tmt-add-btn tmt-add-btn--npc" onClick={() => pnjInputRef.current?.click()}>
+                            📂 Cargar JSON
+                        </button>
+                    </div>
                     <input ref={pnjInputRef} type="file" multiple hidden onChange={(e) => handleImport(e, 'pnj')} />
                 </div>
                 <div className="tmt-entity-list">
@@ -162,6 +187,13 @@ export default function PersonajesScreen({
                     </div>
                 </div>
             </Modal>
+            <WebCatalogModal
+                isOpen={webCatalogModal.isOpen}
+                initialRole={webCatalogModal.role}
+                sessionCharacters={characters}
+                onClose={() => setWebCatalogModal(prev => ({ ...prev, isOpen: false }))}
+                onImportCharacter={onAddCharacter}
+            />
         </div>
     );
 }

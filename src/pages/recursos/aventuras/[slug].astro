@@ -65,6 +65,10 @@ const { Content, headings } = await render(adventure);
 const tocHeadings = headings.filter((h) => h.depth === 2);
 const isDraft = Boolean(adventure.data.draft);
 const randomEventsItems = adventure.data.randomEvents?.items || [];
+const tmtSessionUrl = adventure.data.tmtSessionUrl;
+const tmtHref = tmtSessionUrl
+  ? `/recursos/tactic-master-terminal?session=${encodeURIComponent(tmtSessionUrl)}`
+  : "/recursos/tactic-master-terminal";
 ---
 
 <Layout
@@ -111,12 +115,13 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
           🖼️ Ayudas visuales
         </button>
         <a
-          href="/recursos/tactic-master-terminal"
+          href={tmtHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="tool-btn"
+          class={`tool-btn${tmtSessionUrl ? " tool-btn-tmt-session" : ""}`}
+          title={tmtSessionUrl ? "Abrir el Master Terminal con los PJs, PNJs, grupos y notas de esta aventura ya cargados" : undefined}
         >
-          🎯 Abrir Master Terminal
+          {tmtSessionUrl ? "🎯 Cargar sesión en TMT" : "🎯 Abrir Master Terminal"}
         </a>
         <button type="button" id="print-adventure-btn" class="tool-btn">
           🖨️ Imprimir / PDF
@@ -488,6 +493,18 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
 
   .visual-aids-topbar-btn {
     background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .tool-btn-tmt-session {
+    background: #1d4ed8;
+    border-color: #1e3a8a;
+    color: #ffffff;
+  }
+
+  .tool-btn-tmt-session:hover {
+    background: #1e40af;
+    border-color: #1e3a8a;
     color: #ffffff;
   }
 
