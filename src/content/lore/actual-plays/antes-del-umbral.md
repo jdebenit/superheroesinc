@@ -48,7 +48,7 @@ tags:
 
 # Introducción
 
-NARR: Año 2000. Por orden directa del doctor Herman Meyer, el [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/), formado por [Drache](/personajes/drache/), [Wirbelsturm](/personajes/wirbelsturm/), [Blinker](/personajes/blinker/) y [Löwe](/personajes/lowe/), se infiltra de madrugada en un complejo privado de investigación genética en Europa. Su objetivo es sencillo sobre el papel. Deben sustraer un maletín criogénico blindado con viales de material genético mutante puro y desaparecer sin dejar testigos. Lo que ninguno sospecha es que esta operación enlazará directamente con los sucesos de [Hijos del Eje](/aventuras/hijos-del-eje/).
+NARR: Año 2000. Por orden directa del doctor Herman Meyer, el [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/), formado por [Drache](/personajes/drache/), [Wirbelsturm](/personajes/wirbelsturm/), [Blinker](/personajes/blinker/) y [Löwe](/personajes/lowe/), se infiltra de madrugada en un complejo privado de investigación genética en Europa. Su objetivo es sencillo sobre el papel. Deben sustraer un maletín criogénico blindado con viales de material genético mutante puro y desaparecer sin dejar testigos. Lo que ninguno sospecha es que esta operación enlazará directamente con los sucesos de [Hijos del Eje](/recursos/aventuras/).
 
 ---
 
@@ -268,4 +268,4 @@ PLAYER[Drache]: Espera… ¿has dicho 1942?
 
 PLAYER[Blinker]: ¿Y qué esperabais tirándoos de cabeza dentro de un portal abierto con una pifia de 100? Espera… ¿Stalingrado en 1942? ¿Qué va a ser esto, un neonazis contra nazis?
 
-META: Fin del prólogo. La partida continúa directamente en la Escena 1 de [Hijos del Eje](/aventuras/hijos-del-eje/).
+META: Fin del prólogo. La partida continúa directamente en la Escena 1 de [Hijos del Eje](/recursos/aventuras/).
