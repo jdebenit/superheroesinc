@@ -73,8 +73,18 @@ if (typeof item.body === "string") {
 
     {
         item.data.players && item.data.players.length > 0 && (
-            <div class="participants-section">
-                <h3 class="participants-title">Jugadores</h3>
+            <details class="participants-section collapsible-section" open>
+                <summary class="collapsible-summary">
+                    <span class="participants-title">Jugadores</span>
+                    <span class="summary-meta">
+                        <span class="summary-count">
+                            {item.data.players.length}
+                        </span>
+                        <span class="summary-chevron" aria-hidden="true">
+                            ▾
+                        </span>
+                    </span>
+                </summary>
                 <div class="participants-grid">
                     {item.data.players.map((player: any) => {
                         const hasRpg = player.rpgId && rpgDataMap[player.rpgId];
@@ -169,14 +179,24 @@ if (typeof item.body === "string") {
                         );
                     })}
                 </div>
-            </div>
+            </details>
         )
     }
 
     {
         item.data.npcs && item.data.npcs.length > 0 && (
-            <div class="participants-section">
-                <h3 class="participants-title">NPCs</h3>
+            <details class="participants-section collapsible-section" open>
+                <summary class="collapsible-summary">
+                    <span class="participants-title">NPCs</span>
+                    <span class="summary-meta">
+                        <span class="summary-count">
+                            {item.data.npcs.length}
+                        </span>
+                        <span class="summary-chevron" aria-hidden="true">
+                            ▾
+                        </span>
+                    </span>
+                </summary>
                 <div class="participants-grid">
                     {item.data.npcs.map((npc: any) => {
                         const hasRpg = npc.rpgId && rpgDataMap[npc.rpgId];
@@ -268,32 +288,42 @@ if (typeof item.body === "string") {
                         );
                     })}
                 </div>
-            </div>
+            </details>
         )
     }
 
     {
         scenes.length > 0 && (
-            <nav class="scenes-nav-section" aria-label="Índice de escenas">
-                <h3 class="participants-title">Escenas</h3>
-                <ol class="scenes-nav-list">
-                    {scenes.map((scene) => (
-                        <li>
-                            <a
-                                href={`#escena-${scene.number}`}
-                                class="scene-nav-link"
-                            >
-                                <span class="scene-nav-num">
-                                    {scene.number}
-                                </span>
-                                <span class="scene-nav-title">
-                                    {scene.title}
-                                </span>
-                            </a>
-                        </li>
-                    ))}
-                </ol>
-            </nav>
+            <details class="scenes-nav-section collapsible-section" open>
+                <summary class="collapsible-summary">
+                    <span class="participants-title">Escenas</span>
+                    <span class="summary-meta">
+                        <span class="summary-count">{scenes.length}</span>
+                        <span class="summary-chevron" aria-hidden="true">
+                            ▾
+                        </span>
+                    </span>
+                </summary>
+                <nav aria-label="Índice de escenas">
+                    <ol class="scenes-nav-list">
+                        {scenes.map((scene) => (
+                            <li>
+                                <a
+                                    href={`#escena-${scene.number}`}
+                                    class="scene-nav-link"
+                                >
+                                    <span class="scene-nav-num">
+                                        {scene.number}
+                                    </span>
+                                    <span class="scene-nav-title">
+                                        {scene.title}
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
+            </details>
         )
     }
 
@@ -378,6 +408,65 @@ if (typeof item.body === "string") {
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
+    }
+
+    .collapsible-section {
+        display: block;
+    }
+
+    .collapsible-section[open] > :not(summary) {
+        margin-top: 0.65rem;
+    }
+
+    .collapsible-summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        cursor: pointer;
+        user-select: none;
+        padding: 0.25rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .collapsible-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .collapsible-summary:hover .participants-title {
+        color: var(--color-primary);
+    }
+
+    .summary-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .summary-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 0.35rem;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.08);
+        color: var(--color-secondary);
+        font-size: 0.72rem;
+        font-weight: 700;
+    }
+
+    .summary-chevron {
+        display: inline-block;
+        font-size: 0.9rem;
+        color: var(--color-accent);
+        transition: transform 0.2s ease;
+    }
+
+    .collapsible-section:not([open]) .summary-chevron {
+        transform: rotate(-90deg);
     }
 
     .scenes-nav-section {
