@@ -44,11 +44,24 @@ npcs:
     loreUrl: "/lore/criaturas/mecatanque/"
     stats: "PV 220 · DA Físico 150 · Cañón 1d100+75 · 2 acc."
     summary: "Cruza el Volga helado en el clímax para arrasar la instalación. Su núcleo energético puede servir para realimentar Die Schwelle."
-  - name: "Tropas y Blindados del Ejército Rojo"
-    type: "amenaza"
-    role: "Asalto convencional (Escena 2)"
-    stats: "Oleadas de infantería, francotiradores, T-34 y apoyo aéreo"
-    summary: "Mantienen la presión constante sobre el complejo y obligan a los PJs a actuar bajo fuego enemigo."
+  - name: "Soldado del Ejército Rojo"
+    type: "pnj"
+    slug: "soldado"
+    role: "Infantería y francotiradores (Escena 2)"
+    stats: "PV 70 · EQM 70 · 2 acc."
+    summary: "Escuadras de infantería y tiradores con Mosin-Nagant que mantienen la presión constante sobre el perímetro y los sótanos del complejo."
+  - name: "Blindado T-34"
+    type: "criatura"
+    role: "Carro de combate medio soviético (Escena 2)"
+    loreUrl: "/lore/criaturas/blindado-t-34/"
+    stats: "PV 140 · DA Físico 100 · Cañón 1d100+55 · 2 acc."
+    summary: "Dos carros T-34 entran en la Plaza Barmaley disparando contra el búnker para abrir brecha a la infantería."
+  - name: "Cazabombardero Il-2 Sturmovik"
+    type: "criatura"
+    role: "Apoyo aéreo rasante (Escena 2)"
+    loreUrl: "/lore/criaturas/il-2-sturmovik/"
+    stats: "PV 110 · DA Físico 70 · Cañones 6d10+45 · 2 acc."
+    summary: "Barre la Plaza Barmaley en pasadas a baja altura con cañones de 23 mm y cohetes, forzando a buscar cobertura."
   - name: "Superequipo Soviético (1942)"
     type: "amenaza"
     role: "Refuerzo metahumano opcional (Escenas 2–3)"
@@ -80,7 +93,7 @@ randomEvents:
     - title: "Fallo del generador auxiliar"
       effect: "Las luces del complejo mueren entre chispazos. Solo quedan la luz roja de emergencia y el resplandor fantasmal del Contenedor de Alma de Die Schwelle."
     - title: "Resonancia necronáutica"
-      effect: "La máquina tira momentáneamente del vínculo del Contenedor de Alma: Eisengeist sufre un espasmo eléctrico y Schwarze Walküre percibe una grieta en la Esfera que atrae algo inquietante."
+      effect: "La máquina tira momentáneamente del vínculo del Contenedor de Alma. Eisengeist sufre un espasmo eléctrico y Schwarze Walküre percibe una grieta en la Esfera que atrae algo inquietante."
     - title: "Súplica o pánico de Krauss"
       effect: "Heinrich Krauss intenta recalibrar un condensador por su cuenta sin esperar a que terminen de discutir, provocando una fuga de vapor ardiente y obligando a alguien a intervenir."
     - title: "Temblor desde el Volga"
@@ -107,7 +120,7 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 <summary>Nota del Guionista: mesas de 4, 5–6 o menos jugadores y conflicto interno</summary>
 
 - **Con 4 jugadores:** todos interpretan al **Escuadrón Blitzkrieg** (*Drache*, *Wirbelsturm*, *Blinker* y *Löwe*), mientras que **Schwarze Walküre**, **Eisengeist** y **Heinrich Krauss** actúan como PNJs.
-- **Con 5 o 6 jugadores:** entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**. Los agentes de 1942 quieren aprovechar la máquina —y a estos metahumanos del futuro— para romper el cerco de Stalingrado, mientras que Blitzkrieg solo busca sobrevivir y regresar al año 2000 (sabiendo que alterar la guerra podría borrar su propia existencia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de del mecatanque y la contraofensiva soviética.
+- **Con 5 o 6 jugadores:** entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**. Los agentes de 1942 quieren aprovechar la máquina y a estos metahumanos del futuro para romper el cerco de Stalingrado, mientras que Blitzkrieg solo busca sobrevivir y regresar al año 2000 (sabiendo que alterar la guerra podría borrar su propia existencia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de del mecatanque y la contraofensiva soviética.
 - **Con menos de 4 jugadores:** siguen interpretando al **Escuadrón Blitzkrieg**, pero algún miembro del escuadrón ha quedado inconsciente al cruzar el portal y tienen además como objetivo sacarlo vivo de vuelta.
 
 </details>
@@ -118,7 +131,7 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 
 > *El último disparo de los guardias del laboratorio se apaga de golpe cuando cruzáis el vórtice. El zumbido limpio de los portales de Blinker se transforma en un aullido metálico que os sacude los dientes. Al caer de rodillas al otro lado, el aire helado os corta los pulmones. El olor aséptico del año 2000 ha desaparecido, sustituido por cordita, diésel quemado y nieve mezclada con ceniza.*
 >
-> *Estáis en la nave semiderruida de un antiguo almacén industrial convertido en búnker. En el centro chisporrotea una mole imposible de acero remachado, bobinas de cobre y placas grabadas con glifos necronáuticos **Die Schwelle**. Medio techo ha volado por los aires y deja ver un cielo plomizo cruzado por columnas de humo negro. Entre los cables rotos, un hombre de bata manchada de hollín os mira con los ojos desorbitados mientras dos figuras —una mujer envuelta en un aura sombría y un coloso de metal y vendajes— se interponen entre vosotros y la máquina. A lo lejos, el suelo tiembla bajo el retumbar continuo de la artillería.*
+> *Estáis en la nave semiderruida de un antiguo almacén industrial convertido en búnker. En el centro chisporrotea una mole imposible de acero remachado, bobinas de cobre y placas grabadas con glifos necronáuticos **Die Schwelle**. Medio techo ha volado por los aires y deja ver un cielo plomizo cruzado por columnas de humo negro. Entre los cables rotos, un hombre de bata manchada de hollín os mira con los ojos desorbitados mientras dos figuras, una mujer envuelta en un aura sombría y un coloso de metal y vendajes, se interponen entre vosotros y la máquina. A lo lejos, el suelo tiembla bajo el retumbar continuo de la artillería.*
 
 ### El escenario: la instalación del Proyecto Schwelle
 
@@ -133,7 +146,7 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 
 ### Encuentro, diagnóstico y tensión inicial
 
-1. **Choque de épocas:** **Heinrich Krauss** cree al principio que el experimento ha tenido éxito y que ha invocado «campeones de otra esfera». En cuanto escucha referencias al año 2000 o ve el equipamiento moderno del Escuadrón (y el maletín con material genético puro), su asombro se mezcla con una ambición peligrosa. **Schwarze Walküre** desconfía desde el primer segundo y **Eisengeist** no baja la guardia ni un milímetro.
+1. **Choque de épocas:** **Heinrich Krauss** cree al principio que el experimento ha tenido éxito y que ha invocado «campeones de otra esfera». En cuanto escucha referencias al año 2000 o ve el equipamiento moderno del Escuadrón (y el maletín con material genético), su asombro se mezcla con una ambición peligrosa. **Schwarze Walküre** desconfía desde el primer segundo y **Eisengeist** no baja la guardia ni un milímetro.
 2. **Estado crítico de la máquina** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
    - **Mecánica / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto. Hace falta una **fuente de energía masiva** para reactivar el anillo.
    - **Ciencia: Ocultismo / Magia** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
@@ -159,8 +172,8 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 
 ### Escalonamiento de las oleadas
 
-1. **Primera oleada — Infantería y francotiradores:** dos escuadras del Ejército Rojo avanzan cubriéndose entre escombros mientras tiradores con Mosin-Nagant fijan a cualquiera que salga al descubierto. Es el momento ideal para que los PJs desplieguen sus poderes frente a soldados convencionales… y descubran que el volumen de fuego y los flanqueos siguen siendo peligrosos.
-2. **Segunda oleada — Blindados T-34 y pasada aérea:** dos tanques T-34 entran en la plaza disparando contra el búnker para abrir camino, seguidos de una pasada rasante de cazabombarderos **Il-2 Sturmovik** que barren la plaza con ametralladoras pesadas.
+1. **Primera oleada — Infantería y francotiradores:** dos escuadras de [soldados del Ejército Rojo](/personajes/soldado/) avanzan cubriéndose entre escombros mientras tiradores con Mosin-Nagant fijan a cualquiera que salga al descubierto. Es el momento ideal para que los PJs desplieguen sus poderes frente a soldados convencionales… y descubran que el volumen de fuego y los flanqueos siguen siendo peligrosos.
+2. **Segunda oleada — Blindados T-34 y pasada aérea:** dos [Blindados T-34](/lore/criaturas/blindado-t-34/) entran en la plaza disparando contra el búnker para abrir camino, seguidos de una pasada rasante de cazabombarderos [**Il-2 Sturmovik**](/lore/criaturas/il-2-sturmovik/) que barren la plaza con cañones automáticos y ametralladoras pesadas.
 3. **Tercera oleada *(opcional)* — Superequipo Soviético de 1942:** si la mesa tiene **6 jugadores**, si están barriendo demasiado rápido a las fuerzas convencionales o si Blitzkrieg y los agentes del Reich han empezado a pelear entre sí, haz irrumpir a un **comando metahumano soviético** enviado para capturar el experimento de la Ahnenerbe. Su entrada obliga a improvisar alianzas incómodas bajo fuego cruzado.
 
 <details>

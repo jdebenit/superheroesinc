@@ -1,0 +1,61 @@
+{
+  "name": "Cazabombardero Il-2 Sturmovik",
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": "45",
+    "Puntos de Vida": "110"
+  },
+  "otherstats": {
+    "Modificador de fuerza": "1d100",
+    "Peso Levantado": "6 Toneladas",
+    "Daño absorbido físico": "70",
+    "Parada Fisica": "20"
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 100,
+      "Agilidad": 95,
+      "Inteligencia": 70,
+      "Percepción": 85
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Pilotar",
+        "value": "80%",
+        "math": "(AGI+PER)/2"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Sistemas de Armamento",
+        "value": "72%",
+        "math": "PER/2"
+      }
+    ]
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Cañones automáticos VYa-23 (x2)",
+        "value": "72%",
+        "notes": "Daño 6d10+45 (ráfaga antiblindaje en pasada rasante)."
+      },
+      {
+        "name": "Ametralladoras ShKAS de 7,62 mm (x2)",
+        "value": "75%",
+        "notes": "Daño 4d10+30 (barrido de área)."
+      },
+      {
+        "name": "Cohetes RS-82 / Bombas de 100 kg",
+        "value": "65%",
+        "notes": "Daño 1d100+65 (explosivo, radio 8 m; carga limitada)."
+      }
+    ]
+  },
+  "notes": [
+    "Velocidad de crucero en pasada rasante: ~380 km/h. Tras realizar un ataque aéreo necesita 2 asaltos para dar la vuelta y volver a entrar en la plaza.",
+    "Los ataques desde tierra contra el aparato en pleno vuelo sufren un penalizador de -20 salvo con poderes de vuelo o control climático."
+  ]
+}

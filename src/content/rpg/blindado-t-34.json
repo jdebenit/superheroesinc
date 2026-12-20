@@ -1,0 +1,61 @@
+{
+  "name": "Blindado T-34",
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": "33",
+    "Puntos de Vida": "140"
+  },
+  "otherstats": {
+    "Modificador de fuerza": "1d100+20",
+    "Peso Levantado": "26 Toneladas",
+    "Daño absorbido físico": "100",
+    "Parada Fisica": "10"
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 120,
+      "Agilidad": 65,
+      "Inteligencia": 65,
+      "Percepción": 68
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Conducir",
+        "value": "70%",
+        "math": "(AGI+PER)/2"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Sistemas de Armamento",
+        "value": "65%",
+        "math": "PER/2"
+      }
+    ]
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Cañón de 76,2 mm",
+        "value": "65%",
+        "notes": "Daño 1d100+55 (explosivo, radio 4 m)."
+      },
+      {
+        "name": "Ametralladoras DT de 7,62 mm",
+        "value": "65%",
+        "notes": "Daño 4d10+25 (ráfaga)."
+      },
+      {
+        "name": "Embestida blindada",
+        "value": "60%",
+        "notes": "Daño 2d10+20+Mod Fue."
+      }
+    ]
+  },
+  "notes": [
+    "Su inteligencia y percepción representan la coordinación de su tripulación de 4 soldados dentro del habitáculo blindado.",
+    "En combate urbano sufre -15 a Percepción contra objetivos flanqueando desde pisos altos o ruinas cercanas."
+  ]
+}
