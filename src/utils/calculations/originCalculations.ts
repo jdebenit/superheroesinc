@@ -407,15 +407,12 @@ export function calculateOriginCost(originItems: any[]): number {
         const originName = Object.keys(item)[0];
         const subtypesList = item[originName] || [];
 
-        Logger.log("Processing origin:", originName, "with subtypes:", subtypesList);
-
         let found = false;
 
         // Caso 1: Es un origen directo (Vigilante, Guardián, etc.)
         if (ORIGIN_COSTS[originName]) {
             const costData = ORIGIN_COSTS[originName];
             totalCost += costData.base || 0;
-            Logger.log(`  Added base cost for ${originName}: ${costData.base || 0}`);
             found = true;
 
             // Si tiene subtipos, sumar sus costes
@@ -423,7 +420,6 @@ export function calculateOriginCost(originItems: any[]): number {
                 subtypesList.forEach((subtypeName: string) => {
                     const subtypeCost = costData.subtypes![subtypeName] || 0;
                     totalCost += subtypeCost;
-                    Logger.log(`  Added subtype cost for ${subtypeName}: ${subtypeCost}`);
                 });
             }
         }
@@ -435,7 +431,6 @@ export function calculateOriginCost(originItems: any[]): number {
                 if (categoryData.subtypes && categoryData.subtypes[originName]) {
                     const subtypeCost = categoryData.subtypes[originName];
                     totalCost += subtypeCost;
-                    Logger.log(`  Added cost for ${originName} (subtipo de ${categoryName}): ${subtypeCost}`);
                     found = true;
                     break;
                 }
@@ -447,7 +442,6 @@ export function calculateOriginCost(originItems: any[]): number {
         }
     });
 
-    Logger.log("Total cost:", totalCost);
     return totalCost;
 }
 

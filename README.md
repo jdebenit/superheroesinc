@@ -1,47 +1,62 @@
 # Superheroes INC. - Website Oficial
 
-Sitio web oficial del juego de rol **Superheroes INC. Tercera Edición**, construido con [Astro](https://astro.build).
+Sitio web oficial del juego de rol **Superheroes INC. Tercera Edición** (publicado por Suseya Ediciones), construido con [Astro](https://astro.build), React y TypeScript.
 
 ## 🦸 Características
 
-- **Contenido dinámico**: Sistema de colecciones de Astro para blog, personajes y lore
-- **Diseño temático**: Estética de documentos clasificados con tipografía monoespaciada
-- **Organización por categorías**: Lore organizado en localizaciones, organizaciones y grupos
-- **Búsqueda integrada**: Sistema de búsqueda en tiempo real
-- **Responsive**: Diseño adaptable a todos los dispositivos
-- **SEO optimizado**: Meta tags, sitemap y estructura semántica
+- **Contenido dinámico**: Colecciones de Astro para blog, personajes, fichas RPG, lore, cronología, FAQs y aventuras interactivas
+- **Herramientas interactivas de mesa**:
+  - **Generador de Fichas (Wizard)** con cálculo automático de Puntos de Creación (PC) y exportación a JSON/PDF
+  - **Visor de Fichas** para consultar fichas oficiales o importadas en JSON
+  - **SHI Tactic Player Terminal** y **SHI Tactic Master Terminal** para gestión en partida
+  - **Aventuras Interactivas** listas para dirigir con escenas, checklists y PJs pregenerados
+- **Catálogos filtrables**: Poderes, hechizos, módulos tecnológicos, FAQs y cronología interactiva (Timeline)
+- **Búsqueda global integrada**: Índice en tiempo real (`/search-index.json`) con atajo `Ctrl+K` / `/` y página dedicada `/buscar`
+- **Diseño temático**: Estética de documentos clasificados con tipografía monoespaciada (`Courier Prime`) y diseño responsive
+- **SEO, GEO y sindicación**: Meta tags, JSON-LD (`Schema.astro`), sitemap, feed RSS (`/rss.xml`) y `/llms.txt`
 
 ## 🚀 Estructura del Proyecto
 
 ```
 /
-├── docs/                # Documentación técnica y contexto de arquitectura (Wizard / IA)
+├── docs/                  # Documentación técnica y arquitectura del Wizard
 │   ├── WIZARD_ARCHITECTURE.md
 │   └── wizard/
-├── public/              # Archivos estáticos
+├── public/                # Archivos estáticos (imágenes, PDFs, manifest, favicon)
+├── scripts/               # Scripts de validación de contenido y utilidades
 ├── src/
-│   ├── components/      # Componentes reutilizables
-│   ├── content/         # Contenido en Markdown
-│   │   ├── blog/        # Noticias y actualizaciones
-│   │   ├── characters/  # Personajes del juego
-│   │   └── lore/        # Lore del universo
-│   │       ├── localizaciones/
-│   │       ├── organizaciones/
-│   │       └── grupos/
-│   ├── layouts/         # Layouts de página
-│   ├── pages/           # Rutas de la aplicación
-│   └── styles/          # Estilos globales
+│   ├── components/        # Componentes Astro y React (wizard, viewer, terminal, timeline, SEO...)
+│   ├── content/           # Contenido en Markdown/JSON (Astro Content Collections)
+│   │   ├── adventures/    # Aventuras interactivas para Guionistas
+│   │   ├── blog/          # Noticias y artículos
+│   │   ├── characters/    # Fichas narrativas de personajes
+│   │   ├── faq/           # Preguntas frecuentes oficiales
+│   │   ├── lore/          # Organizaciones, grupos, localizaciones, eventos, criaturas, entidades, crónicas y actual-plays
+│   │   ├── rpg/           # Fichas mecánicas de personajes en JSON
+│   │   └── timeline/      # Eventos de la cronología del universo SHI
+│   ├── data/              # Catálogos de orígenes, poderes, hechizos y módulos tecnológicos
+│   ├── layouts/           # Layouts de página (estándar y pantalla completa)
+│   ├── pages/             # Rutas de la aplicación y endpoints (rss.xml, llms.txt, search-index.json)
+│   ├── styles/            # Estilos globales y tokens CSS
+│   ├── types/             # Tipos TypeScript
+│   └── utils/             # Motores de cálculo, adaptadores y utilidades
+├── tests/                 # Suite de tests unitarios y de integración (Vitest)
 └── package.json
 ```
 
 ## 🛠️ Comandos
 
-| Comando                | Acción                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Instala las dependencias                         |
-| `npm run dev`          | Inicia el servidor de desarrollo en `localhost:4321` |
-| `npm run build`        | Construye el sitio para producción en `./dist/`  |
-| `npm run preview`      | Previsualiza la build antes de desplegar         |
+| Comando | Acción |
+| :------ | :----- |
+| `npm install` | Instala las dependencias |
+| `npm run dev` | Inicia el servidor de desarrollo en `localhost:4321` |
+| `npm run build` | Construye el sitio para producción en `./dist/` |
+| `npm run preview` | Previsualiza la build antes de desplegar |
+| `npm run check` | Ejecuta verificación de tipos y diagnósticos de Astro (`astro check`) |
+| `npm run validate` | Valida integridad de referencias RPG, imágenes y fichas huérfanas |
+| `npm test` | Ejecuta la suite de tests con Vitest |
+| `npm run test:watch` | Ejecuta Vitest en modo observación |
+| `npm run test:coverage` | Ejecuta tests generando reporte de cobertura |
 
 ## 📝 Añadir Contenido
 
@@ -77,32 +92,32 @@ Biografía del personaje...
 ```
 
 ### Lore
-Crea un archivo `.md` en la carpeta correspondiente de `src/content/lore/`:
+Crea un archivo `.md` en la subcarpeta correspondiente de `src/content/lore/` (`organizaciones`, `localizaciones`, `grupos`, `eventos`, `criaturas`, `entidades`, `cronicas`, `actual-plays`):
 
 ```markdown
 ---
 title: "Nombre"
 description: "Descripción breve"
-category: "organizaciones" # o "localizaciones" o "grupos"
+category: "organizaciones"
 source: "Manual Básico"
 ---
 
 Descripción detallada...
 ```
 
-## 🎨 Personalización
+## 🎨 Personalización y Arquitectura
 
-- **Colores**: Edita las variables CSS en `src/styles/global.css`
-- **Tipografía**: Configurada con Courier Prime para el tema de documentos clasificados
-- **Componentes**: Todos los componentes están en `src/components/`
-- **Arquitectura del Generador de Fichas (Wizard)**: Consulta [docs/WIZARD_ARCHITECTURE.md](./docs/WIZARD_ARCHITECTURE.md) para la guía técnica completa y contexto para IA.
+- **Colores y tokens**: Edita las variables CSS en `src/styles/global.css` y `src/styles/tokens.css`
+- **Tipografía**: Configurada con `Courier Prime` para el tema de documentos clasificados
+- **Arquitectura del Generador de Fichas (Wizard)**: Consulta [docs/WIZARD_ARCHITECTURE.md](./docs/WIZARD_ARCHITECTURE.md)
 
 ## 📦 Tecnologías
 
-- [Astro](https://astro.build) - Framework web
-- [React](https://react.dev) - Componentes interactivos
+- [Astro](https://astro.build) - Framework web estático
+- [React](https://react.dev) - Componentes interactivos (Wizard, Visor, Terminales, Buscador)
 - [TypeScript](https://www.typescriptlang.org/) - Tipado estático
-- CSS Variables - Sistema de diseño
+- [Vitest](https://vitest.dev/) - Tests unitarios y de integración
+- [pdf-lib](https://pdf-lib.js.org/) - Exportación de fichas a PDF
 
 ## 📄 Licencia
 
@@ -110,7 +125,7 @@ Este proyecto contiene contenido del juego de rol Superheroes INC., todos los de
 
 ## 🤝 Contribuir
 
-Si encuentras algún error o tienes sugerencias, por favor abre un issue en GitHub.
+Si encuentras algún error o tienes sugerencias, puedes abrir un issue en GitHub o pasarte por el [Discord oficial](https://discord.gg/MWsxGGFyCv).
 
 ---
 

@@ -29,3 +29,7 @@ pnpm-debug.log*
 # ai scripts & local virtualenvs
 .ai_scripts/
 .venv/
+
+# local obsidian vault config & personal notes
+.obsidian/
+TODO.md

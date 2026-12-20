@@ -4,7 +4,7 @@
  * Allows enabling/disabling logs globally.
  */
 class Logger {
-    private static isEnabled = import.meta.env?.DEV ?? false;
+    private static isEnabled = Boolean(import.meta.env?.DEV) && import.meta.env?.MODE !== 'test';
 
     static isDebugEnabled(): boolean {
         return this.isEnabled;

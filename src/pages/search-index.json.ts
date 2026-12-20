@@ -67,6 +67,20 @@ const STATIC_TOOLS_AND_GUIDES = [
         type: 'tool'
     },
     {
+        title: 'Aventuras Interactivas',
+        description: 'Escenarios y partidas listas para dirigir en formato web con índice por escenas, checklists y PJs pregenerados.',
+        url: '/recursos/aventuras',
+        category: 'Aventuras',
+        type: 'tool'
+    },
+    {
+        title: 'Anexos y Descargas',
+        description: 'Acuerdo de mesa, guía breve del mundo, preguntas sobre el personaje y mapas descargables para tus partidas.',
+        url: '/anexos-shi',
+        category: 'Recursos',
+        type: 'tool'
+    },
+    {
         title: 'Línea Editorial y Contacto',
         description: 'Dónde comprar Superhéroes INC. Tercera Edición y Héroe Agenda en Suseya Ediciones, contacto y Discord oficial.',
         url: '/contacto',
@@ -83,15 +97,25 @@ function stripMarkdown(raw: string = ''): string {
 }
 
 export const GET: APIRoute = async () => {
-    const [blogPosts, loreEntries, characters, faqs] = await Promise.all([
+    const [blogPosts, loreEntries, characters, faqs, adventures] = await Promise.all([
         getCollection('blog'),
         getCollection('lore'),
         getCollection('characters'),
         getCollection('faq'),
+        getCollection('adventures'),
     ]);
+
+    const publishedAdventures = adventures.filter(adv => !adv.data.draft);
 
     const searchIndex = [
         ...STATIC_TOOLS_AND_GUIDES,
+        ...publishedAdventures.map(adv => ({
+            title: adv.data.title,
+            description: `${adv.data.subtitle ? adv.data.subtitle + ' — ' : ''}${adv.data.description}`,
+            url: `/recursos/aventuras/${adv.id}/`,
+            category: 'Aventuras',
+            type: 'adventure'
+        })),
         ...blogPosts.map(post => ({
             title: post.data.title,
             description: post.data.description,
