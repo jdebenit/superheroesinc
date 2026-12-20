@@ -6,7 +6,8 @@ type: "actual-play"
 system: "Superhéroes INC. 3ª Edición"
 arc: "Saga Guerras Gamadas"
 session: 1
-datePlayed: 2026-12-21
+datePlayed: 2026-10-03
+updatedDate: 2026-12-21
 gm: "Jorge"
 players:
   - name: "Carlos"

@@ -7,6 +7,7 @@ system: "Superhéroes INC. 3ª Edición"
 arc: "Origenes"
 session: 1
 datePlayed: 2025-06-15
+updatedDate: 2025-11-17
 gm: "Ivan"
 players:
   - name: "Jorge"
