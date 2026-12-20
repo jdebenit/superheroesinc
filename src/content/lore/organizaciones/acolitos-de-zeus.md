@@ -2,7 +2,7 @@
 title: Acólitos de Zeus
 description: Antigua hermandad griega dedicada a preservar las reliquias, conocimientos y tradiciones vinculadas a los dioses olímpicos. Durante siglos ha operado desde las sombras mediante redes académicas, religiosas y arqueológicas repartidas por todo el Mediterráneo.
 category: organizaciones
-source: Superheroes INC. Primera Edicion
+source: Superhéroes INC. Primera Edicion
 updatedDate: 2026-05-30
 ---
 Los Acólitos de Zeus son una antigua organización surgida en Grecia durante los siglos posteriores a la desaparición de los cultos olímpicos tradicionales. A diferencia de muchas otras sociedades religiosas de la Antigüedad, lograron sobrevivir ocultando su verdadera naturaleza tras asociaciones culturales, fundaciones históricas, círculos académicos y pequeñas fraternidades repartidas por todo el Mediterráneo.

@@ -1,5 +1,5 @@
 /**
- * Definiciones de habilidades de aprendizaje para Superheroes INC.
+ * Definiciones de habilidades de aprendizaje para Superhéroes INC.
  * 
  * Las habilidades de aprendizaje son más específicas que las generales y algunas
  * requieren especificación adicional (ej: Otro idioma: Inglés)

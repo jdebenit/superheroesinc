@@ -28,7 +28,7 @@ Si se desea usar más de uno en el mismo asalto, se aplican penalizadores acumul
 Estos penalizadores no se aplican si el poder, una condición especial o el propio Guionista indican explícitamente lo contrario.
 ## Referencia
 
-- Superheroes INC. Tercera Edición. Libro Básico. Pag 291.
+- Superhéroes INC. Tercera Edición. Libro Básico. Pag 291.
 ## Ejemplo
 
 [Pesanta](/personajes/pesanta/) es un villano con **Agresión Psiónica** y **Telequinesis**, ambos a rango bajo, y dispone de dos Acciones por Asalto.

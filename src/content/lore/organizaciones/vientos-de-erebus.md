@@ -7,7 +7,7 @@ source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-11-26
 ---
 
-**Vientos de Erebus** es una organización sobrenatural activa cuya presencia aparece registrada en los listados oficiales de grupos arcanos del mundo de *Superhéroes INC*. Su nombre está asociado directamente al **plano de Erebus**, uno de los dominios oscuros vinculados a fuerzas primigenias y energías que rozan lo infernal.
+**Vientos de Erebus** es una organización sobrenatural activa cuya presencia aparece registrada en los listados oficiales de grupos arcanos del mundo de *Superhéroes INC.*. Su nombre está asociado directamente al **plano de Erebus**, uno de los dominios oscuros vinculados a fuerzas primigenias y energías que rozan lo infernal.
 
 Aunque no existe documentación extensa sobre su estructura, jerarquía o miembros, el propio nombre del grupo implica una conexión profunda con:
 

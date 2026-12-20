@@ -11,7 +11,7 @@ export interface CharacterValidationResult {
 
 /**
  * Valida y sanea de forma estructural un objeto JSON antes de cargarlo en el Wizard o Visor de Fichas.
- * Detecta si el archivo contiene una ficha válida de Superhéroes INC, normaliza datos corruptos
+ * Detecta si el archivo contiene una ficha válida de Superhéroes INC., normaliza datos corruptos
  * o desactualizados y devuelve mensajes amigables de error o advertencia.
  */
 export function validateAndSanitizeCharacter(
@@ -32,7 +32,7 @@ export function validateAndSanitizeCharacter(
 
     const raw = rawInput as Record<string, any>;
 
-    // 2. Detección de marcadores mínimos de Superhéroes INC
+    // 2. Detección de marcadores mínimos de Superhéroes INC.
     const hasAttributes = Boolean(
         raw.attributes ||
         raw.caracteristicas ||

@@ -172,9 +172,9 @@ export const BASE_COVERAGE: readonly BackgroundOption[] = [
     },
     {
         id: 'shi_base',
-        label: 'Superhéroes Inc.',
+        label: 'Superhéroes INC.',
         cost: 2,
-        description: 'Superhéroes Inc. Tendrán acceso a una base de altas prestaciones.'
+        description: 'Superhéroes INC. Tendrán acceso a una base de altas prestaciones.'
     },
     {
         id: 'tercera_persona',

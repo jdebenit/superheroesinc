@@ -17,7 +17,7 @@ El centro combina educación académica convencional con programas específicos 
 
 La localización de la academia en Port-Cros no es casual. La isla ofrece un entorno relativamente aislado, controlado y seguro, alejado de grandes núcleos urbanos, lo que permite gestionar incidentes sin exposición mediática innecesaria. Al mismo tiempo, su pertenencia a territorio francés facilita acuerdos legales y cooperación internacional bajo supervisión discreta.
 
-Aunque la Academia de los Jóvenes Héroes mantiene relaciones formales con distintas organizaciones, incluida [Superheroes INC.](/lore/organizaciones/superheroes-inc/), no depende directamente de ninguna de ellas. Su estatus es el de una institución educativa independiente, lo que le ha permitido conservar cierta neutralidad política y operativa. Aun así, sus archivos y evaluaciones son tenidos en cuenta en los registros de metahumanos, especialmente en casos donde el potencial o el riesgo es significativo.
+Aunque la Academia de los Jóvenes Héroes mantiene relaciones formales con distintas organizaciones, incluida [Superhéroes INC.](/lore/organizaciones/superheroes-inc/), no depende directamente de ninguna de ellas. Su estatus es el de una institución educativa independiente, lo que le ha permitido conservar cierta neutralidad política y operativa. Aun así, sus archivos y evaluaciones son tenidos en cuenta en los registros de metahumanos, especialmente en casos donde el potencial o el riesgo es significativo.
 
 Para muchos jóvenes, la academia representa una segunda oportunidad. Para otros, un primer lugar donde no se les mira con miedo. Y para el mundo, una barrera silenciosa entre el caos y la posibilidad de que la próxima generación de metahumanos crezca sin repetir los errores del pasado.
 

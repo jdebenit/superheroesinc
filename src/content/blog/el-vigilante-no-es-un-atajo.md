@@ -17,7 +17,7 @@ El Vigilante aparece cuando el sistema no responde. No cuando es lento o torpe, 
 
 Ese es el punto de partida. Todo lo demás viene después.
 
-Si se elige solo porque mejora la ficha, algo se rompe. El origen se vacía. Se convierte en un extra sin alma. Y el tono de la partida lo nota. Un Vigilante sin consecuencias no es un Vigilante, es solo un personaje más fuerte, y Superhéroes INC nunca ha ido de eso.
+Si se elige solo porque mejora la ficha, algo se rompe. El origen se vacía. Se convierte en un extra sin alma. Y el tono de la partida lo nota. Un Vigilante sin consecuencias no es un Vigilante, es solo un personaje más fuerte, y Superhéroes INC. nunca ha ido de eso.
 ## El origen múltiple no suaviza el conflicto
 
 Que ahora pueda combinarse con otros orígenes no lo hace más ligero. Lo vuelve más incómodo.

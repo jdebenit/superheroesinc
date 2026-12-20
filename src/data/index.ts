@@ -1,5 +1,5 @@
 /**
- * Punto de entrada único y centralizado para la capa de datos de Superhéroes Inc.
+ * Punto de entrada único y centralizado para la capa de datos de Superhéroes INC.
  * Agrupa y expone de forma modular todas las tablas de reglas, catálogos y configuraciones.
  */
 

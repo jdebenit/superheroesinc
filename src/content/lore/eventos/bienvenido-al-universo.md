@@ -1,8 +1,8 @@
 ---
-title: Bienvenido al universo de Superhéroes INC
-description: Breve iniciación al mundo de superheroes INC. rápida de leer.
+title: Bienvenido al universo de Superhéroes INC.
+description: Breve iniciación al mundo de Superhéroes INC. rápida de leer.
 category: eventos
-source: Superheroes INC - Guia de Inicio (3ª Edición)
+source: Superhéroes INC. - Guia de Inicio (3ª Edición)
 updatedDate: 2026-06-09
 pubDate: 2026-06-09
 eventDate: 1995-01-01

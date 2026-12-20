@@ -22,4 +22,4 @@ Por ejemplo, un hechicero de nivel 2 lanza **Levitar** en el primer asalto. En e
 
 Si en el tercer asalto quiere lanzar **Proyección de Energía Mágica**, deberá abandonar uno de los anteriores antes de hacerlo. Si deja de mantener Levitar, pierde la sustentación; si abandona Pseudo Psi, pierde su protección mental. Que el nuevo hechizo produzca un efecto inmediato no evita tener que liberar ese espacio.
 
-**Referencia:** _Superhéroes INC, tercera edición_, página 122, habilidad **Magia**.
+**Referencia:** _Superhéroes INC., tercera edición_, página 122, habilidad **Magia**.

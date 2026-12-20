@@ -3,7 +3,7 @@ title: "Nueva ciudad, nueva aventura"
 description: "Asha, recién llegada a Valladolid, presencia una injusticia que la obliga a intervenir contra un grupo de moteros."
 category: "actual-plays"
 type: "actual-play"
-system: "Superhéroes INC 3ª Edición"
+system: "Superhéroes INC. 3ª Edición"
 arc: "Origenes"
 session: 1
 datePlayed: 2025-06-15

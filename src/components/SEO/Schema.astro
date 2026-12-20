@@ -17,7 +17,7 @@ const {
     type = "website",
     publishDate,
     modifiedDate,
-    author = "Superheroes INC.",
+    author = "Superhéroes INC.",
     alias,
 } = Astro.props;
 
@@ -33,7 +33,7 @@ let schema: any = {
 schema["@graph"].push({
     "@type": "Organization",
     "@id": `${siteUrl}#organization`,
-    name: "Superheroes INC.",
+    name: "Superhéroes INC.",
     url: siteUrl,
     logo: {
         "@type": "ImageObject",
@@ -46,8 +46,8 @@ schema["@graph"].push({
     "@type": "WebSite",
     "@id": `${siteUrl}#website`,
     url: siteUrl,
-    name: "Superheroes INC. - Juego de Rol de Superhéroes",
-    alternateName: "Superheroes INC. Tercera Edición",
+    name: "Superhéroes INC. - Juego de Rol de Superhéroes",
+    alternateName: "Superhéroes INC. Tercera Edición",
     description:
         "Juego de rol de superhéroes completo con generador de fichas, catálogo de poderes, organizaciones y lore del universo. Sistema de reglas para crear héroes y vivir aventuras épicas.",
     inLanguage: "es-ES",
@@ -119,7 +119,7 @@ if (Astro.url.pathname === "/" || Astro.url.pathname === "/index.html") {
         "@id": `${siteUrl}#game`,
         url: siteUrl,
         name: "Superhéroes INC. Tercera Edición",
-        alternateName: "Superheroes INC. 3ª Edición",
+        alternateName: "Superhéroes INC. 3ª Edición",
         description:
             "Juego de rol de mesa de superhéroes creado originalmente en español y publicado por Suseya Ediciones. Utiliza un sistema d100 por Puntos de Creación con 10 tipos de orígenes, ambientación centrada en España y Europa, y herramientas web gratuitas para crear fichas y dirigir partidas.",
         genre: ["Juego de Rol", "Superhéroes", "Juego de Mesa"],

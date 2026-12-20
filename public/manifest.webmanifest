@@ -1,7 +1,7 @@
 {
-  "name": "Superheroes INC. Tercera Edición",
-  "short_name": "Superheroes INC.",
-  "description": "Web oficial de Superheroes INC. Tercera Edición: generador y visor de fichas, terminales tácticas, catálogo de poderes y hechizos, lore y blog.",
+  "name": "Superhéroes INC. Tercera Edición",
+  "short_name": "Superhéroes INC.",
+  "description": "Web oficial de Superhéroes INC. Tercera Edición: generador y visor de fichas, terminales tácticas, catálogo de poderes y hechizos, lore y blog.",
   "lang": "es-ES",
   "start_url": "/",
   "scope": "/",

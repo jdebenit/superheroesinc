@@ -6,7 +6,7 @@ source: "Superhéroes INC. Tercera Edición / Edición Limitada"
 updatedDate: 2025-11-26
 ---
 
-**Tierra Zero** es la realidad principal del universo de *Superhéroes INC*. Es el mundo donde se desarrollan la mayoría de los acontecimientos, donde conviven seres humanos, metahumanos, organizaciones globales, dioses encarnados, corporaciones tecnológicas, reinos mágicos en contacto parcial y potencias políticas que intentan adaptarse a un siglo XXI profundamente alterado por lo superhumano.
+**Tierra Zero** es la realidad principal del universo de *Superhéroes INC.*. Es el mundo donde se desarrollan la mayoría de los acontecimientos, donde conviven seres humanos, metahumanos, organizaciones globales, dioses encarnados, corporaciones tecnológicas, reinos mágicos en contacto parcial y potencias políticas que intentan adaptarse a un siglo XXI profundamente alterado por lo superhumano.
 
 ## Naturaleza del Mundo
 
@@ -60,7 +60,7 @@ En Tierra Zero conviven:
 - GOM 28 (España)  
 
 ### Sectores independientes
-- Superhéroes INC  
+- Superhéroes INC.  
 - Cazadores de Sombras  
 - Héroes locales  
 - Redes juveniles metahumanas  

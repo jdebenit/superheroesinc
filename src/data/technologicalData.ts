@@ -1,5 +1,5 @@
 /**
- * Configuración y opciones del subsistema Tecnológico para Superhéroes Inc.
+ * Configuración y opciones del subsistema Tecnológico para Superhéroes INC.
  * Centraliza fuentes de ingresos, exoesqueletos, tecnoarmaduras e implantes cibernéticos.
  */
 

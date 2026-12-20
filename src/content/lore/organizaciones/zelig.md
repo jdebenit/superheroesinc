@@ -5,7 +5,7 @@ category: "organizaciones"
 source: "Superhéroes INC. Tercera Edición"
 updatedDate: 2025-11-26
 ---
-**Zelig** es una **empresa privada**, registrada como Sociedad Anónima, cuya actividad exacta **no aparece documentada públicamente** en los archivos oficiales del universo de *Superhéroes INC*. Aun así, su nombre figura en el listado de organizaciones relevantes, lo que indica que mantiene algún tipo de **relación estructural o indirecta** con el ecosistema metahumano.
+**Zelig** es una **empresa privada**, registrada como Sociedad Anónima, cuya actividad exacta **no aparece documentada públicamente** en los archivos oficiales del universo de *Superhéroes INC.*. Aun así, su nombre figura en el listado de organizaciones relevantes, lo que indica que mantiene algún tipo de **relación estructural o indirecta** con el ecosistema metahumano.
 
 Su presencia es especialmente destacada por un hecho:  
 **Minos S.L.**, una compañía menor cuyo estatus también es desconocido, aparece catalogada explícitamente como *subsidiaria de Zelig*.  
@@ -51,5 +51,5 @@ A día de hoy, Zelig permanece como una entidad:
 - **potencialmente relevante**,  
 - y **sin actividad conocida** en registros metahumanos directos.
 
-Su mera presencia en los listados indica que las agencias internacionales, corporaciones competidoras y organizaciones como Superhéroes INC la consideran digna de vigilancia.
+Su mera presencia en los listados indica que las agencias internacionales, corporaciones competidoras y organizaciones como Superhéroes INC. la consideran digna de vigilancia.
 

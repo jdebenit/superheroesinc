@@ -1,11 +1,11 @@
 ---
 title: "Comienza la incorporación de nuevas organizaciones, grupos y localizaciones al Lore Oficial"
 pubDate: 2025-11-30
-description: "Primeras actualizaciones de contenido en la web de Superhéroes INC"
+description: "Primeras actualizaciones de contenido en la web de Superhéroes INC."
 author: "Jorge Francisco de Benito Montoya"
 tags: ["noticias", "actualización", "lore"]
 ---
-La web de **Superhéroes INC** inicia hoy una nueva fase con la incorporación de las primeras **organizaciones, grupos y localizaciones** al repositorio oficial del universo.  
+La web de **Superhéroes INC.** inicia hoy una nueva fase con la incorporación de las primeras **organizaciones, grupos y localizaciones** al repositorio oficial del universo.  
 Este es el primer paso de un proceso continuo que ampliará y actualizará el lore de forma progresiva, respetando las fuentes originales y añadiendo material procedente de campañas, suplementos y documentos internos.
 
 Hasta ahora, gran parte de esta información permanecía dispersa en libros, apuntes de autor, partidas privadas o archivos de desarrollo. Con esta actualización, comenzamos a reunirlo todo en un espacio común, accesible y estructurado para la comunidad.
@@ -32,7 +32,7 @@ El objetivo no es solo documentar, sino **abrir el universo** para que guionista
 ## Un proyecto vivo desde su primer paso
 
 Esta incorporación inicial es solo el comienzo.  
-A partir de hoy, la web crecerá al ritmo de la comunidad, de las campañas en curso y del trabajo creativo continuo. El universo de Superhéroes INC se expandirá de forma transparente y accesible, sin esperar al ciclo editorial de los manuales.
+A partir de hoy, la web crecerá al ritmo de la comunidad, de las campañas en curso y del trabajo creativo continuo. El universo de Superhéroes INC. se expandirá de forma transparente y accesible, sin esperar al ciclo editorial de los manuales.
 
 Este es un proyecto vivo.  
 Y su expansión empieza aquí.

@@ -8,7 +8,7 @@ tags:
   - articulos
   - habilidades
 ---
-Este viernes, hablando con Pablo del club de rol Vientos de Erebus, de como estaba preparando un personaje para la siguiente parte de la campaña, acabamos cayendo en una conversación que he tenido decenas de veces a lo largo de los años jugando y dirigiendo _Superhéroes INC_. Estábamos revisando poderes y conceptos, comentando esas ideas loquísimas que siempre surgen cuando empiezas una ficha nueva y todavía sientes que puedes hacerlo absolutamente todo. En medio del debate, terminé diciéndole algo que quizá suena raro en un juego de este género, "No te obsesiones tanto con acumular poderes. Mira más las habilidades".
+Este viernes, hablando con Pablo del club de rol Vientos de Erebus, de como estaba preparando un personaje para la siguiente parte de la campaña, acabamos cayendo en una conversación que he tenido decenas de veces a lo largo de los años jugando y dirigiendo _Superhéroes INC._. Estábamos revisando poderes y conceptos, comentando esas ideas loquísimas que siempre surgen cuando empiezas una ficha nueva y todavía sientes que puedes hacerlo absolutamente todo. En medio del debate, terminé diciéndole algo que quizá suena raro en un juego de este género, "No te obsesiones tanto con acumular poderes. Mira más las habilidades".
 
 Pablo, como buen jugador con cierta malicia ya aprendida, estaba intentando "muskinear" un poco la ficha. Quería quitarse puntos de Resistencia a Prejuicios y hacerse mendigo solitario, tirando de esos clásicos apaños de creación que todos hemos visto alguna vez para arañar lo justo y meterse otro poder más. Y ojo, que en esta campaña ya he dado 100 PCs para construir los personajes, así que tampoco estamos hablando de hacer héroes con alambre y cinta aislante.
 
@@ -48,7 +48,7 @@ Ese es el verdadero valor de las especializaciones, permiten adaptar la ficha al
 
 Incluso las disciplinas aparentemente simples ganan con este enfoque. Medicina general sirve para estabilizar heridos, reconocer síntomas o identificar medicamentos convencionales. Medicina: Inmunología, en cambio, ya representa algo mucho más específico, enfermedades complejas, virus de diseño, tratamientos experimentales para hacerte inmune a determinada enfermedad, efectos específicos sobre metahumanos que van más allá del conocimiento médico estándar.
 
-Y sinceramente, en campañas modernas, pocas habilidades me parecen tan útiles como Computadores/Comunicaciones o Cibernética. Cada vez tienen más peso porque el mundo de _Superhéroes INC_ es profundamente tecnológico, aunque a veces lo olvidemos entre superseres, magia y amenazas dimensionales. Acceder a sistemas, analizar datos, interceptar señales o entender implantes puede cambiar por completo el rumbo de una operación.
+Y sinceramente, en campañas modernas, pocas habilidades me parecen tan útiles como Computadores/Comunicaciones o Cibernética. Cada vez tienen más peso porque el mundo de _Superhéroes INC._ es profundamente tecnológico, aunque a veces lo olvidemos entre superseres, magia y amenazas dimensionales. Acceder a sistemas, analizar datos, interceptar señales o entender implantes puede cambiar por completo el rumbo de una operación.
 
 Al final, después de muchos años jugando, uno termina recordando mucho más al personaje que consiguió sacar adelante una investigación imposible, evitar una catástrofe o mantener unido al grupo gracias a su experiencia, que al que simplemente tenia el mayor numero de poderes en mesa.
 

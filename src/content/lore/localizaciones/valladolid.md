@@ -5,7 +5,7 @@ category: localizaciones
 source: Partida Oficial - La Sombra del enroque
 updatedDate: 2025-12-10
 ---
-# Valladolid en Superhéroes INC
+# Valladolid en Superhéroes INC.
 
 _Retrato de una ciudad que parece tranquila, pero..._
 
@@ -25,13 +25,13 @@ En los paseos junto al Pisuerga, cuando el sol empieza a caer, la luz cambia de 
 
 Nada en Valladolid sucede de forma espectacular. Aquí todo avanza despacio, casi en silencio, hasta que un día aparece lo que llevaba tiempo formándose. Como una puerta bajo el agua que nadie menciona, pero que sigue allí, esperando a quien tenga la sensibilidad suficiente para reconocerla.
 
-## Sede de Superhéroes INC
+## Sede de Superhéroes INC.
 
-La sede actual de [Superhéroes INC](/lore/organizaciones/superheroes-inc/) en Valladolid está situada a las afueras, en **Zaratán**, dentro de un complejo conocido como **Equinoccio**. Desde el exterior no destaca especialmente. Podría pasar por un conjunto de edificios técnicos o un parque empresarial más, y esa discreción es intencionada.
+La sede actual de [Superhéroes INC.](/lore/organizaciones/superheroes-inc/) en Valladolid está situada a las afueras, en **Zaratán**, dentro de un complejo conocido como **Equinoccio**. Desde el exterior no destaca especialmente. Podría pasar por un conjunto de edificios técnicos o un parque empresarial más, y esa discreción es intencionada.
 
 Equinoccio está concebido como una instalación completa y funcional. Alberga espacios de entrenamiento para personal metahumano y operativo, zonas de simulación controlada y áreas preparadas para pruebas que no conviene realizar en entornos urbanos. Cuenta también con un almacén de equipamiento, donde se guarda armamento especializado, tecnología sensible y vehículos adaptados a distintos perfiles de intervención.
 
-Además, el complejo actúa como **centro logístico de Superhéroes INC para toda la comunidad de Castilla y León**. Desde allí se coordinan despliegues, se gestionan recursos y se da apoyo a operaciones repartidas por la región. No es un lugar pensado para reaccionar a lo espectacular, sino para sostener el trabajo diario, el que casi nunca sale en los informes públicos.
+Además, el complejo actúa como **centro logístico de Superhéroes INC. para toda la comunidad de Castilla y León**. Desde allí se coordinan despliegues, se gestionan recursos y se da apoyo a operaciones repartidas por la región. No es un lugar pensado para reaccionar a lo espectacular, sino para sostener el trabajo diario, el que casi nunca sale en los informes públicos.
 
 En Equinoccio se entrena, se planifica y se mantiene todo aquello que permite que las intervenciones funcionen cuando realmente hace falta. Sin épica. Sin focos.
 ## Sede de la Fundación Divina Mundial

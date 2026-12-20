@@ -6,7 +6,7 @@ author: Jorge Francisco de Benito Montoya
 tags:
   - noticias
 ---
-La web de Superhéroes INC es una parte activa del juego. No es un escaparate ni un archivo bonito para consultar de vez en cuando. Es el sitio donde se mantiene, se ordena y se actualiza lo que realmente pasa en mesa.
+La web de Superhéroes INC. es una parte activa del juego. No es un escaparate ni un archivo bonito para consultar de vez en cuando. Es el sitio donde se mantiene, se ordena y se actualiza lo que realmente pasa en mesa.
 
 Hoy convivimos con libros, PDFs, partidas en curso y muchas conversaciones paralelas. Eso es normal en un juego vivo, pero también genera ruido. Versiones distintas de una misma regla, poderes interpretados de formas ligeramente diferentes, dudas que aparecen una y otra vez. La web sirve para poner orden sin quitar flexibilidad.
 
@@ -22,6 +22,6 @@ Muchas de las cosas que acaban reflejadas en la web nacen directamente del canal
 
 La web no pretende decirle a nadie cómo debe dirigir o jugar su partida. Las mesas seguirán siendo distintas, y eso está bien. Lo que sí ofrece es una base común clara. A partir de ahí, cada grupo decide qué ajustar, qué reinterpretar o qué cambiar, pero lo hace sabiendo desde dónde parte. Tampoco está pensada para leerse como un manual más. Está pensada para usarse. Para preparar personajes, resolver dudas rápidas o comprobar algo en mitad de una sesión sin romper el ritmo de la partida.
 
-La web se mueve al ritmo de las partidas y de la comunidad. Si algo se pregunta mucho, acabará reflejado ahí. Si algo genera problemas, se revisa. Si algo funciona especialmente bien, se consolida. No sustituye al juego, lo acompaña y mientras Superhéroes INC siga jugándose, la web seguirá ahí para ayudar a que todo encaje un poco mejor.
+La web se mueve al ritmo de las partidas y de la comunidad. Si algo se pregunta mucho, acabará reflejado ahí. Si algo genera problemas, se revisa. Si algo funciona especialmente bien, se consolida. No sustituye al juego, lo acompaña y mientras Superhéroes INC. siga jugándose, la web seguirá ahí para ayudar a que todo encaje un poco mejor.
 
 Nos vemos en la siguiente, y gracias por leerme.

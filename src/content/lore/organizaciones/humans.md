@@ -38,7 +38,7 @@ Se desconoce si actúan como un partido político, una red violenta o un movimie
 Humans se posiciona en contra de:
 
 - Paraíso y el Frente de Liberación Mutante  
-- Superhéroes INC (por su apoyo a metahumanos)  
+- Superhéroes INC. (por su apoyo a metahumanos)  
 - CISS y CEAM  
 - Cualquier organización que acepte o promueva superhumanos  
 - Grupos y colectivos mutantes, alterados o mágicos  

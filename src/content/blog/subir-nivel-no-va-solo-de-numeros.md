@@ -1,7 +1,7 @@
 ---
 title: Subir de nivel no va solo de números
 pubDate: 2026-02-04
-description: Una reflexión personal sobre cómo vivir la subida de nivel en Superhéroes INC más allá de los números, anticipando la evolución del personaje dentro de la historia y usando la narración, los gestos y las relaciones como parte natural de su crecimiento.
+description: Una reflexión personal sobre cómo vivir la subida de nivel en Superhéroes INC. más allá de los números, anticipando la evolución del personaje dentro de la historia y usando la narración, los gestos y las relaciones como parte natural de su crecimiento.
 author: Jorge Francisco de Benito Montoya
 tags:
   - articulos
@@ -10,7 +10,7 @@ tags:
 ---
 Siempre que un personaje sube de nivel hay un momento casi ritual en la mesa. Se reparten puntos, se miran tablas, alguien ya sabe exactamente qué va a subir porque lo lleva calculado desde la sesión uno. Y oye, es totalmente válido. Hay gente a la que le gustan los números. A mí también, hasta cierto punto.
 
-Pero en _Superhéroes INC_, y especialmente en esta tercera edición, la subida de nivel me gusta vivirla de otra manera.
+Pero en _Superhéroes INC._, y especialmente en esta tercera edición, la subida de nivel me gusta vivirla de otra manera.
 
 El sistema te da puntos de creación en cada nuevo nivel. Puntos que no solo ajustan una ficha, sino que cambian lo que tu personaje puede hacer. Y para mí eso abre una puerta muy interesante, anticipar la evolución del personaje dentro de la partida, no solo en la ficha.
 

@@ -65,5 +65,5 @@ Cada enclave sirve como refugio, almacén de artefactos, laboratorio o punto de 
 
 Los Carbonari están en conflicto continuo con **La Alianza**, compitiendo por el control de artefactos y torres místicas. Sus acciones han provocado enfrentamientos abiertos y guerras ocultas que rara vez llegan a conocimiento público.
 
-Su actividad también afecta a organizaciones como **Superheroes INC**, el **CISS** y diversas instituciones mágicas, tecnológicas y gubernamentales, que los consideran una amenaza de alto nivel.
+Su actividad también afecta a organizaciones como **Superhéroes INC.**, el **CISS** y diversas instituciones mágicas, tecnológicas y gubernamentales, que los consideran una amenaza de alto nivel.
 

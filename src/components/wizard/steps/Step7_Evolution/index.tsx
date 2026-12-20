@@ -24,7 +24,7 @@ export default function Step7_Evolution({ onShowHelp }: Step7Props) {
                     La funcionalidad de subida de nivel del personaje
                     estará disponible próximamente. Aquí podrás gestionar el
                     crecimiento y desarrollo de tu personaje a medida que avanza
-                    en sus aventuras por el increible mundo de Superheroes INC.
+                    en sus aventuras por el increible mundo de Superhéroes INC.
                 </p>
                 <div className="step7-wip-notice">
                     <strong>Próximamente:</strong> Incremento de características,

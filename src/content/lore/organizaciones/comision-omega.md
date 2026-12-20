@@ -18,9 +18,9 @@ Entre sus áreas de actuación conocidas:
 - Obtención y archivo de información metahumana clasificada.  
 - Análisis de amenazas globales, antes incluso de la creación del CISS.  
 - Recopilación de incidentes encubiertos, experimentos fallidos y sucesos considerados demasiado peligrosos para ser divulgados.  
-- Conservación de documentos procedentes de entidades como **IDESS**, **Superheroes INC**, agencias militares y laboratorios desaparecidos.
+- Conservación de documentos procedentes de entidades como **IDESS**, **Superhéroes INC.**, agencias militares y laboratorios desaparecidos.
 
-> "Los siguientes documentos conforman una heterogénea mezcolanza de informes procedentes de IDESS, Superheroes Inc., **la Comisión Omega**…"  
+> "Los siguientes documentos conforman una heterogénea mezcolanza de informes procedentes de IDESS, Superhéroes INC., **la Comisión Omega**…"  
 > — *Nota manuscrita de Euroman*  
 
 ## Actividad Conocida
@@ -47,7 +47,7 @@ El término “aparentemente” ha generado numerosas especulaciones, ya que la 
 Aunque nunca se ha confirmado colaboración oficial, se sabe que la Comisión Omega manejaba documentación procedente de:
 
 - **IDESS**  
-- **Superheroes INC**  
+- **Superhéroes INC.**  
 - Informes gubernamentales filtrados  
 - Observaciones de EuroForce y organismos paralelos
 

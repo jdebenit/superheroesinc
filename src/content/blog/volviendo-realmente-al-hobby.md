@@ -7,7 +7,7 @@ tags:
   - articulos
   - rol
 ---
-Este sábado he dirigido una de las partidas que se organizan en el servidor de Runas NET. Llevo pasando por allí desde 2020 y, si me paro a pensarlo un momento, me doy cuenta de que buena parte de lo que hoy es Superhéroes INC no habría sido igual sin aquella comunidad. Allí he conocido a algunos de los mejores jugadores con los que he compartido mesa, he probado ideas que luego terminaron llegando a los manuales, he discutido durante horas sobre reglas que probablemente solo nos importaban a cuatro personas y, sobre todo, he pasado mucho tiempo disfrutando de una afición que lleva acompañándome desde hace más de media vida.
+Este sábado he dirigido una de las partidas que se organizan en el servidor de Runas NET. Llevo pasando por allí desde 2020 y, si me paro a pensarlo un momento, me doy cuenta de que buena parte de lo que hoy es Superhéroes INC. no habría sido igual sin aquella comunidad. Allí he conocido a algunos de los mejores jugadores con los que he compartido mesa, he probado ideas que luego terminaron llegando a los manuales, he discutido durante horas sobre reglas que probablemente solo nos importaban a cuatro personas y, sobre todo, he pasado mucho tiempo disfrutando de una afición que lleva acompañándome desde hace más de media vida.
 
 Con los años uno acaba descubriendo que los juegos de rol tienen bastante menos que ver con los dados de lo que parece. Las reglas importan, claro. Las ambientaciones también. Los personajes memorables terminan formando parte de nuestras conversaciones durante años. Pero cuando miras atrás no son esas cosas las que permanecen realmente. Lo que permanece es la gente. Las voces. Las bromas privadas que nadie más entendería. Las conversaciones que se alargan cuando la partida ya ha terminado. Los amigos.
 
@@ -15,7 +15,7 @@ Y precisamente por eso, cuando pierdes a uno de esos amigos, algo cambia.
 
 No desaparece la afición. No desaparecen las ganas de jugar. Ni siquiera desaparecen las ganas de dirigir. Pero cambia.
 
-En estos últimos años he seguido sentándome detrás de la pantalla regularmente. He dirigido partidas. He escrito aventuras. He seguido desarrollando material para Superhéroes INC y probablemente he hablado más de rol que la mayoría de las personas que conozco. Sin embargo, quienes me conocen bien saben que algo no era igual. Había dejado de dirigir con la frecuencia con la que lo hacía antes y, aunque nunca llegué a abandonar del todo las mesas, sí que empecé a mantener cierta distancia con una parte de la afición que siempre había sido uno de mis refugios favoritos.
+En estos últimos años he seguido sentándome detrás de la pantalla regularmente. He dirigido partidas. He escrito aventuras. He seguido desarrollando material para Superhéroes INC. y probablemente he hablado más de rol que la mayoría de las personas que conozco. Sin embargo, quienes me conocen bien saben que algo no era igual. Había dejado de dirigir con la frecuencia con la que lo hacía antes y, aunque nunca llegué a abandonar del todo las mesas, sí que empecé a mantener cierta distancia con una parte de la afición que siempre había sido uno de mis refugios favoritos.
 
 No era una decisión consciente, simplemente ocurría.
 

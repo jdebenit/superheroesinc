@@ -34,4 +34,4 @@ Por ejemplo, un personaje con **DA 45 e Invulnerabilidad al daño Energético de
 
 Si hubiera elegido **Invulnerabilidad a la energía Lumínica**, la reducción afectaría a todo el daño de ese ataque, pues la protección cubre esa energía concreta con todos sus componentes.
 
-**Referencias:** _Superhéroes INC, tercera edición_, página **238**, «Tabla de energías»; página **267**, «Invulnerabilidad», incluida la fórmula de daño final; y página **306**, reglas de tipos de daño y ataques combinados.
+**Referencias:** _Superhéroes INC., tercera edición_, página **238**, «Tabla de energías»; página **267**, «Invulnerabilidad», incluida la fórmula de daño final; y página **306**, reglas de tipos de daño y ataques combinados.

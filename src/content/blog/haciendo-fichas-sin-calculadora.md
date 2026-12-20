@@ -9,11 +9,11 @@ tags:
 ## Un generador que no nace perfecto ni pretende serlo
 
 Quería escribir esto antes de que empezaran a salir comentarios o dudas.  
-El generador de fichas de Superhéroes INC ya está aquí. Y sí, tiene fallos. Bastantes cosas que pulir. No voy a fingir lo contrario.
+El generador de fichas de Superhéroes INC. ya está aquí. Y sí, tiene fallos. Bastantes cosas que pulir. No voy a fingir lo contrario.
 
 Pero también tiene muchas horas detrás. De las que se notan en la espalda y en la cabeza. Y me parecía importante decirlo.
 
-Durante años he hecho fichas de Superhéroes INC a mano. Papel, calculadora, apuntes al margen, volver atrás porque un origen te rompe media ficha, recalcular costes, discutir conmigo mismo si algo estaba bien aplicado o no. Y casi siempre acababa igual. Cansado antes de empezar a pensar de verdad en el personaje.
+Durante años he hecho fichas de Superhéroes INC. a mano. Papel, calculadora, apuntes al margen, volver atrás porque un origen te rompe media ficha, recalcular costes, discutir conmigo mismo si algo estaba bien aplicado o no. Y casi siempre acababa igual. Cansado antes de empezar a pensar de verdad en el personaje.
 
 De ahí salió la idea. Quitarme las matemáticas de encima para poder centrarme en lo creativo.
 ## La idea que lo sostiene
@@ -35,7 +35,7 @@ Es lo más parecido a tener a alguien al lado diciendo esto ya no cuadra, revís
 
 No ha sido hacer la interfaz.  Ni generar el PDF.  Lo duro ha sido traducir un sistema de rol pensado para humanos a lógica sin cargármelo por el camino.
 
-Superhéroes INC tiene muchas excepciones, orígenes que alteran reglas base, poderes que cambian costes, combinaciones raras que solo aparecen cuando llevas años jugando. Meter todo eso en una aplicación sin simplificarlo a lo bruto ha llevado mucho más tiempo del que parecía al principio.
+Superhéroes INC. tiene muchas excepciones, orígenes que alteran reglas base, poderes que cambian costes, combinaciones raras que solo aparecen cuando llevas años jugando. Meter todo eso en una aplicación sin simplificarlo a lo bruto ha llevado mucho más tiempo del que parecía al principio.
 
 Ahora mismo el generador ya maneja cientos de elementos y muchos cálculos derivados. Y aun así, sé que hay cosas mal. Algunas las tengo localizadas. Otras aparecerán cuando lo uséis en serio. Eso va a pasar, y no pasa nada.
 ## Versión actual y estado real del proyecto

@@ -30,7 +30,7 @@ Un ejemplo mínimo.
 ---
 title: "Título de la sesión"
 description: "Descripción de la sesión"
-system: "Superhéroes INC 3ª Edición"
+system: "Superhéroes INC. 3ª Edición"
 arc: "campaña o arco"
 session: N
 datePlayed: YYYY-MM-DD

@@ -1,7 +1,7 @@
 ---
-title: "Actual Plays en Superhéroes INC: historias que se juegan y se aprenden"
+title: "Actual Plays en Superhéroes INC.: historias que se juegan y se aprenden"
 pubDate: 2025-12-11
-description: Historias que se juegan y se aprenden en Superhéroes INC
+description: Historias que se juegan y se aprenden en Superhéroes INC.
 author: Jorge Francisco de Benito Montoya
 tags:
   - articulos
@@ -14,11 +14,11 @@ Un Actual Play es una partida real. No es teoría, no es un ejemplo abstracto, n
 
 ## Qué es exactamente un Actual Play
 
-Un Actual Play es una crónica de una sesión. En él se muestra lo que sucede en la ficción, lo que comentan los jugadores, cómo responde el Guionista y cómo intervienen las reglas del sistema. La idea no es solo contar una historia, sino enseñar cómo se vive y se juega Superhéroes INC desde dentro.
+Un Actual Play es una crónica de una sesión. En él se muestra lo que sucede en la ficción, lo que comentan los jugadores, cómo responde el Guionista y cómo intervienen las reglas del sistema. La idea no es solo contar una historia, sino enseñar cómo se vive y se juega Superhéroes INC. desde dentro.
 
 Para que esto funcione bien, usamos un formato propio llamado [SHI Replay Script](/blog/guia-escritura-shi-replay-script). Es un formato sencillo que separa la narración, las decisiones de los jugadores, las intervenciones del Guionista, las tiradas y las reglas. Al leerlo queda claro de inmediato qué está pasando en la mesa y qué está pasando en la historia.
 
-## Por qué son importantes en Superhéroes INC
+## Por qué son importantes en Superhéroes INC.
 
 En este juego la narrativa y el sistema están muy unidos. Los superpoderes tienen peso, las decisiones tácticas importan y las escenas tienden a escalar con rapidez. Ver una partida real permite entender cómo todo encaja sin necesidad de estudiar decenas de tablas.
 
@@ -76,9 +76,9 @@ En resumen, partidas que puedan inspirar a otros y que contribuyan a la vida del
 
 ## El lugar de los Actual Plays dentro del multiverso
 
-Superhéroes INC siempre ha sido un juego que vive a través de historias. Manuales, campañas, relatos, artículos y crónicas del multiverso lo demuestran. Los Actual Plays continúan esa tradición. Cada mesa añade un fragmento nuevo a un universo enorme y lleno de posibilidades. A veces ese fragmento se queda en la mesa. Otras veces da el salto y se convierte en parte del canon o de la memoria colectiva de la comunidad.
+Superhéroes INC. siempre ha sido un juego que vive a través de historias. Manuales, campañas, relatos, artículos y crónicas del multiverso lo demuestran. Los Actual Plays continúan esa tradición. Cada mesa añade un fragmento nuevo a un universo enorme y lleno de posibilidades. A veces ese fragmento se queda en la mesa. Otras veces da el salto y se convierte en parte del canon o de la memoria colectiva de la comunidad.
 
-Los Actual Plays son una forma de aprender, de jugar y de compartir. Son relatos que nacen de una mesa real, no de un despacho. Historias que muestran el sistema en movimiento. Y una invitación para que cualquiera, veterano o recién llegado, pueda asomarse al universo de Superhéroes INC con los ojos de quienes lo viven sesión a sesión.
+Los Actual Plays son una forma de aprender, de jugar y de compartir. Son relatos que nacen de una mesa real, no de un despacho. Historias que muestran el sistema en movimiento. Y una invitación para que cualquiera, veterano o recién llegado, pueda asomarse al universo de Superhéroes INC. con los ojos de quienes lo viven sesión a sesión.
 
 Si tienes una partida que merece ser contada, anímate a escribirla. En este juego, cada sesión deja huella. Y compartirla puede hacer que otros encuentren su propio camino en el multiverso de SHI.
 

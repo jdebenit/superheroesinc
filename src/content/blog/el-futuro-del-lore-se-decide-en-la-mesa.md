@@ -8,7 +8,7 @@ tags:
   - rol
   - masters
 ---
-Muchos ya sabéis que en Superheroes INC no nos quedamos quietos porque el universo del juego es algo vivo, esta web es un reflejo de ello y este año me he propuesto una idea de las que me gustan. Los nuevos libros no van a nacer de una reunión fría con el editor sino que van a salir de lo que pase en mesa.
+Muchos ya sabéis que en Superhéroes INC. no nos quedamos quietos porque el universo del juego es algo vivo, esta web es un reflejo de ello y este año me he propuesto una idea de las que me gustan. Los nuevos libros no van a nacer de una reunión fría con el editor sino que van a salir de lo que pase en mesa.
 
 La campaña que tengo entre manos ahora mismo va a decidir el canon oficial de 2026 y lo que hagan mis jugadores se queda grabado a fuego en el lore y en los nuevos libros (hay dos en el horno). Algo así ya lo hice con Los Irregulares pero tuve que adaptar muchas cosas para que la narrativa de los personajes cuadrase mejor. Es una responsabilidad brutal pero me tiene motivadísimo porque el futuro del juego se va a decidir lanzando dados.
 

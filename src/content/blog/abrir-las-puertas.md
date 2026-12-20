@@ -1,7 +1,7 @@
 ---
 title: Abrir las puertas
 pubDate: 2026-06-02
-description: Hay momentos en los que uno se da cuenta de que lleva más tiempo en una afición del que le gustaría reconocer. No suele ocurrir mirando el calendario, sino observando cómo llegan nuevos jugadores, qué buscan cuando descubren un juego por primera vez y cómo han cambiado las formas de disfrutar de algo que para ti lleva décadas formando parte de tu vida. Estos días he estado pensando bastante en eso, en Superhéroes INC, en esta web y en el espacio que queremos construir para quienes aún no conocen nuestro pequeño rincón del hobby.
+description: Hay momentos en los que uno se da cuenta de que lleva más tiempo en una afición del que le gustaría reconocer. No suele ocurrir mirando el calendario, sino observando cómo llegan nuevos jugadores, qué buscan cuando descubren un juego por primera vez y cómo han cambiado las formas de disfrutar de algo que para ti lleva décadas formando parte de tu vida. Estos días he estado pensando bastante en eso, en Superhéroes INC., en esta web y en el espacio que queremos construir para quienes aún no conocen nuestro pequeño rincón del hobby.
 author: Jorge Francisco de Benito Montoya
 tags:
   - articulos
@@ -14,7 +14,7 @@ Los martes suelo jugar con la gente del club y, aunque uno siempre agradece tene
 
 Y una de las cosas en las que he estado pensando ha sido esta web.
 
-Cuando uno empieza en el rol muchas veces no sabe muy bien por dónde entrar. En mi época (y cada vez que escribo "en mi época" siento que me acerco peligrosamente a convertirme en uno de esos viejos que cuentan batallitas) la situación era bastante distinta. Había algunos juegos traducidos al español, las novedades llegaban con cuentagotas, el juego indi era algo infrecuente y encontrar un manual nuevo era casi un acontecimiento. Superhéroes INC fue uno de aquellos juegos que aparecieron en el momento adecuado.
+Cuando uno empieza en el rol muchas veces no sabe muy bien por dónde entrar. En mi época (y cada vez que escribo "en mi época" siento que me acerco peligrosamente a convertirme en uno de esos viejos que cuentan batallitas) la situación era bastante distinta. Había algunos juegos traducidos al español, las novedades llegaban con cuentagotas, el juego indi era algo infrecuente y encontrar un manual nuevo era casi un acontecimiento. Superhéroes INC. fue uno de aquellos juegos que aparecieron en el momento adecuado.
 
 Recuerdo perfectamente comprar el manual básico y lanzarme de cabeza. Crear personajes. Dibujar malamente personajes, rediseñar las malditas hojas de PJs que no daban cabida a mis ideas de transfondos. Escribir campañas imposibles. Discutir durante horas sobre poderes, villanos y grupos de héroes. Mi grupo de amigos jugó muchísimo a Superhéroes INC. Tanto que durante una temporada consiguió algo que parecía imposible, desplazar a Rolmaster de nuestra mesa habitual. Bueno, desplazarlo casi del todo, porque siempre acababa apareciendo alguna partida de FanHunter o alguna excursión ocasional al viejo Señor de los Anillos de libro rojo.
 
@@ -28,7 +28,7 @@ Porque el hobby sigue avanzando. Sigue entrando gente nueva. Llegan jugadores qu
 
 Necesitan orientación. Necesitan una puerta de entrada.
 
-Necesitan encontrar un lugar donde alguien les diga qué es exactamente Superhéroes INC, qué tipo de historias permite contar, qué deberían leer primero y qué pueden dejar para más adelante sin sentirse perdidos entre treinta años de publicaciones, campañas y material acumulado.
+Necesitan encontrar un lugar donde alguien les diga qué es exactamente Superhéroes INC., qué tipo de historias permite contar, qué deberían leer primero y qué pueden dejar para más adelante sin sentirse perdidos entre treinta años de publicaciones, campañas y material acumulado.
 
 La verdad, creo que ahora mismo la web no está haciendo bien ese trabajo.
 
@@ -42,7 +42,7 @@ Lo que intento hacer es justo lo contrario. Abrir más puertas.
 
 Porque si algo he aprendido durante todos estos años es que los juegos sobreviven gracias a la gente que llega después. Los jugadores que aún no conocemos. Los grupos que todavía no se han sentado alrededor de una mesa. Los directores que acabarán contando historias completamente distintas a las nuestras y que, dentro de diez o quince años, recordarán sus campañas con la misma mezcla de nostalgia y cariño con la que nosotros recordamos las nuestras.
 
-Porque al final Superhéroes INC nunca ha sido solamente un reglamento, una colección de suplementos o una cronología compartida. Siempre ha sido una comunidad de personas contando historias juntas.
+Porque al final Superhéroes INC. nunca ha sido solamente un reglamento, una colección de suplementos o una cronología compartida. Siempre ha sido una comunidad de personas contando historias juntas.
 
 Ha llegado el momento de hacer un poco más fácil que otros puedan empezar las suyas.
 

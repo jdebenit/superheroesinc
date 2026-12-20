@@ -1,7 +1,7 @@
 ---
 title: Resistencia a prejuicios no es solo un número
 pubDate: 2026-01-17
-description: Una reflexión sobre la Resistencia a Prejuicios, su sentido original en Superhéroes Inc. y cómo puede generar mejores decisiones, conflictos y escenas memorables cuando se usa con intención en mesa.
+description: Una reflexión sobre la Resistencia a Prejuicios, su sentido original en Superhéroes INC. y cómo puede generar mejores decisiones, conflictos y escenas memorables cuando se usa con intención en mesa.
 author: Jorge Francisco de Benito Montoya
 tags:
   - articulos
@@ -20,7 +20,7 @@ En mi cabeza sí estaba clara la idea de lo que quería contar, pero lo del esbo
 Esta es una de ellas.
 ## Lo que era en origen
 
-En la primera edición de Superhéroes Inc., la Resistencia a Prejuicios no era solo una tirada puntual ni un número más en la ficha. Tenía mecánicas claras y una intención muy concreta. Servía para dos cosas distintas pero relacionadas. Por un lado, para reflejar el conflicto interno de un personaje cuando debía actuar contra lo que creía correcto. Por otro, para definir cómo se relacionaba con otros superseres desde el primer encuentro.
+En la primera edición de Superhéroes INC., la Resistencia a Prejuicios no era solo una tirada puntual ni un número más en la ficha. Tenía mecánicas claras y una intención muy concreta. Servía para dos cosas distintas pero relacionadas. Por un lado, para reflejar el conflicto interno de un personaje cuando debía actuar contra lo que creía correcto. Por otro, para definir cómo se relacionaba con otros superseres desde el primer encuentro.
 
 En la tercera edición optamos por simplificar. Dejamos un párrafo breve en el manual básico, en la página 111, y evitamos desarrollar en profundidad lo que venía de ediciones anteriores. El juego funciona así, pero parte del contexto se quedó fuera.
 

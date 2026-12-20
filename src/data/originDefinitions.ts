@@ -1,5 +1,5 @@
 /**
- * Definiciones de Categorías de Origen para Superheroes INC.
+ * Definiciones de Categorías de Origen para Superhéroes INC.
  * 
  * Este archivo contiene todas las categorías de origen disponibles y sus subtipos.
  * Puedes editar este archivo para añadir, modificar o eliminar orígenes sin tocar

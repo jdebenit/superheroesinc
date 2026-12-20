@@ -1,8 +1,8 @@
 ---
-title: Cronología resumida de Superheroes INC
-description: Breve iniciación a la cronología de Superheroes INC. rápida de leer.
+title: Cronología resumida de Superhéroes INC.
+description: Breve iniciación a la cronología de Superhéroes INC. rápida de leer.
 category: eventos
-source: Superheroes INC - Guia de Inicio (3ª Edición)
+source: Superhéroes INC. - Guia de Inicio (3ª Edición)
 updatedDate: 2026-06-09
 pubDate: 2026-06-09
 eventDate: 1995-01-01

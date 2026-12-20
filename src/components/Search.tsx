@@ -279,7 +279,7 @@ const Search: React.FC<SearchProps> = ({ mode = 'dropdown' }) => {
           type="text"
           className="search-input"
           placeholder={isPageMode ? 'Buscar poderes, hechizos, lore, personajes, blog...' : 'Buscar...'}
-          aria-label="Buscar en Superheroes INC."
+          aria-label="Buscar en Superhéroes INC."
           value={query}
           onChange={(e) => {
             ensureIndexLoaded();

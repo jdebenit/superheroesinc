@@ -17,7 +17,7 @@ function getImageMimeType(imagePath = '') {
 export async function GET(context) {
   const blog = await getCollection('blog');
   return rss({
-    title: 'Superheroes Inc. Blog',
+    title: 'Superhéroes INC. Blog',
     description: 'Noticias, artículos y novedades sobre juegos de rol de superhéroes.',
     site: context.site,
     xmlns: {
@@ -27,7 +27,7 @@ export async function GET(context) {
     },
     customData: `<language>es-es</language>
 <atom:link href="${context.site}rss.xml" rel="self" type="application/rss+xml" />
-<copyright>Copyright ${new Date().getFullYear()}, Superheroes Inc.</copyright>`,
+<copyright>Copyright ${new Date().getFullYear()}, Superhéroes INC.</copyright>`,
     stylesheet: '/rss/styles.xsl',
     items: blog
       .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())

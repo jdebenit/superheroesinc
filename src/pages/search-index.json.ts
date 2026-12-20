@@ -40,14 +40,14 @@ const STATIC_TOOLS_AND_GUIDES = [
     },
     {
         title: 'Guía de Iniciación',
-        description: 'Punto de partida para nuevos jugadores y Guionistas en el universo de Superheroes INC.',
+        description: 'Punto de partida para nuevos jugadores y Guionistas en el universo de Superhéroes INC.',
         url: '/iniciacion',
         category: 'Guías',
         type: 'tool'
     },
     {
         title: 'Timeline Completo del Universo SHI',
-        description: 'Cronología histórica interactiva con todos los eventos del universo Superheroes INC.',
+        description: 'Cronología histórica interactiva con todos los eventos del universo Superhéroes INC.',
         url: '/lore/timeline',
         category: 'Lore',
         type: 'tool'

@@ -22,4 +22,4 @@ Hay dos casos:
     
 **Lanzamiento instantáneo no significa efecto inmediato.** Un hechizo que causa daño o resuelve su efecto en el momento sigue sujeto al límite habitual, salvo que una regla permita lanzarlo de forma instantánea.
 
-**Referencias:** _Superhéroes INC, tercera edición_, página 122, habilidad **Magia**; _Héroe Agenda_, página 139, habilidad **Contemplación**. El funcionamiento de los hechizos trasladados a objetos se incluye como aclaración de reglas.
+**Referencias:** _Superhéroes INC., tercera edición_, página 122, habilidad **Magia**; _Héroe Agenda_, página 139, habilidad **Contemplación**. El funcionamiento de los hechizos trasladados a objetos se incluye como aclaración de reglas.
