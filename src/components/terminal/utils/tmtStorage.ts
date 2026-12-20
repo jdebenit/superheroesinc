@@ -1,6 +1,7 @@
 import { APP_VERSIONS } from '../../../data/appVersions';
 import { type TmtStore, type TmtCharacterEntry } from '../hooks/tmtTypes';
 import { extractVitals } from './tmtLogic';
+import { normalizeTechModules } from '../../../utils/techModuleUtils';
 
 export const TMT_STORAGE_KEY = 'shi_tmt_store';
 export const TMT_BROADCAST_CHANNEL = 'shi_tmt_channel';
@@ -28,39 +29,13 @@ export function buildEmptyStore(): TmtStore {
 }
 
 
-function normalizeTechModulesField(raw: any, legacyLower?: any): any[] {
-    let list: any[] = [];
-    if (Array.isArray(raw)) {
-        list = raw;
-    } else if (Array.isArray(raw?.installed)) {
-        list = raw.installed;
-    } else if (Array.isArray(raw?.items)) {
-        list = raw.items;
-    } else if (Array.isArray(legacyLower?.items)) {
-        list = legacyLower.items;
-    } else if (Array.isArray(legacyLower)) {
-        list = legacyLower;
-    }
-
-    return list
-        .filter((tm) => tm && typeof tm === 'object')
-        .map((tm: any, idx: number) => ({
-            id: tm.id || `tm_${idx}_${(tm.definitionId || tm.name || 'mod').toString().toLowerCase().replace(/[^a-z0-9]/g, '')}`,
-            definitionId: tm.definitionId || tm.id || '',
-            name: tm.name || '',
-            location: tm.location || '',
-            notes: tm.notes || '',
-            pcCost: typeof tm.pcCost === 'number' ? tm.pcCost : (typeof tm.cost === 'number' ? tm.cost : 0)
-        }));
-}
-
 export function normalizeTmtCharacterData(data: any): Record<string, any> {
     if (!data || typeof data !== 'object') return {};
 
     const normalized: Record<string, any> = { ...data };
 
     if ('techModules' in normalized || 'techmodules' in normalized) {
-        normalized.techModules = normalizeTechModulesField(normalized.techModules, normalized.techmodules);
+        normalized.techModules = normalizeTechModules(normalized.techModules, normalized.techmodules);
         delete normalized.techmodules;
     }
 

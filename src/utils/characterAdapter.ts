@@ -3,6 +3,7 @@ import { GENERAL_SKILLS } from '../data/generalSkills';
 import { hasHombreLobo, syncWerewolfState } from '../data/werewolfOptions';
 import { normalizeCharacterPowers } from './calculations/powerCalculations';
 import { normalizeCharacterSpells } from './calculations/magicCalculations';
+import { normalizeTechModules } from './techModuleUtils';
 export { validateAndSanitizeCharacter, type CharacterValidationResult } from './characterValidation';
 
 /**
@@ -145,29 +146,7 @@ export const adaptWebCharacter = (webChar: any): any => {
     };
 
     // 5. Adapt TECH MODULES
-    let rawTech: any[] = [];
-    if (Array.isArray(webChar.techModules)) {
-        rawTech = webChar.techModules;
-    } else if (webChar.techModules?.installed && Array.isArray(webChar.techModules.installed)) {
-        rawTech = webChar.techModules.installed;
-    } else if (webChar.techModules?.items && Array.isArray(webChar.techModules.items)) {
-        rawTech = webChar.techModules.items;
-    } else if (webChar.techmodules?.items && Array.isArray(webChar.techmodules.items)) {
-        rawTech = webChar.techmodules.items;
-    }
-
-    if (rawTech && rawTech.length > 0) {
-        adapted.techModules = rawTech.map((tm: any) => ({
-            id: tm.id || `tm_${Math.random().toString(36).slice(2, 11)}`,
-            definitionId: tm.definitionId || tm.id || '',
-            name: tm.name,
-            location: tm.location || '',
-            notes: tm.notes || '',
-            pcCost: typeof tm.pcCost === 'number' ? tm.pcCost : (typeof tm.cost === 'number' ? tm.cost : 0)
-        }));
-    } else {
-        adapted.techModules = [];
-    }
+    adapted.techModules = normalizeTechModules(webChar.techModules, webChar.techmodules);
 
     // 6. Adapt WEAPONS & EQUIPMENT
     if (webChar.weapons && Array.isArray(webChar.weapons.items)) {

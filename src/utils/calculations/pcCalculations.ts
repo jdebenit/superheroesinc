@@ -32,6 +32,7 @@ import {
 import { hasOrigin, hasSubtype } from './originFlags';
 import { getCharacterMaxEM, calculateSelectedSpellsEMCost } from './magicCalculations';
 import { calculateTotalPowersPC } from './powerCalculations';
+import { normalizeTechModules } from '../techModuleUtils';
 
 /**
  * Calcula los Puntos de Creación (PC) generados por las características
@@ -194,14 +195,7 @@ export function calculateCharacterPCBreakdown(character: any): CharacterPCBreakd
     const weaponItems = Array.isArray(character.weapons?.items) ? character.weapons.items : [];
     const variosItems = Array.isArray(character.varios?.items) ? character.varios.items : [];
     const artifactItems = Array.isArray(character.artifacts?.items) ? character.artifacts.items : [];
-    const rawTechModules: any = character.techModules;
-    const techModulesList = Array.isArray(rawTechModules)
-        ? rawTechModules
-        : Array.isArray(rawTechModules?.installed)
-            ? rawTechModules.installed
-            : Array.isArray(rawTechModules?.items)
-                ? rawTechModules.items
-                : [];
+    const techModulesList = normalizeTechModules(character.techModules, (character as any).techmodules);
 
     techAndEquipment += equipmentItems.reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);
     techAndEquipment += weaponItems.reduce((acc: number, item: any) => acc + (parseInt(item.cost) || 0), 0);

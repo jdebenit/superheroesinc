@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TECH_MODULES, type TechModuleDefinition } from '../../../data/techModules';
 import { TechModuleDetailModal } from '../../shared/CatalogDetailModals';
+import { normalizeTechModules } from '../../../utils/techModuleUtils';
 
 interface TechModulesSectionProps {
     techModules: any[];
@@ -9,14 +10,7 @@ interface TechModulesSectionProps {
 export const TechModulesSection: React.FC<TechModulesSectionProps> = ({ techModules }) => {
     const [selectedModule, setSelectedModule] = useState<TechModuleDefinition | null>(null);
 
-    const raw: any = techModules;
-    const list = Array.isArray(raw)
-        ? raw
-        : Array.isArray(raw?.installed)
-            ? raw.installed
-            : Array.isArray(raw?.items)
-                ? raw.items
-                : [];
+    const list = normalizeTechModules(techModules);
 
     if (list.length === 0) return null;
 

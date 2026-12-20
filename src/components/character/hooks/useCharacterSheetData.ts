@@ -13,6 +13,7 @@ import {
 } from '../../../utils/calculations/skillCalculations';
 import { formatPowersForDisplay } from '../../../utils/calculations/powerCalculations';
 import { formatSpellsForDisplay } from '../../../utils/calculations/magicCalculations';
+import { normalizeTechModules } from '../../../utils/techModuleUtils';
 import {
     syncCharacterTransformations,
     getCharacterForActiveForm,
@@ -137,16 +138,10 @@ export const useCharacterSheetData = (
     const powersData = formatPowersForDisplay(activeCharacter);
     const spellsData = formatSpellsForDisplay(activeCharacter);
 
-    const rawTechModules: any = activeCharacter?.techModules;
-    const normalizedTechModules = Array.isArray(rawTechModules)
-        ? rawTechModules
-        : Array.isArray(rawTechModules?.installed)
-            ? rawTechModules.installed
-            : Array.isArray(rawTechModules?.items)
-                ? rawTechModules.items
-                : [];
-
-    const techData = normalizedTechModules.map((m: any) => ({
+    const techData = normalizeTechModules(
+        activeCharacter?.techModules,
+        (activeCharacter as any)?.techmodules
+    ).map((m) => ({
         name: m.name || m.definitionId || '',
         location: m.location || '',
         notes: m.notes || ''
