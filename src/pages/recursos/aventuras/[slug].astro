@@ -95,6 +95,7 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
     class="adventure-shell"
     data-draft-only={isDraft ? "true" : undefined}
     data-adventure-slug={adventure.id}
+    data-scene-times={JSON.stringify(adventure.data.sceneTimes || {})}
   >
     <div class="adventure-topbar">
       <a href="/recursos/aventuras" class="back-link">
@@ -175,6 +176,7 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
         hasRandomEvents={randomEventsItems.length > 0}
         randomEventsTitle={adventure.data.randomEvents?.title}
         checklist={adventure.data.checklist}
+        sceneTimes={adventure.data.sceneTimes}
       />
 
       <div class="adventure-main">
@@ -279,6 +281,13 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
     });
 
     const prose = document.querySelector(".adventure-prose");
+    let sceneTimesMap = {};
+    try {
+      sceneTimesMap = JSON.parse(
+        shell?.getAttribute("data-scene-times") || "{}",
+      );
+    } catch {}
+
     if (prose) {
       const children = Array.from(prose.childNodes);
       const hasH2 = children.some(
@@ -299,12 +308,24 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
             trigger.className = "scene-toggle-btn";
             trigger.setAttribute("aria-expanded", "true");
 
+            const titleGroup = document.createElement("span");
+            titleGroup.className = "scene-title-group";
+            titleGroup.appendChild(node);
+
+            const timeLabel = node.id ? sceneTimesMap[node.id] : "";
+            if (timeLabel) {
+              const pill = document.createElement("span");
+              pill.className = "scene-time-pill";
+              pill.textContent = `⏱ ${timeLabel}`;
+              titleGroup.appendChild(pill);
+            }
+
             const chevron = document.createElement("span");
             chevron.className = "collapse-chevron";
             chevron.setAttribute("aria-hidden", "true");
             chevron.textContent = "▾";
 
-            trigger.appendChild(node);
+            trigger.appendChild(titleGroup);
             trigger.appendChild(chevron);
 
             const body = document.createElement("div");
@@ -369,6 +390,31 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
         }
       });
     }
+
+    // --- Copy PJ secret agenda ---
+    document.querySelectorAll("[data-copy-agenda]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy-agenda") || "";
+        if (!text) return;
+        const originalLabel = btn.textContent || "📋 Copiar agenda para jugador";
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        btn.textContent = "✓ Agenda copiada";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = originalLabel;
+          btn.classList.remove("is-copied");
+        }, 1800);
+      });
+    });
   })();
 </script>
 
@@ -586,6 +632,24 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
     scroll-margin-top: 6rem;
   }
 
+  .adventure-prose :global(.scene-title-group) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .adventure-prose :global(.scene-time-pill) {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: var(--color-background);
+    border: 1.5px solid var(--color-accent);
+    padding: 0.15rem 0.55rem;
+    white-space: nowrap;
+  }
+
   .adventure-prose :global(.scene-toggle-btn:hover h2) {
     color: var(--color-primary);
   }
@@ -628,11 +692,28 @@ const randomEventsItems = adventure.data.randomEvents?.items || [];
   }
 
   .adventure-prose :global(blockquote) {
+    position: relative;
     background: var(--color-background);
+    border: 1px solid var(--color-border);
     border-left: 5px solid var(--color-accent);
-    padding: 1rem 1.25rem;
-    margin: 1.25rem 0;
+    padding: 2.15rem 1.25rem 1rem 1.25rem;
+    margin: 1.35rem 0;
     font-style: italic;
+  }
+
+  .adventure-prose :global(blockquote::before) {
+    content: "🎙️ LEER EN VOZ ALTA";
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-style: normal;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.65rem;
   }
 
   .adventure-prose :global(details) {

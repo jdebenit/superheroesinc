@@ -76,6 +76,13 @@ const { pregeneratedGroup, pjs, npcs } = Astro.props;
               <details class="pj-agenda">
                 <summary>🔒 Objetivo / Conflicto secreto</summary>
                 <p>{pj.agenda}</p>
+                <button
+                  type="button"
+                  class="copy-agenda-btn"
+                  data-copy-agenda={`🔒 Objetivo secreto de ${pj.alias || pj.name}:\n${pj.agenda}`}
+                >
+                  📋 Copiar agenda para jugador
+                </button>
               </details>
             )}
 
@@ -356,6 +363,32 @@ const { pregeneratedGroup, pjs, npcs } = Astro.props;
     line-height: 1.45;
   }
 
+  .copy-agenda-btn {
+    margin-top: 0.55rem;
+    background: var(--color-background);
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.25rem 0.55rem;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .copy-agenda-btn:hover {
+    background: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .copy-agenda-btn.is-copied {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
   .pj-sheet-link {
     margin-top: auto;
     font-size: 0.85rem;
@@ -373,7 +406,8 @@ const { pregeneratedGroup, pjs, npcs } = Astro.props;
       display: block !important;
     }
 
-    .collapse-chevron {
+    .collapse-chevron,
+    .copy-agenda-btn {
       display: none !important;
     }
   }

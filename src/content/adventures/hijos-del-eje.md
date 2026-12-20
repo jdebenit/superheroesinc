@@ -9,6 +9,11 @@ duration: "1 sesión (2–3 h)"
 tone: "Supervillanos · Pulp bélico / Dieselpunk"
 setting: "Stalingrado, 13 de diciembre de 1942"
 contentWarning: "Partida de supervillanos en clave pulp y ficción histórica ambientada en la Segunda Guerra Mundial. Conviene acordar previamente los límites y el tono de la mesa antes de jugar."
+sceneTimes:
+  escena-1-salto-a-stalingrado: "~25 min"
+  escena-2-fuego-cruzado-en-la-plaza-barmaley: "~50 min"
+  escena-3-el-volga-y-la-decision-imposible: "~60 min"
+  epilogo-y-consecuencias-en-el-lore: "~15 min"
 pregeneratedGroup:
   name: "Escuadrón Blitzkrieg"
   url: "/lore/grupos/escuadron-blitzkrieg/"
@@ -37,7 +42,8 @@ npcs:
   - name: "Heinrich Krauss"
     type: "pnj"
     role: "Investigador de la Ahnenerbe · Director del Proyecto Schwelle"
-    summary: "Ocultista bávaro obsesionado con abrir un paso estable entre esferas mediante Die Schwelle. No es combatiente, pero es clave para entender y reparar la máquina."
+    stats: "PV 35 · EQM 75 · No combatiente"
+    summary: "Ocultista bávaro obsesionado con abrir un paso estable entre esferas mediante Die Schwelle. Protege sus cuadernos antes que su vida; clave para entender y reparar la máquina."
   - name: "Mecatanque Soviético"
     type: "criatura"
     role: "Blindado caminante dieselpunk (Escena 3)"
@@ -120,10 +126,16 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 <summary>Nota del Guionista: mesas de 4, 5–6 o menos jugadores y conflicto interno</summary>
 
 - **Con 4 jugadores:** todos interpretan al **Escuadrón Blitzkrieg** (*Drache*, *Wirbelsturm*, *Blinker* y *Löwe*), mientras que **Schwarze Walküre**, **Eisengeist** y **Heinrich Krauss** actúan como PNJs.
-- **Con 5 o 6 jugadores:** entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**. Los agentes de 1942 quieren aprovechar la máquina y a estos metahumanos del futuro para romper el cerco de Stalingrado, mientras que Blitzkrieg solo busca sobrevivir y regresar al año 2000 (sabiendo que alterar la guerra podría borrar su propia existencia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad de del mecatanque y la contraofensiva soviética.
+- **Con 5 o 6 jugadores:** entrega las fichas de **Schwarze Walküre** y **Eisengeist** como PJs con **objetivos encontrados**. Los agentes de 1942 quieren aprovechar la máquina y a estos metahumanos del futuro para romper el cerco de Stalingrado, mientras que Blitzkrieg solo busca sobrevivir y regresar al año 2000 (sabiendo que alterar la guerra podría borrar su propia existencia). En mesa, esa fricción suele estallar de forma orgánica en un combate a tres bandas en mitad del mecatanque y la contraofensiva soviética.
 - **Con menos de 4 jugadores:** siguen interpretando al **Escuadrón Blitzkrieg**, pero algún miembro del escuadrón ha quedado inconsciente al cruzar el portal y tienen además como objetivo sacarlo vivo de vuelta.
 
 </details>
+
+### Briefing para jugadores (leer antes de empezar)
+
+> *Año 2000. Sois el **Escuadrón Blitzkrieg**, un comando de metahumanos sin escrúpulos forjado en los laboratorios clandestinos del doctor Herman Meyer. Acabáis de asaltar una instalación de alta seguridad para robar un maletín blindado con viales de material genético mutante puro, pero la operación se ha torcido: las alarmas han saltado antes de tiempo y un equipo de respuesta os pisa los talones por los pasillos.*
+>
+> *Acorralados en la sala de carga, **Drache** da la orden de evacuación y **Blinker** rasga un portal hacia vuestra base secreta del Pacífico. Algo no cuadra desde el primer segundo: el vórtice brilla con un resplandor violáceo enfermizo y crepita como una tormenta eléctrica. No hay tiempo para dudar. Con las balas rebotando en las paredes, cruzáis todos a la carrera…*
 
 ---
 
@@ -147,9 +159,9 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 ### Encuentro, diagnóstico y tensión inicial
 
 1. **Choque de épocas:** **Heinrich Krauss** cree al principio que el experimento ha tenido éxito y que ha invocado «campeones de otra esfera». En cuanto escucha referencias al año 2000 o ve el equipamiento moderno del Escuadrón (y el maletín con material genético), su asombro se mezcla con una ambición peligrosa. **Schwarze Walküre** desconfía desde el primer segundo y **Eisengeist** no baja la guardia ni un milímetro.
-2. **Estado crítico de la máquina** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
+2. **Estado crítico de la máquina:** deja que los PJs examinen **Die Schwelle** o interroguen a Krauss antes de que suene la alarma exterior:
    - **Mecánica / Ciencia: Ingeniería:** dos bobinas de contención han quedado destrozadas por la metralla soviética; hay que sustituirlas o puentearlas manualmente. Además, el generador diésel del complejo está muerto. Hace falta una **fuente de energía masiva** para reactivar el anillo.
-   - **Ciencia: Ocultismo / Magia** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
+   - **Ciencia: Ocultismo / Magia:** el portal de **Blinker** no se cerró del todo, sino que quedó «enganchado» al **Contenedor de Alma** de la máquina. Hay que replicar el efecto a la inversa para abrir un portal al año 2000.
    - **Ciencia: Historia / Conocimientos generales:** el 13 de diciembre de 1942 el cerco de Stalingrado ya es irreversible y la contraofensiva alemana desde el sur (*Operación Tormenta de Invierno*) acabará fracasando. El Sexto Ejército está condenado.
 3. **Presión inmediata:** si los personajes se enzarzan en reproches, discusiones ideológicas o amenazas entre facciones, lanza un resultado de la **Tabla de Eventos Bélicos (1d10)** para recordarles que están en medio de un frente de guerra activo. Cuando la tensión alcance su punto justo, un vigía alemán grita por la radio de campaña antes de que la línea se corte entre explosiones, **los soviéticos acaban de romper el perímetro y avanzan hacia la plaza exterior**.
 
@@ -163,6 +175,9 @@ La magia necronáutica de Valquiria Negra debía alimentar el dispositivo para s
 
 ![Fotografía de archivo de la Plaza Barmaley en Stalingrado, 13 de diciembre de 1942](/aventuras/hijos-del-eje-2.webp)
 *Ayuda visual para la mesa: la Plaza Barmaley en llamas frente al complejo clandestino de la Ahnenerbe.*
+
+![Mapa táctico del campo de batalla: Plaza Barmaley, ribera del Volga y despliegue del Mecatanque Soviético](/aventuras/hijos-del-eje-mapa-batalla.webp)
+*Mapa táctico del campo de batalla (Escenas 2 y 3): posiciones del búnker Die Schwelle, la Fuente Barmaley, los nidos de francotiradores, la infantería soviética, los carros T-34, la pasada de Il-2 Sturmovik y el avance posterior del Mecatanque desde el Volga helado.*
 
 ### Rasgos tácticos de la plaza
 
@@ -195,10 +210,7 @@ Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas pe
 > *Desde la ribera cubierta de humo emerge una silueta colosal de acero remachado, chimeneas escupiendo vapor negro y una estrella roja pintada a brocha sobre el blindaje frontal. Un [**mecatanque soviético**](/lore/criaturas/mecatanque/) se abre paso aplastando un camión volcado, gira su torreta hacia la Fuente Barmaley y carga su cañón principal directamente sobre el búnker de Krauss.*
 
 ![Anexo fotográfico del Mecatanque Soviético cruzando el Volga helado, 13 de diciembre de 1942](/aventuras/hijos-del-eje-3.webp)
-*Ayuda visual para la mesa: el Mecatanque Soviético avanzando sobre el hielo del Volga hacia las posiciones de la Ahnenerbe.*
-
-![Mapa táctico del campo de batalla: Plaza Barmaley, ribera del Volga y despliegue del Mecatanque Soviético](/aventuras/hijos-del-eje-mapa-batalla.webp)
-*Mapa táctico del campo de batalla (Escenas 2 y 3): posiciones del búnker Die Schwelle, la Fuente Barmaley, los nidos de francotiradores, la infantería soviética, los carros T-34, la pasada de Il-2 Sturmovik y el avance del Mecatanque desde el Volga helado.*
+*Ayuda visual para la mesa: el Mecatanque Soviético avanzando sobre el hielo del Volga hacia las posiciones de la Ahnenerbe (consulta su despliegue y arco de fuego en el mapa táctico de la Escena 2).*
 
 ### El clímax: reparar Die Schwelle bajo fuego
 
@@ -228,6 +240,10 @@ Con el vórtice abriéndose entre relámpagos violetas, los escombros cayendo de
 ---
 
 ## Dossier del PNJ: Heinrich Krauss
+
+- **Perfil rápido en mesa:** `PV 35 · EQM 75 · No combatiente` *(Ciencia: Ocultismo 85 %, Ciencia: Ingeniería 75 %, Historia 80 %)*.
+- **Cómo interpretarlo:** brillante, nervioso y mesiánico. Habla rápido, se quita y se limpia las gafas llenas de hollín y protege sus cuadernos de notas antes que su propia vida. Ante los bombardeos no huye: se aferra a los paneles de **Die Schwelle**.
+- **Qué sabe y qué oculta:** sabe exactamente cómo reparar y recalibrar el Umbral, pero oculta que el objetivo real de su experimento nunca fue solo romper el cerco de Stalingrado, sino demostrar que puede cruzar hacia otra esfera. Si descubre los viales de material genético del año 2000, intentará convencer a los PJs (o manipularlos) para quedárselos.
 
 <details>
 <summary>Abrir biografía completa de Heinrich Krauss (Ahnenerbe)</summary>
