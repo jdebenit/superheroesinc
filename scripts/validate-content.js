@@ -228,7 +228,7 @@ function analyze() {
         }
 
         // Check rpgId in lore (both top-level and nested in players/npcs)
-        const rpgMatches = [...content.matchAll(/^\s*rpgId:\s*["']?([a-zA-Z0-9_-]+)["']?/gm)];
+        const rpgMatches = [...content.matchAll(/^\s*rpgId:\s*["']?([^\s"'\r\n]+)["']?/gm)];
         for (const m of rpgMatches) {
             const refId = m[1];
             loreRpgIds.add(refId);
