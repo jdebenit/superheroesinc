@@ -779,8 +779,80 @@ const readingTime = getReadingTime(item.body);
   }
 
   @media (max-width: 768px) {
+    .lore-item-container {
+      padding: 1rem 0.75rem;
+    }
+
     .lore-title {
-      font-size: 2.5rem;
+      font-size: 2rem;
+    }
+
+    :global(.lore-text[data-category="actual-plays"]) {
+      font-size: 0.95rem;
+    }
+
+    :global(.lore-text p[data-type]) {
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    :global(.lore-text p[data-type="char"]),
+    :global(.lore-text p[data-type="player"]),
+    :global(.lore-text p[data-type="gm"]),
+    :global(.lore-text p[data-type="roll"]),
+    :global(.lore-text p[data-type="rule"]) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+      padding: 0.6rem 0.75rem;
+    }
+
+    :global(.char-icon),
+    :global(.player-icon),
+    :global(.rule-icon) {
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    :global(.char-avatar) {
+      width: 26px;
+      height: 26px;
+    }
+
+    :global(.char-name),
+    :global(.player-name),
+    :global(.gm-label),
+    :global(.rule-ref) {
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+
+    :global(.dice-icon) {
+      font-size: 1.15rem;
+    }
+
+    :global(.lore-text p[data-type="roll"]) {
+      font-size: 0.85rem;
+    }
+
+    :global(.rule-faq-link) {
+      margin-left: 0;
+      margin-top: 0.25rem;
+    }
+
+    :global(.scene-location-container) {
+      gap: 0.5rem;
+    }
+
+    :global(.scene-badge) {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    :global(.scene-anchor) {
+      scroll-margin-top: 130px;
     }
   }
 
