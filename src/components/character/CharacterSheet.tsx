@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import './CharacterSheet.css';
 
 import { useCharacterSheetData } from './hooks/useCharacterSheetData';
@@ -27,6 +27,7 @@ interface CharacterSheetProps {
     character: any;
     totalPCs?: number | string;
     mode?: 'modal' | 'inline';
+    initialFormId?: string;
     renderTrigger?: (openModal: () => void) => React.ReactNode;
     onShowToast?: (message: string, type?: 'success' | 'error' | 'info') => void;
 }
@@ -35,11 +36,16 @@ export default function CharacterSheet({
     character,
     totalPCs,
     mode = 'modal',
+    initialFormId = 'base',
     renderTrigger,
     onShowToast
 }: CharacterSheetProps) {
-    const [activeFormId, setActiveFormId] = useState<string>('base');
+    const [activeFormId, setActiveFormId] = useState<string>(initialFormId);
     const [isLevelHistoryOpen, setIsLevelHistoryOpen] = useState(false);
+
+    useEffect(() => {
+        setActiveFormId(initialFormId || 'base');
+    }, [initialFormId]);
 
     // Capa 4: Motor centralizado y memoizado que proyecta la forma activa y calcula todos los datos
     const sheetData = useMemo(

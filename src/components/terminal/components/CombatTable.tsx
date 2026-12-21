@@ -10,6 +10,7 @@ import {
     openPlayerTerminal
 } from '../utils/tmtUtils';
 import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { getPowerTransformationConfig, WEREWOLF_TRANSITION_FORM_ID } from '../../../utils/calculations/formCalculations';
 import CharacterSheet from '../../character/CharacterSheet';
 import TerminalAvatar from './TerminalAvatar';
 
@@ -24,6 +25,7 @@ interface CombatTableProps {
     onUpdateModifier: (id: string, value: number) => void;
     onToggleVisibility: (id: string) => void;
     onUpdateCombatNote: (id: string, note: string) => void;
+    onUpdateForm: (id: string, formId: string) => void;
 }
 
 
@@ -36,12 +38,13 @@ export default function CombatTable({
     onUpdateInitiative,
     onUpdateModifier,
     onToggleVisibility,
-    onUpdateCombatNote
+    onUpdateCombatNote,
+    onUpdateForm
 }: CombatTableProps) {
-    const otherStatsById = useMemo(() => {
-        const map = new Map<string, ReturnType<typeof useCharacterSheetData>['otherStats']>();
+    const sheetDataById = useMemo(() => {
+        const map = new Map<string, ReturnType<typeof useCharacterSheetData>>();
         characters.forEach((c) => {
-            map.set(c.id, useCharacterSheetData(c.characterData).otherStats);
+            map.set(c.id, useCharacterSheetData(c.characterData, c.activeFormId || 'base'));
         });
         return map;
     }, [characters]);
@@ -88,7 +91,10 @@ export default function CombatTable({
                 <tbody>
                     {characters.map((c, idx) => {
                         const isCurrent = idx === currentTurn;
-                        const os = otherStatsById.get(c.id);
+                        const sd = sheetDataById.get(c.id);
+                        const os = sd?.otherStats;
+                        const availableForms = sd?.availableForms || [];
+                        const effectiveFormId = sd?.effectiveFormId || 'base';
                         const displayName = charName(c);
                         const maxActions = getAcciones(c);
                         const historyCount = c.history?.length || 0;
@@ -106,6 +112,7 @@ export default function CombatTable({
                                         <span className={`combat-turn-rank${isCurrent ? ' active' : ''}`}>{idx + 1}</span>
                                         <CharacterSheet
                                             character={c.characterData}
+                                            initialFormId={effectiveFormId}
                                             renderTrigger={(open) => (
                                                 <button
                                                     type="button"
@@ -128,6 +135,25 @@ export default function CombatTable({
                                                 </button>
                                             )}
                                         />
+                                        {availableForms.length > 0 && (
+                                            <select
+                                                className={`combat-form-select${effectiveFormId !== 'base' ? ' is-transformed' : ''}`}
+                                                title="Cambiar forma / transformación activa"
+                                                value={effectiveFormId}
+                                                onChange={(ev) => onUpdateForm(c.id, ev.target.value)}
+                                            >
+                                                <option value="base">👤 Base</option>
+                                                {availableForms.map((form) => {
+                                                    const powerCfg = getPowerTransformationConfig(form.id);
+                                                    const icon = form.id === WEREWOLF_TRANSITION_FORM_ID ? '🐺' : (powerCfg?.icon || '🔄');
+                                                    return (
+                                                        <option key={form.id} value={form.id}>
+                                                            {icon} {form.name}
+                                                        </option>
+                                                    );
+                                                })}
+                                            </select>
+                                        )}
                                         <div
                                             className="tmt-initiative-actions-tracker combat-table-actions-dots"
                                             title="Acciones por asalto (clic para marcar/desmarcar)"

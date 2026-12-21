@@ -104,8 +104,8 @@ export const TMT_HELP_SECTIONS: TmtHelpSection[] = [
             },
             {
                 icon: '🔄',
-                title: 'Notas rápidas y Reiniciar combate',
-                description: 'Cada combatiente tiene su campo de nota táctica, y en la cabecera de Combate puedes abrir 📝 Notas de sesión o pulsar 🔄 Reiniciar combate para restaurar todos los vitales al máximo y volver al Asalto 1 sin borrar personajes ni grupos.'
+                title: 'Transformaciones, Notas rápidas y Reiniciar combate',
+                description: 'Si un personaje tiene formas alternativas (Hombre Lobo, Blindaje Natural, etc.), verás un selector de forma junto a su nombre que recalcula PV, Iniciativa, Acciones y defensas conservando el daño recibido. Además tienes 📝 Notas y 🔄 Reiniciar combate en la cabecera.'
             },
             {
                 icon: '👁️',

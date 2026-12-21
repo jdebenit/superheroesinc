@@ -410,6 +410,7 @@ describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
         expect(state.characters[0]).toMatchObject({
             id: 'drache',
             groupIds: [groupId],
+            activeFormId: 'base',
             currentHealth: 100,
             currentMental: 70,
             currentWillpower: 60,
@@ -420,6 +421,71 @@ describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
             history: [],
             combatNote: '',
         });
+    });
+
+    it('cambia de forma activa con UPDATE_CHARACTER_FORM preservando daño recibido y recalculando vitales', () => {
+        let state = createEmptyStore();
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'hero-armor',
+            role: 'pj',
+            characterData: {
+                name: 'Coloso',
+                attributes: {
+                    values: {
+                        Fuerza: 60,
+                        Constitución: 80,
+                        Agilidad: 60,
+                        Inteligencia: 50,
+                        Percepción: 50,
+                        Apariencia: 50,
+                        Voluntad: 50,
+                    },
+                },
+                powers: {
+                    selected: [{ id: 'blindaje_natural', rank: 1 }],
+                },
+            },
+        });
+
+        const baseMaxH = state.characters[0].maxHealth || 0;
+        expect(baseMaxH).toBe(40); // CON 80 -> 40 PV
+
+        // Recibe 15 de daño en forma base -> 25/40
+        state = tmtReducer(state, {
+            type: 'UPDATE_CHARACTER_STAT',
+            charId: 'hero-armor',
+            statType: 'health',
+            change: -15,
+            notes: 'Golpe',
+        });
+        expect(state.characters[0].currentHealth).toBe(25);
+
+        // Activa Blindaje Natural (aumenta CON +60 -> CON 140 -> 110 PV)
+        state = tmtReducer(state, {
+            type: 'UPDATE_CHARACTER_FORM',
+            id: 'hero-armor',
+            formId: 'blindaje_natural',
+        });
+
+        expect(state.characters[0].activeFormId).toBe('blindaje_natural');
+        expect(state.characters[0].maxHealth).toBeGreaterThan(baseMaxH);
+        // Preserva los 15 puntos de daño recibidos
+        expect(state.characters[0].currentHealth).toBe((state.characters[0].maxHealth || 0) - 15);
+        // DAF proyectado en la forma transformada es mayor que en base
+        const baseDaf = getCharacterAbsorption(state.characters[0].characterData, 'health', 'base')?.value || 0;
+        const formDaf = getCharacterAbsorption(state.characters[0].characterData, 'health', 'blindaje_natural')?.value || 0;
+        expect(formDaf).toBeGreaterThan(baseDaf);
+
+        // Volver a forma base conserva el mismo daño (15 -> 25/40)
+        state = tmtReducer(state, {
+            type: 'UPDATE_CHARACTER_FORM',
+            id: 'hero-armor',
+            formId: 'base',
+        });
+        expect(state.characters[0].activeFormId).toBe('base');
+        expect(state.characters[0].maxHealth).toBe(40);
+        expect(state.characters[0].currentHealth).toBe(25);
     });
 
     it('migra techModules antiguos ({ installed }, { items }, techmodules) al formato final de array al sanitizar', () => {

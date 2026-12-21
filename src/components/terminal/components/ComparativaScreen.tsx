@@ -65,11 +65,11 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
         });
     }, [characters, selectedRole, selectedGroupIds]);
 
-    // Centralized projection via CharacterSheet engine
+    // Centralized projection via CharacterSheet engine (respecting activeFormId)
     const sheetDataById = useMemo(() => {
         const map = new Map<string, ReturnType<typeof useCharacterSheetData>>();
         characters.forEach((c) => {
-            map.set(c.id, useCharacterSheetData(c.characterData));
+            map.set(c.id, useCharacterSheetData(c.characterData, c.activeFormId || 'base'));
         });
         return map;
     }, [characters]);
@@ -405,6 +405,10 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
                         {sortedCharacters.map((c) => {
                             const sd = sheetDataById.get(c.id);
                             const data = sd?.activeCharacter || c.characterData;
+                            const effectiveFormId = sd?.effectiveFormId || 'base';
+                            const activeForm = effectiveFormId !== 'base'
+                                ? sd?.availableForms.find((f) => f.id === effectiveFormId)
+                                : null;
                             const displayName = charName(c);
 
                             return (
@@ -412,6 +416,7 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
                                     <td className="sticky-col char-name-cell">
                                         <CharacterSheet
                                             character={c.characterData}
+                                            initialFormId={effectiveFormId}
                                             renderTrigger={(open) => (
                                                 <button
                                                     type="button"
@@ -425,7 +430,14 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
                                                         name={displayName}
                                                         className="char-avatar-mini"
                                                     />
-                                                    <span className="char-name-text">{displayName}</span>
+                                                    <span className="char-name-text">
+                                                        {displayName}
+                                                        {activeForm && (
+                                                            <span className="comparativa-form-badge" title={`Forma activa: ${activeForm.name}`}>
+                                                                🔄 {activeForm.name}
+                                                            </span>
+                                                        )}
+                                                    </span>
                                                 </button>
                                             )}
                                         />

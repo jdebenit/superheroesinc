@@ -41,6 +41,8 @@ export interface TmtCharacterEntry {
     currentWillpower?: number;
     maxWillpower?: number;
     history?: HistoryEntry[];
+    /** Active transformation/form ID ('base' or CharacterForm.id) */
+    activeFormId?: string;
     /** Quick tactical note for combat (cover, status, reminders) */
     combatNote?: string;
     /** Master Privacy */

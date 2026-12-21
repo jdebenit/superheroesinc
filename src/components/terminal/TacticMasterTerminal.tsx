@@ -19,7 +19,7 @@ export default function TacticMasterTerminal() {
         store, characters, groups,
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup,
         addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
-        updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterStat, updateActiveCombatGroups, toggleCharacterVisibility,
+        updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterForm, updateCharacterStat, updateActiveCombatGroups, toggleCharacterVisibility,
         deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetCombat, resetStore,
         exportStore, importStore, importStoreFromUrl
     } = useTmtStore();
@@ -146,6 +146,7 @@ export default function TacticMasterTerminal() {
                         onUpdateInitiativeMod={updateCharacterInitiativeMod}
                         onUpdateUsedActions={updateCharacterUsedActions}
                         onUpdateCombatNote={updateCharacterCombatNote}
+                        onUpdateForm={updateCharacterForm}
                         onUpdateStat={updateCharacterStat}
                         onDeleteHistoryEntry={deleteCharacterHistoryEntry}
                         onResetAllActions={resetAllActions}

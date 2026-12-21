@@ -1,6 +1,7 @@
 import { type TmtStore, type TmtGroup, type HistoryEntry } from './tmtTypes';
-import { calculateStatChange } from '../utils/tmtLogic';
+import { calculateStatChange, extractVitals } from '../utils/tmtLogic';
 import { upsertTmtCharacter } from '../utils/tmtStorage';
+import { getBaseIniciativa } from '../utils/tmtUtils';
 
 export type TmtStatType = 'health' | 'mental' | 'willpower';
 
@@ -18,6 +19,7 @@ export type TmtAction =
     | { type: 'UPDATE_CHARACTER_INITIATIVE_MOD'; id: string; initiativeMod: number }
     | { type: 'UPDATE_CHARACTER_USED_ACTIONS'; id: string; usedActions: number }
     | { type: 'UPDATE_CHARACTER_COMBAT_NOTE'; id: string; note: string }
+    | { type: 'UPDATE_CHARACTER_FORM'; id: string; formId: string }
     | { type: 'UPDATE_CHARACTER_STAT'; charId: string; statType: 'health' | 'mental' | 'willpower'; change: number; notes: string }
     | { type: 'DELETE_CHARACTER_HISTORY_ENTRY'; charId: string; entry: HistoryEntry }
 
@@ -88,6 +90,38 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
                 characters: state.characters.map(c =>
                     c.id === action.id ? { ...c, combatNote: action.note } : c
                 )
+            };
+
+        case 'UPDATE_CHARACTER_FORM':
+            return {
+                ...state,
+                characters: state.characters.map((c) => {
+                    if (c.id !== action.id) return c;
+                    const nextFormId = action.formId || 'base';
+                    if ((c.activeFormId || 'base') === nextFormId) return c;
+
+                    const { maxH, maxM, maxV } = extractVitals(c.characterData, nextFormId);
+                    const healthDamage = Math.max(0, (c.maxHealth || 0) - (c.currentHealth ?? c.maxHealth ?? 0));
+                    const mentalDamage = Math.max(0, (c.maxMental || 0) - (c.currentMental ?? c.maxMental ?? 0));
+                    const willpowerSpent = Math.max(0, (c.maxWillpower || 0) - (c.currentWillpower ?? c.maxWillpower ?? 0));
+
+                    const updatedEntry = {
+                        ...c,
+                        activeFormId: nextFormId,
+                        maxHealth: maxH,
+                        currentHealth: Math.max(0, maxH - healthDamage),
+                        maxMental: maxM,
+                        currentMental: Math.max(0, maxM - mentalDamage),
+                        maxWillpower: maxV,
+                        currentWillpower: Math.max(0, maxV - willpowerSpent),
+                    };
+
+                    if (typeof c.roll === 'number') {
+                        updatedEntry.initiative = getBaseIniciativa(updatedEntry) + c.roll;
+                    }
+
+                    return updatedEntry;
+                })
             };
 
         case 'UPDATE_CHARACTER_STAT':
@@ -209,18 +243,25 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
                 ...state,
                 currentTurn: 0,
                 currentRound: 1,
-                characters: state.characters.map((c) => ({
-                    ...c,
-                    initiative: undefined,
-                    roll: undefined,
-                    initiativeMod: 0,
-                    usedActions: 0,
-                    currentHealth: c.maxHealth ?? c.currentHealth ?? 0,
-                    currentMental: c.maxMental ?? c.currentMental ?? 0,
-                    currentWillpower: c.maxWillpower ?? c.currentWillpower ?? 0,
-                    history: [],
-                    combatNote: ''
-                }))
+                characters: state.characters.map((c) => {
+                    const { maxH, maxM, maxV } = extractVitals(c.characterData, 'base');
+                    return {
+                        ...c,
+                        activeFormId: 'base',
+                        initiative: undefined,
+                        roll: undefined,
+                        initiativeMod: 0,
+                        usedActions: 0,
+                        maxHealth: maxH || c.maxHealth || 0,
+                        currentHealth: maxH || c.maxHealth || 0,
+                        maxMental: maxM || c.maxMental || 0,
+                        currentMental: maxM || c.maxMental || 0,
+                        maxWillpower: maxV || c.maxWillpower || 0,
+                        currentWillpower: maxV || c.maxWillpower || 0,
+                        history: [],
+                        combatNote: ''
+                    };
+                })
             };
 
         case 'RESET_STORE':

@@ -83,7 +83,8 @@ export function upsertTmtCharacter(
     const existingGroupIds = existingIdx >= 0 ? characters[existingIdx].groupIds : [];
     const mergedGroupIds = Array.from(new Set([...existingGroupIds, ...(initialGroupIds || [])]));
 
-    const { maxH, maxM, maxV } = extractVitals(characterData);
+    const existingFormId = existingIdx >= 0 ? (characters[existingIdx].activeFormId || 'base') : 'base';
+    const { maxH, maxM, maxV } = extractVitals(characterData, existingFormId);
     const entry: TmtCharacterEntry = {
         id,
         role,
@@ -91,6 +92,7 @@ export function upsertTmtCharacter(
         characterData,
         groupIds: mergedGroupIds,
         history: [],
+        activeFormId: existingFormId,
         combatNote: existingIdx >= 0 ? (characters[existingIdx].combatNote || '') : '',
         maxHealth: maxH,
         currentHealth: maxH,
@@ -134,11 +136,13 @@ export function sanitizeStore(parsed: any): TmtStore {
 
     sanitized.characters = sanitized.characters.map(c => {
         const normalizedCharData = normalizeTmtCharacterData(c.characterData);
-        const { maxH, maxM, maxV } = extractVitals(normalizedCharData);
+        const activeFormId = typeof c.activeFormId === 'string' && c.activeFormId ? c.activeFormId : 'base';
+        const { maxH, maxM, maxV } = extractVitals(normalizedCharData, activeFormId);
         
         return {
             ...c,
             characterData: normalizedCharData,
+            activeFormId,
             groupIds: Array.isArray(c.groupIds) ? c.groupIds : [],
             usedActions: typeof c.usedActions === 'number' ? c.usedActions : 0,
             history: Array.isArray(c.history) ? c.history : [],

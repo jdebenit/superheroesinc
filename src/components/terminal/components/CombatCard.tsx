@@ -11,6 +11,7 @@ import {
     openPlayerTerminal
 } from '../utils/tmtUtils';
 import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { getPowerTransformationConfig, WEREWOLF_TRANSITION_FORM_ID } from '../../../utils/calculations/formCalculations';
 import CharacterSheet from '../../character/CharacterSheet';
 import MiniStatCard from './MiniStatCard';
 import TerminalAvatar from './TerminalAvatar';
@@ -26,6 +27,7 @@ interface CombatCardProps {
     onUpdateModifier: (id: string, value: number) => void;
     onToggleVisibility: (id: string) => void;
     onUpdateCombatNote: (id: string, note: string) => void;
+    onUpdateForm: (id: string, formId: string) => void;
 }
 
 
@@ -39,12 +41,18 @@ export default function CombatCard({
     onUpdateInitiative,
     onUpdateModifier,
     onToggleVisibility,
-    onUpdateCombatNote
+    onUpdateCombatNote,
+    onUpdateForm
 }: CombatCardProps) {
     const isNpc = entry.role === 'pnj';
     const displayName = charName(entry);
-    const sheetData = useMemo(() => useCharacterSheetData(entry.characterData), [entry.characterData]);
+    const sheetData = useMemo(
+        () => useCharacterSheetData(entry.characterData, entry.activeFormId || 'base'),
+        [entry.characterData, entry.activeFormId]
+    );
     const os = sheetData.otherStats;
+    const availableForms = sheetData.availableForms;
+    const effectiveFormId = sheetData.effectiveFormId;
     const maxActions = getAcciones(entry);
     const historyCount = entry.history?.length || 0;
 
@@ -54,6 +62,7 @@ export default function CombatCard({
                 <span className={`combat-turn-rank${isCurrent ? ' active' : ''}`}>{index + 1}</span>
                 <CharacterSheet
                     character={entry.characterData}
+                    initialFormId={effectiveFormId}
                     renderTrigger={(open) => (
                         <button
                             type="button"
@@ -106,6 +115,29 @@ export default function CombatCard({
                     </button>
                 </div>
             </div>
+
+            {availableForms.length > 0 && (
+                <div className="combat-card-form-strip">
+                    <span className="combat-card-form-label">🔄 Forma:</span>
+                    <select
+                        className={`combat-form-select${effectiveFormId !== 'base' ? ' is-transformed' : ''}`}
+                        title="Cambiar forma / transformación activa"
+                        value={effectiveFormId}
+                        onChange={(ev) => onUpdateForm(entry.id, ev.target.value)}
+                    >
+                        <option value="base">👤 Forma Base</option>
+                        {availableForms.map((form) => {
+                            const powerCfg = getPowerTransformationConfig(form.id);
+                            const icon = form.id === WEREWOLF_TRANSITION_FORM_ID ? '🐺' : (powerCfg?.icon || '🔄');
+                            return (
+                                <option key={form.id} value={form.id}>
+                                    {icon} {form.name}
+                                </option>
+                            );
+                        })}
+                    </select>
+                </div>
+            )}
 
             <div className="combat-card-init-strip">
                 <div className="tmt-initiative-actions-tracker" title="Acciones por asalto (clic para marcar/desmarcar)">

@@ -28,6 +28,7 @@ interface CombateScreenProps {
     onUpdateInitiative: (id: string, value: number, roll?: number) => void;
     onUpdateUsedActions: (id: string, count: number) => void;
     onUpdateCombatNote: (id: string, note: string) => void;
+    onUpdateForm: (id: string, formId: string) => void;
     onUpdateStat: (id: string, type: 'health' | 'mental' | 'willpower', change: number, notes: string) => void;
     onDeleteHistoryEntry: (charId: string, entry: HistoryEntry) => void;
     onUpdateInitiativeMod: (id: string, value: number) => void;
@@ -49,6 +50,7 @@ export default function CombateScreen({
     onUpdateInitiative,
     onUpdateUsedActions,
     onUpdateCombatNote,
+    onUpdateForm,
     onUpdateStat,
     onDeleteHistoryEntry,
     onUpdateInitiativeMod,
@@ -76,7 +78,7 @@ export default function CombateScreen({
     const activeCombatant = sorted[safeTurn];
     const selectedChar = characters.find(c => c.id === (editModal.isOpen ? editModal.charId : historyModal.charId));
     const selectedAbsorption = editModal.isOpen && selectedChar
-        ? getCharacterAbsorption(selectedChar.characterData, editModal.type)
+        ? getCharacterAbsorption(selectedChar.characterData, editModal.type, selectedChar.activeFormId || 'base')
         : null;
 
     const toggleGroup = (groupId: string) => {
@@ -234,6 +236,7 @@ export default function CombateScreen({
                                 onUpdateModifier={onUpdateInitiativeMod}
                                 onToggleVisibility={onToggleVisibility}
                                 onUpdateCombatNote={onUpdateCombatNote}
+                                onUpdateForm={onUpdateForm}
                             />
                         ))}
                     </div>
@@ -248,6 +251,7 @@ export default function CombateScreen({
                         onUpdateModifier={onUpdateInitiativeMod}
                         onToggleVisibility={onToggleVisibility}
                         onUpdateCombatNote={onUpdateCombatNote}
+                        onUpdateForm={onUpdateForm}
                     />
                 )}
             </div>

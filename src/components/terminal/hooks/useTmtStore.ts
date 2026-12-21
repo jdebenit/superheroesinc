@@ -76,6 +76,7 @@ export function useTmtStore() {
     const updateCharacterInitiativeMod = (id: string, initiativeMod: number) => wrapAction({ type: 'UPDATE_CHARACTER_INITIATIVE_MOD', id, initiativeMod });
     const updateCharacterUsedActions = (id: string, usedActions: number) => wrapAction({ type: 'UPDATE_CHARACTER_USED_ACTIONS', id, usedActions });
     const updateCharacterCombatNote = (id: string, note: string) => wrapAction({ type: 'UPDATE_CHARACTER_COMBAT_NOTE', id, note });
+    const updateCharacterForm = (id: string, formId: string) => wrapAction({ type: 'UPDATE_CHARACTER_FORM', id, formId });
     const updateCharacterStat = (charId: string, statType: TmtStatType, change: number, notes: string) => wrapAction({ type: 'UPDATE_CHARACTER_STAT', charId, statType, change, notes });
     const deleteCharacterHistoryEntry = (charId: string, entry: HistoryEntry) => wrapAction({ type: 'DELETE_CHARACTER_HISTORY_ENTRY', charId, entry });
     const toggleCharacterGroup = (characterId: string, groupId: string) => wrapAction({ type: 'TOGGLE_CHARACTER_GROUP', characterId, groupId });
@@ -155,7 +156,7 @@ export function useTmtStore() {
         store, characters: store.characters, groups: store.groups,
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup, toggleCharacterVisibility,
         addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
-        updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterStat, updateActiveCombatGroups,
+        updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterForm, updateCharacterStat, updateActiveCombatGroups,
         deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetCombat, resetStore,
         exportStore, importStore, importStoreFromUrl, reload
     };

@@ -41,10 +41,11 @@ export function getIniciativa(entry: TmtCharacterEntry): number {
 }
 
 /**
- * Calculate the base initiative using the centralized CharacterSheet engine.
+ * Calculate the base initiative using the centralized CharacterSheet engine
+ * (respecting the character's currently active transformation/form).
  */
 export function getBaseIniciativa(entry: TmtCharacterEntry): number {
-    const sheetData = useCharacterSheetData(entry.characterData || {});
+    const sheetData = useCharacterSheetData(entry.characterData || {}, entry.activeFormId || 'base');
     const initEntry = sheetData.combatStats.find((s) => s.label === 'Iniciativa y Reflejos');
     if (initEntry) {
         const parsed = parseInt(initEntry.value, 10);
@@ -55,16 +56,19 @@ export function getBaseIniciativa(entry: TmtCharacterEntry): number {
 
 /**
  * Determine max actions per round using the centralized CharacterSheet engine
- * (with explicit support for numeric/breakdown overrides in combatstats).
+ * (respecting activeFormId, with explicit support for numeric/breakdown overrides in base combatstats).
  */
 export function getAcciones(entry: TmtCharacterEntry): number {
-    const rawOverride = getStatValue(entry.characterData?.combatstats, 'Acciones por asalto');
-    if (rawOverride !== '-') {
-        const parsedOverride = parseInt(rawOverride, 10);
-        if (!isNaN(parsedOverride) && parsedOverride > 0) return parsedOverride;
+    const formId = entry.activeFormId || 'base';
+    if (formId === 'base') {
+        const rawOverride = getStatValue(entry.characterData?.combatstats, 'Acciones por asalto');
+        if (rawOverride !== '-') {
+            const parsedOverride = parseInt(rawOverride, 10);
+            if (!isNaN(parsedOverride) && parsedOverride > 0) return parsedOverride;
+        }
     }
 
-    const sheetData = useCharacterSheetData(entry.characterData || {});
+    const sheetData = useCharacterSheetData(entry.characterData || {}, formId);
     const actionsEntry = sheetData.combatStats.find((s) => s.label === 'Acciones por asalto');
     if (actionsEntry) {
         const parsed = parseInt(actionsEntry.value, 10);
