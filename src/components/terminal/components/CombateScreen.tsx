@@ -19,6 +19,7 @@ interface CombateScreenProps {
     onUpdateActiveGroups: (ids: string[]) => void;
     onUpdateInitiative: (id: string, value: number, roll?: number) => void;
     onUpdateUsedActions: (id: string, count: number) => void;
+    onUpdateCombatNote: (id: string, note: string) => void;
     onUpdateStat: (id: string, type: 'health' | 'mental' | 'willpower', change: number, notes: string) => void;
     onDeleteHistoryEntry: (charId: string, entry: HistoryEntry) => void;
 
@@ -37,6 +38,7 @@ export default function CombateScreen({
     onUpdateActiveGroups,
     onUpdateInitiative,
     onUpdateUsedActions,
+    onUpdateCombatNote,
     onUpdateStat,
     onDeleteHistoryEntry,
     onUpdateInitiativeMod,
@@ -96,6 +98,7 @@ export default function CombateScreen({
         if (sorted.length === 0) return;
         const nextTurn = (currentTurn + 1) % sorted.length;
         if (nextTurn === 0) {
+            onResetAllActions();
             onUpdateCombatState(0, currentRound + 1);
         } else {
             onUpdateCombatState(nextTurn);
@@ -138,6 +141,7 @@ export default function CombateScreen({
                             index={i}
                             isCurrent={i === currentTurn}
                             onUpdateUsedActions={onUpdateUsedActions}
+                            onUpdateCombatNote={onUpdateCombatNote}
                             onOpenEdit={openEdit}
                             onOpenHistory={openHistory}
                             onUpdateInitiative={onUpdateInitiative}
@@ -145,7 +149,13 @@ export default function CombateScreen({
                             onToggleVisibility={onToggleVisibility}
                         />
                     ))}
-                    {sorted.length === 0 && <p style={{ textAlign: 'center', padding: '2rem', color: '#94a3b8' }}>No hay combatientes en los grupos seleccionados.</p>}
+                    {sorted.length === 0 && (
+                        <p style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
+                            {characters.length === 0
+                                ? 'No hay personajes cargados todavía. Ve a la pestaña 🎭 Personajes para importar PJs, PNJs o criaturas.'
+                                : 'No hay combatientes en los grupos seleccionados.'}
+                        </p>
+                    )}
                 </div>
             </div>
 
@@ -172,6 +182,7 @@ export default function CombateScreen({
                                 entry={e}
                                 onOpenEdit={openEdit}
                                 onOpenHistory={openHistory}
+                                onUpdateCombatNote={onUpdateCombatNote}
                             />
 
 
@@ -183,12 +194,13 @@ export default function CombateScreen({
                         currentTurn={currentTurn}
                         onOpenEdit={openEdit}
                         onOpenHistory={openHistory}
+                        onUpdateCombatNote={onUpdateCombatNote}
                     />
                 )}
             </div>
 
             <Modal isOpen={showConfirmModal} onClose={() => setShowConfirmModal(false)} title="Confirmar Iniciativas">
-                <p>¿Calcular iniciativa (1d100) para todos?</p>
+                <p>¿Calcular iniciativa (1d100 + Base) para los <strong>{filtered.length}</strong> combatientes activos?</p>
                 <div className="tmt-modal-actions">
                     <button className="tmt-cancel-btn" onClick={() => setShowConfirmModal(false)}>Cancelar</button>
                     <button className="tmt-add-btn" onClick={handleConfirmInic}>Confirmar</button>

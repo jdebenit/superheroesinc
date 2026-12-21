@@ -9,16 +9,20 @@
     flex-shrink: 0;
     padding: 0 2rem;
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .tmt-nav {
     display: flex;
     gap: 0;
+    flex-wrap: wrap;
 }
 
 .tmt-nav-btn {
-    padding: 0.85rem 1.75rem;
+    padding: 0.85rem 1.4rem;
     border: none;
     background: transparent;
     font-size: 0.9rem;
@@ -28,6 +32,37 @@
     transition: all 0.2s;
     border-bottom: 3px solid transparent;
     margin-bottom: -2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.tmt-nav-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.tmt-nav-btn.active .tmt-nav-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.tmt-session-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .tmt-nav-btn:hover {
@@ -821,4 +856,108 @@
     resize: vertical;
     min-height: 300px;
     line-height: 1.6;
+}
+
+/* ========================================
+   Personajes Quick Filter & Group Editing
+   ======================================== */
+.tmt-personajes-filter-bar {
+    padding: 0.85rem 1.25rem;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.tmt-personajes-filter-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.tmt-personajes-search {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.tmt-personajes-search:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.tmt-group-badge-item {
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+
+.tmt-group-badge-item.is-selected-filter {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
+    transform: translateY(-1px);
+}
+
+.tmt-group-list-item--editing {
+    flex-direction: column;
+    align-items: stretch;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.65rem;
+}
+
+/* ========================================
+   Combat Tactical Notes
+   ======================================== */
+.tmt-initiative-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 150px;
+}
+
+.tmt-combat-note-input {
+    width: 100%;
+    max-width: 210px;
+    padding: 0.22rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-family: inherit;
+    color: #334155;
+    background: rgba(241, 245, 249, 0.75);
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.tmt-combat-note-input:hover {
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+.tmt-combat-note-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.tmt-combat-note-input--card {
+    max-width: none;
+    margin-top: 0.65rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.78rem;
+}
+
+.combat-note-cell {
+    min-width: 150px;
 }

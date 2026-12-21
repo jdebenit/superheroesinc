@@ -7,17 +7,19 @@ import PersonajesScreen from './components/PersonajesScreen';
 import CombateScreen from './components/CombateScreen';
 import DetallesScreen from './components/DetallesScreen';
 import ComparativaScreen from './components/ComparativaScreen';
+import TmtHelpModal from './components/TmtHelpModal';
 import { useTmtStore } from './hooks/useTmtStore';
 
 type Screen = 'personajes' | 'combate' | 'detalles' | 'comparativa';
 
 export default function TacticMasterTerminal() {
     const [screen, setScreen] = useState<Screen>('personajes');
+    const [isHelpOpen, setIsHelpOpen] = useState(false);
     const {
         store, characters, groups,
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup,
-        addGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
-        updateCharacterUsedActions, updateCharacterStat, updateActiveCombatGroups, toggleCharacterVisibility,
+        addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
+        updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterStat, updateActiveCombatGroups, toggleCharacterVisibility,
         deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetStore,
         exportStore, importStore, importStoreFromUrl
     } = useTmtStore();
@@ -45,6 +47,22 @@ export default function TacticMasterTerminal() {
         }
     }, [store.details?.name]);
 
+    // Atajo global '?' para abrir la ayuda contextual (cuando no se escribe en un campo)
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key !== '?' || e.ctrlKey || e.metaKey || e.altKey) return;
+            const target = e.target as HTMLElement | null;
+            const tag = target?.tagName?.toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
+                return;
+            }
+            e.preventDefault();
+            setIsHelpOpen((open) => !open);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, []);
+
 
 
     // El sistema de sincronización ahora se gestiona internamente en useTmtStore
@@ -61,7 +79,8 @@ export default function TacticMasterTerminal() {
                     e.target.value = '';
                 }}
                 onExport={exportStore}
-                onReset={() => window.confirm('¿Borrar TODO?') && resetStore()}
+                onHelp={() => setIsHelpOpen(true)}
+                onReset={() => window.confirm('¿Borrar toda la sesión actual (personajes, grupos, combate y notas)?') && resetStore()}
                 importLabel="Importar TMT"
                 showCharacterSheet={false}
             />
@@ -72,13 +91,13 @@ export default function TacticMasterTerminal() {
                         className={`tmt-nav-btn ${screen === 'personajes' ? 'active' : ''}`}
                         onClick={() => setScreen('personajes')}
                     >
-                        🎭 Personajes
+                        🎭 Personajes {characters.length > 0 && <span className="tmt-nav-badge">{characters.length}</span>}
                     </button>
                     <button
                         className={`tmt-nav-btn ${screen === 'combate' ? 'active' : ''}`}
                         onClick={() => setScreen('combate')}
                     >
-                        ⚔️ Combate
+                        ⚔️ Combate <span className="tmt-nav-badge">A{store.currentRound || 1}</span>
                     </button>
                     <button
                         className={`tmt-nav-btn ${screen === 'comparativa' ? 'active' : ''}`}
@@ -93,6 +112,11 @@ export default function TacticMasterTerminal() {
                         📝 Detalles
                     </button>
                 </div>
+                {store.details?.name && (
+                    <div className="tmt-session-pill" title="Sesión activa">
+                        📁 {store.details.name}
+                    </div>
+                )}
             </div>
 
             <main className="tmt-main-content">
@@ -105,6 +129,7 @@ export default function TacticMasterTerminal() {
                         onToggleRole={updateCharacterRole}
                         onToggleGroup={toggleCharacterGroup}
                         onAddGroup={addGroup}
+                        onUpdateGroup={updateGroup}
                         onDeleteGroup={deleteGroup}
                     />
                 )}
@@ -117,6 +142,7 @@ export default function TacticMasterTerminal() {
                         onUpdateInitiative={updateCharacterInitiative}
                         onUpdateInitiativeMod={updateCharacterInitiativeMod}
                         onUpdateUsedActions={updateCharacterUsedActions}
+                        onUpdateCombatNote={updateCharacterCombatNote}
                         onUpdateStat={updateCharacterStat}
                         onDeleteHistoryEntry={deleteCharacterHistoryEntry}
                         onResetAllActions={resetAllActions}
@@ -141,6 +167,12 @@ export default function TacticMasterTerminal() {
                     />
                 )}
             </main>
+
+            <TmtHelpModal
+                isOpen={isHelpOpen}
+                initialSection={characters.length === 0 ? 'inicio' : screen}
+                onClose={() => setIsHelpOpen(false)}
+            />
         </div>
     );
 }

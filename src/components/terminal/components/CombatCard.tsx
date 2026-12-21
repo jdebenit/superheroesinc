@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { type TmtCharacterEntry } from '../hooks/useTmtStore';
 import { charName, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
 import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import CharacterSheet from '../../character/CharacterSheet';
 import MiniStatCard from './MiniStatCard';
 import TerminalAvatar from './TerminalAvatar';
 
@@ -10,10 +11,11 @@ interface CombatCardProps {
     entry: TmtCharacterEntry;
     onOpenEdit: (id: string, type: 'health' | 'mental' | 'willpower') => void;
     onOpenHistory: (id: string, type: 'health' | 'mental' | 'willpower') => void;
+    onUpdateCombatNote: (id: string, note: string) => void;
 }
 
 
-export default function CombatCard({ entry, onOpenEdit, onOpenHistory }: CombatCardProps) {
+export default function CombatCard({ entry, onOpenEdit, onOpenHistory, onUpdateCombatNote }: CombatCardProps) {
     const isNpc = entry.role === 'pnj';
     const displayName = charName(entry);
     const sheetData = useMemo(() => useCharacterSheetData(entry.characterData), [entry.characterData]);
@@ -40,9 +42,15 @@ export default function CombatCard({ entry, onOpenEdit, onOpenHistory }: CombatC
                         >{displayName}</p>
 
                         <div className="row-actions">
-                            <button className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'health')} title="Historial PV">📋</button>
-                            <button className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'mental')} title="Historial EQM">🧠</button>
-                            <button className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'willpower')} title="Historial VLT">✨</button>
+                            <CharacterSheet
+                                character={entry.characterData}
+                                renderTrigger={(open) => (
+                                    <button type="button" className="row-action-btn" onClick={open} title="Ver ficha detallada">📋</button>
+                                )}
+                            />
+                            <button type="button" className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'health')} title="Historial PV">❤️</button>
+                            <button type="button" className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'mental')} title="Historial EQM">🧠</button>
+                            <button type="button" className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'willpower')} title="Historial VLT">✨</button>
                         </div>
                     </div>
                     <span className={`tmt-combat-card-badge ${entry.role}`}>
@@ -88,6 +96,14 @@ export default function CombatCard({ entry, onOpenEdit, onOpenHistory }: CombatC
                     <div className="tmt-stat-extra"><span className="label">Mod. Impacto</span> <span className="value">{getStatValue(os, "Modificador de impacto")}</span></div>
                     <div className="tmt-stat-extra"><span className="label">Mod. Psiónico</span> <span className="value">{getStatValue(os, "Modificador Psiónico")}</span></div>
                 </div>
+
+                <input
+                    type="text"
+                    className="tmt-combat-note-input tmt-combat-note-input--card"
+                    placeholder="📝 Nota táctica (ej. Cubierto, -20)..."
+                    value={entry.combatNote || ''}
+                    onChange={(e) => onUpdateCombatNote(entry.id, e.target.value)}
+                />
             </div>
         </div>
     );

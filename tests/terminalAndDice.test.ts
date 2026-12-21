@@ -295,6 +295,31 @@ describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
         expect(state.characters[0].groupIds).toEqual([]);
     });
 
+    it('permite editar grupos, asignar grupo al importar y guardar notas tácticas por combatiente', () => {
+        let state = createEmptyStore();
+        state = tmtReducer(state, { type: 'ADD_GROUP', name: 'Escena 1', color: '#ef4444' });
+        const groupId = state.groups[0].id;
+
+        state = tmtReducer(state, { type: 'UPDATE_GROUP', id: groupId, name: 'Plaza Barmaley', color: '#3b82f6' });
+        expect(state.groups[0]).toMatchObject({ name: 'Plaza Barmaley', color: '#3b82f6' });
+
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'soldado-1',
+            role: 'pnj',
+            groupIds: [groupId],
+            characterData: { name: 'Soldado' },
+        });
+        expect(state.characters[0].groupIds).toEqual([groupId]);
+
+        state = tmtReducer(state, {
+            type: 'UPDATE_CHARACTER_COMBAT_NOTE',
+            id: 'soldado-1',
+            note: 'Cubierto tras escombros (-20)',
+        });
+        expect(state.characters[0].combatNote).toBe('Cubierto tras escombros (-20)');
+    });
+
     it('migra techModules antiguos ({ installed }, { items }, techmodules) al formato final de array al sanitizar', () => {
         const legacyStore = {
             meta: { version: '0.1.0', savedAt: '2025-01-01', generator: 'SHI-TMT' },

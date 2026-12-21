@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { Power } from '../../data/powers';
 import { POWERS_DETAILS } from '../../data/powers/index';
@@ -7,21 +7,65 @@ import { SPELLS_DETAILS } from '../../data/spells/index';
 import type { TechModuleDefinition } from '../../data/techModules';
 import './CatalogDetailModals.css';
 
-function useModalBehavior(isOpen: boolean, onClose: () => void) {
-    useEffect(() => {
-        if (!isOpen) return;
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        const prevOverflow = document.body.style.overflow;
-        window.addEventListener('keydown', handleKeyDown);
-        document.body.style.overflow = 'hidden';
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown);
-            document.body.style.overflow = prevOverflow;
-        };
-    }, [isOpen, onClose]);
+interface CatalogModalShellProps {
+    title: string;
+    onClose: () => void;
+    children: React.ReactNode;
 }
+
+const CatalogModalShell: React.FC<CatalogModalShellProps> = ({ title, onClose, children }) => {
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        if (!dialog.open && typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        }
+
+        const handleCancel = (e: Event) => {
+            e.preventDefault();
+            onClose();
+        };
+
+        dialog.addEventListener('cancel', handleCancel);
+        return () => {
+            dialog.removeEventListener('cancel', handleCancel);
+            if (dialog.open) {
+                dialog.close();
+            }
+        };
+    }, [onClose]);
+
+    const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
+        if (e.target === dialogRef.current) {
+            onClose();
+        }
+    };
+
+    return createPortal(
+        <dialog
+            ref={dialogRef}
+            className="catalog-modal-dialog"
+            aria-label={title}
+            onClick={handleBackdropClick}
+        >
+            <div className="catalog-modal-content" onClick={(e) => e.stopPropagation()}>
+                <div className="catalog-modal-header">
+                    <h2>{title}</h2>
+                    <button type="button" className="catalog-modal-close" onClick={onClose} aria-label="Cerrar">
+                        &times;
+                    </button>
+                </div>
+                <div className="catalog-modal-body">
+                    {children}
+                </div>
+            </div>
+        </dialog>,
+        document.body
+    );
+};
 
 interface PowerDetailModalProps {
     power: Power | null;
@@ -29,23 +73,14 @@ interface PowerDetailModalProps {
 }
 
 export const PowerDetailModal: React.FC<PowerDetailModalProps> = ({ power, onClose }) => {
-    useModalBehavior(Boolean(power), onClose);
     if (!power || typeof document === 'undefined') return null;
 
     const details = POWERS_DETAILS[power.id];
     const bookName = power.book || 'Superhéroes INC. Tercera Edición';
     const bookUrl = BOOK_URLS[bookName] || BOOK_URLS['Superhéroes INC. Tercera Edición'];
 
-    return createPortal(
-        <div className="catalog-modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={power.name}>
-            <div className="catalog-modal-content" onClick={(e) => e.stopPropagation()}>
-                <div className="catalog-modal-header">
-                    <h2>{power.name}</h2>
-                    <button type="button" className="catalog-modal-close" onClick={onClose} aria-label="Cerrar">
-                        &times;
-                    </button>
-                </div>
-                <div className="catalog-modal-body">
+    return (
+        <CatalogModalShell title={power.name} onClose={onClose}>
                     <div className="catalog-modal-meta">
                         <span className="catalog-modal-cost">PC: {power.formula}</span>
                         {power.skillCalc && (
@@ -131,10 +166,7 @@ export const PowerDetailModal: React.FC<PowerDetailModalProps> = ({ power, onClo
                             </div>
                         </div>
                     )}
-                </div>
-            </div>
-        </div>,
-        document.body
+        </CatalogModalShell>
     );
 };
 
@@ -144,23 +176,14 @@ interface SpellDetailModalProps {
 }
 
 export const SpellDetailModal: React.FC<SpellDetailModalProps> = ({ spell, onClose }) => {
-    useModalBehavior(Boolean(spell), onClose);
     if (!spell || typeof document === 'undefined') return null;
 
     const details = SPELLS_DETAILS[spell.id];
     const bookName = spell.book || 'Superhéroes INC. Tercera Edición';
     const bookUrl = BOOK_URLS[bookName] || BOOK_URLS['Superhéroes INC. Tercera Edición'];
 
-    return createPortal(
-        <div className="catalog-modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={spell.name}>
-            <div className="catalog-modal-content" onClick={(e) => e.stopPropagation()}>
-                <div className="catalog-modal-header">
-                    <h2>{spell.name}</h2>
-                    <button type="button" className="catalog-modal-close" onClick={onClose} aria-label="Cerrar">
-                        &times;
-                    </button>
-                </div>
-                <div className="catalog-modal-body">
+    return (
+        <CatalogModalShell title={spell.name} onClose={onClose}>
                     <div className="catalog-modal-meta">
                         <span className="catalog-modal-cost">Coste: {spell.cost} EM por rango</span>
                         <span className="catalog-modal-extra">
@@ -227,10 +250,7 @@ export const SpellDetailModal: React.FC<SpellDetailModalProps> = ({ spell, onClo
                             </div>
                         </div>
                     )}
-                </div>
-            </div>
-        </div>,
-        document.body
+        </CatalogModalShell>
     );
 };
 
@@ -240,22 +260,13 @@ interface TechModuleDetailModalProps {
 }
 
 export const TechModuleDetailModal: React.FC<TechModuleDetailModalProps> = ({ module, onClose }) => {
-    useModalBehavior(Boolean(module), onClose);
     if (!module || typeof document === 'undefined') return null;
 
     const bookName = module.book || 'Superhéroes INC. Tercera Edición';
     const bookUrl = BOOK_URLS[bookName] || BOOK_URLS['Superhéroes INC. Tercera Edición'];
 
-    return createPortal(
-        <div className="catalog-modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={module.name}>
-            <div className="catalog-modal-content" onClick={(e) => e.stopPropagation()}>
-                <div className="catalog-modal-header">
-                    <h2>{module.name}</h2>
-                    <button type="button" className="catalog-modal-close" onClick={onClose} aria-label="Cerrar">
-                        &times;
-                    </button>
-                </div>
-                <div className="catalog-modal-body">
+    return (
+        <CatalogModalShell title={module.name} onClose={onClose}>
                     <div className="catalog-modal-meta">
                         <span className="catalog-modal-cost">Coste: {module.cost} PC</span>
                         <span className="catalog-modal-extra">
@@ -288,9 +299,6 @@ export const TechModuleDetailModal: React.FC<TechModuleDetailModalProps> = ({ mo
                             Ver manual oficial →
                         </a>
                     </div>
-                </div>
-            </div>
-        </div>,
-        document.body
+        </CatalogModalShell>
     );
 };

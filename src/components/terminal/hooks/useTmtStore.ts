@@ -68,12 +68,14 @@ export function useTmtStore() {
         // Cross-tab Terminal sync is already handled by the 'storage' event listener below.
     }, []);
 
-    const addCharacter = (data: Record<string, any>, role: 'pj' | 'pnj') => wrapAction({ type: 'ADD_CHARACTER', characterData: data, role });
+    const addCharacter = (data: Record<string, any>, role: 'pj' | 'pnj', groupIds?: string[]) =>
+        wrapAction({ type: 'ADD_CHARACTER', characterData: data, role, groupIds });
     const removeCharacter = (id: string) => wrapAction({ type: 'REMOVE_CHARACTER', id });
     const updateCharacterRole = (id: string, role: 'pj' | 'pnj') => wrapAction({ type: 'UPDATE_CHARACTER_ROLE', id, role });
     const updateCharacterInitiative = (id: string, initiative: number, roll?: number) => wrapAction({ type: 'UPDATE_CHARACTER_INITIATIVE', id, initiative, roll });
     const updateCharacterInitiativeMod = (id: string, initiativeMod: number) => wrapAction({ type: 'UPDATE_CHARACTER_INITIATIVE_MOD', id, initiativeMod });
     const updateCharacterUsedActions = (id: string, usedActions: number) => wrapAction({ type: 'UPDATE_CHARACTER_USED_ACTIONS', id, usedActions });
+    const updateCharacterCombatNote = (id: string, note: string) => wrapAction({ type: 'UPDATE_CHARACTER_COMBAT_NOTE', id, note });
     const updateCharacterStat = (charId: string, statType: TmtStatType, change: number, notes: string) => wrapAction({ type: 'UPDATE_CHARACTER_STAT', charId, statType, change, notes });
     const deleteCharacterHistoryEntry = (charId: string, entry: HistoryEntry) => wrapAction({ type: 'DELETE_CHARACTER_HISTORY_ENTRY', charId, entry });
     const toggleCharacterGroup = (characterId: string, groupId: string) => wrapAction({ type: 'TOGGLE_CHARACTER_GROUP', characterId, groupId });
@@ -152,7 +154,7 @@ export function useTmtStore() {
         store, characters: store.characters, groups: store.groups,
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup, toggleCharacterVisibility,
         addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
-        updateCharacterUsedActions, updateCharacterStat, updateActiveCombatGroups,
+        updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterStat, updateActiveCombatGroups,
         deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetStore,
         exportStore, importStore, importStoreFromUrl, reload
     };

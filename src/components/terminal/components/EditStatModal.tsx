@@ -1,4 +1,5 @@
 
+import React from 'react';
 import '../TacticPlayerTerminal.css'; // Reusing existing styles for now or add specific ones
 import Modal from './Modal';
 
@@ -25,9 +26,17 @@ export default function EditStatModal({
     onNotesChange,
     onApply
 }: EditStatModalProps) {
-    const handleApply = () => {
+    const parsedDelta = parseInt(changeValue || '0', 10) || 0;
+    const previewValue = Math.max(0, currentValue + parsedDelta);
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
         onApply();
         onClose();
+    };
+
+    const adjustBy = (delta: number) => {
+        onChangeValueChange(String((parseInt(changeValue || '0', 10) || 0) + delta));
     };
 
     return (
@@ -40,10 +49,17 @@ export default function EditStatModal({
             <div className="history-modal-body">
                 <div className="edit-stat-current">
                     <span className="label">Valor Actual:</span>
-                    <span className="value">{currentValue}</span>
+                    <span className="value">
+                        {currentValue}
+                        {parsedDelta !== 0 && (
+                            <span style={{ marginLeft: '0.5rem', fontSize: '0.9rem', color: parsedDelta > 0 ? '#16a34a' : '#dc2626' }}>
+                                → {previewValue}
+                            </span>
+                        )}
+                    </span>
                 </div>
 
-                <div className="edit-stat-form">
+                <form className="edit-stat-form" onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label>Cambio (+/-):</label>
                         <input
@@ -55,10 +71,12 @@ export default function EditStatModal({
                             autoFocus
                         />
                         <div className="quick-adjust-grid">
-                            <button className="quick-btn positive" onClick={() => onChangeValueChange(String((parseInt(changeValue || '0') || 0) + 1))}>+1</button>
-                            <button className="quick-btn positive" onClick={() => onChangeValueChange(String((parseInt(changeValue || '0') || 0) + 5))}>+5</button>
-                            <button className="quick-btn negative" onClick={() => onChangeValueChange(String((parseInt(changeValue || '0') || 0) - 1))}>-1</button>
-                            <button className="quick-btn negative" onClick={() => onChangeValueChange(String((parseInt(changeValue || '0') || 0) - 5))}>-5</button>
+                            <button type="button" className="quick-btn positive" onClick={() => adjustBy(1)}>+1</button>
+                            <button type="button" className="quick-btn positive" onClick={() => adjustBy(5)}>+5</button>
+                            <button type="button" className="quick-btn positive" onClick={() => adjustBy(10)}>+10</button>
+                            <button type="button" className="quick-btn negative" onClick={() => adjustBy(-1)}>-1</button>
+                            <button type="button" className="quick-btn negative" onClick={() => adjustBy(-5)}>-5</button>
+                            <button type="button" className="quick-btn negative" onClick={() => adjustBy(-10)}>-10</button>
                         </div>
                     </div>
 
@@ -74,10 +92,10 @@ export default function EditStatModal({
                     </div>
 
                     <div className="modal-actions">
-                        <button className="cancel-btn" onClick={onClose}>Cancelar</button>
-                        <button className="apply-btn large" onClick={handleApply}>Aplicar Cambio</button>
+                        <button type="button" className="cancel-btn" onClick={onClose}>Cancelar</button>
+                        <button type="submit" className="apply-btn large">Aplicar Cambio</button>
                     </div>
-                </div>
+                </form>
             </div>
         </Modal>
     );

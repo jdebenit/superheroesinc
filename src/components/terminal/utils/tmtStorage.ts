@@ -62,7 +62,8 @@ export function upsertTmtCharacter(
     characters: TmtCharacterEntry[],
     rawCharacterData: Record<string, any>,
     role: 'pj' | 'pnj',
-    explicitId?: string
+    explicitId?: string,
+    initialGroupIds?: string[]
 ): { characters: TmtCharacterEntry[]; entry: TmtCharacterEntry } {
     const characterData = normalizeTmtCharacterData(rawCharacterData);
 
@@ -79,14 +80,18 @@ export function upsertTmtCharacter(
             ? characters[existingIdx].id
             : 'tmt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
 
+    const existingGroupIds = existingIdx >= 0 ? characters[existingIdx].groupIds : [];
+    const mergedGroupIds = Array.from(new Set([...existingGroupIds, ...(initialGroupIds || [])]));
+
     const { maxH, maxM, maxV } = extractVitals(characterData);
     const entry: TmtCharacterEntry = {
         id,
         role,
         addedAt: new Date().toISOString(),
         characterData,
-        groupIds: existingIdx >= 0 ? characters[existingIdx].groupIds : [],
+        groupIds: mergedGroupIds,
         history: [],
+        combatNote: existingIdx >= 0 ? (characters[existingIdx].combatNote || '') : '',
         maxHealth: maxH,
         currentHealth: maxH,
         maxMental: maxM,
@@ -137,6 +142,7 @@ export function sanitizeStore(parsed: any): TmtStore {
             groupIds: Array.isArray(c.groupIds) ? c.groupIds : [],
             usedActions: typeof c.usedActions === 'number' ? c.usedActions : 0,
             history: Array.isArray(c.history) ? c.history : [],
+            combatNote: typeof c.combatNote === 'string' ? c.combatNote : '',
             maxHealth: c.maxHealth || maxH,
             currentHealth: typeof c.currentHealth === 'number' ? c.currentHealth : maxH,
             maxMental: c.maxMental || maxM,

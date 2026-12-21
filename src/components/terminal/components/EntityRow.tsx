@@ -55,10 +55,24 @@ export default function EntityRow({ entry, groups, onRemove, onToggleRole, onTog
                         </button>
                     )}
                 />
-                <button className="tmt-icon-btn" onClick={() => onToggleRole(entry.id, isNpc ? 'pj' : 'pnj')}>
+                <button
+                    className="tmt-icon-btn"
+                    title={isNpc ? 'Convertir en PJ' : 'Convertir en PNJ'}
+                    onClick={() => onToggleRole(entry.id, isNpc ? 'pj' : 'pnj')}
+                >
                     {isNpc ? '🧑‍🦸' : '👾'}
                 </button>
-                <button className="tmt-icon-btn danger" onClick={() => onRemove(entry.id)}>🗑️</button>
+                <button
+                    className="tmt-icon-btn danger"
+                    title={`Eliminar a ${displayName}`}
+                    onClick={() => {
+                        if (window.confirm(`¿Eliminar a "${displayName}" de la sesión?`)) {
+                            onRemove(entry.id);
+                        }
+                    }}
+                >
+                    🗑️
+                </button>
 
                 <Modal isOpen={showGroupModal} onClose={() => setShowGroupModal(false)} title={`Grupos: ${displayName}`}>
                     <div className="tmt-group-select-grid">

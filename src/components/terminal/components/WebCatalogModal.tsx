@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { type TmtCharacterEntry } from '../hooks/tmtTypes';
+import { type TmtCharacterEntry, type TmtGroup } from '../hooks/tmtTypes';
 import {
     type WebCatalogCategory,
     type WebCatalogEntry,
@@ -15,9 +15,11 @@ import './WebCatalogModal.css';
 interface WebCatalogModalProps {
     isOpen: boolean;
     initialRole: 'pj' | 'pnj';
+    groups: TmtGroup[];
+    defaultGroupId?: string;
     sessionCharacters: TmtCharacterEntry[];
     onClose: () => void;
-    onImportCharacter: (data: Record<string, any>, role: 'pj' | 'pnj') => void;
+    onImportCharacter: (data: Record<string, any>, role: 'pj' | 'pnj', groupIds?: string[]) => void;
 }
 
 const CATEGORY_LABELS: Record<WebCatalogCategory, string> = {
@@ -29,6 +31,8 @@ const CATEGORY_LABELS: Record<WebCatalogCategory, string> = {
 export default function WebCatalogModal({
     isOpen,
     initialRole,
+    groups,
+    defaultGroupId = '',
     sessionCharacters,
     onClose,
     onImportCharacter,
@@ -39,12 +43,14 @@ export default function WebCatalogModal({
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState<'all' | WebCatalogCategory>('all');
     const [targetRole, setTargetRole] = useState<'pj' | 'pnj'>(initialRole);
+    const [targetGroupId, setTargetGroupId] = useState<string>(defaultGroupId);
 
     useEffect(() => {
         if (isOpen) {
             setTargetRole(initialRole);
+            setTargetGroupId(defaultGroupId);
         }
-    }, [isOpen, initialRole]);
+    }, [isOpen, initialRole, defaultGroupId]);
 
     const loadCatalog = () => {
         setLoading(true);
@@ -82,12 +88,12 @@ export default function WebCatalogModal({
 
     const handleAddPrimary = (entry: WebCatalogEntry) => {
         const cloned = JSON.parse(JSON.stringify(entry.characterData));
-        onImportCharacter(cloned, targetRole);
+        onImportCharacter(cloned, targetRole, targetGroupId ? [targetGroupId] : undefined);
     };
 
     const handleAddCopy = (entry: WebCatalogEntry) => {
         const copyData = buildCopyCharacterData(entry, sessionCharacters, targetRole);
-        onImportCharacter(copyData, targetRole);
+        onImportCharacter(copyData, targetRole, targetGroupId ? [targetGroupId] : undefined);
     };
 
     return (
@@ -125,6 +131,23 @@ export default function WebCatalogModal({
                             👾 Como PNJ
                         </button>
                     </div>
+
+                    {groups.length > 0 && (
+                        <select
+                            className="tmt-catalog-group-select"
+                            aria-label="Asignar grupo al importar"
+                            title="Asignar automáticamente a este grupo al importar"
+                            value={targetGroupId}
+                            onChange={(e) => setTargetGroupId(e.target.value)}
+                        >
+                            <option value="">🏷️ Sin grupo</option>
+                            {groups.map((g) => (
+                                <option key={g.id} value={g.id}>
+                                    🏷️ {g.name}
+                                </option>
+                            ))}
+                        </select>
+                    )}
                 </div>
 
                 <div className="tmt-catalog-tabs">

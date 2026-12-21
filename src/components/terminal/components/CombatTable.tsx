@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { type TmtCharacterEntry } from '../hooks/useTmtStore';
 import { charName, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
 import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import CharacterSheet from '../../character/CharacterSheet';
 import TerminalAvatar from './TerminalAvatar';
 
 
@@ -10,6 +11,7 @@ interface CombatTableProps {
     currentTurn: number;
     onOpenEdit: (id: string, type: 'health' | 'mental' | 'willpower') => void;
     onOpenHistory: (id: string, type: 'health' | 'mental' | 'willpower') => void;
+    onUpdateCombatNote: (id: string, note: string) => void;
 }
 
 
@@ -17,7 +19,8 @@ export default function CombatTable({
     characters,
     currentTurn,
     onOpenEdit,
-    onOpenHistory
+    onOpenHistory,
+    onUpdateCombatNote
 }: CombatTableProps) {
     const otherStatsById = useMemo(() => {
         const map = new Map<string, ReturnType<typeof useCharacterSheetData>['otherStats']>();
@@ -60,6 +63,7 @@ export default function CombatTable({
                         <th>EQM</th>
                         <th>Voluntad</th>
                         <th>Otros</th>
+                        <th>Nota táctica</th>
 
                         <th className="text-center">Acciones</th>
                     </tr>
@@ -118,11 +122,28 @@ export default function CombatTable({
                                 </td>
 
 
+                                <td className="combat-note-cell">
+                                    <input
+                                        type="text"
+                                        className="tmt-combat-note-input"
+                                        placeholder="📝 Nota..."
+                                        value={c.combatNote || ''}
+                                        onChange={(e) => onUpdateCombatNote(c.id, e.target.value)}
+                                        title="Nota táctica rápida"
+                                    />
+                                </td>
+
                                 <td className="row-actions-cell">
                                     <div className="row-actions">
-                                        <button className="row-action-btn" onClick={() => onOpenHistory(c.id, 'health')} title="Historial PV">📋</button>
-                                        <button className="row-action-btn" onClick={() => onOpenHistory(c.id, 'mental')} title="Historial EQM">🧠</button>
-                                        <button className="row-action-btn" onClick={() => onOpenHistory(c.id, 'willpower')} title="Historial VLT">✨</button>
+                                        <CharacterSheet
+                                            character={c.characterData}
+                                            renderTrigger={(open) => (
+                                                <button type="button" className="row-action-btn" onClick={open} title="Ver ficha detallada">📋</button>
+                                            )}
+                                        />
+                                        <button type="button" className="row-action-btn" onClick={() => onOpenHistory(c.id, 'health')} title="Historial PV">❤️</button>
+                                        <button type="button" className="row-action-btn" onClick={() => onOpenHistory(c.id, 'mental')} title="Historial EQM">🧠</button>
+                                        <button type="button" className="row-action-btn" onClick={() => onOpenHistory(c.id, 'willpower')} title="Historial VLT">✨</button>
                                     </div>
                                 </td>
 

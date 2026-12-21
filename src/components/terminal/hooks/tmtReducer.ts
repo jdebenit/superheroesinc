@@ -11,12 +11,13 @@ const STAT_FIELD_MAP: Record<TmtStatType, { current: 'currentHealth' | 'currentM
 };
 
 export type TmtAction =
-    | { type: 'ADD_CHARACTER'; characterData: Record<string, any>; role: 'pj' | 'pnj'; id?: string }
+    | { type: 'ADD_CHARACTER'; characterData: Record<string, any>; role: 'pj' | 'pnj'; id?: string; groupIds?: string[] }
     | { type: 'REMOVE_CHARACTER'; id: string }
     | { type: 'UPDATE_CHARACTER_ROLE'; id: string; role: 'pj' | 'pnj' }
     | { type: 'UPDATE_CHARACTER_INITIATIVE'; id: string; initiative: number; roll?: number }
     | { type: 'UPDATE_CHARACTER_INITIATIVE_MOD'; id: string; initiativeMod: number }
     | { type: 'UPDATE_CHARACTER_USED_ACTIONS'; id: string; usedActions: number }
+    | { type: 'UPDATE_CHARACTER_COMBAT_NOTE'; id: string; note: string }
     | { type: 'UPDATE_CHARACTER_STAT'; charId: string; statType: 'health' | 'mental' | 'willpower'; change: number; notes: string }
     | { type: 'DELETE_CHARACTER_HISTORY_ENTRY'; charId: string; entry: HistoryEntry }
 
@@ -39,7 +40,8 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
                 state.characters,
                 action.characterData,
                 action.role,
-                action.id
+                action.id,
+                action.groupIds
             );
             return { ...state, characters };
         }
@@ -76,6 +78,14 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
                 ...state,
                 characters: state.characters.map(c => 
                     c.id === action.id ? { ...c, usedActions: action.usedActions } : c
+                )
+            };
+
+        case 'UPDATE_CHARACTER_COMBAT_NOTE':
+            return {
+                ...state,
+                characters: state.characters.map(c =>
+                    c.id === action.id ? { ...c, combatNote: action.note } : c
                 )
             };
 

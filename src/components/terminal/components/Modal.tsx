@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import '../CommonTerminal.css';
 
 interface ModalProps {
@@ -20,6 +20,17 @@ export default function Modal({
     className = '',
     contentStyle
 }: ModalProps) {
+    useEffect(() => {
+        if (!isOpen) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                onClose();
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, onClose]);
+
     if (!isOpen) return null;
 
     return (
@@ -27,13 +38,16 @@ export default function Modal({
             <div
                 className={`modal-content ${className}`}
                 style={contentStyle}
+                role="dialog"
+                aria-modal="true"
+                aria-label={title}
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="modal-header">
                     <h3>{title}</h3>
                     <div className="modal-header-actions" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                         {headerActions}
-                        <button className="close-btn" onClick={onClose}>&times;</button>
+                        <button type="button" className="close-btn" onClick={onClose} aria-label="Cerrar">&times;</button>
                     </div>
                 </div>
                 <div className="modal-body">

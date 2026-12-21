@@ -62,6 +62,24 @@
     color: #ffffff;
 }
 
+.tmt-catalog-group-select {
+    padding: 0.52rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 0.84rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.tmt-catalog-group-select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
 .tmt-catalog-tabs {
     display: flex;
     gap: 0.5rem;

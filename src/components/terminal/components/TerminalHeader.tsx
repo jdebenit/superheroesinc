@@ -8,6 +8,7 @@ interface TerminalHeaderProps {
     onImportCharacter?: (event: React.ChangeEvent<HTMLInputElement>) => void;
     onExport?: () => void;
     onReset?: () => void;
+    onHelp?: () => void;
     character?: any;
     adaptedCharacter?: any;
     importLabel?: string;
@@ -21,6 +22,7 @@ export default function TerminalHeader({
     onImportCharacter,
     onExport,
     onReset,
+    onHelp,
     character,
     adaptedCharacter,
     importLabel = "Importar TPT",
@@ -85,6 +87,16 @@ export default function TerminalHeader({
                 {onExport && (
                     <button onClick={onExport} className="export-btn">
                         💾 Exportar JSON
+                    </button>
+                )}
+                {onHelp && (
+                    <button
+                        type="button"
+                        onClick={onHelp}
+                        className="terminal-btn-secondary terminal-help-btn"
+                        title="Abrir guía de ayuda (tecla ?)"
+                    >
+                        ❓ Ayuda
                     </button>
                 )}
                 {onReset && (
