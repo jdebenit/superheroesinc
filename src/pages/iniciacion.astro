@@ -58,12 +58,79 @@ const allInitiationPosts = [
     readingTime: getReadingTime(entry.body),
   })),
 ];
+const quickStartSteps = [
+  {
+    number: "01",
+    duration: "5 min",
+    title: "Entiende lo esencial del d100",
+    description:
+      "Repasa tiradas porcentuales, dificultades, iniciativa y combate básico sin tener que leerte todo el manual.",
+    primaryLabel: "Guía Rápida de Reglas →",
+    primaryHref: "/recursos/reglas/",
+    secondaryLabel: "Ver cómo se juega (Actual Plays)",
+    secondaryHref: "/lore/actual-plays/",
+  },
+  {
+    number: "02",
+    duration: "10 min",
+    title: "Elige PJs o crea tu héroe",
+    description:
+      "Reparte fichas listas en el Visor para empezar al instante, o diseña un metahumano propio paso a paso.",
+    primaryLabel: "Abrir Visor de Fichas →",
+    primaryHref: "/recursos/visor-fichas/",
+    secondaryLabel: "Crear con el Generador",
+    secondaryHref: "/recursos/generador-fichas/",
+  },
+  {
+    number: "03",
+    duration: "10 min",
+    title: "Abre la aventura interactiva",
+    description:
+      "Si diriges (Guionista), lleva una aventura lista a mesa con escenas, checklist y PJs pregenerados conectados.",
+    primaryLabel: "Ir a Aventuras Interactivas →",
+    primaryHref: "/recursos/aventuras/",
+    secondaryLabel: "Acuerdo de mesa y anexos",
+    secondaryHref: "/anexos-shi/",
+  },
+  {
+    number: "04",
+    duration: "5 min",
+    title: "Lanza la sesión en directo",
+    description:
+      "Importa las fichas JSON en las Terminales Tácticas para llevar turnos, PV, modificadores y tiradas d100.",
+    primaryLabel: "Terminal del Guionista →",
+    primaryHref: "/recursos/tactic-master-terminal/",
+    secondaryLabel: "Terminal del Jugador",
+    secondaryHref: "/recursos/tactic-player-terminal/",
+  },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://www.superheroes-inc.es/").replace(/\/$/, "");
+const howToSchema = [
+  {
+    "@type": "HowTo",
+    "@id": `${siteUrl}/iniciacion/#howto-primera-partida`,
+    name: "Cómo jugar tu primera partida de Superhéroes INC. en 30 minutos",
+    description:
+      "Ruta rápida en 4 pasos para aprender las reglas básicas d100, elegir o crear fichas, preparar una aventura interactiva y dirigir tu primera partida de Superhéroes INC. Tercera Edición.",
+    totalTime: "PT30M",
+    inLanguage: "es-ES",
+    step: quickStartSteps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: `${step.title} (${step.duration})`,
+      text: step.description,
+      url: `${siteUrl}${step.primaryHref}`,
+    })),
+  },
+];
 ---
 
 <Layout
-  title="Guía de Iniciación - Nuevo en Superhéroes INC."
-  description="¿Eres nuevo en Superhéroes INC.? Empieza aquí para conocer el sistema de rol, crear tu personaje metahumano, explorar el lore y unirte a la comunidad."
-  keywords="iniciacion superheroes inc, nuevo juego rol superheroes, guia novatos rol, crear personaje metahumano, superheroes inc 3a edicion"
+  title="Guía de Iniciación - Tu Primera Partida en 30 Minutos"
+  description="¿Eres nuevo en Superhéroes INC.? Sigue la ruta de 30 minutos para aprender el sistema d100, elegir o crear fichas, abrir una aventura interactiva y jugar hoy mismo."
+  keywords="iniciacion superheroes inc, primera partida rol superheroes, nuevo juego rol superheroes, guia novatos rol, crear personaje metahumano, superheroes inc 3a edicion"
+  extraSchema={howToSchema}
 >
   <section class="initiation-page">
     <div class="initiation-welcome">
@@ -91,6 +158,48 @@ const allInitiationPosts = [
         </p>
       </div>
     </div>
+
+    <section
+      id="primera-partida-30-minutos"
+      class="quickstart-section"
+      aria-labelledby="quickstart-heading"
+    >
+      <div class="quickstart-header">
+        <div>
+          <span class="quickstart-badge">PROTOCOLO RÁPIDO · 30 MINUTOS</span>
+          <h2 id="quickstart-heading" class="quickstart-title">
+            Tu primera partida en 30 minutos
+          </h2>
+          <p class="quickstart-subtitle">
+            Sigue esta ruta lineal paso a paso para sentar a tu grupo en mesa
+            hoy mismo, gratis y directamente desde el navegador.
+          </p>
+        </div>
+      </div>
+
+      <ol class="quickstart-track">
+        {
+          quickStartSteps.map((step) => (
+            <li class="quickstart-card">
+              <div class="quickstart-card-top">
+                <span class="qs-step-num">PASO {step.number}</span>
+                <span class="qs-duration">⏱ {step.duration}</span>
+              </div>
+              <h3 class="qs-card-title">{step.title}</h3>
+              <p class="qs-card-desc">{step.description}</p>
+              <div class="qs-card-actions">
+                <a href={step.primaryHref} class="comic-button qs-primary-btn">
+                  {step.primaryLabel}
+                </a>
+                <a href={step.secondaryHref} class="qs-secondary-link">
+                  {step.secondaryLabel}
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
 
     <div class="guide-grid">
       <div class="guide-step">
@@ -302,6 +411,158 @@ const allInitiationPosts = [
     font-size: var(--text-base);
     line-height: 1.7;
     margin: 0;
+  }
+
+  .quickstart-section {
+    background: var(--color-background-alt);
+    border: 3px solid var(--color-secondary);
+    box-shadow: 8px 8px 0px var(--color-secondary);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .quickstart-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .quickstart-badge {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+
+  .quickstart-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    color: var(--color-secondary);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.15;
+  }
+
+  .quickstart-subtitle {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    max-width: 52rem;
+  }
+
+  .quickstart-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .quickstart-card {
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    border-top: 5px solid var(--color-primary);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .quickstart-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 5px 0px var(--color-secondary);
+  }
+
+  .quickstart-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qs-step-num {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: 0.08em;
+  }
+
+  .qs-duration {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    background: rgba(0, 0, 0, 0.06);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .qs-card-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--color-secondary);
+    line-height: 1.25;
+  }
+
+  .qs-card-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    flex: 1;
+  }
+
+  .qs-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .qs-primary-btn {
+    display: block;
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 0.55rem 0.75rem;
+    text-decoration: none;
+  }
+
+  .qs-secondary-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .qs-secondary-link:hover {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 1120px) {
+    .quickstart-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .quickstart-section {
+      padding: var(--spacing-lg);
+    }
+
+    .quickstart-track {
+      grid-template-columns: 1fr;
+    }
   }
 
   .guide-grid {
