@@ -1,6 +1,14 @@
 import { useMemo } from 'react';
 import { type TmtCharacterEntry } from '../hooks/useTmtStore';
-import { charName, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
+import {
+    charName,
+    getStatValue,
+    getBaseIniciativa,
+    getIniciativa,
+    getAcciones,
+    INITIATIVE_MODS,
+    openPlayerTerminal
+} from '../utils/tmtUtils';
 import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import CharacterSheet from '../../character/CharacterSheet';
 import TerminalAvatar from './TerminalAvatar';
@@ -10,7 +18,11 @@ interface CombatTableProps {
     characters: TmtCharacterEntry[];
     currentTurn: number;
     onOpenEdit: (id: string, type: 'health' | 'mental' | 'willpower') => void;
-    onOpenHistory: (id: string, type: 'health' | 'mental' | 'willpower') => void;
+    onOpenHistory: (id: string) => void;
+    onUpdateUsedActions: (id: string, count: number) => void;
+    onUpdateInitiative: (id: string, value: number, roll?: number) => void;
+    onUpdateModifier: (id: string, value: number) => void;
+    onToggleVisibility: (id: string) => void;
     onUpdateCombatNote: (id: string, note: string) => void;
 }
 
@@ -20,6 +32,10 @@ export default function CombatTable({
     currentTurn,
     onOpenEdit,
     onOpenHistory,
+    onUpdateUsedActions,
+    onUpdateInitiative,
+    onUpdateModifier,
+    onToggleVisibility,
     onUpdateCombatNote
 }: CombatTableProps) {
     const otherStatsById = useMemo(() => {
@@ -30,17 +46,18 @@ export default function CombatTable({
         return map;
     }, [characters]);
 
-
-
     const renderStatBar = (charId: string, current: number, max: number, type: 'health' | 'mental' | 'willpower') => {
         const percentage = Math.max(0, Math.min(100, (current / (max || 1)) * 100));
         const colorClass = type === 'health' ? 'health' : (type === 'mental' ? 'mental' : 'willpower');
-
+        const label = type === 'health' ? 'PV' : (type === 'mental' ? 'EQM' : 'Voluntad');
 
         return (
-            <div className="combat-table-stat-cell" onClick={() => onOpenEdit(charId, type)}>
+            <div
+                className="combat-table-stat-cell"
+                title={`Clic para editar ${label}`}
+                onClick={() => onOpenEdit(charId, type)}
+            >
                 <div className="combat-table-stat-values">
-
                     {current} / {max}
                 </div>
                 <div className="combat-table-bar-bg">
@@ -59,12 +76,12 @@ export default function CombatTable({
                 <thead>
                     <tr>
                         <th className="sticky-col">Combatiente</th>
+                        <th>Iniciativa</th>
                         <th>PVs</th>
                         <th>EQM</th>
                         <th>Voluntad</th>
-                        <th>Otros</th>
+                        <th>Defensas</th>
                         <th>Nota táctica</th>
-
                         <th className="text-center">Acciones</th>
                     </tr>
                 </thead>
@@ -73,23 +90,94 @@ export default function CombatTable({
                         const isCurrent = idx === currentTurn;
                         const os = otherStatsById.get(c.id);
                         const displayName = charName(c);
+                        const maxActions = getAcciones(c);
+                        const historyCount = c.history?.length || 0;
+                        const initBreakdown = c.roll
+                            ? `Base ${getBaseIniciativa(c)} + Tirada ${c.roll}${c.initiativeMod ? ` ${c.initiativeMod > 0 ? '+' : ''}${c.initiativeMod}` : ''}`
+                            : `Base ${getBaseIniciativa(c)}`;
 
                         return (
-                            <tr key={c.id} className={isCurrent ? 'current-turn-row' : ''}>
+                            <tr
+                                key={c.id}
+                                className={`${isCurrent ? 'current-turn-row' : ''} ${c.isHidden ? 'is-hidden-row' : ''}`}
+                            >
                                 <td className="sticky-col">
-                                    <div
-                                        className="char-name-wrapper"
-                                        onClick={() => openPlayerTerminal(c)}
-                                        style={{ cursor: 'pointer' }}
-                                        title="Abrir terminal del jugador"
-                                    >
-                                        <span className={`role-indicator ${c.role}`}>{c.role === 'pj' ? 'P' : 'N'}</span>
-                                        <TerminalAvatar
-                                            icon={c.characterData.icon}
-                                            name={displayName}
-                                            className="char-avatar-mini"
+                                    <div className="combat-identity-cell">
+                                        <span className={`combat-turn-rank${isCurrent ? ' active' : ''}`}>{idx + 1}</span>
+                                        <CharacterSheet
+                                            character={c.characterData}
+                                            renderTrigger={(open) => (
+                                                <button
+                                                    type="button"
+                                                    className="char-name-wrapper char-name-trigger"
+                                                    onClick={open}
+                                                    title="Abrir ficha detallada"
+                                                >
+                                                    <span className={`role-indicator ${c.role}`}>{c.role === 'pj' ? 'P' : 'N'}</span>
+                                                    <TerminalAvatar
+                                                        icon={c.characterData.icon}
+                                                        name={displayName}
+                                                        className="char-avatar-mini"
+                                                    />
+                                                    <div className="combat-name-stack">
+                                                        <span className="char-name-text">
+                                                            {displayName}
+                                                            {c.isHidden && <span className="hidden-label"> (Oculto)</span>}
+                                                        </span>
+                                                    </div>
+                                                </button>
+                                            )}
                                         />
-                                        <span className="char-name-text">{displayName}</span>
+                                        <div
+                                            className="tmt-initiative-actions-tracker combat-table-actions-dots"
+                                            title="Acciones por asalto (clic para marcar/desmarcar)"
+                                        >
+                                            {Array.from({ length: maxActions }).map((_, dotIdx) => (
+                                                <span
+                                                    key={dotIdx}
+                                                    className={`tmt-action-dot${(c.usedActions || 0) > dotIdx ? ' used' : ''}`}
+                                                    title={`Acción ${dotIdx + 1} de ${maxActions}`}
+                                                    onClick={() =>
+                                                        onUpdateUsedActions(c.id, (c.usedActions || 0) > dotIdx ? dotIdx : dotIdx + 1)
+                                                    }
+                                                />
+                                            ))}
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td className="combat-init-cell">
+                                    <div className="combat-init-controls" title={initBreakdown}>
+                                        <input
+                                            type="number"
+                                            className="tmt-initiative-input combat-init-input"
+                                            value={getIniciativa(c)}
+                                            onChange={(ev) => onUpdateInitiative(c.id, parseInt(ev.target.value, 10) || 0)}
+                                            aria-label={`Iniciativa de ${displayName}`}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="tmt-dice-btn combat-mini-btn"
+                                            title={`Tirar 1d100 + Base (${getBaseIniciativa(c)})`}
+                                            onClick={() => {
+                                                const roll = Math.floor(Math.random() * 100) + 1;
+                                                onUpdateInitiative(c.id, getBaseIniciativa(c) + roll, roll);
+                                            }}
+                                        >
+                                            🎲
+                                        </button>
+                                        <select
+                                            className="tmt-initiative-mod-select combat-mod-select"
+                                            title="Modificador de iniciativa por estado"
+                                            value={c.initiativeMod || 0}
+                                            onChange={(ev) => onUpdateModifier(c.id, parseInt(ev.target.value, 10))}
+                                        >
+                                            {INITIATIVE_MODS.map((m) => (
+                                                <option key={m.label} value={m.value}>
+                                                    {m.value === 0 ? 'Normal' : `${m.label} (${m.value})`}
+                                                </option>
+                                            ))}
+                                        </select>
                                     </div>
                                 </td>
 
@@ -109,7 +197,6 @@ export default function CombatTable({
                                     </div>
                                 </td>
 
-
                                 <td className="defenses-cell">
                                     <div className="defense-badges">
                                         <span className="def-badge phys" title="Parada Física">PF: {getStatValue(os, "Parada Física")}</span>
@@ -120,7 +207,6 @@ export default function CombatTable({
                                         <span className="def-badge psionic" title="Modif. Psiónico">PSI: {getStatValue(os, "Modificador Psiónico")}</span>
                                     </div>
                                 </td>
-
 
                                 <td className="combat-note-cell">
                                     <input
@@ -135,19 +221,32 @@ export default function CombatTable({
 
                                 <td className="row-actions-cell">
                                     <div className="row-actions">
-                                        <CharacterSheet
-                                            character={c.characterData}
-                                            renderTrigger={(open) => (
-                                                <button type="button" className="row-action-btn" onClick={open} title="Ver ficha detallada">📋</button>
-                                            )}
-                                        />
-                                        <button type="button" className="row-action-btn" onClick={() => onOpenHistory(c.id, 'health')} title="Historial PV">❤️</button>
-                                        <button type="button" className="row-action-btn" onClick={() => onOpenHistory(c.id, 'mental')} title="Historial EQM">🧠</button>
-                                        <button type="button" className="row-action-btn" onClick={() => onOpenHistory(c.id, 'willpower')} title="Historial VLT">✨</button>
+                                        <button
+                                            type="button"
+                                            className="row-action-btn"
+                                            onClick={() => onOpenHistory(c.id)}
+                                            title={`Historial de cambios (${historyCount})`}
+                                        >
+                                            📜{historyCount > 0 && <span className="action-count-dot">{historyCount}</span>}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className={`row-action-btn${c.isHidden ? ' is-muted' : ''}`}
+                                            onClick={() => onToggleVisibility(c.id)}
+                                            title={c.isHidden ? 'Oculto para jugadores en TPT (clic para mostrar)' : 'Visible para jugadores en TPT (clic para ocultar)'}
+                                        >
+                                            {c.isHidden ? '👁️‍🗨️' : '👁️'}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="row-action-btn"
+                                            onClick={() => openPlayerTerminal(c)}
+                                            title="Abrir en Tactic Player Terminal (TPT)"
+                                        >
+                                            🎮
+                                        </button>
                                     </div>
                                 </td>
-
-
                             </tr>
                         );
                     })}

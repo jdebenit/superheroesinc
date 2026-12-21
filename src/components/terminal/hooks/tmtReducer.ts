@@ -30,6 +30,7 @@ export type TmtAction =
     | { type: 'UPDATE_DETAILS'; details: { name: string; description: string; notes: string } }
     | { type: 'UPDATE_COMBAT_STATE'; turn: number; round?: number }
     | { type: 'RESET_ALL_ACTIONS' }
+    | { type: 'RESET_COMBAT' }
     | { type: 'RESET_STORE'; emptyStore: TmtStore }
     | { type: 'SET_STORE'; store: TmtStore };
 
@@ -201,6 +202,25 @@ export function tmtReducer(state: TmtStore, action: TmtAction): TmtStore {
             return {
                 ...state,
                 characters: state.characters.map((c) => ({ ...c, usedActions: 0 }))
+            };
+
+        case 'RESET_COMBAT':
+            return {
+                ...state,
+                currentTurn: 0,
+                currentRound: 1,
+                characters: state.characters.map((c) => ({
+                    ...c,
+                    initiative: undefined,
+                    roll: undefined,
+                    initiativeMod: 0,
+                    usedActions: 0,
+                    currentHealth: c.maxHealth ?? c.currentHealth ?? 0,
+                    currentMental: c.maxMental ?? c.currentMental ?? 0,
+                    currentWillpower: c.maxWillpower ?? c.currentWillpower ?? 0,
+                    history: [],
+                    combatNote: ''
+                }))
             };
 
         case 'RESET_STORE':

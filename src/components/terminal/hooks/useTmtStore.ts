@@ -87,6 +87,7 @@ export function useTmtStore() {
     const updateDetails = (details: { name: string; description: string; notes: string }) => wrapAction({ type: 'UPDATE_DETAILS', details });
     const updateCombatState = (turn: number, round?: number) => wrapAction({ type: 'UPDATE_COMBAT_STATE', turn, round });
     const resetAllActions = () => wrapAction({ type: 'RESET_ALL_ACTIONS' });
+    const resetCombat = () => wrapAction({ type: 'RESET_COMBAT' });
     const resetStore = () => wrapAction({ type: 'RESET_STORE', emptyStore: buildEmptyStore() });
     const reload = () => dispatch({ type: 'SET_STORE', store: readFromStorage() });
 
@@ -155,7 +156,7 @@ export function useTmtStore() {
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup, toggleCharacterVisibility,
         addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
         updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterStat, updateActiveCombatGroups,
-        deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetStore,
+        deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetCombat, resetStore,
         exportStore, importStore, importStoreFromUrl, reload
     };
 }

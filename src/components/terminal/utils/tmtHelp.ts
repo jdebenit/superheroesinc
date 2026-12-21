@@ -100,12 +100,12 @@ export const TMT_HELP_SECTIONS: TmtHelpSection[] = [
             {
                 icon: '❤️',
                 title: 'Editar PV, EQM, Voluntad y ver Ficha o Historial',
-                description: 'Haz clic en PV, EQM o VLT para sumar o restar puntos con notas. Haz doble clic en las insignias del tracker (o usa ❤️ 🧠 ✨) para abrir el historial, y pulsa 📋 en cualquier combatiente para consultar su ficha sin salir de Combate.'
+                description: 'Haz clic en el nombre/avatar de cualquier combatiente para abrir su ficha completa, en PV/EQM/VLT para sumar o restar puntos, y en 📜 para ver el historial unificado (y deshacer cambios). Usa 🎮 solo si quieres abrir su Tactic Player Terminal.'
             },
             {
-                icon: '📝',
-                title: 'Notas tácticas por combatiente',
-                description: 'Cada combatiente tiene un campo rápido de nota táctica (ej. "Cubierto -20", "Sin munición", "Aturdido") visible y editable en el tracker, las tarjetas y la tabla.'
+                icon: '🔄',
+                title: 'Notas rápidas y Reiniciar combate',
+                description: 'Cada combatiente tiene su campo de nota táctica, y en la cabecera de Combate puedes abrir 📝 Notas de sesión o pulsar 🔄 Reiniciar combate para restaurar todos los vitales al máximo y volver al Asalto 1 sin borrar personajes ni grupos.'
             },
             {
                 icon: '👁️',
@@ -122,14 +122,14 @@ export const TMT_HELP_SECTIONS: TmtHelpSection[] = [
         intro: 'Compara de un vistazo características, combate, defensas, habilidades (con bonificadores por nivel), poderes, hechizos y módulos tecnológicos.',
         tips: [
             {
-                icon: '🔎',
-                title: 'Filtros combinables',
-                description: 'Combina el filtro por Rol (Todos / PJs / PNJs) con los grupos activos para comparar solo al grupo de héroes o a los antagonistas de una escena.'
+                icon: '⚡',
+                title: 'Vistas rápidas (Presets)',
+                description: 'Usa los presets de 1 clic: Combate (PV, EQM, Iniciativa y defensas), Pasivas / Exploración (PER, INT, VOL y habilidades perceptivas/sociales), Características, Poderes y Magia, o Personalizado.'
             },
             {
-                icon: '🧩',
-                title: 'Secciones activables',
-                description: 'Activa o desactiva columnas de Características, Combate, Otros, Habilidades, Poderes, Hechizos y Módulos para centrarte solo en lo que necesitas consultar (por ejemplo, Percepción o Parada Física de toda la mesa).'
+                icon: '🔎',
+                title: 'Buscador de columnas, ordenación y máximos',
+                description: 'Escribe en el buscador de columnas (ej. "Percepción" o "Mecánica") para buscar en todas las secciones a la vez. Haz clic en cualquier cabecera para ordenar de mayor a menor; el valor más alto de cada columna se resalta automáticamente.'
             }
         ]
     },

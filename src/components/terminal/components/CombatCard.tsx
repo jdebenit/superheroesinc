@@ -1,7 +1,15 @@
 
 import { useMemo } from 'react';
 import { type TmtCharacterEntry } from '../hooks/useTmtStore';
-import { charName, getStatValue, openPlayerTerminal } from '../utils/tmtUtils';
+import {
+    charName,
+    getStatValue,
+    getBaseIniciativa,
+    getIniciativa,
+    getAcciones,
+    INITIATIVE_MODS,
+    openPlayerTerminal
+} from '../utils/tmtUtils';
 import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import CharacterSheet from '../../character/CharacterSheet';
 import MiniStatCard from './MiniStatCard';
@@ -9,56 +17,142 @@ import TerminalAvatar from './TerminalAvatar';
 
 interface CombatCardProps {
     entry: TmtCharacterEntry;
+    index: number;
+    isCurrent: boolean;
     onOpenEdit: (id: string, type: 'health' | 'mental' | 'willpower') => void;
-    onOpenHistory: (id: string, type: 'health' | 'mental' | 'willpower') => void;
+    onOpenHistory: (id: string) => void;
+    onUpdateUsedActions: (id: string, count: number) => void;
+    onUpdateInitiative: (id: string, value: number, roll?: number) => void;
+    onUpdateModifier: (id: string, value: number) => void;
+    onToggleVisibility: (id: string) => void;
     onUpdateCombatNote: (id: string, note: string) => void;
 }
 
 
-export default function CombatCard({ entry, onOpenEdit, onOpenHistory, onUpdateCombatNote }: CombatCardProps) {
+export default function CombatCard({
+    entry,
+    index,
+    isCurrent,
+    onOpenEdit,
+    onOpenHistory,
+    onUpdateUsedActions,
+    onUpdateInitiative,
+    onUpdateModifier,
+    onToggleVisibility,
+    onUpdateCombatNote
+}: CombatCardProps) {
     const isNpc = entry.role === 'pnj';
     const displayName = charName(entry);
     const sheetData = useMemo(() => useCharacterSheetData(entry.characterData), [entry.characterData]);
     const os = sheetData.otherStats;
+    const maxActions = getAcciones(entry);
+    const historyCount = entry.history?.length || 0;
 
     return (
-        <div className={`tmt-combat-card`}>
+        <div className={`tmt-combat-card${isCurrent ? ' is-current-turn' : ''}${entry.isHidden ? ' is-hidden-card' : ''}`}>
             <div className="tmt-combat-card-header">
-                <TerminalAvatar
-                    icon={entry.characterData.icon}
-                    name={displayName}
-                    className={`tmt-entity-avatar${isNpc ? ' npc' : ''}`}
-                    onClick={() => openPlayerTerminal(entry)}
-                    title="Abrir terminal del jugador"
+                <span className={`combat-turn-rank${isCurrent ? ' active' : ''}`}>{index + 1}</span>
+                <CharacterSheet
+                    character={entry.characterData}
+                    renderTrigger={(open) => (
+                        <button
+                            type="button"
+                            className="combat-card-identity-btn"
+                            onClick={open}
+                            title="Abrir ficha detallada"
+                        >
+                            <TerminalAvatar
+                                icon={entry.characterData.icon}
+                                name={displayName}
+                                className={`tmt-entity-avatar${isNpc ? ' npc' : ''}`}
+                            />
+                            <div className="combat-card-title-wrap">
+                                <p className="tmt-combat-card-name">
+                                    {displayName}
+                                    {entry.isHidden && <span className="hidden-label"> (Oculto)</span>}
+                                </p>
+                                <span className={`tmt-combat-card-badge ${entry.role}`}>
+                                    {entry.role.toUpperCase()}
+                                </span>
+                            </div>
+                        </button>
+                    )}
                 />
 
-                <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <p 
-                            className="tmt-combat-card-name" 
-                            onClick={() => openPlayerTerminal(entry)} 
-                            style={{ cursor: 'pointer' }}
-                            title="Abrir terminal del jugador"
-                        >{displayName}</p>
-
-                        <div className="row-actions">
-                            <CharacterSheet
-                                character={entry.characterData}
-                                renderTrigger={(open) => (
-                                    <button type="button" className="row-action-btn" onClick={open} title="Ver ficha detallada">📋</button>
-                                )}
-                            />
-                            <button type="button" className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'health')} title="Historial PV">❤️</button>
-                            <button type="button" className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'mental')} title="Historial EQM">🧠</button>
-                            <button type="button" className="row-action-btn" onClick={() => onOpenHistory(entry.id, 'willpower')} title="Historial VLT">✨</button>
-                        </div>
-                    </div>
-                    <span className={`tmt-combat-card-badge ${entry.role}`}>
-                        {entry.role.toUpperCase()}
-                    </span>
+                <div className="row-actions">
+                    <button
+                        type="button"
+                        className="row-action-btn"
+                        onClick={() => onOpenHistory(entry.id)}
+                        title={`Historial de cambios (${historyCount})`}
+                    >
+                        📜{historyCount > 0 && <span className="action-count-dot">{historyCount}</span>}
+                    </button>
+                    <button
+                        type="button"
+                        className={`row-action-btn${entry.isHidden ? ' is-muted' : ''}`}
+                        onClick={() => onToggleVisibility(entry.id)}
+                        title={entry.isHidden ? 'Oculto en TPT (clic para mostrar)' : 'Visible en TPT (clic para ocultar)'}
+                    >
+                        {entry.isHidden ? '👁️‍🗨️' : '👁️'}
+                    </button>
+                    <button
+                        type="button"
+                        className="row-action-btn"
+                        onClick={() => openPlayerTerminal(entry)}
+                        title="Abrir en Tactic Player Terminal (TPT)"
+                    >
+                        🎮
+                    </button>
                 </div>
             </div>
 
+            <div className="combat-card-init-strip">
+                <div className="tmt-initiative-actions-tracker" title="Acciones por asalto (clic para marcar/desmarcar)">
+                    {Array.from({ length: maxActions }).map((_, dotIdx) => (
+                        <span
+                            key={dotIdx}
+                            className={`tmt-action-dot${(entry.usedActions || 0) > dotIdx ? ' used' : ''}`}
+                            title={`Acción ${dotIdx + 1} de ${maxActions}`}
+                            onClick={() =>
+                                onUpdateUsedActions(entry.id, (entry.usedActions || 0) > dotIdx ? dotIdx : dotIdx + 1)
+                            }
+                        />
+                    ))}
+                </div>
+                <div className="combat-init-controls">
+                    <span className="tmt-initiative-icon" title="Iniciativa">⚡</span>
+                    <input
+                        type="number"
+                        className="tmt-initiative-input combat-init-input"
+                        value={getIniciativa(entry)}
+                        onChange={(ev) => onUpdateInitiative(entry.id, parseInt(ev.target.value, 10) || 0)}
+                    />
+                    <button
+                        type="button"
+                        className="tmt-dice-btn combat-mini-btn"
+                        title={`Tirar 1d100 + Base (${getBaseIniciativa(entry)})`}
+                        onClick={() => {
+                            const roll = Math.floor(Math.random() * 100) + 1;
+                            onUpdateInitiative(entry.id, getBaseIniciativa(entry) + roll, roll);
+                        }}
+                    >
+                        🎲
+                    </button>
+                    <select
+                        className="tmt-initiative-mod-select combat-mod-select"
+                        title="Modificador de iniciativa"
+                        value={entry.initiativeMod || 0}
+                        onChange={(ev) => onUpdateModifier(entry.id, parseInt(ev.target.value, 10))}
+                    >
+                        {INITIATIVE_MODS.map((m) => (
+                            <option key={m.label} value={m.value}>
+                                {m.value === 0 ? 'Normal' : `${m.label} (${m.value})`}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            </div>
 
             <div className="tmt-combat-card-body">
                 <MiniStatCard
@@ -67,7 +161,6 @@ export default function CombatCard({ entry, onOpenEdit, onOpenHistory, onUpdateC
                     current={entry.currentHealth || 0}
                     type="health"
                     onEdit={() => onOpenEdit(entry.id, 'health')}
-                    onViewHistory={() => onOpenHistory(entry.id, 'health')}
                 />
                 <MiniStatCard
                     label="EQM"
@@ -75,7 +168,6 @@ export default function CombatCard({ entry, onOpenEdit, onOpenHistory, onUpdateC
                     current={entry.currentMental || 0}
                     type="mental"
                     onEdit={() => onOpenEdit(entry.id, 'mental')}
-                    onViewHistory={() => onOpenHistory(entry.id, 'mental')}
                 />
                 <MiniStatCard
                     label="VLT"
@@ -83,10 +175,8 @@ export default function CombatCard({ entry, onOpenEdit, onOpenHistory, onUpdateC
                     current={entry.currentWillpower || 0}
                     type="willpower"
                     onEdit={() => onOpenEdit(entry.id, 'willpower')}
-                    onViewHistory={() => onOpenHistory(entry.id, 'willpower')}
                     color="#9b59b6"
                 />
-
 
                 <div className="tmt-combat-stats-extras">
                     <div className="tmt-stat-extra"><span className="label">Parada Física</span> <span className="value">{getStatValue(os, "Parada Física")}</span></div>

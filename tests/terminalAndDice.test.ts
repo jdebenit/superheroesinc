@@ -17,6 +17,11 @@ import {
     buildCopyCharacterData,
     type WebCatalogEntry
 } from '../src/components/terminal/utils/webCatalog';
+import {
+    parseComparableNumber,
+    selectComparativaColumns,
+    type ComparativaColumn
+} from '../src/components/terminal/utils/comparativaUtils';
 import type { TmtStore, TmtCharacterEntry } from '../src/components/terminal/hooks/tmtTypes';
 
 function createEmptyStore(): TmtStore {
@@ -320,6 +325,53 @@ describe('Reducer de Tactic Master Terminal (tmtReducer)', () => {
         expect(state.characters[0].combatNote).toBe('Cubierto tras escombros (-20)');
     });
 
+    it('reinicia el combate con RESET_COMBAT conservando personajes, grupos y detalles', () => {
+        let state = createEmptyStore();
+        state = tmtReducer(state, {
+            type: 'UPDATE_DETAILS',
+            details: { name: 'Hijos del Eje', description: 'Stalingrado', notes: 'Notas GM' }
+        });
+        state = tmtReducer(state, { type: 'ADD_GROUP', name: 'Blitzkrieg', color: '#ef4444' });
+        const groupId = state.groups[0].id;
+        state = tmtReducer(state, {
+            type: 'ADD_CHARACTER',
+            id: 'drache',
+            role: 'pj',
+            groupIds: [groupId],
+            characterData: {
+                name: 'Drache',
+                combatstats: { 'Puntos de Vida': 100, 'Equilibrio Mental': 70 },
+                attributes: { values: { Voluntad: 60 } },
+            },
+        });
+        state = tmtReducer(state, { type: 'UPDATE_CHARACTER_STAT', charId: 'drache', statType: 'health', change: -40, notes: 'T-34' });
+        state = tmtReducer(state, { type: 'UPDATE_CHARACTER_INITIATIVE', id: 'drache', initiative: 95, roll: 55 });
+        state = tmtReducer(state, { type: 'UPDATE_CHARACTER_USED_ACTIONS', id: 'drache', usedActions: 2 });
+        state = tmtReducer(state, { type: 'UPDATE_CHARACTER_COMBAT_NOTE', id: 'drache', note: 'Aturdido' });
+        state = tmtReducer(state, { type: 'UPDATE_COMBAT_STATE', turn: 2, round: 4 });
+
+        state = tmtReducer(state, { type: 'RESET_COMBAT' });
+
+        expect(state.currentTurn).toBe(0);
+        expect(state.currentRound).toBe(1);
+        expect(state.details?.name).toBe('Hijos del Eje');
+        expect(state.groups).toHaveLength(1);
+        expect(state.characters).toHaveLength(1);
+        expect(state.characters[0]).toMatchObject({
+            id: 'drache',
+            groupIds: [groupId],
+            currentHealth: 100,
+            currentMental: 70,
+            currentWillpower: 60,
+            usedActions: 0,
+            initiative: undefined,
+            roll: undefined,
+            initiativeMod: 0,
+            history: [],
+            combatNote: '',
+        });
+    });
+
     it('migra techModules antiguos ({ installed }, { items }, techmodules) al formato final de array al sanitizar', () => {
         const legacyStore = {
             meta: { version: '0.1.0', savedAt: '2025-01-01', generator: 'SHI-TMT' },
@@ -434,5 +486,41 @@ describe('Catálogo Web para TMT (webCatalog)', () => {
         const sanitized = sanitizeStore(JSON.parse(raw));
         expect(sanitized.characters.length).toBeGreaterThan(0);
         expect(sanitized.details?.name).toBeTruthy();
+    });
+});
+
+describe('Utilidades de Comparativa (comparativaUtils)', () => {
+    it('parsea valores numéricos de stats, porcentajes y rangos entre paréntesis', () => {
+        expect(parseComparableNumber('135%')).toBe(135);
+        expect(parseComparableNumber('140')).toBe(140);
+        expect(parseComparableNumber('+20')).toBe(20);
+        expect(parseComparableNumber('Elevado (41)')).toBe(41);
+        expect(parseComparableNumber('-')).toBeNull();
+        expect(parseComparableNumber('✓')).toBeNull();
+    });
+
+    it('selecciona columnas por preset o por búsqueda global ignorando acentos', () => {
+        const cols: ComparativaColumn[] = [
+            { id: 'attributes:Percepción', section: 'attributes', label: 'Percepción', shortLabel: 'PER' },
+            { id: 'combat:Puntos de Vida', section: 'combat', label: 'Puntos de Vida' },
+            { id: 'other:Parada Fisica', section: 'other', label: 'Parada Fisica' },
+            { id: 'skills:Mecánica', section: 'skills', label: 'Mecánica' },
+            { id: 'powers:Teleportación', section: 'powers', label: 'Teleportación' },
+        ];
+
+        expect(selectComparativaColumns(cols, 'combate', [], '').map((c) => c.id)).toEqual([
+            'combat:Puntos de Vida',
+            'other:Parada Fisica',
+        ]);
+        expect(selectComparativaColumns(cols, 'pasivas', [], '').map((c) => c.id)).toEqual([
+            'attributes:Percepción',
+        ]);
+        expect(selectComparativaColumns(cols, 'poderes', [], '').map((c) => c.id)).toEqual([
+            'powers:Teleportación',
+        ]);
+        // La búsqueda busca en todas las secciones aunque el preset activo sea 'combate'
+        expect(selectComparativaColumns(cols, 'combate', [], 'mecanica').map((c) => c.id)).toEqual([
+            'skills:Mecánica',
+        ]);
     });
 });

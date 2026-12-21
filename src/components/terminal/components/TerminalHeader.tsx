@@ -12,6 +12,7 @@ interface TerminalHeaderProps {
     character?: any;
     adaptedCharacter?: any;
     importLabel?: string;
+    resetLabel?: string;
     showCharacterSheet?: boolean;
 }
 
@@ -26,6 +27,7 @@ export default function TerminalHeader({
     character,
     adaptedCharacter,
     importLabel = "Importar TPT",
+    resetLabel = "🔄 Reset",
     showCharacterSheet = false
 }: TerminalHeaderProps) {
     const triggerImportInput = () => {
@@ -101,7 +103,7 @@ export default function TerminalHeader({
                 )}
                 {onReset && (
                     <button onClick={onReset} className="reset-btn">
-                        🔄 Reset
+                        {resetLabel}
                     </button>
                 )}
             </div>

@@ -20,7 +20,7 @@ export default function TacticMasterTerminal() {
         addCharacter, removeCharacter, updateCharacterRole, toggleCharacterGroup,
         addGroup, updateGroup, deleteGroup, updateCharacterInitiative, updateCharacterInitiativeMod,
         updateCharacterUsedActions, updateCharacterCombatNote, updateCharacterStat, updateActiveCombatGroups, toggleCharacterVisibility,
-        deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetStore,
+        deleteCharacterHistoryEntry, updateDetails, updateCombatState, resetAllActions, resetCombat, resetStore,
         exportStore, importStore, importStoreFromUrl
     } = useTmtStore();
 
@@ -80,8 +80,9 @@ export default function TacticMasterTerminal() {
                 }}
                 onExport={exportStore}
                 onHelp={() => setIsHelpOpen(true)}
-                onReset={() => window.confirm('¿Borrar toda la sesión actual (personajes, grupos, combate y notas)?') && resetStore()}
+                onReset={() => window.confirm('¿Vaciar toda la sesión actual (personajes, grupos, combate y notas)?') && resetStore()}
                 importLabel="Importar TMT"
+                resetLabel="🗑️ Vaciar sesión"
                 showCharacterSheet={false}
             />
 
@@ -138,6 +139,8 @@ export default function TacticMasterTerminal() {
                         characters={characters}
                         groups={groups}
                         activeGroupIds={store.activeCombatGroupIds || []}
+                        details={store.details || { name: '', description: '', notes: '' }}
+                        onUpdateDetails={updateDetails}
                         onUpdateActiveGroups={updateActiveCombatGroups}
                         onUpdateInitiative={updateCharacterInitiative}
                         onUpdateInitiativeMod={updateCharacterInitiativeMod}
@@ -146,6 +149,7 @@ export default function TacticMasterTerminal() {
                         onUpdateStat={updateCharacterStat}
                         onDeleteHistoryEntry={deleteCharacterHistoryEntry}
                         onResetAllActions={resetAllActions}
+                        onResetCombat={resetCombat}
                         onToggleVisibility={toggleCharacterVisibility}
                         currentTurn={store.currentTurn || 0}
                         currentRound={store.currentRound || 1}
