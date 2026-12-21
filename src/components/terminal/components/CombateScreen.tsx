@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { type TmtCharacterEntry, type TmtGroup, type HistoryEntry } from '../hooks/useTmtStore';
 import { charName, getIniciativa, getBaseIniciativa } from '../utils/tmtUtils';
+import { getCharacterAbsorption } from '../utils/tmtLogic';
 import GroupFilterBar from './GroupFilterBar';
 import CombatCard from './CombatCard';
 import CombatTable from './CombatTable';
@@ -74,6 +75,9 @@ export default function CombateScreen({
     const safeTurn = sorted.length > 0 ? Math.min(currentTurn, sorted.length - 1) : 0;
     const activeCombatant = sorted[safeTurn];
     const selectedChar = characters.find(c => c.id === (editModal.isOpen ? editModal.charId : historyModal.charId));
+    const selectedAbsorption = editModal.isOpen && selectedChar
+        ? getCharacterAbsorption(selectedChar.characterData, editModal.type)
+        : null;
 
     const toggleGroup = (groupId: string) => {
         const next = activeGroupIds.includes(groupId)
@@ -92,8 +96,10 @@ export default function CombateScreen({
         setHistoryModal({ isOpen: true, charId: id });
     };
 
-    const handleApply = () => {
-        onUpdateStat(editModal.charId, editModal.type, parseInt(changeVal, 10) || 0, notes);
+    const handleApply = (overrideDelta?: number, overrideNotes?: string) => {
+        const finalDelta = overrideDelta !== undefined ? overrideDelta : (parseInt(changeVal, 10) || 0);
+        const finalNotes = overrideNotes !== undefined ? overrideNotes : notes;
+        onUpdateStat(editModal.charId, editModal.type, finalDelta, finalNotes);
         setEditModal(prev => ({ ...prev, isOpen: false }));
     };
 
@@ -290,6 +296,8 @@ export default function CombateScreen({
                     onChangeValueChange={setChangeVal}
                     onNotesChange={setNotes}
                     onApply={handleApply}
+                    absorptionValue={selectedAbsorption?.value}
+                    absorptionLabel={selectedAbsorption?.label}
                 />
             )}
 

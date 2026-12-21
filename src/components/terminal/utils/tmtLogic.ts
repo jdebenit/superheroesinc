@@ -72,3 +72,87 @@ export function extractVitals(characterData: any, activeFormId: string = 'base')
 export function calculateStatChange(current: number, max: number, change: number): number {
     return Math.max(0, Math.min(max, current + change));
 }
+
+export type AbsorptionMode = 'full' | 'half' | 'third' | 'ignore';
+
+export interface DamageCalculationResult {
+    rawDamage: number;
+    baseAbsorption: number;
+    effectiveAbsorption: number;
+    netDamage: number;
+    delta: number;
+    autoNote: string;
+}
+
+/**
+ * Calculates net damage after applying physical/mental damage absorption (DAF/DAM),
+ * supporting full (x1), half (/2), one-third (/3 for slashing weapons) and ignored (0) absorption.
+ */
+export function calculateAbsorbedDamage(
+    rawDamage: number,
+    baseAbsorption: number,
+    mode: AbsorptionMode,
+    absorptionLabel: string = 'DA'
+): DamageCalculationResult {
+    const cleanRaw = Math.max(0, Math.floor(Number(rawDamage) || 0));
+    const cleanBase = Math.max(0, Math.floor(Number(baseAbsorption) || 0));
+
+    let effectiveAbsorption = cleanBase;
+    let modeSuffix = '';
+
+    if (mode === 'half') {
+        effectiveAbsorption = Math.floor(cleanBase / 2);
+        modeSuffix = ' (1/2)';
+    } else if (mode === 'third') {
+        effectiveAbsorption = Math.floor(cleanBase / 3);
+        modeSuffix = ' (1/3 cortante)';
+    } else if (mode === 'ignore') {
+        effectiveAbsorption = 0;
+    }
+
+    const netDamage = Math.max(0, cleanRaw - effectiveAbsorption);
+    const delta = netDamage > 0 ? -netDamage : 0;
+
+    let autoNote = '';
+    if (cleanRaw > 0) {
+        if (mode === 'ignore') {
+            autoNote = `Daño ${cleanRaw} (ignora ${absorptionLabel}) = -${netDamage}`;
+        } else {
+            autoNote = `Daño ${cleanRaw} − ${absorptionLabel} ${effectiveAbsorption}${modeSuffix} = ${netDamage > 0 ? `-${netDamage}` : '0 (absorbido)'}`;
+        }
+    }
+
+    return {
+        rawDamage: cleanRaw,
+        baseAbsorption: cleanBase,
+        effectiveAbsorption,
+        netDamage,
+        delta,
+        autoNote,
+    };
+}
+
+/**
+ * Resolves the character's physical (DAF) or mental (DAM) damage absorption
+ * using the centralized CharacterSheet engine.
+ */
+export function getCharacterAbsorption(
+    characterData: any,
+    statType: 'health' | 'mental' | 'willpower',
+    activeFormId: string = 'base'
+): { value: number; label: string } | null {
+    if (statType === 'willpower') return null;
+
+    const sheetData = useCharacterSheetData(characterData || {}, activeFormId);
+    const targetLabel = statType === 'health' ? 'Daño absorbido físico' : 'Daño absorbido mental';
+    const shortLabel = statType === 'health' ? 'DAF' : 'DAM';
+
+    const normalize = (str: string) =>
+        str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+    const match = sheetData.otherStats.find(
+        (s) => normalize(s.label) === normalize(targetLabel)
+    );
+    const parsed = match ? parseStatNumber(match.value) : 0;
+    return { value: Math.max(0, parsed), label: shortLabel };
+}

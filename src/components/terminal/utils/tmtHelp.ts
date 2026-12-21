@@ -98,9 +98,9 @@ export const TMT_HELP_SECTIONS: TmtHelpSection[] = [
                 description: 'Los círculos bajo el nombre indican las acciones del personaje. Haz clic para marcarlas como usadas. Al pulsar "🔄 Sig. Asalto" o completar la vuelta con "Sig. Combatiente ▶", se resetean.'
             },
             {
-                icon: '❤️',
-                title: 'Editar PV, EQM, Voluntad y ver Ficha o Historial',
-                description: 'Haz clic en el nombre/avatar de cualquier combatiente para abrir su ficha completa, en PV/EQM/VLT para sumar o restar puntos, y en 📜 para ver el historial unificado (y deshacer cambios). Usa 🎮 solo si quieres abrir su Tactic Player Terminal.'
+                icon: '💥',
+                title: 'Calculadora de daño con DAF/DAM, Ficha e Historial',
+                description: 'Haz clic en PV o EQM para abrir la calculadora de daño con absorción automática (Normal ×1, Mitad ÷2, Un tercio ÷3 para armas cortantes o Ignorar DA) o cambiar a ajuste manual. Clic en el nombre abre la ficha y 📜 el historial unificado.'
             },
             {
                 icon: '🔄',

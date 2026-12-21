@@ -2,7 +2,12 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseAndRollDice } from '../src/utils/diceLogic';
-import { extractVitals, calculateStatChange } from '../src/components/terminal/utils/tmtLogic';
+import {
+    extractVitals,
+    calculateStatChange,
+    calculateAbsorbedDamage,
+    getCharacterAbsorption
+} from '../src/components/terminal/utils/tmtLogic';
 import {
     getBaseIniciativa,
     getIniciativa,
@@ -136,6 +141,51 @@ describe('Utilidades de Vitales (tmtLogic)', () => {
         expect(calculateStatChange(50, 80, -20)).toBe(30);
         expect(calculateStatChange(10, 80, -30)).toBe(0);
         expect(calculateStatChange(70, 80, 25)).toBe(80);
+    });
+
+    it('calcula daño absorbido con modos Normal (x1), Mitad (/2), Un tercio (/3 cortante) e Ignorar (0)', () => {
+        expect(calculateAbsorbedDamage(85, 30, 'full', 'DAF')).toMatchObject({
+            effectiveAbsorption: 30,
+            netDamage: 55,
+            delta: -55,
+        });
+        expect(calculateAbsorbedDamage(85, 30, 'half', 'DAF')).toMatchObject({
+            effectiveAbsorption: 15,
+            netDamage: 70,
+            delta: -70,
+        });
+        // Armas cortantes: DA reducida a un tercio (floor(35 / 3) = 11)
+        const slashing = calculateAbsorbedDamage(50, 35, 'third', 'DAF');
+        expect(slashing).toMatchObject({
+            effectiveAbsorption: 11,
+            netDamage: 39,
+            delta: -39,
+        });
+        expect(slashing.autoNote).toContain('1/3 cortante');
+
+        expect(calculateAbsorbedDamage(40, 30, 'ignore', 'DAM')).toMatchObject({
+            effectiveAbsorption: 0,
+            netDamage: 40,
+            delta: -40,
+        });
+
+        // Absorción total (0 daño)
+        expect(calculateAbsorbedDamage(20, 30, 'full', 'DAF')).toMatchObject({
+            netDamage: 0,
+            delta: 0,
+        });
+    });
+
+    it('obtiene DAF y DAM desde CharacterSheetData y devuelve null para Voluntad', () => {
+        const tank = {
+            otherstats: {
+                'Daño absorbido físico': '100',
+                'Daño absorbido mental': { total: 20, personalizado: '40' },
+            },
+        };
+        expect(getCharacterAbsorption(tank, 'health')).toEqual({ value: 100, label: 'DAF' });
+        expect(getCharacterAbsorption(tank, 'mental')).toEqual({ value: 40, label: 'DAM' });
+        expect(getCharacterAbsorption(tank, 'willpower')).toBeNull();
     });
 });
 
