@@ -1,4 +1,3 @@
-import React from 'react';
 import { getInitials, normalizeCharacterIconUrl } from '../../../utils/characterDisplay';
 
 interface TerminalAvatarProps {

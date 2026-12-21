@@ -9,7 +9,7 @@ import {
     INITIATIVE_MODS,
     openPlayerTerminal
 } from '../utils/tmtUtils';
-import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { computeCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import { getPowerTransformationConfig, WEREWOLF_TRANSITION_FORM_ID } from '../../../utils/calculations/formCalculations';
 import CharacterSheet from '../../character/CharacterSheet';
 import TerminalAvatar from './TerminalAvatar';
@@ -42,9 +42,9 @@ export default function CombatTable({
     onUpdateForm
 }: CombatTableProps) {
     const sheetDataById = useMemo(() => {
-        const map = new Map<string, ReturnType<typeof useCharacterSheetData>>();
+        const map = new Map<string, ReturnType<typeof computeCharacterSheetData>>();
         characters.forEach((c) => {
-            map.set(c.id, useCharacterSheetData(c.characterData, c.activeFormId || 'base'));
+            map.set(c.id, computeCharacterSheetData(c.characterData, c.activeFormId || 'base'));
         });
         return map;
     }, [characters]);

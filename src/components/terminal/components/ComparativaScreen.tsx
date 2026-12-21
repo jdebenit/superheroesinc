@@ -9,7 +9,7 @@ import {
     type ComparativaPresetId,
     type ComparativaSection,
 } from '../utils/comparativaUtils';
-import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { computeCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import CharacterSheet from '../../character/CharacterSheet';
 import GroupFilterBar from './GroupFilterBar';
 import TerminalAvatar from './TerminalAvatar';
@@ -67,9 +67,9 @@ export default function ComparativaScreen({ characters, groups }: ComparativaScr
 
     // Centralized projection via CharacterSheet engine (respecting activeFormId)
     const sheetDataById = useMemo(() => {
-        const map = new Map<string, ReturnType<typeof useCharacterSheetData>>();
+        const map = new Map<string, ReturnType<typeof computeCharacterSheetData>>();
         characters.forEach((c) => {
-            map.set(c.id, useCharacterSheetData(c.characterData, c.activeFormId || 'base'));
+            map.set(c.id, computeCharacterSheetData(c.characterData, c.activeFormId || 'base'));
         });
         return map;
     }, [characters]);

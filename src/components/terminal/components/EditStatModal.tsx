@@ -56,7 +56,7 @@ export default function EditStatModal({
     const activeDelta = mode === 'damage' ? damageCalc.delta : parsedManualDelta;
     const previewValue = Math.max(0, currentValue + activeDelta);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (mode === 'damage') {
             if (damageCalc.rawDamage <= 0) return;

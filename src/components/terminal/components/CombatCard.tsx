@@ -10,7 +10,7 @@ import {
     INITIATIVE_MODS,
     openPlayerTerminal
 } from '../utils/tmtUtils';
-import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { computeCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import { getPowerTransformationConfig, WEREWOLF_TRANSITION_FORM_ID } from '../../../utils/calculations/formCalculations';
 import CharacterSheet from '../../character/CharacterSheet';
 import MiniStatCard from './MiniStatCard';
@@ -47,7 +47,7 @@ export default function CombatCard({
     const isNpc = entry.role === 'pnj';
     const displayName = charName(entry);
     const sheetData = useMemo(
-        () => useCharacterSheetData(entry.characterData, entry.activeFormId || 'base'),
+        () => computeCharacterSheetData(entry.characterData, entry.activeFormId || 'base'),
         [entry.characterData, entry.activeFormId]
     );
     const os = sheetData.otherStats;

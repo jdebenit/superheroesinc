@@ -1,7 +1,7 @@
 import { type TmtCharacterEntry } from '../hooks/tmtTypes';
 import { getInitials, getCharacterDisplayName, getCharacterSubtitle } from '../../../utils/characterDisplay';
 import { getStatDisplayValue } from '../../../utils/characterCalculations';
-import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { computeCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 
 export const INITIATIVE_MODS = [
     { label: 'Ninguno', value: 0 },
@@ -45,7 +45,7 @@ export function getIniciativa(entry: TmtCharacterEntry): number {
  * (respecting the character's currently active transformation/form).
  */
 export function getBaseIniciativa(entry: TmtCharacterEntry): number {
-    const sheetData = useCharacterSheetData(entry.characterData || {}, entry.activeFormId || 'base');
+    const sheetData = computeCharacterSheetData(entry.characterData || {}, entry.activeFormId || 'base');
     const initEntry = sheetData.combatStats.find((s) => s.label === 'Iniciativa y Reflejos');
     if (initEntry) {
         const parsed = parseInt(initEntry.value, 10);
@@ -68,7 +68,7 @@ export function getAcciones(entry: TmtCharacterEntry): number {
         }
     }
 
-    const sheetData = useCharacterSheetData(entry.characterData || {}, formId);
+    const sheetData = computeCharacterSheetData(entry.characterData || {}, formId);
     const actionsEntry = sheetData.combatStats.find((s) => s.label === 'Acciones por asalto');
     if (actionsEntry) {
         const parsed = parseInt(actionsEntry.value, 10);
@@ -78,7 +78,7 @@ export function getAcciones(entry: TmtCharacterEntry): number {
 }
 
 /**
- * Robustly extract a value from a stat source (Object, StatItem[] from useCharacterSheetData, or Array of "Key: Value" strings).
+ * Robustly extract a value from a stat source (Object, StatItem[] from computeCharacterSheetData, or Array of "Key: Value" strings).
  */
 export function getStatValue(source: any, label: string): string {
     if (!source) return '-';

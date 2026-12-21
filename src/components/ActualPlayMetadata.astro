@@ -157,7 +157,7 @@ if (typeof item.body === "string") {
                                                     href={charUrl}
                                                     class="bio-link-icon"
                                                     title={`Ver biografía de ${player.character}`}
-                                                    onclick="event.stopPropagation()"
+                                                    onclick="arguments[0].stopPropagation()"
                                                 >
                                                     📄
                                                 </a>
@@ -314,7 +314,7 @@ if (typeof item.body === "string") {
                                                     href={charUrl}
                                                     class="bio-link-icon"
                                                     title={`Ver biografía de ${npc.name}`}
-                                                    onclick="event.stopPropagation()"
+                                                    onclick="arguments[0].stopPropagation()"
                                                 >
                                                     📄
                                                 </a>

@@ -29,7 +29,7 @@ import { calculateCharacterPCBreakdown } from '../../../utils/calculations/pcCal
  * Al ser una función pura libre de hooks internos, puede invocarse directamente en tests de integración
  * y memoizarse con `useMemo` en `CharacterSheet.tsx`.
  */
-export const useCharacterSheetData = (
+export const computeCharacterSheetData = (
     character: any,
     activeFormId: string = 'base',
     providedTotalPCs?: number | string
@@ -199,3 +199,6 @@ export const useCharacterSheetData = (
         equipmentData
     };
 };
+
+/** Alias retrocompatible para componentes React y tests existentes. */
+export const useCharacterSheetData = computeCharacterSheetData;

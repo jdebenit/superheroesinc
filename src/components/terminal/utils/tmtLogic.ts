@@ -1,4 +1,4 @@
-import { useCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
+import { computeCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import { getStatDisplayValue } from '../../../utils/characterCalculations';
 
 function parseStatNumber(value: unknown): number {
@@ -35,7 +35,7 @@ function findStatInSource(source: any, matchers: string[]): number {
  * StatBreakdown overrides and legacy formats).
  */
 export function extractVitals(characterData: any, activeFormId: string = 'base') {
-    const sheetData = useCharacterSheetData(characterData || {}, activeFormId);
+    const sheetData = computeCharacterSheetData(characterData || {}, activeFormId);
     const activeChar = sheetData.activeCharacter || characterData || {};
 
     const pvEntry = sheetData.combatStats.find((s) => s.label === 'Puntos de Vida');
@@ -143,7 +143,7 @@ export function getCharacterAbsorption(
 ): { value: number; label: string } | null {
     if (statType === 'willpower') return null;
 
-    const sheetData = useCharacterSheetData(characterData || {}, activeFormId);
+    const sheetData = computeCharacterSheetData(characterData || {}, activeFormId);
     const targetLabel = statType === 'health' ? 'Daño absorbido físico' : 'Daño absorbido mental';
     const shortLabel = statType === 'health' ? 'DAF' : 'DAM';
 
