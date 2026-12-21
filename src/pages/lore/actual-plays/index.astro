@@ -1,0 +1,881 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import { getReadingTime } from "../../../utils/readingTime";
+import { detectReplayScript, normalizeSlug } from "../../../utils/loreResolver";
+
+const allActualPlays = (await getCollection("lore"))
+  .filter((item) => item.data.category === "actual-plays")
+  .map((item) => {
+    const slug = item.id.split("/").pop() || item.id;
+    const videos = item.data.videos || [];
+    const hasVideo = videos.length > 0;
+    const hasReplay = detectReplayScript(item.body, item.data.hasReplayScript);
+    const hasLoreLinks = Boolean(
+      item.data.consequences ||
+        (item.data.relatedLore && item.data.relatedLore.length > 0),
+    );
+    const dateValue =
+      item.data.datePlayed ?? item.data.updatedDate ?? item.data.pubDate;
+    const arc = item.data.arc?.trim() || "";
+    const arcSlug = arc ? normalizeSlug(arc) : "autoconclusivas";
+    const thumbUrl = hasVideo
+      ? `https://i.ytimg.com/vi/${videos[0].youtubeId}/hqdefault.jpg`
+      : item.data.image || null;
+
+    return {
+      item,
+      slug,
+      url: `/lore/actual-plays/${slug}`,
+      videos,
+      videoCount: videos.length,
+      hasVideo,
+      hasReplay,
+      hasLoreLinks,
+      readingTime: getReadingTime(item.body),
+      dateValue,
+      arc,
+      arcSlug,
+      thumbUrl,
+    };
+  })
+  .sort((a, b) => {
+    const da = a.dateValue?.valueOf() ?? 0;
+    const db = b.dateValue?.valueOf() ?? 0;
+    if (db !== da) return db - da;
+    return a.item.data.title.localeCompare(b.item.data.title);
+  });
+
+const totalCount = allActualPlays.length;
+const videoEntriesCount = allActualPlays.filter((ap) => ap.hasVideo).length;
+const replayEntriesCount = allActualPlays.filter((ap) => ap.hasReplay).length;
+
+// Group by campaign / arc
+interface CampaignGroup {
+  name: string;
+  slug: string;
+  isStandalone: boolean;
+  entries: typeof allActualPlays;
+}
+
+const groupMap = new Map<string, CampaignGroup>();
+for (const entry of allActualPlays) {
+  const key = entry.arcSlug;
+  const existing = groupMap.get(key);
+  if (existing) {
+    existing.entries.push(entry);
+  } else {
+    groupMap.set(key, {
+      name: entry.arc || "Partidas autoconclusivas",
+      slug: key,
+      isStandalone: !entry.arc,
+      entries: [entry],
+    });
+  }
+}
+
+const campaignGroups = Array.from(groupMap.values())
+  .map((group) => ({
+    ...group,
+    entries: [...group.entries].sort((a, b) => {
+      const sa = a.item.data.session ?? Number.MAX_SAFE_INTEGER;
+      const sb = b.item.data.session ?? Number.MAX_SAFE_INTEGER;
+      if (sa !== sb) return sa - sb;
+      const da = a.dateValue?.valueOf() ?? 0;
+      const db = b.dateValue?.valueOf() ?? 0;
+      return db - da;
+    }),
+  }))
+  .sort((a, b) => {
+    if (a.isStandalone !== b.isStandalone) return a.isStandalone ? 1 : -1;
+    const latestA = Math.max(...a.entries.map((e) => e.dateValue?.valueOf() ?? 0));
+    const latestB = Math.max(...b.entries.map((e) => e.dateValue?.valueOf() ?? 0));
+    return latestB - latestA;
+  });
+
+const namedCampaignsCount = campaignGroups.filter((g) => !g.isStandalone).length;
+
+const siteUrl = (Astro.site?.toString() || "https://www.superheroes-inc.es/").replace(/\/$/, "");
+const hubSchema = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${siteUrl}/lore/actual-plays/#collection`,
+    url: `${siteUrl}/lore/actual-plays/`,
+    name: "Actual Plays — Partidas en Vídeo y SHI Replay Script",
+    description:
+      "Archivo de partidas jugadas de Superhéroes INC. Tercera Edición en vídeo (YouTube) y formato SHI Replay Script agrupadas por campaña.",
+    inLanguage: "es-ES",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: allActualPlays.length,
+      itemListElement: allActualPlays.map((ap, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${siteUrl}${ap.url}/`,
+        name: ap.item.data.title,
+      })),
+    },
+  },
+];
+---
+
+<Layout
+  title="Actual Plays — Partidas en Vídeo y SHI Replay Script"
+  description="Explora las partidas jugadas de Superhéroes INC. Tercera Edición: grabaciones de mesa en YouTube, transcripciones interactivas en formato SHI Replay Script y campañas."
+  keywords="actual plays superheroes inc, partidas rol superheroes youtube, shi replay script, campañas superheroes inc, rol español actual play"
+  extraSchema={hubSchema}
+>
+  <section class="ap-hub">
+    <header class="hub-hero paper-card">
+      <div class="hub-hero-top">
+        <span class="hub-kicker">ARCHIVO DE MESA · SUPERHÉROES INC.</span>
+        <a
+          href="https://www.youtube.com/@Ogomos"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="yt-channel-cta"
+        >
+          🎬 Canal de YouTube (@Ogomos) ↗
+        </a>
+      </div>
+
+      <h1 class="hub-title">Actual Plays</h1>
+      <p class="hub-subtitle">
+        Vive el universo de Superhéroes INC. directamente desde la mesa:
+        <strong>grabaciones completas en vídeo</strong>,{" "}
+        <strong>SHI Replay Scripts</strong> con modos de lectura y reglas
+        comentadas, y su impacto directo en la cronología y los personajes.
+      </p>
+
+      <div class="hub-stats">
+        <div class="stat-pill">
+          <span class="stat-num">{totalCount}</span>
+          <span class="stat-label">{totalCount === 1 ? "Partida" : "Partidas"}</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">{videoEntriesCount}</span>
+          <span class="stat-label">🎬 En vídeo</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">{replayEntriesCount}</span>
+          <span class="stat-label">📖 Replay Script</span>
+        </div>
+        {namedCampaignsCount > 0 && (
+          <div class="stat-pill">
+            <span class="stat-num">{namedCampaignsCount}</span>
+            <span class="stat-label">
+              {namedCampaignsCount === 1 ? "Campaña / Arco" : "Campañas y arcos"}
+            </span>
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="hub-controls" aria-label="Filtros de Actual Plays">
+      <div class="filter-group">
+        <span class="filter-label">Formato:</span>
+        <div class="filter-buttons" role="tablist" aria-label="Filtrar por formato">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="filter-btn active"
+            data-filter-format="all"
+          >
+            Todas ({totalCount})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="filter-btn"
+            data-filter-format="video"
+          >
+            🎬 En vídeo ({videoEntriesCount})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="filter-btn"
+            data-filter-format="replay"
+          >
+            📖 SHI Replay Script ({replayEntriesCount})
+          </button>
+        </div>
+      </div>
+
+      {campaignGroups.length > 1 && (
+        <div class="filter-group">
+          <span class="filter-label">Campaña / Arco:</span>
+          <div class="filter-buttons">
+            <button
+              type="button"
+              class="filter-btn campaign-btn active"
+              data-filter-arc="all"
+            >
+              Todas las campañas
+            </button>
+            {campaignGroups.map((group) => (
+              <button
+                type="button"
+                class="filter-btn campaign-btn"
+                data-filter-arc={group.slug}
+              >
+                {group.name} ({group.entries.length})
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div class="campaigns-container" data-ap-container>
+      {campaignGroups.map((group) => (
+        <section
+          class="campaign-section"
+          data-campaign-group={group.slug}
+          aria-labelledby={`campana-${group.slug}`}
+        >
+          <div class="campaign-header">
+            <div>
+              <span class="campaign-kicker">
+                {group.isStandalone ? "SESIONES INDEPENDIENTES" : "CAMPAÑA / ARCO"}
+              </span>
+              <h2 id={`campana-${group.slug}`} class="campaign-title">
+                {group.name}
+              </h2>
+            </div>
+            <span class="campaign-count">
+              {group.entries.length}{" "}
+              {group.entries.length === 1 ? "entrada" : "entradas"}
+            </span>
+          </div>
+
+          <div class="ap-grid">
+            {group.entries.map((entry) => {
+              const formats = [
+                entry.hasVideo ? "video" : null,
+                entry.hasReplay ? "replay" : null,
+              ]
+                .filter(Boolean)
+                .join(",");
+
+              return (
+                <article
+                  class="ap-card"
+                  data-ap-card
+                  data-formats={formats}
+                  data-arc={entry.arcSlug}
+                >
+                  <a href={entry.url} class="ap-card-link">
+                    <div class="ap-card-media">
+                      {entry.thumbUrl ? (
+                        <img
+                          src={entry.thumbUrl}
+                          alt={entry.item.data.title}
+                          class="ap-card-thumb"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div class="ap-card-placeholder" aria-hidden="true">
+                          <span class="placeholder-icon">📖</span>
+                          <span class="placeholder-text">SHI REPLAY SCRIPT</span>
+                        </div>
+                      )}
+
+                      {entry.hasVideo && (
+                        <span class="media-play-badge" aria-hidden="true">
+                          ▶
+                        </span>
+                      )}
+
+                      <div class="format-badges">
+                        {entry.hasVideo && (
+                          <span class="format-badge badge-video">
+                            🎬{" "}
+                            {entry.videoCount > 1
+                              ? `${entry.videoCount} vídeos`
+                              : "Vídeo"}
+                          </span>
+                        )}
+                        {entry.hasReplay && (
+                          <span class="format-badge badge-replay">
+                            📖 Replay Script
+                          </span>
+                        )}
+                        {entry.hasLoreLinks && (
+                          <span class="format-badge badge-lore">🌐 Lore</span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div class="ap-card-body">
+                      <div class="ap-card-eyebrow">
+                        {entry.item.data.session && (
+                          <span>Sesión {entry.item.data.session}</span>
+                        )}
+                        {entry.item.data.act && <span>{entry.item.data.act}</span>}
+                        {entry.item.data.gm && (
+                          <span>Guionista: {entry.item.data.gm}</span>
+                        )}
+                      </div>
+
+                      <h3 class="ap-card-title">{entry.item.data.title}</h3>
+                      <p class="ap-card-desc">{entry.item.data.description}</p>
+
+                      <div class="ap-card-footer">
+                        <span class="ap-meta-left">
+                          {entry.hasReplay
+                            ? `⏱️ ${entry.readingTime} min lectura`
+                            : entry.item.data.system || "Superhéroes INC."}
+                        </span>
+                        {entry.dateValue && (
+                          <time class="ap-meta-date">
+                            {new Date(entry.dateValue).toLocaleDateString("es-ES", {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            })}
+                          </time>
+                        )}
+                      </div>
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="empty-state hidden" data-ap-empty>
+      <p>No hay partidas que coincidan con los filtros seleccionados.</p>
+      <button type="button" class="comic-button small" data-ap-reset>
+        Mostrar todas las partidas
+      </button>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const initActualPlaysHub = () => {
+    const container = document.querySelector<HTMLElement>("[data-ap-container]");
+    if (!container || container.dataset.initialized === "true") return;
+    container.dataset.initialized = "true";
+
+    const formatButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-format]");
+    const arcButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-arc]");
+    const groups = container.querySelectorAll<HTMLElement>("[data-campaign-group]");
+    const emptyState = document.querySelector<HTMLElement>("[data-ap-empty]");
+    const resetBtn = document.querySelector<HTMLButtonElement>("[data-ap-reset]");
+
+    let activeFormat = "all";
+    let activeArc = "all";
+
+    const applyFilters = () => {
+      let totalVisible = 0;
+
+      groups.forEach((group) => {
+        const groupSlug = group.dataset.campaignGroup || "";
+        const arcMatches = activeArc === "all" || groupSlug === activeArc;
+        let visibleInGroup = 0;
+
+        const cards = group.querySelectorAll<HTMLElement>("[data-ap-card]");
+        cards.forEach((card) => {
+          const formats = (card.dataset.formats || "").split(",").filter(Boolean);
+          const formatMatches =
+            activeFormat === "all" || formats.includes(activeFormat);
+          const shouldShow = arcMatches && formatMatches;
+          card.classList.toggle("hidden", !shouldShow);
+          if (shouldShow) {
+            visibleInGroup++;
+            totalVisible++;
+          }
+        });
+
+        group.classList.toggle("hidden", visibleInGroup === 0);
+      });
+
+      emptyState?.classList.toggle("hidden", totalVisible > 0);
+    };
+
+    formatButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFormat = btn.dataset.filterFormat || "all";
+        formatButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        applyFilters();
+      });
+    });
+
+    arcButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeArc = btn.dataset.filterArc || "all";
+        arcButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        applyFilters();
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      activeFormat = "all";
+      activeArc = "all";
+      formatButtons.forEach((b) => {
+        const isAll = b.dataset.filterFormat === "all";
+        b.classList.toggle("active", isAll);
+        b.setAttribute("aria-selected", String(isAll));
+      });
+      arcButtons.forEach((b) =>
+        b.classList.toggle("active", b.dataset.filterArc === "all"),
+      );
+      applyFilters();
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initActualPlaysHub);
+  } else {
+    initActualPlaysHub();
+  }
+  document.addEventListener("astro:page-load", initActualPlaysHub);
+</script>
+
+<style>
+  .ap-hub {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+
+  .hub-hero {
+    border: 3px solid var(--color-secondary);
+    box-shadow: 8px 8px 0px var(--color-secondary);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .hub-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+
+  .hub-kicker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    text-transform: uppercase;
+  }
+
+  .yt-channel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    background: var(--color-secondary);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .yt-channel-cta:hover {
+    background: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .hub-title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    color: var(--color-secondary);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.05;
+    text-shadow: 3px 3px 0px rgba(217, 56, 30, 0.2);
+  }
+
+  .hub-subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    line-height: 1.65;
+    max-width: 54rem;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .hub-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    background: var(--color-background-alt);
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+  }
+
+  .stat-num {
+    font-family: var(--font-comic);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+  }
+
+  .hub-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    background: var(--color-background-alt);
+    border: 2px solid var(--color-secondary);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    min-width: 115px;
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 0.9rem;
+    background: #ffffff;
+    border: 2px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .filter-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .campaign-btn.active {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .campaigns-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .campaign-section.hidden,
+  .ap-card.hidden,
+  .empty-state.hidden {
+    display: none;
+  }
+
+  .campaign-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 3px solid var(--color-secondary);
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .campaign-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    text-transform: uppercase;
+  }
+
+  .campaign-title {
+    margin: 0.15rem 0 0 0;
+    font-family: var(--font-comic);
+    font-size: 1.8rem;
+    color: var(--color-secondary);
+    line-height: 1.15;
+  }
+
+  .campaign-count {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    background: var(--color-background-alt);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+  }
+
+  .ap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .ap-card {
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    box-shadow: 5px 5px 0px var(--color-secondary);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ap-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    box-shadow: 7px 7px 0px var(--color-primary);
+  }
+
+  .ap-card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .ap-card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #141622;
+    overflow: hidden;
+    border-bottom: 2px solid var(--color-secondary);
+  }
+
+  .ap-card-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .ap-card:hover .ap-card-thumb {
+    transform: scale(1.03);
+  }
+
+  .ap-card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: linear-gradient(135deg, #1d263b 0%, #2d3748 55%, #4a2545 100%);
+    color: #ffffff;
+  }
+
+  .placeholder-icon {
+    font-size: 2.3rem;
+  }
+
+  .placeholder-text {
+    font-family: var(--font-comic);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.9;
+  }
+
+  .media-play-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(217, 56, 30, 0.92);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    padding-left: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease;
+  }
+
+  .ap-card:hover .media-play-badge {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  .format-badges {
+    position: absolute;
+    left: 0.65rem;
+    bottom: 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .format-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+  }
+
+  .badge-video {
+    background: rgba(217, 56, 30, 0.92);
+  }
+
+  .badge-replay {
+    background: rgba(30, 41, 59, 0.92);
+  }
+
+  .badge-lore {
+    background: rgba(37, 99, 235, 0.9);
+  }
+
+  .ap-card-body {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.55rem;
+  }
+
+  .ap-card-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+  }
+
+  .ap-card-title {
+    margin: 0;
+    font-family: var(--font-comic);
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    line-height: 1.2;
+    transition: color 0.2s ease;
+  }
+
+  .ap-card:hover .ap-card-title {
+    color: var(--color-primary);
+  }
+
+  .ap-card-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    flex: 1;
+  }
+
+  .ap-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.7rem;
+    margin-top: 0.25rem;
+    border-top: 1px dashed var(--color-border);
+    font-size: 0.8rem;
+  }
+
+  .ap-meta-left {
+    color: var(--color-text-light);
+    font-weight: 600;
+  }
+
+  .ap-meta-date {
+    color: var(--color-accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--color-background-alt);
+    border: 2px dashed var(--color-border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .empty-state p {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 768px) {
+    .ap-hub {
+      padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .hub-hero {
+      padding: var(--spacing-lg);
+    }
+
+    .ap-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .filter-label {
+      min-width: auto;
+      width: 100%;
+    }
+  }
+</style>

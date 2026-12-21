@@ -1,6 +1,6 @@
 ---
 title: "Antes del Umbral, el último golpe del Escuadrón Blitzkrieg"
-description: "Año 2000. El Escuadrón Blitzkrieg asalta un laboratorio de alta seguridad para robar viales de material genético mutante puro, minutos antes de cruzar el portal anómalo que da comienzo a Hijos del Eje."
+description: "Actual Play en SHI Replay Script de Superhéroes INC.: el Escuadrón Blitzkrieg asalta un laboratorio en el año 2000 antes de cruzar hacia Hijos del Eje."
 category: "actual-plays"
 type: "actual-play"
 system: "Superhéroes INC. 3ª Edición"
@@ -46,7 +46,7 @@ tags:
   - "supervillanos"
 ---
 
-# Introducción
+## Introducción
 
 NARR: Año 2000. Por orden directa del doctor Herman Meyer, el [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/), formado por [Drache](/personajes/drache/), [Wirbelsturm](/personajes/wirbelsturm/), [Blinker](/personajes/blinker/) y [Löwe](/personajes/lowe/), se infiltra de madrugada en un complejo privado de investigación genética en Europa. Su objetivo es sencillo sobre el papel. Deben sustraer un maletín criogénico blindado con viales de material genético mutante puro y desaparecer sin dejar testigos. Lo que ninguno sospecha es que esta operación enlazará directamente con los sucesos de [Hijos del Eje](/recursos/aventuras/).
 

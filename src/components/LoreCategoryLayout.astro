@@ -5,14 +5,45 @@ import { getReadingTime } from "../utils/readingTime";
 interface Props {
     title: string;
     description: string;
+    keywords?: string;
     items: any[];
     basePath: string;
 }
 
-const { title, description, items, basePath } = Astro.props;
+const { title, description, keywords, items, basePath } = Astro.props;
+
+const siteUrl = (Astro.site?.toString() || "https://www.superheroes-inc.es/").replace(/\/$/, "");
+const categorySchema = [
+    {
+        "@type": "CollectionPage",
+        "@id": `${siteUrl}${basePath}/#collection`,
+        url: `${siteUrl}${basePath}/`,
+        name: `${title} — Archivo del Lore de Superhéroes INC.`,
+        description,
+        inLanguage: "es-ES",
+        mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: items.length,
+            itemListElement: items.map((item, idx) => {
+                const filename = item.id.split("/").pop() || item.id;
+                return {
+                    "@type": "ListItem",
+                    position: idx + 1,
+                    url: `${siteUrl}${basePath}/${filename}/`,
+                    name: item.data.title,
+                };
+            }),
+        },
+    },
+];
 ---
 
-<Layout title={title} description={description}>
+<Layout
+    title={title}
+    description={description}
+    keywords={keywords}
+    extraSchema={categorySchema}
+>
     <div class="category-page">
         <header class="page-header">
             <h1>{title}</h1>

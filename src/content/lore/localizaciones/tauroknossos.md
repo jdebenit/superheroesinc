@@ -9,7 +9,7 @@ _“Cuando los hombres aún temían al mar oscuro y los dioses caminaban sobre l
 Mezclaron sangre de bestia con hierro vivo, aliento divino con fuego de fragua y sellaron los cuerpos bajo runas grabadas en bronce candente.
 Durante nueve noches martillearon la carne como si fuese acero y durante nueve tormentas pronunciaron nombres que hoy ya no deben recordarse.
 Así nacieron los Hijos del Laberinto. No hechos para servir, sino para resistir cuando incluso los dioses cayesen.”_
-# Tauroknossos
+## Tauroknossos
 
 Oculta bajo las montañas de Creta, en el archipiélago helénico de [Terra](/lore/localizaciones/terra/), Tauroknossos es una de las ciudades subterráneas más antiguas y enigmáticas que aún permanecen habitadas. Durante siglos, muchos estudiosos humanos la consideraron poco más que un mito relacionado con antiguas leyendas minoicas y relatos sobre laberintos imposibles, pero la realidad es que la ciudad existe y continúa siendo uno de los principales bastiones de la cultura minotauro en Terra.
 

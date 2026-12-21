@@ -4,6 +4,7 @@ import { POWERS } from '../data/powers';
 import { SPELLS } from '../data/spells';
 import { SPELLS_DETAILS } from '../data/spells/index';
 import { TECH_MODULES } from '../data/techModules';
+import { detectReplayScript } from '../utils/loreResolver';
 
 const LORE_CATEGORY_LABELS: Record<string, string> = {
     'organizaciones': 'Organizaciones',
@@ -50,6 +51,13 @@ const STATIC_TOOLS_AND_GUIDES = [
         description: 'Cronología histórica interactiva con todos los eventos del universo Superhéroes INC.',
         url: '/lore/timeline',
         category: 'Lore',
+        type: 'tool'
+    },
+    {
+        title: 'Actual Plays (Partidas en Vídeo y SHI Replay Script)',
+        description: 'Hub de partidas jugadas de Superhéroes INC.: grabaciones en YouTube (@Ogomos), transcripciones interactivas en formato SHI Replay Script y campañas.',
+        url: '/lore/actual-plays',
+        category: 'Actual Plays',
         type: 'tool'
     },
     {
@@ -125,13 +133,23 @@ export const GET: APIRoute = async () => {
         })),
         ...loreEntries.map(entry => {
             const filename = entry.id.split('/').pop() || entry.id;
+            let description = entry.data.description;
+            if (entry.data.category === 'actual-plays') {
+                const extras: string[] = [];
+                if (entry.data.arc) extras.push(`Campaña: ${entry.data.arc}`);
+                if (entry.data.videos && entry.data.videos.length > 0) extras.push('Vídeo YouTube');
+                if (detectReplayScript(entry.body, entry.data.hasReplayScript)) extras.push('SHI Replay Script');
+                if (extras.length > 0) {
+                    description = `[${extras.join(' · ')}] ${description}`;
+                }
+            }
             return {
                 title: entry.data.title,
-                description: entry.data.description,
+                description,
                 url: `/lore/${entry.data.category}/${filename}`,
                 category: LORE_CATEGORY_LABELS[entry.data.category] || 'Lore',
                 type: 'lore',
-                source: entry.data.source
+                source: entry.data.source || entry.data.arc
             };
         }),
         ...characters.map(char => ({

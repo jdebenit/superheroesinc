@@ -8,6 +8,7 @@ interface Props {
     modifiedDate?: string;
     author?: string;
     alias?: string;
+    extraSchema?: Record<string, any>[];
 }
 
 const {
@@ -19,10 +20,16 @@ const {
     modifiedDate,
     author = "Superhéroes INC.",
     alias,
+    extraSchema = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const siteUrl = Astro.site?.toString();
+const resolvedImage = image
+    ? /^https?:\/\//i.test(image)
+        ? image
+        : new URL(image, Astro.site).toString()
+    : undefined;
 
 let schema: any = {
     "@context": "https://schema.org",
@@ -39,6 +46,11 @@ schema["@graph"].push({
         "@type": "ImageObject",
         url: `${siteUrl}logo_SHI.png`,
     },
+    sameAs: [
+        "https://www.youtube.com/@Ogomos",
+        "https://discord.gg/MWsxGGFyCv",
+        "https://suseyaediciones.com/producto/superheroes-inc-3a/",
+    ],
 });
 
 // WebSite Schema
@@ -77,10 +89,10 @@ schema["@graph"].push({
     inLanguage: "es-ES",
     datePublished: publishDate,
     dateModified: modifiedDate || publishDate,
-    primaryImageOfPage: image
+    primaryImageOfPage: resolvedImage
         ? {
               "@type": "ImageObject",
-              url: new URL(image, Astro.site).toString(),
+              url: resolvedImage,
           }
         : undefined,
 });
@@ -108,7 +120,12 @@ if (type === "article") {
         publisher: {
             "@id": `${siteUrl}#organization`,
         },
-        image: image ? new URL(image, Astro.site).toString() : undefined,
+        about: {
+            "@type": "Game",
+            "@id": `${siteUrl}#game`,
+            name: "Superhéroes INC. Tercera Edición",
+        },
+        image: resolvedImage,
     });
 }
 
@@ -162,11 +179,16 @@ if (type === "profile") {
         name: title,
         alternateName: alias && alias !== title ? alias : undefined,
         description: description,
-        image: image ? new URL(image, Astro.site).toString() : undefined,
+        image: resolvedImage,
         mainEntityOfPage: {
             "@id": `${canonicalURL}#webpage`,
         },
     });
+}
+
+// Additional page-specific schemas (e.g. VideoObject, ItemList, CollectionPage)
+if (extraSchema && extraSchema.length > 0) {
+    schema["@graph"].push(...extraSchema);
 }
 ---
 

@@ -100,3 +100,79 @@ export function resolveRpgData(
     const normalizedId = rpgId.toLowerCase().replace(/[._\s]+/g, "-");
     return rpgLookup.get(normalizedId) || null;
 }
+
+export function detectReplayScript(
+    body: string | undefined,
+    explicit?: boolean,
+): boolean {
+    if (typeof explicit === "boolean") return explicit;
+    if (!body) return false;
+    return /^(NARR:|GM:|CHAR\[|PLAYER\[|ROLL\[|RULE\[|META:|@scene:)/m.test(body);
+}
+
+export function parseTimestampToSeconds(time: string): number {
+    const parts = time
+        .trim()
+        .split(":")
+        .map((part) => Number.parseInt(part, 10));
+    if (parts.some((n) => Number.isNaN(n) || n < 0)) return 0;
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    if (parts.length === 1) return parts[0];
+    return 0;
+}
+
+export interface ResolvedActualPlayLink {
+    title: string;
+    url: string;
+    arc?: string;
+    hasVideo: boolean;
+    hasReplay: boolean;
+}
+
+export function resolveCharacterActualPlays(
+    charEntry: CollectionEntry<"characters">,
+    allLoreEntries: CollectionEntry<"lore">[],
+): ResolvedActualPlayLink[] {
+    const charSlug = normalizeSlug(charEntry.id);
+    const charRpgId = charEntry.data.rpgId
+        ? normalizeSlug(charEntry.data.rpgId)
+        : null;
+    const charNames = new Set(
+        [charEntry.data.alias, charEntry.data.name]
+            .filter(Boolean)
+            .map((n) => normalizeSlug(n!)),
+    );
+
+    return allLoreEntries
+        .filter((item) => item.data.category === "actual-plays")
+        .filter((item) => {
+            const players = item.data.players || [];
+            const npcs = item.data.npcs || [];
+
+            const matchesPlayer = players.some(
+                (p) =>
+                    (p.characterSlug && normalizeSlug(p.characterSlug) === charSlug) ||
+                    (charRpgId && p.rpgId && normalizeSlug(p.rpgId) === charRpgId) ||
+                    charNames.has(normalizeSlug(p.character)),
+            );
+            if (matchesPlayer) return true;
+
+            return npcs.some(
+                (n) =>
+                    (n.characterSlug && normalizeSlug(n.characterSlug) === charSlug) ||
+                    (charRpgId && n.rpgId && normalizeSlug(n.rpgId) === charRpgId) ||
+                    charNames.has(normalizeSlug(n.name)),
+            );
+        })
+        .map((item) => {
+            const slug = item.id.split("/").pop() || item.id;
+            return {
+                title: item.data.title,
+                url: `/lore/actual-plays/${slug}`,
+                arc: item.data.arc,
+                hasVideo: Boolean(item.data.videos && item.data.videos.length > 0),
+                hasReplay: detectReplayScript(item.body, item.data.hasReplayScript),
+            };
+        });
+}

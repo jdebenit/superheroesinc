@@ -1,6 +1,6 @@
 ---
 title: "Nueva ciudad, nueva aventura"
-description: "Asha, recién llegada a Valladolid, presencia una injusticia que la obliga a intervenir contra un grupo de moteros."
+description: "Actual Play de iniciación en SHI Replay Script (Superhéroes INC. 3ª Ed.): Asha, recién llegada a Valladolid, interviene contra una banda de moteros."
 category: "actual-plays"
 type: "actual-play"
 system: "Superhéroes INC. 3ª Edición"
@@ -36,7 +36,7 @@ npcs:
 tags: ["iniciacion"]
 ---
 
-# Introducción
+## Introducción
 NARR: [Asha de Cindraor](/personajes/la-naga) acaba de llegar a Valladolid, exiliada de su mundo. Tras llamar la atención un par de veces por su atuendo medieval y sus armas, decide dejar todo su equipo en el campamento para dar un paseo, conocer la ciudad y buscar ropa más discreta.
 
 ---

@@ -5,12 +5,14 @@ import ImageLightbox from "../../../components/ImageLightbox.astro";
 import CharacterSheet from "../../../components/character/CharacterSheet";
 import ActualPlayMetadata from "../../../components/ActualPlayMetadata.astro";
 import ReplayModeSelector from "../../../components/ReplayModeSelector.astro";
+import YouTubeFacade from "../../../components/YouTubeFacade.astro";
 import ShareButtons from "../../../components/ShareButtons.astro";
 import CharacterCard from "../../../components/CharacterCard";
 import { getReadingTime } from "../../../utils/readingTime";
 import { adaptWebCharacter } from "../../../utils/characterAdapter";
 import {
   buildRpgDataLookup,
+  detectReplayScript,
   resolveGroupMembers,
   resolveRpgData,
 } from "../../../utils/loreResolver";
@@ -50,22 +52,146 @@ export async function getStaticPaths() {
         ? resolveGroupMembers(filename, allCharacters)
         : [];
 
+    let prevArcEntry: { title: string; slug: string } | null = null;
+    let nextArcEntry: { title: string; slug: string } | null = null;
+    if (item.data.category === "actual-plays" && item.data.arc) {
+      const sameArc = items
+        .filter(
+          (candidate) =>
+            candidate.data.category === "actual-plays" &&
+            candidate.data.arc === item.data.arc,
+        )
+        .sort((a, b) => {
+          const sa = a.data.session ?? Number.MAX_SAFE_INTEGER;
+          const sb = b.data.session ?? Number.MAX_SAFE_INTEGER;
+          if (sa !== sb) return sa - sb;
+          return a.data.title.localeCompare(b.data.title);
+        });
+      const currentIdx = sameArc.findIndex((c) => c.id === item.id);
+      if (currentIdx > 0) {
+        const prev = sameArc[currentIdx - 1];
+        prevArcEntry = {
+          title: prev.data.title,
+          slug: prev.id.split("/").pop() || prev.id,
+        };
+      }
+      if (currentIdx >= 0 && currentIdx < sameArc.length - 1) {
+        const next = sameArc[currentIdx + 1];
+        nextArcEntry = {
+          title: next.data.title,
+          slug: next.id.split("/").pop() || next.id,
+        };
+      }
+    }
+
     return {
       params: { category: item.data.category, slug: filename },
-      props: { item, rpgData, rpgDataMap, groupMembers },
+      props: {
+        item,
+        rpgData,
+        rpgDataMap,
+        groupMembers,
+        prevArcEntry,
+        nextArcEntry,
+      },
     };
   });
 }
 
-const { item, rpgData, rpgDataMap, groupMembers } = Astro.props;
+const { item, rpgData, rpgDataMap, groupMembers, prevArcEntry, nextArcEntry } =
+  Astro.props;
 const { Content } = await render(item);
 const readingTime = getReadingTime(item.body);
+const isActualPlay = item.data.category === "actual-plays";
+const hasVideos = Boolean(item.data.videos && item.data.videos.length > 0);
+const hasReplayScript =
+  isActualPlay && detectReplayScript(item.body, item.data.hasReplayScript);
+const hasUniverseSection = Boolean(
+  item.data.consequences ||
+    (item.data.relatedLore && item.data.relatedLore.length > 0),
+);
+
+const LORE_KIND_LABELS: Record<string, { label: string; icon: string }> = {
+  cronologia: { label: "Cronología", icon: "⏳" },
+  personaje: { label: "Personaje", icon: "🎭" },
+  grupo: { label: "Grupo", icon: "🛡️" },
+  organizacion: { label: "Organización", icon: "🏛️" },
+  localizacion: { label: "Localización", icon: "📍" },
+  evento: { label: "Evento", icon: "⚡" },
+  cronica: { label: "Crónica", icon: "📝" },
+  aventura: { label: "Aventura", icon: "📖" },
+};
+
+const LORE_CATEGORY_SEO_LABELS: Record<string, string> = {
+  localizaciones: "localizaciones superheroes inc, escenarios rol superheroes",
+  organizaciones: "organizaciones superheroes inc, facciones juego rol",
+  grupos: "grupos superheroes inc, equipos superhéroes rol",
+  eventos: "eventos historia superheroes inc, cronologia lore",
+  criaturas: "criaturas superheroes inc, bestiario rol superheroes",
+  entidades: "entidades cosmicas superheroes inc, multiverso rol",
+  cronicas: "cronicas superheroes inc, relatos universo shi",
+  "actual-plays": "actual play superheroes inc, partida rol superheroes, shi replay script, rol youtube español",
+};
+
+const seoImage =
+  item.data.image ||
+  (hasVideos && item.data.videos?.[0]?.youtubeId
+    ? `https://i.ytimg.com/vi/${item.data.videos[0].youtubeId}/hqdefault.jpg`
+    : undefined);
+
+const publishedDateObj =
+  item.data.datePlayed ?? item.data.pubDate ?? item.data.updatedDate;
+const modifiedDateObj = item.data.updatedDate ?? publishedDateObj;
+const publishedTime = publishedDateObj ? publishedDateObj.toISOString() : undefined;
+const modifiedTime = modifiedDateObj ? modifiedDateObj.toISOString() : undefined;
+
+const seoKeywords = Array.from(
+  new Set(
+    [
+      item.data.title,
+      item.data.arc,
+      ...(item.data.tags || []),
+      LORE_CATEGORY_SEO_LABELS[item.data.category] || "lore superheroes inc",
+      "superheroes inc tercera edicion",
+      "juego de rol superheroes español",
+    ].filter(Boolean),
+  ),
+).join(", ");
+
+const siteUrl = Astro.site?.toString() || "https://www.superheroes-inc.es/";
+const canonicalURL = new URL(Astro.url.pathname, siteUrl).toString();
+
+const videoSchemas: Record<string, any>[] =
+  isActualPlay && item.data.videos && item.data.videos.length > 0
+    ? item.data.videos.map((v, idx) => ({
+        "@type": "VideoObject",
+        "@id": `${canonicalURL}#video-${idx + 1}`,
+        name: v.title || item.data.title,
+        description: item.data.description,
+        thumbnailUrl: [
+          `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+          `https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg`,
+        ],
+        uploadDate: publishedTime || new Date().toISOString(),
+        embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${v.youtubeId}`,
+        inLanguage: "es-ES",
+        isPartOf: { "@id": `${canonicalURL}#webpage` },
+        publisher: { "@id": `${siteUrl}#organization` },
+      }))
+    : [];
 ---
 
 <Layout
   title={item.data.title}
   description={item.data.description}
-  image={item.data.image}
+  keywords={seoKeywords}
+  image={seoImage}
+  type="article"
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  author={item.data.gm || "Superhéroes INC."}
+  extraSchema={videoSchemas}
 >
   <article class="lore-item-container">
     <div class="breadcrumb">
@@ -166,6 +292,25 @@ const readingTime = getReadingTime(item.body);
       <main class="main-content">
         <header class="lore-header">
           <h1 class="lore-title">{item.data.title}</h1>
+          {isActualPlay && (hasVideos || hasReplayScript || hasUniverseSection) && (
+            <nav class="ap-format-nav" aria-label="Formatos disponibles">
+              {hasVideos && (
+                <a href="#video-partida" class="ap-format-pill">
+                  🎬 Ver partida
+                </a>
+              )}
+              {hasReplayScript && (
+                <a href="#replay-script" class="ap-format-pill">
+                  📖 Leer Replay Script
+                </a>
+              )}
+              {hasUniverseSection && (
+                <a href="#consecuencias-universo" class="ap-format-pill">
+                  🌐 Lore y consecuencias
+                </a>
+              )}
+            </nav>
+          )}
         </header>
 
         {
@@ -177,16 +322,80 @@ const readingTime = getReadingTime(item.body);
           )
         }
 
-        {item.data.category === "actual-plays" && (
-          <ReplayModeSelector 
-            players={item.data.players} 
-            npcs={item.data.npcs} 
+        {isActualPlay && hasVideos && item.data.videos && (
+          <YouTubeFacade
+            videos={item.data.videos}
+            fallbackTitle={item.data.title}
           />
         )}
 
-        <div class="lore-text" data-category={item.data.category}>
+        {hasReplayScript && (
+          <div id="replay-script">
+            <ReplayModeSelector 
+              players={item.data.players} 
+              npcs={item.data.npcs} 
+            />
+          </div>
+        )}
+
+        <div
+          class="lore-text"
+          data-category={hasReplayScript ? "actual-plays" : item.data.category}
+        >
           <Content />
         </div>
+
+        {isActualPlay && hasUniverseSection && (
+          <details id="consecuencias-universo" class="spoilers-section">
+            <summary class="spoilers-summary">
+              <span class="spoilers-title">
+                🌐 Consecuencias en el universo
+              </span>
+              <span class="spoilers-badge">AVISO DE SPOILERS · PULSAR PARA ABRIR</span>
+            </summary>
+            <div class="spoilers-body">
+              {item.data.consequences && (
+                <p class="spoilers-text">{item.data.consequences}</p>
+              )}
+              {item.data.relatedLore && item.data.relatedLore.length > 0 && (
+                <div class="related-lore-grid">
+                  {item.data.relatedLore.map((rel) => {
+                    const meta = rel.kind ? LORE_KIND_LABELS[rel.kind] : null;
+                    return (
+                      <a href={rel.url} class="related-lore-card">
+                        {meta && (
+                          <span class="related-lore-kind">
+                            {meta.icon} {meta.label}
+                          </span>
+                        )}
+                        <span class="related-lore-title">{rel.title} →</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </details>
+        )}
+
+        {isActualPlay && (prevArcEntry || nextArcEntry) && (
+          <nav class="arc-navigation" aria-label={`Navegación de ${item.data.arc}`}>
+            {prevArcEntry ? (
+              <a href={`/lore/actual-plays/${prevArcEntry.slug}`} class="arc-nav-card prev">
+                <span class="arc-nav-label">← Episodio anterior</span>
+                <span class="arc-nav-title">{prevArcEntry.title}</span>
+              </a>
+            ) : (
+              <div />
+            )}
+            {nextArcEntry && (
+              <a href={`/lore/actual-plays/${nextArcEntry.slug}`} class="arc-nav-card next">
+                <span class="arc-nav-label">Siguiente episodio →</span>
+                <span class="arc-nav-title">{nextArcEntry.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
 
         {groupMembers && groupMembers.length > 0 && (
           <div class="group-members-section">
@@ -298,6 +507,172 @@ const readingTime = getReadingTime(item.body);
     font-size: 4rem;
     color: var(--color-secondary);
     line-height: 1;
+  }
+
+  .ap-format-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .ap-format-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.9rem;
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    border-radius: 999px;
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+
+  .ap-format-pill:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .spoilers-section {
+    margin: 2.5rem 0 2rem;
+    border: 3px solid var(--color-secondary);
+    background: var(--color-background-alt);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .spoilers-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    background: var(--color-secondary);
+    color: #ffffff;
+    user-select: none;
+  }
+
+  .spoilers-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .spoilers-title {
+    font-family: var(--font-comic);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .spoilers-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+    background: rgba(217, 56, 30, 0.85);
+    color: #ffffff;
+  }
+
+  .spoilers-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .spoilers-text {
+    margin: 0;
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  .related-lore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .related-lore-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.8rem 1rem;
+    background: #ffffff;
+    border: 2px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .related-lore-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .related-lore-kind {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+  }
+
+  .related-lore-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+  }
+
+  .arc-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .arc-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem;
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .arc-nav-card.next {
+    text-align: right;
+  }
+
+  .arc-nav-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .arc-nav-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .arc-nav-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-secondary);
   }
 
   .lore-text {

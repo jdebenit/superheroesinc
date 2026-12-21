@@ -1,0 +1,698 @@
+---
+import { parseTimestampToSeconds } from "../utils/loreResolver";
+
+export interface VideoChapter {
+    time: string;
+    label: string;
+    type?: "escena" | "regla" | "combate" | "decision" | "lore";
+}
+
+export interface ActualPlayVideo {
+    youtubeId: string;
+    title?: string;
+    act?: string;
+    duration?: string;
+    chapters?: VideoChapter[];
+}
+
+interface Props {
+    videos: ActualPlayVideo[];
+    fallbackTitle: string;
+}
+
+const { videos, fallbackTitle } = Astro.props;
+
+const CHAPTER_TYPE_LABELS: Record<string, { label: string; icon: string }> = {
+    escena: { label: "Escena", icon: "🎬" },
+    regla: { label: "Regla", icon: "📐" },
+    combate: { label: "Combate", icon: "⚔️" },
+    decision: { label: "Decisión", icon: "⚡" },
+    lore: { label: "Lore", icon: "🌐" },
+};
+
+const normalizedVideos = videos.map((v, idx) => ({
+    ...v,
+    index: idx,
+    displayTitle: v.title || (videos.length > 1 ? `Parte ${idx + 1}` : fallbackTitle),
+    chapters: (v.chapters || []).map((ch) => ({
+        ...ch,
+        seconds: parseTimestampToSeconds(ch.time),
+    })),
+}));
+
+const firstVideo = normalizedVideos[0];
+
+// Group videos by act if at least one video specifies an act
+const hasActs = normalizedVideos.some((v) => Boolean(v.act));
+const videoGroups: Array<{ act: string | null; items: typeof normalizedVideos }> = [];
+if (hasActs) {
+    for (const video of normalizedVideos) {
+        const actName = video.act || "Sesiones";
+        const existing = videoGroups.find((g) => g.act === actName);
+        if (existing) {
+            existing.items.push(video);
+        } else {
+            videoGroups.push({ act: actName, items: [video] });
+        }
+    }
+} else {
+    videoGroups.push({ act: null, items: normalizedVideos });
+}
+
+const serializedVideos = JSON.stringify(normalizedVideos);
+---
+
+{
+    firstVideo && (
+        <section
+            id="video-partida"
+            class="yt-section"
+            aria-label="Grabación de la partida en YouTube"
+            data-videos={serializedVideos}
+        >
+            <div class="yt-section-header">
+                <div class="yt-heading-group">
+                    <span class="yt-kicker">🎬 GRABACIÓN DE MESA · YOUTUBE</span>
+                    <h2 class="yt-active-title" data-yt-title>
+                        {firstVideo.displayTitle}
+                    </h2>
+                </div>
+                <a
+                    href={`https://www.youtube.com/watch?v=${firstVideo.youtubeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yt-external-link"
+                    data-yt-external
+                >
+                    Ver en YouTube ↗
+                </a>
+            </div>
+
+            {normalizedVideos.length > 1 && (
+                <div class="yt-playlist" role="tablist" aria-label="Partes y actos de la partida">
+                    {videoGroups.map((group) => (
+                        <div class="yt-playlist-group">
+                            {group.act && <div class="yt-act-label">{group.act}</div>}
+                            <div class="yt-parts-grid">
+                                {group.items.map((video) => (
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={video.index === 0 ? "true" : "false"}
+                                        class:list={["yt-part-btn", { active: video.index === 0 }]}
+                                        data-yt-part={video.index}
+                                    >
+                                        <span class="yt-part-num">{video.index + 1}</span>
+                                        <span class="yt-part-meta">
+                                            <span class="yt-part-title">{video.displayTitle}</span>
+                                            {video.duration && (
+                                                <span class="yt-part-duration">⏱ {video.duration}</span>
+                                            )}
+                                        </span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            <div class="yt-player-frame" data-yt-stage>
+                <button
+                    type="button"
+                    class="yt-facade"
+                    data-yt-play
+                    aria-label={`Reproducir ${firstVideo.displayTitle} en YouTube`}
+                >
+                    <img
+                        src={`https://i.ytimg.com/vi/${firstVideo.youtubeId}/hqdefault.jpg`}
+                        alt={`Miniatura de ${firstVideo.displayTitle}`}
+                        class="yt-thumb"
+                        loading="lazy"
+                        decoding="async"
+                        data-yt-thumb
+                    />
+                    <span class="yt-overlay" aria-hidden="true">
+                        <span class="yt-play-btn">▶</span>
+                        <span class="yt-play-label">Reproducir partida</span>
+                        <span class="yt-privacy-note">
+                            Carga bajo demanda vía youtube-nocookie.com
+                        </span>
+                    </span>
+                </button>
+            </div>
+
+            {normalizedVideos.some((v) => v.chapters.length > 0) && (
+                <div class="yt-chapters-wrapper" data-yt-chapters-wrapper>
+                    {normalizedVideos.map((video) => (
+                        <div
+                            class:list={["yt-chapters-panel", { hidden: video.index !== 0 }]}
+                            data-yt-chapters-for={video.index}
+                        >
+                            {video.chapters.length > 0 && (
+                                <>
+                                    <h3 class="yt-chapters-title">Momentos destacados</h3>
+                                    <ul class="yt-chapters-list">
+                                        {video.chapters.map((chapter) => {
+                                            const badge = chapter.type
+                                                ? CHAPTER_TYPE_LABELS[chapter.type]
+                                                : null;
+                                            return (
+                                                <li>
+                                                    <button
+                                                        type="button"
+                                                        class="yt-chapter-btn"
+                                                        data-yt-seek={chapter.seconds}
+                                                        data-yt-video-index={video.index}
+                                                    >
+                                                        <span class="yt-chapter-time">
+                                                            ▶ {chapter.time}
+                                                        </span>
+                                                        <span class="yt-chapter-label">
+                                                            {chapter.label}
+                                                        </span>
+                                                        {badge && (
+                                                            <span
+                                                                class={`yt-chapter-badge type-${chapter.type}`}
+                                                            >
+                                                                {badge.icon} {badge.label}
+                                                            </span>
+                                                        )}
+                                                    </button>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                </>
+                            )}
+                        </div>
+                    ))}
+                </div>
+            )}
+        </section>
+    )
+}
+
+<script>
+    const initYouTubeFacades = () => {
+        const sections = document.querySelectorAll<HTMLElement>(".yt-section[data-videos]");
+
+        sections.forEach((section) => {
+            if (section.dataset.ytInitialized === "true") return;
+            section.dataset.ytInitialized = "true";
+
+            const raw = section.dataset.videos;
+            if (!raw) return;
+
+            let videos: Array<{
+                youtubeId: string;
+                displayTitle: string;
+                index: number;
+            }> = [];
+
+            try {
+                videos = JSON.parse(raw);
+            } catch {
+                return;
+            }
+            if (!videos.length) return;
+
+            let activeIndex = 0;
+            const stage = section.querySelector<HTMLElement>("[data-yt-stage]");
+            const titleEl = section.querySelector<HTMLElement>("[data-yt-title]");
+            const externalEl = section.querySelector<HTMLAnchorElement>("[data-yt-external]");
+            const partButtons = section.querySelectorAll<HTMLButtonElement>("[data-yt-part]");
+            const chapterPanels = section.querySelectorAll<HTMLElement>("[data-yt-chapters-for]");
+            const chapterButtons = section.querySelectorAll<HTMLButtonElement>("[data-yt-seek]");
+
+            const renderFacade = (video: (typeof videos)[number]) => {
+                if (!stage) return;
+                stage.innerHTML = "";
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "yt-facade";
+                btn.setAttribute("aria-label", `Reproducir ${video.displayTitle} en YouTube`);
+                btn.innerHTML = `
+                    <img
+                        src="https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg"
+                        alt="Miniatura de ${video.displayTitle.replace(/"/g, "&quot;")}"
+                        class="yt-thumb"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <span class="yt-overlay" aria-hidden="true">
+                        <span class="yt-play-btn">▶</span>
+                        <span class="yt-play-label">Reproducir partida</span>
+                        <span class="yt-privacy-note">Carga bajo demanda vía youtube-nocookie.com</span>
+                    </span>
+                `;
+                btn.addEventListener("click", () => mountIframe(activeIndex, 0));
+                stage.appendChild(btn);
+            };
+
+            const mountIframe = (videoIdx: number, startSeconds = 0) => {
+                const video = videos[videoIdx];
+                if (!video || !stage) return;
+
+                const params = new URLSearchParams({
+                    autoplay: "1",
+                    rel: "0",
+                });
+                if (startSeconds > 0) {
+                    params.set("start", String(Math.floor(startSeconds)));
+                }
+
+                const iframe = document.createElement("iframe");
+                iframe.src = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?${params.toString()}`;
+                iframe.title = video.displayTitle;
+                iframe.className = "yt-iframe";
+                iframe.allow =
+                    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+                stage.innerHTML = "";
+                stage.appendChild(iframe);
+            };
+
+            const selectVideo = (videoIdx: number, autoplay = false, startSeconds = 0) => {
+                const video = videos[videoIdx];
+                if (!video) return;
+                activeIndex = videoIdx;
+
+                if (titleEl) titleEl.textContent = video.displayTitle;
+                if (externalEl) {
+                    const url =
+                        startSeconds > 0
+                            ? `https://www.youtube.com/watch?v=${video.youtubeId}&t=${Math.floor(startSeconds)}s`
+                            : `https://www.youtube.com/watch?v=${video.youtubeId}`;
+                    externalEl.href = url;
+                }
+
+                partButtons.forEach((btn) => {
+                    const idx = Number(btn.dataset.ytPart);
+                    const isActive = idx === videoIdx;
+                    btn.classList.toggle("active", isActive);
+                    btn.setAttribute("aria-selected", String(isActive));
+                });
+
+                chapterPanels.forEach((panel) => {
+                    const idx = Number(panel.dataset.ytChaptersFor);
+                    panel.classList.toggle("hidden", idx !== videoIdx);
+                });
+
+                if (autoplay) {
+                    mountIframe(videoIdx, startSeconds);
+                } else {
+                    renderFacade(video);
+                }
+            };
+
+            const initialPlay = section.querySelector<HTMLButtonElement>("[data-yt-play]");
+            initialPlay?.addEventListener("click", () => mountIframe(activeIndex, 0));
+
+            partButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.dataset.ytPart);
+                    if (!Number.isNaN(idx)) {
+                        selectVideo(idx, false, 0);
+                    }
+                });
+            });
+
+            chapterButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const seconds = Number(btn.dataset.ytSeek || "0");
+                    const idx = Number(btn.dataset.ytVideoIndex || String(activeIndex));
+                    selectVideo(idx, true, seconds);
+                    stage?.scrollIntoView({ behavior: "smooth", block: "center" });
+                });
+            });
+
+            // Support external seek events (e.g. from future Replay Script @time markers)
+            window.addEventListener("shi:youtube-seek", (event: Event) => {
+                const detail = (event as CustomEvent<{ videoIndex?: number; seconds: number }>).detail;
+                if (!detail || typeof detail.seconds !== "number") return;
+                const idx = typeof detail.videoIndex === "number" ? detail.videoIndex : activeIndex;
+                selectVideo(idx, true, detail.seconds);
+                stage?.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+        });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initYouTubeFacades);
+    } else {
+        initYouTubeFacades();
+    }
+    document.addEventListener("astro:page-load", initYouTubeFacades);
+</script>
+
+<style>
+    .yt-section {
+        background: var(--color-background-alt);
+        border: 3px solid var(--color-secondary);
+        box-shadow: 6px 6px 0px var(--color-secondary);
+        border-radius: 6px;
+        padding: 1.25rem;
+        margin-bottom: 2rem;
+    }
+
+    .yt-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .yt-heading-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .yt-kicker {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--color-primary);
+        text-transform: uppercase;
+    }
+
+    .yt-active-title {
+        margin: 0;
+        font-family: var(--font-comic);
+        font-size: 1.45rem;
+        color: var(--color-secondary);
+        line-height: 1.2;
+    }
+
+    .yt-external-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.4rem 0.85rem;
+        border: 2px solid var(--color-secondary);
+        background: #ffffff;
+        color: var(--color-secondary);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        white-space: nowrap;
+    }
+
+    .yt-external-link:hover {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .yt-playlist {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .yt-act-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--color-accent);
+        margin-bottom: 0.4rem;
+    }
+
+    .yt-parts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 0.5rem;
+    }
+
+    .yt-part-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        background: #ffffff;
+        border: 2px solid var(--color-border);
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+
+    .yt-part-btn:hover {
+        border-color: var(--color-primary);
+        transform: translateY(-1px);
+    }
+
+    .yt-part-btn.active {
+        background: var(--color-secondary);
+        border-color: var(--color-secondary);
+        color: #ffffff;
+    }
+
+    .yt-part-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .yt-part-meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .yt-part-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .yt-part-duration {
+        font-size: 0.72rem;
+        opacity: 0.75;
+    }
+
+    .yt-player-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #0d0d12;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 2px solid var(--color-secondary);
+    }
+
+    .yt-player-frame :global(.yt-facade) {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: none;
+        background: #0d0d12;
+        cursor: pointer;
+        display: block;
+    }
+
+    .yt-player-frame :global(.yt-thumb) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: brightness(0.78);
+        transition: transform 0.35s ease, filter 0.25s ease;
+    }
+
+    .yt-player-frame :global(.yt-facade:hover .yt-thumb) {
+        transform: scale(1.02);
+        filter: brightness(0.9);
+    }
+
+    .yt-player-frame :global(.yt-overlay) {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.75) 0%,
+            rgba(0, 0, 0, 0.25) 50%,
+            rgba(0, 0, 0, 0.35) 100%
+        );
+        color: #ffffff;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .yt-player-frame :global(.yt-play-btn) {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.9rem;
+        padding-left: 5px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .yt-player-frame :global(.yt-facade:hover .yt-play-btn) {
+        transform: scale(1.08);
+    }
+
+    .yt-player-frame :global(.yt-play-label) {
+        font-family: var(--font-comic);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .yt-player-frame :global(.yt-privacy-note) {
+        font-size: 0.78rem;
+        opacity: 0.85;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+    }
+
+    .yt-player-frame :global(.yt-iframe) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .yt-chapters-wrapper {
+        margin-top: 1.15rem;
+    }
+
+    .yt-chapters-panel.hidden {
+        display: none;
+    }
+
+    .yt-chapters-title {
+        font-family: var(--font-comic);
+        font-size: 1.05rem;
+        color: var(--color-secondary);
+        margin: 0 0 0.6rem 0;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .yt-chapters-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .yt-chapter-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.5rem 0.75rem;
+        background: #ffffff;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+
+    .yt-chapter-btn:hover {
+        border-color: var(--color-primary);
+        background: #fff8f6;
+        transform: translateX(2px);
+    }
+
+    .yt-chapter-time {
+        font-family: monospace;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        background: rgba(217, 56, 30, 0.1);
+        padding: 0.18rem 0.45rem;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .yt-chapter-label {
+        flex: 1;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    .yt-chapter-badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.07);
+        color: var(--color-secondary);
+        white-space: nowrap;
+    }
+
+    .yt-chapter-badge.type-regla {
+        background: rgba(153, 102, 204, 0.15);
+        color: #663399;
+    }
+
+    .yt-chapter-badge.type-combate {
+        background: rgba(217, 56, 30, 0.15);
+        color: #b91c1c;
+    }
+
+    .yt-chapter-badge.type-lore {
+        background: rgba(59, 130, 246, 0.15);
+        color: #1d4ed8;
+    }
+
+    @media (max-width: 640px) {
+        .yt-section {
+            padding: 0.9rem;
+        }
+
+        .yt-chapter-btn {
+            flex-wrap: wrap;
+        }
+
+        .yt-player-frame :global(.yt-play-btn) {
+            width: 58px;
+            height: 58px;
+            font-size: 1.5rem;
+        }
+    }
+</style>

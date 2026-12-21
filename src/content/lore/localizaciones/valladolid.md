@@ -1,11 +1,11 @@
 ---
 title: Valladolid
-description: Ciudad española situada en la Comunidad de Castilla y León
+description: "Valladolid en el universo de Superhéroes INC.: retrato de la ciudad, su actividad metahumana discreta y la sede logística Equinoccio en Zaratán."
 category: localizaciones
 source: Partida Oficial - La Sombra del enroque
 updatedDate: 2025-12-10
 ---
-# Valladolid en Superhéroes INC.
+## Valladolid en Superhéroes INC.
 
 _Retrato de una ciudad que parece tranquila, pero..._
 

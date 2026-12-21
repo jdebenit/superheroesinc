@@ -31,20 +31,48 @@ if (typeof item.body === "string") {
 <div class="actual-play-metadata">
     <div class="session-info">
         <div class="session-header">
-            <span class="session-label">Sesión {item.data.session}</span>
+            <span class="session-label">
+                {item.data.session
+                    ? `Sesión ${item.data.session}`
+                    : item.data.act
+                      ? item.data.act
+                      : "Actual Play"}
+            </span>
             {item.data.arc && <span class="arc-badge">{item.data.arc}</span>}
+            {item.data.session && item.data.act && (
+                <span class="act-badge">{item.data.act}</span>
+            )}
         </div>
         <div class="session-details">
-            <div class="detail-item">
-                <span class="detail-label">Sistema:</span>
-                <span class="detail-value">{item.data.system}</span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Guionista:</span>
-                <span class="detail-value">{item.data.gm}</span>
-            </div>
             {
-                readingTime && (
+                item.data.system && (
+                    <div class="detail-item">
+                        <span class="detail-label">Sistema:</span>
+                        <span class="detail-value">{item.data.system}</span>
+                    </div>
+                )
+            }
+            {
+                item.data.gm && (
+                    <div class="detail-item">
+                        <span class="detail-label">Guionista:</span>
+                        <span class="detail-value">{item.data.gm}</span>
+                    </div>
+                )
+            }
+            {
+                item.data.videos && item.data.videos.length > 0 && (
+                    <div class="detail-item">
+                        <span class="detail-label">Grabación:</span>
+                        <span class="detail-value">
+                            🎬 {item.data.videos.length}{" "}
+                            {item.data.videos.length === 1 ? "vídeo" : "vídeos"} en YouTube
+                        </span>
+                    </div>
+                )
+            }
+            {
+                readingTime && readingTime > 0 && (
                     <div class="detail-item">
                         <span class="detail-label">Tiempo de lectura:</span>
                         <span class="detail-value">{readingTime} min</span>
@@ -88,46 +116,94 @@ if (typeof item.body === "string") {
                 <div class="participants-grid">
                     {item.data.players.map((player: any) => {
                         const hasRpg = player.rpgId && rpgDataMap[player.rpgId];
+                        const charUrl = player.characterSlug
+                            ? `/personajes/${player.characterSlug}`
+                            : null;
                         return (
                             <>
-                                <div
-                                    class={`participant-card ${hasRpg ? "clickable" : ""}`}
-                                    style={`border-left: 4px solid ${player.color || "#666"}`}
-                                    onclick={
-                                        hasRpg
-                                            ? `document.getElementById('dialog-${player.rpgId}').showModal()`
-                                            : undefined
-                                    }
-                                >
-                                    {player.icon && (
-                                        <img
-                                            src={player.icon}
-                                            alt={player.character}
-                                            class="participant-icon"
-                                            loading="lazy"
-                                            decoding="async"
-                                        />
-                                    )}
-                                    <div class="participant-info">
-                                        <div
-                                            class="participant-character"
-                                            style={`color: ${player.color || "#666"}`}
-                                        >
-                                            {player.character}
+                                {hasRpg || !charUrl ? (
+                                    <div
+                                        class={`participant-card ${hasRpg ? "clickable" : ""}`}
+                                        style={`border-left: 4px solid ${player.color || "#666"}`}
+                                        onclick={
+                                            hasRpg
+                                                ? `document.getElementById('dialog-${player.rpgId}').showModal()`
+                                                : undefined
+                                        }
+                                    >
+                                        {player.icon && (
+                                            <img
+                                                src={player.icon}
+                                                alt={player.character}
+                                                class="participant-icon"
+                                                loading="lazy"
+                                                decoding="async"
+                                            />
+                                        )}
+                                        <div class="participant-info">
+                                            <div
+                                                class="participant-character"
+                                                style={`color: ${player.color || "#666"}`}
+                                            >
+                                                {player.character}
+                                            </div>
+                                            <div class="participant-player">
+                                                {player.name}
+                                            </div>
                                         </div>
-                                        <div class="participant-player">
-                                            {player.name}
+                                        <div class="participant-actions">
+                                            {charUrl && (
+                                                <a
+                                                    href={charUrl}
+                                                    class="bio-link-icon"
+                                                    title={`Ver biografía de ${player.character}`}
+                                                    onclick="event.stopPropagation()"
+                                                >
+                                                    📄
+                                                </a>
+                                            )}
+                                            {hasRpg && (
+                                                <span
+                                                    class="view-sheet-icon"
+                                                    title="Ver ficha RPG"
+                                                >
+                                                    👁️
+                                                </span>
+                                            )}
                                         </div>
                                     </div>
-                                    {hasRpg && (
-                                        <span
-                                            class="view-sheet-icon"
-                                            title="Ver ficha"
-                                        >
-                                            👁️
+                                ) : (
+                                    <a
+                                        href={charUrl}
+                                        class="participant-card clickable participant-link-card"
+                                        style={`border-left: 4px solid ${player.color || "#666"}`}
+                                        title={`Ver biografía de ${player.character}`}
+                                    >
+                                        {player.icon && (
+                                            <img
+                                                src={player.icon}
+                                                alt={player.character}
+                                                class="participant-icon"
+                                                loading="lazy"
+                                                decoding="async"
+                                            />
+                                        )}
+                                        <div class="participant-info">
+                                            <div
+                                                class="participant-character"
+                                                style={`color: ${player.color || "#666"}`}
+                                            >
+                                                {player.character}
+                                            </div>
+                                            <div class="participant-player">
+                                                {player.name}
+                                            </div>
+                                        </div>
+                                        <span class="bio-link-icon" aria-hidden="true">
+                                            📄
                                         </span>
-                                    )}
-                                </div>
+                                    </a>
+                                )}
                                 {hasRpg && (
                                     <dialog
                                         id={`dialog-${player.rpgId}`}
@@ -200,43 +276,88 @@ if (typeof item.body === "string") {
                 <div class="participants-grid">
                     {item.data.npcs.map((npc: any) => {
                         const hasRpg = npc.rpgId && rpgDataMap[npc.rpgId];
+                        const charUrl = npc.characterSlug
+                            ? `/personajes/${npc.characterSlug}`
+                            : null;
                         return (
                             <>
-                                <div
-                                    class={`participant-card ${hasRpg ? "clickable" : ""}`}
-                                    style={`border-left: 4px solid ${npc.color || "#888"}`}
-                                    onclick={
-                                        hasRpg
-                                            ? `document.getElementById('dialog-${npc.rpgId}').showModal()`
-                                            : undefined
-                                    }
-                                >
-                                    {npc.icon && (
-                                        <img
-                                            src={npc.icon}
-                                            alt={npc.name}
-                                            class="participant-icon"
-                                            loading="lazy"
-                                            decoding="async"
-                                        />
-                                    )}
-                                    <div class="participant-info">
-                                        <div
-                                            class="participant-character"
-                                            style={`color: ${npc.color || "#888"}`}
-                                        >
-                                            {npc.name}
+                                {hasRpg || !charUrl ? (
+                                    <div
+                                        class={`participant-card ${hasRpg ? "clickable" : ""}`}
+                                        style={`border-left: 4px solid ${npc.color || "#888"}`}
+                                        onclick={
+                                            hasRpg
+                                                ? `document.getElementById('dialog-${npc.rpgId}').showModal()`
+                                                : undefined
+                                        }
+                                    >
+                                        {npc.icon && (
+                                            <img
+                                                src={npc.icon}
+                                                alt={npc.name}
+                                                class="participant-icon"
+                                                loading="lazy"
+                                                decoding="async"
+                                            />
+                                        )}
+                                        <div class="participant-info">
+                                            <div
+                                                class="participant-character"
+                                                style={`color: ${npc.color || "#888"}`}
+                                            >
+                                                {npc.name}
+                                            </div>
+                                        </div>
+                                        <div class="participant-actions">
+                                            {charUrl && (
+                                                <a
+                                                    href={charUrl}
+                                                    class="bio-link-icon"
+                                                    title={`Ver biografía de ${npc.name}`}
+                                                    onclick="event.stopPropagation()"
+                                                >
+                                                    📄
+                                                </a>
+                                            )}
+                                            {hasRpg && (
+                                                <span
+                                                    class="view-sheet-icon"
+                                                    title="Ver ficha RPG"
+                                                >
+                                                    👁️
+                                                </span>
+                                            )}
                                         </div>
                                     </div>
-                                    {hasRpg && (
-                                        <span
-                                            class="view-sheet-icon"
-                                            title="Ver ficha"
-                                        >
-                                            👁️
+                                ) : (
+                                    <a
+                                        href={charUrl}
+                                        class="participant-card clickable participant-link-card"
+                                        style={`border-left: 4px solid ${npc.color || "#888"}`}
+                                        title={`Ver biografía de ${npc.name}`}
+                                    >
+                                        {npc.icon && (
+                                            <img
+                                                src={npc.icon}
+                                                alt={npc.name}
+                                                class="participant-icon"
+                                                loading="lazy"
+                                                decoding="async"
+                                            />
+                                        )}
+                                        <div class="participant-info">
+                                            <div
+                                                class="participant-character"
+                                                style={`color: ${npc.color || "#888"}`}
+                                            >
+                                                {npc.name}
+                                            </div>
+                                        </div>
+                                        <span class="bio-link-icon" aria-hidden="true">
+                                            📄
                                         </span>
-                                    )}
-                                </div>
+                                    </a>
+                                )}
                                 {hasRpg && (
                                     <dialog
                                         id={`dialog-${npc.rpgId}`}
@@ -377,6 +498,41 @@ if (typeof item.body === "string") {
         text-transform: uppercase;
         letter-spacing: 0.05em;
         align-self: flex-start;
+    }
+
+    .act-badge {
+        background: rgba(0, 0, 0, 0.07);
+        color: var(--color-secondary);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        align-self: flex-start;
+    }
+
+    .participant-link-card {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .participant-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-shrink: 0;
+    }
+
+    .bio-link-icon {
+        font-size: 1rem;
+        text-decoration: none;
+        opacity: 0.75;
+        transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .bio-link-icon:hover,
+    .participant-link-card:hover .bio-link-icon {
+        opacity: 1;
+        transform: scale(1.1);
     }
 
     .session-details {

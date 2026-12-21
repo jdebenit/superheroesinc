@@ -9,7 +9,9 @@ export async function getStaticPaths() {
       props: {
         title: "Localizaciones",
         description:
-          "Lugares emblemáticos del mundo de Superhéroes INC. Desde las calles de Nueva York hasta bases secretas en la Antártida.",
+          "Lugares emblemáticos del universo de Superhéroes INC. Tercera Edición: desde ciudades de España y Europa hasta bases secretas y reinos de Tierra Zero.",
+        keywords:
+          "localizaciones superheroes inc, ciudades universo shi, escenarios juego rol superheroes español",
       },
     },
     {
@@ -17,7 +19,9 @@ export async function getStaticPaths() {
       props: {
         title: "Organizaciones",
         description:
-          "Agencias, corporaciones y sectas que mueven los hilos del mundo.",
+          "Agencias gubernamentales, corporaciones tecnológicas y sectas secretas que mueven los hilos del universo de Superhéroes INC. Tercera Edición.",
+        keywords:
+          "organizaciones superheroes inc, facciones juego rol superheroes, agencias corporaciones shi",
       },
     },
     {
@@ -25,28 +29,39 @@ export async function getStaticPaths() {
       props: {
         title: "Grupos",
         description:
-          "Equipos de superhéroes y villanos que luchan por sus ideales.",
+          "Equipos oficiales de superhéroes, antihéroes y supervillanos de Superhéroes INC. Tercera Edición, con sus miembros, historia y fichas conectadas.",
+        keywords:
+          "grupos superheroes inc, equipos superhéroes rol, los irregulares, campeones de europa",
       },
     },
     {
       params: { category: "eventos" },
       props: {
         title: "Eventos",
-        description: "Eventos relevantes en la historia de Superhéroes INC.",
+        description:
+          "Acontecimientos históricos clave que definieron el universo de Superhéroes INC. Tercera Edición: la Tecnoguerra, guerras metahumanas y crisis globales.",
+        keywords:
+          "eventos superheroes inc, historia universo shi, tecnoguerra, cronologia rol superheroes",
       },
     },
     {
       params: { category: "criaturas" },
       props: {
         title: "Criaturas",
-        description: "Criaturas que pueblan el multiverso.",
+        description:
+          "Bestiario y criaturas sobrenaturales, arcanas y alienígenas que habitan el multiverso de Superhéroes INC. Tercera Edición, con fichas para mesa.",
+        keywords:
+          "criaturas superheroes inc, bestiario rol superheroes, monstruos heroe agenda",
       },
     },
     {
       params: { category: "entidades" },
       props: {
         title: "Entidades",
-        description: "Entidades que rigen la manifestacion.",
+        description:
+          "Entidades cósmicas, fuerzas primordiales y poderes superiores que rigen la manifestación y el multiverso de Superhéroes INC. Tercera Edición.",
+        keywords:
+          "entidades superheroes inc, cosmologia multiverso shi, fuerzas cosmicas rol",
       },
     },
     {
@@ -54,22 +69,16 @@ export async function getStaticPaths() {
       props: {
         title: "Crónicas",
         description:
-          "Relatos y crónicas ficticias ambientadas en el universo de Superhéroes INC.",
-      },
-    },
-    {
-      params: { category: "actual-plays" },
-      props: {
-        title: "Actual Plays",
-        description:
-          "Sesiones de juego documentadas en formato SHI Replay Script.",
+          "Relatos, expedientes y crónicas ficticias ambientadas en el universo de Superhéroes INC. Tercera Edición para inspirar campañas y sesiones de rol.",
+        keywords:
+          "cronicas superheroes inc, relatos rol superheroes español, historias universo shi",
       },
     },
   ];
 }
 
 const { category } = Astro.params;
-const { title, description } = Astro.props;
+const { title, description, keywords } = Astro.props;
 
 const items = (await getCollection("lore"))
   .filter((item) => item.data.category === category)
@@ -79,6 +88,7 @@ const items = (await getCollection("lore"))
 <LoreCategoryLayout
   title={title}
   description={description}
+  keywords={keywords}
   items={items}
   basePath={`/lore/${category}`}
 />
