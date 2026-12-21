@@ -105,7 +105,9 @@ const quickStartSteps = [
   },
 ];
 
-const siteUrl = (Astro.site?.toString() || "https://www.superheroes-inc.es/").replace(/\/$/, "");
+const siteUrl = (
+  Astro.site?.toString() || "https://www.superheroes-inc.es/"
+).replace(/\/$/, "");
 const howToSchema = [
   {
     "@type": "HowTo",
@@ -139,11 +141,10 @@ const howToSchema = [
       </div>
       <h1 class="page-title">Guía de Iniciación</h1>
       <p class="intro-text">
-        ¡Bienvenido al Archivo Desclasificado! Si acabas de descubrir <strong
-          >Superhéroes INC.</strong
-        > o es tu primera vez en este universo de rol de superhéroes, has llegado
-        al lugar adecuado. Esta guía rápida te orientará para que sepas por dónde
-        empezar.
+        ¡Bienvenido al Archivo Desclasificado! Si acabas de descubrir{" "}
+        <strong>Superhéroes INC.</strong> o es tu primera vez en este universo
+        de rol de superhéroes, has llegado al lugar adecuado. Esta guía rápida
+        te orientará para que sepas por dónde empezar.
       </p>
 
       <div class="about-section">
@@ -152,9 +153,9 @@ const howToSchema = [
           Es el juego de rol de superhéroes en español por antonomasia.
           Ambientado en un universo rico, conspiranoico y a menudo oscuro, te
           permite interpretar a metahumanos (héroes, villanos o antihéroes) que
-          han obtenido habilidades extraordinarias por diversos orígenes:
+          han obtenido habilidades extraordinarias por diversos orígenes,
           mutaciones genéticas, experimentos científicos, cibernética,
-          tecnología o incluso magia ancestral.
+          tecnología o incluso magia ancestral (Y en breve Alienígenas).
         </p>
       </div>
     </div>
@@ -178,26 +179,24 @@ const howToSchema = [
       </div>
 
       <ol class="quickstart-track">
-        {
-          quickStartSteps.map((step) => (
-            <li class="quickstart-card">
-              <div class="quickstart-card-top">
-                <span class="qs-step-num">PASO {step.number}</span>
-                <span class="qs-duration">⏱ {step.duration}</span>
-              </div>
-              <h3 class="qs-card-title">{step.title}</h3>
-              <p class="qs-card-desc">{step.description}</p>
-              <div class="qs-card-actions">
-                <a href={step.primaryHref} class="comic-button qs-primary-btn">
-                  {step.primaryLabel}
-                </a>
-                <a href={step.secondaryHref} class="qs-secondary-link">
-                  {step.secondaryLabel}
-                </a>
-              </div>
-            </li>
-          ))
-        }
+        {quickStartSteps.map((step) => (
+          <li class="quickstart-card">
+            <div class="quickstart-card-top">
+              <span class="qs-step-num">PASO {step.number}</span>
+              <span class="qs-duration">⏱ {step.duration}</span>
+            </div>
+            <h3 class="qs-card-title">{step.title}</h3>
+            <p class="qs-card-desc">{step.description}</p>
+            <div class="qs-card-actions">
+              <a href={step.primaryHref} class="comic-button qs-primary-btn">
+                {step.primaryLabel}
+              </a>
+              <a href={step.secondaryHref} class="qs-secondary-link">
+                {step.secondaryLabel}
+              </a>
+            </div>
+          </li>
+        ))}
       </ol>
     </section>
 
@@ -212,25 +211,23 @@ const howToSchema = [
         </p>
         <ul>
           <li>
-            Empieza por consultar la <a href="/recursos/reglas"
-              >Guia rápida de reglas</a
-            >.
+            Empieza por consultar la{" "}
+            <a href="/recursos/reglas">Guia rápida de reglas</a>.
           </li>
           <li>
-            Consulta el catálogo completo de <a href="/recursos/poderes"
-              >Poderes Metahumanos</a
-            >.
+            Consulta el catálogo completo de{" "}
+            <a href="/recursos/poderes">Poderes Metahumanos</a>.
           </li>
           <li>
-            Revisa las mejoras de implantes en la <a
-              href="/recursos/modulos-tecnologicos"
-              >Lista de Módulos Tecnológicos</a
-            >.
+            Revisa las mejoras de implantes en la{" "}
+            <a href="/recursos/modulos-tecnologicos">
+              Lista de Módulos Tecnológicos
+            </a>
+            .
           </li>
           <li>
-            Estudia el misticismo en la <a href="/recursos/hechizos"
-              >Lista de Hechizos</a
-            >.
+            Estudia el misticismo en la{" "}
+            <a href="/recursos/hechizos">Lista de Hechizos</a>.
           </li>
         </ul>
       </div>
@@ -243,15 +240,15 @@ const howToSchema = [
           construir tu metahumano paso a paso:
         </p>
         <p>
-          El <a href="/recursos/generador-fichas">Generador de Fichas Oficial</a
-          > te guiará a través de la elección de origen, reparto de atributos, selección
-          de habilidades y poderes, y te permitirá exportar tu ficha en PDF o en JSON
-          listo para visualizar en la web.
+          El{" "}
+          <a href="/recursos/generador-fichas">Generador de Fichas Oficial</a>{" "}
+          te guiará a través de la elección de origen, reparto de atributos,
+          selección de habilidades y poderes, y te permitirá exportar tu ficha
+          en PDF o en JSON listo para visualizar en la web.
         </p>
         <p>
-          Inspirate explorando el extenso catálogo de <a href="/personajes"
-            >Personajes Oficiales</a
-          >
+          Inspirate explorando el extenso catálogo de{" "}
+          <a href="/personajes">Personajes Oficiales</a>
         </p>
       </div>
 
@@ -265,24 +262,22 @@ const howToSchema = [
         </p>
         <ul>
           <li>
-            Empieza con <a href="/lore/eventos/bienvenido-al-universo"
-              >Bienvenido al universo de Superhéroes INC.</a
-            >
+            Empieza con{" "}
+            <a href="/lore/eventos/bienvenido-al-universo">
+              Bienvenido al universo de Superhéroes INC.
+            </a>
           </li>
           <li>
-            Sigue con la <a href="/lore/eventos/cronologia-resumida"
-              >Cronología resumida</a
-            >
+            Sigue con la{" "}
+            <a href="/lore/eventos/cronologia-resumida">Cronología resumida</a>
           </li>
           <li>
-            Descubre los principales <a href="/lore/grupos"
-              >Grupos de Superhéroes</a
-            > del mundo.
+            Descubre los principales{" "}
+            <a href="/lore/grupos">Grupos de Superhéroes</a> del mundo.
           </li>
           <li>
-            Investiga a las misteriosas <a href="/lore/organizaciones"
-              >Organizaciones</a
-            >.
+            Investiga a las misteriosas{" "}
+            <a href="/lore/organizaciones">Organizaciones</a>.
           </li>
         </ul>
       </div>
@@ -297,21 +292,30 @@ const howToSchema = [
           primeros pasos:
         </p>
         <p>
-          Conéctate al <a
+          Conéctate al{" "}
+          <a
             href="https://discord.gg/MWsxGGFyCv"
             target="_blank"
-            rel="noopener noreferrer">Servidor Oficial de Discord</a
-          > para charlar con otros directores de juego (Guionistas) y jugadores.
+            rel="noopener noreferrer"
+          >
+            Servidor Oficial de Discord
+          </a>{" "}
+          para charlar con otros directores de juego (Guionistas) y jugadores.
         </p>
         <p>
           ¿Prefieres ver primero cómo se juega en mesa? Explora nuestros{" "}
-          <a href="/lore/actual-plays">Actual Plays (vídeo y SHI Replay Script)</a>{" "}
+          <a href="/lore/actual-plays">
+            Actual Plays (vídeo y SHI Replay Script)
+          </a>{" "}
           o pásate por el{" "}
           <a
             href="https://www.youtube.com/@Ogomos"
             target="_blank"
-            rel="noopener noreferrer">canal de YouTube (@Ogomos)</a
-          >.
+            rel="noopener noreferrer"
+          >
+            canal de YouTube (@Ogomos)
+          </a>
+          .
         </p>
       </div>
 
@@ -320,16 +324,21 @@ const howToSchema = [
         <h2>Dirige tu Primera Partida</h2>
         <p>
           ¿Te animas a ponerte tras la pantalla y dirigir una sesión de prueba?
-          En nuestra sección de <a href="/recursos/aventuras/">Aventuras Interactivas</a>
+          En nuestra sección de{" "}
+          <a href="/recursos/aventuras/">Aventuras Interactivas</a>
           tienes escenarios listos para llevar directamente a la mesa en formato
           web: índice por escenas, fichas de personajes pregenerados conectadas,
           ayudas visuales, checklist de progreso y tablas interactivas.
         </p>
         <p>
-          Ya tienes disponible el one-shot <strong>Hijos del Eje</strong> (2–3 h,
-          4–6 jugadores), una aventura de supervillanos y viaje temporal ambientada
-          en Stalingrado (1942) con el Escuadrón Blitzkrieg listo para jugar.
-          <em>Si prefieres jugarla como jugador en el futuro, evita abrirla para no destriparte la trama.</em>
+          Ya tienes disponible el one-shot <strong>Hijos del Eje</strong> (2–3
+          h, 4–6 jugadores), una aventura de supervillanos y viaje temporal
+          ambientada en Stalingrado (1942) con el Escuadrón Blitzkrieg listo
+          para jugar.
+          <em>
+            Si prefieres jugarla como jugador en el futuro, evita abrirla para
+            no destriparte la trama.
+          </em>
         </p>
         <a href="/recursos/aventuras/" class="comic-button gm-cta">
           IR A AVENTURAS INTERACTIVAS →
@@ -337,18 +346,16 @@ const howToSchema = [
       </div>
     </div>
 
-    {
-      allInitiationPosts.length > 0 && (
-        <div class="articles-section">
-          <h2 class="section-title">Contenidos de Iniciación</h2>
-          <div class="articles-grid">
-            {allInitiationPosts.map((post) => (
-              <ComicCard {...post} client:visible />
-            ))}
-          </div>
+    {allInitiationPosts.length > 0 && (
+      <div class="articles-section">
+        <h2 class="section-title">Contenidos de Iniciación</h2>
+        <div class="articles-grid">
+          {allInitiationPosts.map((post) => (
+            <ComicCard {...post} client:visible />
+          ))}
         </div>
-      )
-    }
+      </div>
+    )}
   </section>
 </Layout>
 
@@ -471,7 +478,9 @@ const howToSchema = [
     flex-direction: column;
     gap: 0.65rem;
     position: relative;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   .quickstart-card:hover {
