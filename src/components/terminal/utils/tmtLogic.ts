@@ -1,5 +1,6 @@
 import { computeCharacterSheetData } from '../../character/hooks/useCharacterSheetData';
 import { getStatDisplayValue } from '../../../utils/characterCalculations';
+import { getStatValue } from './tmtUtils';
 
 function parseStatNumber(value: unknown): number {
     const display = getStatDisplayValue(value);
@@ -10,20 +11,12 @@ function parseStatNumber(value: unknown): number {
 function findStatInSource(source: any, matchers: string[]): number {
     if (!source) return 0;
 
-    if (Array.isArray(source)) {
-        const line = source.find(
-            (s: any) =>
-                typeof s === 'string' &&
-                matchers.some((m) => s.toLowerCase().includes(m.toLowerCase()))
-        );
-        return line ? parseInt(line.split(':')[1]?.trim() || '0', 10) || 0 : 0;
-    }
-
-    if (typeof source === 'object') {
-        const key = Object.keys(source).find((k) =>
-            matchers.some((m) => k.toLowerCase().includes(m.toLowerCase()))
-        );
-        return key ? parseStatNumber(source[key]) : 0;
+    for (const matcher of matchers) {
+        const raw = getStatValue(source, matcher);
+        if (raw !== '-') {
+            const parsed = parseInt(raw, 10);
+            if (!isNaN(parsed)) return parsed;
+        }
     }
 
     return 0;
@@ -147,12 +140,7 @@ export function getCharacterAbsorption(
     const targetLabel = statType === 'health' ? 'Daño absorbido físico' : 'Daño absorbido mental';
     const shortLabel = statType === 'health' ? 'DAF' : 'DAM';
 
-    const normalize = (str: string) =>
-        str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-
-    const match = sheetData.otherStats.find(
-        (s) => normalize(s.label) === normalize(targetLabel)
-    );
-    const parsed = match ? parseStatNumber(match.value) : 0;
-    return { value: Math.max(0, parsed), label: shortLabel };
+    const raw = getStatValue(sheetData.otherStats, targetLabel);
+    const parsed = raw !== '-' ? parseInt(raw, 10) : 0;
+    return { value: Math.max(0, isNaN(parsed) ? 0 : parsed), label: shortLabel };
 }

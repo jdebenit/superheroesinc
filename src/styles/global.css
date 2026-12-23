@@ -325,3 +325,72 @@ a:hover {
     padding: 0 0.75rem;
   }
 }
+
+
+/* ============================================
+   PRINT STYLES (@media print)
+   ============================================ */
+@media print {
+  @page {
+    margin: 1.4cm 1.2cm;
+  }
+
+  /* Hide site chrome, overlays, stamps and navigation */
+  .navbar,
+  .breadcrumbs,
+  .breadcrumb,
+  .stamp-top-secret,
+  .skip-link,
+  .share-buttons,
+  .char-navigation,
+  .rpg-link,
+  .draft-mode-banner,
+  footer {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  main,
+  #main-content {
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .paper-card,
+  .comic-card {
+    box-shadow: none !important;
+    border-width: 1px !important;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-shadow: none !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  img,
+  table,
+  blockquote,
+  pre {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+}
