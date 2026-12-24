@@ -20,7 +20,10 @@ const getLoreDate = (entry: (typeof allLore)[number]) =>
   entry.data.updatedDate ?? entry.data.datePlayed ?? entry.data.pubDate;
 
 const sortedLore = allLore
-  .filter((entry) => Boolean(getLoreDate(entry)))
+  .filter(
+    (entry) =>
+      entry.data.category !== "actual-plays" && Boolean(getLoreDate(entry)),
+  )
   .sort((a, b) => {
     const dateA = getLoreDate(a)?.valueOf() ?? 0;
     const dateB = getLoreDate(b)?.valueOf() ?? 0;
@@ -41,7 +44,7 @@ const latestLore = sortedLore.slice(0, 3).map((entry) => {
       : "",
     link: `/lore/${entry.id}/`,
     category: entry.data.category,
-    categoryLink: `/lore/${entry.data.category}`,
+    categoryLink: `/lore/${entry.data.category}/`,
     readingTime: getReadingTime(entry.body),
   };
 });
