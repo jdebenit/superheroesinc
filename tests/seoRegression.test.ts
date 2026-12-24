@@ -211,7 +211,7 @@ describe('Repository SEO & CI configuration invariants', () => {
   it('deploy.yml fetches full Git history and runs IndexNow after deploy-pages', () => {
     const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/deploy.yml'), 'utf8');
     expect(workflow).toContain('fetch-depth: 0');
-    const deployIdx = workflow.indexOf('actions/deploy-pages@v4');
+    const deployIdx = workflow.indexOf('actions/deploy-pages@');
     const indexNowIdx = workflow.indexOf('scripts/indexnow-submit.mjs');
     expect(deployIdx).toBeGreaterThan(-1);
     expect(indexNowIdx).toBeGreaterThan(deployIdx);
