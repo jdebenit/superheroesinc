@@ -1,7 +1,7 @@
 ---
 name: Ignacio Costa
 alias: Löwe
-description: Terrorista miembro del Escuadrón Blitzkrieg
+description: Miembro del Escuadrón Blitzkrieg capaz de transformarse en una criatura mitad hombre mitad león bajo estrés.
 image: "/personajes/lowe.webp"
 source: Héroe Agenda. Primera Edición
 updatedDate: 2026-02-01

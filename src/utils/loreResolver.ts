@@ -2,7 +2,7 @@ import type { CollectionEntry } from "astro:content";
 
 export interface ResolvedGroupLink {
     title: string;
-    url: string;
+    url: string | null;
 }
 
 export function normalizeSlug(str: string): string {
@@ -57,7 +57,7 @@ export function resolveCharacterGroups(
             title: groupName
                 .replace(/-/g, " ")
                 .replace(/\b\w/g, (c) => c.toUpperCase()),
-            url: `/lore/grupos/${groupName}/`,
+            url: null,
         };
     });
 }

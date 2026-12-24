@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import MarkdownIt from 'markdown-it';
 import { normalizeInternalUrl } from '../utils/url.mjs';
+import { maxDate, resolveContentFileDates } from '../utils/editorialDates.mjs';
 
 const parser = new MarkdownIt();
 const defaultLinkOpen =
@@ -25,6 +26,22 @@ function getImageMimeType(imagePath = '') {
 
 export async function GET(context) {
   const blog = await getCollection('blog');
+  const lastBuildDate = maxDate(
+    ...blog.map((post) => {
+      const { modifiedDate, publishedDate } = resolveContentFileDates(
+        `src/content/blog/${post.id}.md`,
+        {
+          pubDate: post.data.pubDate,
+          updatedDate: post.data.updatedDate,
+        },
+      );
+      return modifiedDate ?? publishedDate;
+    }),
+  );
+  const lastBuildDateTag = lastBuildDate
+    ? `\n<lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>`
+    : '';
+
   return rss({
     title: 'Superhéroes INC. Blog',
     description: 'Noticias, artículos y novedades sobre juegos de rol de superhéroes.',
@@ -34,7 +51,7 @@ export async function GET(context) {
       atom: 'http://www.w3.org/2005/Atom',
       dc: 'http://purl.org/dc/elements/1.1/',
     },
-    customData: `<language>es-es</language>
+    customData: `<language>es-es</language>${lastBuildDateTag}
 <atom:link href="${context.site}rss.xml" rel="self" type="application/rss+xml" />
 <copyright>Copyright ${new Date().getFullYear()}, Superhéroes INC.</copyright>`,
     stylesheet: '/rss/styles.xsl',

@@ -34,7 +34,7 @@ Sus intentos de contacto con fuerzas no humanas fueron torpes y peligrosos. Care
 
 Durante el periodo previo a [las Guerras Gamadas](/lore/eventos/las-guerras-gamadas/), varios de los conceptos, símbolos y experimentos iniciados por círculos thulistas fueron reutilizados por organizaciones más radicales y mejor estructuradas. La Sociedad Thule no fue un actor central del conflicto, pero sí un precursor torpe y peligroso.
 
-Algunos horrores tempranos y anomalías surgidas durante los primeros compases de la guerra pueden rastrearse hasta rituales incompletos, textos mal traducidos o artefactos extraídos por miembros de Thule y posteriormente reutilizados por el Círculo del [Nigalión](/lore/localizaciones/Nigalión/) y otros grupos afines.
+Algunos horrores tempranos y anomalías surgidas durante los primeros compases de la guerra pueden rastrearse hasta rituales incompletos, textos mal traducidos o artefactos extraídos por miembros de Thule y posteriormente reutilizados por el Círculo del [Nigalión](/lore/localizaciones/nigalion/) y otros grupos afines.
 
 ## Castáphilo y la instrumentalización del saber
 

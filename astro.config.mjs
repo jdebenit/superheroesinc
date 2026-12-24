@@ -35,8 +35,6 @@ export default defineConfig({
         !page.includes('/cambios') &&
         !page.includes('/recursos/wizard-fullscreen') &&
         !draftAdventurePaths.some((p) => page.includes(p)),
-      changefreq: 'weekly',
-      priority: 0.7,
       serialize(item) {
         const lastmod = getSitemapLastmodForUrl(item.url, sitemapLastmodMap);
         if (lastmod) {

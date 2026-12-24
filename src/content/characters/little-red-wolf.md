@@ -36,4 +36,4 @@ La comprensión llegó demasiado tarde. María había matado a la única persona
 
 Fue en ese estado cuando la encontró [Julián Provencio](/personajes/julian-provencio). No le ofreció consuelo fácil ni promesas vacías. Le habló de justicia, de cazadores y de quienes comercian con monstruos creyéndose a salvo. Le ofreció una oportunidad. No para olvidar, sino para devolver cada herida.
 
-María aceptó. No porque creyera merecer redención, sino porque ya no tenía nada más que perder. Ahora formaba parte de [La Legión Sangrienta](/lore/la-legion-sangrienta).
+María aceptó. No porque creyera merecer redención, sino porque ya no tenía nada más que perder. Ahora formaba parte de [La Legión Sangrienta](/lore/grupos/la-legion-sangrienta/).

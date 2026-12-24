@@ -1,7 +1,7 @@
 ---
 name: Enrique Álvarez
 alias: Drache
-description: Terrorista miembro del Escuadrón Blitzkrieg
+description: Líder del Escuadrón Blitzkrieg, supervillano de carácter violento reclutado por el doctor Meyer en Buenos Aires.
 image: "/personajes/drache.webp"
 source: Héroe Agenda. Primera Edición
 updatedDate: 2026-02-01

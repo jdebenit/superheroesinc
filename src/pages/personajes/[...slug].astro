@@ -194,9 +194,13 @@ const characterKeywords = [
                                 <span class="value">
                                     {groupsData.map((group, index) => (
                                         <>
-                                            <a href={group.url}>
-                                                {group.title}
-                                            </a>
+                                            {group.url ? (
+                                                <a href={group.url}>
+                                                    {group.title}
+                                                </a>
+                                            ) : (
+                                                <span>{group.title}</span>
+                                            )}
                                             {index < groupsData.length - 1 && ", "}
                                         </>
                                     ))}

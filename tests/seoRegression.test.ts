@@ -190,17 +190,22 @@ describe('IndexNow changed URL detection & submission', () => {
 });
 
 describe('Repository SEO & CI configuration invariants', () => {
-  it('astro.config.mjs does not set a global build-time lastmod', () => {
+  it('astro.config.mjs does not set global build-time lastmod or constant changefreq/priority', () => {
     const config = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf8');
     expect(config).not.toMatch(/lastmod:\s*new\s+Date\s*\(/);
+    expect(config).not.toMatch(/changefreq:/);
+    expect(config).not.toMatch(/priority:/);
     expect(config).toContain('serialize(item)');
     expect(config).toContain('trailingSlashLinksIntegration');
   });
 
-  it('BaseHead.astro does not auto-truncate SEO descriptions with ellipsis', () => {
+  it('BaseHead.astro does not auto-truncate SEO descriptions or emit obsolete meta tags', () => {
     const baseHead = fs.readFileSync(path.join(ROOT, 'src/components/SEO/BaseHead.astro'), 'utf8');
     expect(baseHead).not.toContain('…');
     expect(baseHead).not.toMatch(/maxLen\s*=\s*160/);
+    expect(baseHead).not.toContain('name="keywords"');
+    expect(baseHead).not.toContain('name="language"');
+    expect(baseHead).not.toContain('name="revisit-after"');
   });
 
   it('deploy.yml fetches full Git history and runs IndexNow after deploy-pages', () => {
@@ -234,6 +239,8 @@ describe.skipIf(!hasBuiltDist)('Built dist/ SEO regression checks', () => {
     expect(urls.some((u) => u.includes('/cambios'))).toBe(false);
     expect(urls.some((u) => u.includes('/search-index.json'))).toBe(false);
     expect(urls.some((u) => u.includes('/recursos/wizard-fullscreen'))).toBe(false);
+    expect(xml).not.toContain('<changefreq>');
+    expect(xml).not.toContain('<priority>');
 
     // Must NOT collapse all URLs to a single build timestamp
     const uniqueLastmods = new Set(lastmods);
@@ -293,5 +300,78 @@ describe.skipIf(!hasBuiltDist)('Built dist/ SEO regression checks', () => {
     }
 
     expect(offending).toEqual([]);
+  });
+
+  it('built HTML pages contain zero broken internal links', () => {
+    const htmlFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.html')) htmlFiles.push(full);
+      }
+    };
+    walk(DIST_DIR);
+
+    const broken: string[] = [];
+    const hrefRe = /<a\b[^>]*\bhref="(\/[^"#?]*)"/gi;
+
+    for (const file of htmlFiles) {
+      const html = fs.readFileSync(file, 'utf8');
+      let match: RegExpExecArray | null;
+      while ((match = hrefRe.exec(html)) !== null) {
+        const decoded = decodeURIComponent(match[1]);
+        if (decoded === '/') continue;
+        const relTarget = decoded.replace(/^\//, '');
+        const asFile = path.join(DIST_DIR, relTarget);
+        const asIndex = path.join(DIST_DIR, relTarget, 'index.html');
+        if (!fs.existsSync(asFile) && !fs.existsSync(asIndex)) {
+          broken.push(`${path.relative(DIST_DIR, file)} -> ${match[1]}`);
+        }
+      }
+    }
+
+    expect(broken).toEqual([]);
+  });
+
+  it('rss.xml includes a real lastBuildDate and llms.txt uses published wording with proper pluralization', () => {
+    const rss = fs.readFileSync(path.join(DIST_DIR, 'rss.xml'), 'utf8');
+    expect(rss).toMatch(/<lastBuildDate>[^<]+GMT<\/lastBuildDate>/);
+
+    const llms = fs.readFileSync(path.join(DIST_DIR, 'llms.txt'), 'utf8');
+    expect(llms).toContain('Contenido publicado:');
+    expect(llms).not.toContain('Contenido indexado:');
+    expect(llms).not.toMatch(/\b1\s+(?:aventuras|artículos|personajes|entradas|preguntas|respuestas|publicadas)\b/i);
+  });
+
+  it('built HTML pages have unique titles and descriptions without obsolete meta tags', () => {
+    const htmlFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.html')) htmlFiles.push(full);
+      }
+    };
+    walk(DIST_DIR);
+
+    const titles = new Map<string, string[]>();
+    const descriptions = new Map<string, string[]>();
+
+    for (const file of htmlFiles) {
+      const html = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(DIST_DIR, file);
+      expect(html).not.toMatch(/<meta\s+name="(?:keywords|language|revisit-after)"/i);
+
+      const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
+      const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]?.trim();
+      if (title) titles.set(title, [...(titles.get(title) || []), rel]);
+      if (desc) descriptions.set(desc, [...(descriptions.get(desc) || []), rel]);
+    }
+
+    const dupTitles = [...titles.entries()].filter(([, pages]) => pages.length > 1);
+    const dupDescs = [...descriptions.entries()].filter(([, pages]) => pages.length > 1);
+    expect(dupTitles).toEqual([]);
+    expect(dupDescs).toEqual([]);
   });
 });

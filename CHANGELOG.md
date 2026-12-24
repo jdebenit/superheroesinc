@@ -7,8 +7,9 @@ Todos los cambios relevantes de la web de **Superhéroes INC.** se documentan en
 ### Corregido
 - **Sitemap (`lastmod` real)**: eliminada la fecha fija de build (`new Date()`) en `@astrojs/sitemap`. Ahora cada URL usa su fecha real de modificación (frontmatter `updatedDate` o último commit Git en `src/`) y omite `<lastmod>` si no existe una fecha real conocida.
 - **Unificación de fechas editoriales**: sincronización de `article:published_time`, `article:modified_time`, JSON-LD (`datePublished`, `dateModified`, `VideoObject.uploadDate`) y `<time datetime>` en blog, lore, personajes y aventuras, preservando siempre la fecha original de publicación (`pubDate` / `datePlayed`).
-- **Descripciones SEO completas**: eliminado el recorte automático con puntos suspensivos (`…`) en `BaseHead.astro`, manteniendo alineados `<meta name="description">`, Open Graph, Twitter Cards y JSON-LD.
-- **Enlaces internos normalizados**: todos los enlaces internos de directorio (navegación, pie, breadcrumbs, JSON-LD, buscador, RSS, Markdown y páginas) incluyen barra final `/` para evitar redirecciones `301` innecesarias en GitHub Pages.
+- **Descripciones SEO completas y únicas**: eliminado el recorte automático con puntos suspensivos (`…`) en `BaseHead.astro`, retiradas metaetiquetas obsoletas (`keywords`, `language`, `revisit-after`), eliminados `changefreq`/`priority` constantes del sitemap y diferenciadas las descripciones de los 4 personajes del Escuadrón Blitzkrieg.
+- **RSS y `llms.txt`**: añadido `<lastBuildDate>` real al feed RSS, cambiada la expresión «Contenido indexado» por «Contenido publicado» y corregidas las concordancias singular/plural en `llms.txt`.
+- **Enlaces internos normalizados y sin enlaces rotos**: todos los enlaces internos de directorio incluyen barra final `/` para evitar redirecciones `301` en GitHub Pages, se corrigieron 6 enlaces rotos en fichas/lore y se evitó generar enlaces `404` en `loreResolver.ts` para grupos sin entrada de lore creada todavía.
 
 ### Añadido
 - **IndexNow en GitHub Actions**: integración post-despliegue en `.github/workflows/deploy.yml` (`scripts/indexnow-submit.mjs`) que notifica únicamente URLs añadidas, modificadas, renombradas o eliminadas (requiere el secreto `INDEXNOW_KEY` en el repositorio).
