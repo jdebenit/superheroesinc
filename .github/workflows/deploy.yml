@@ -47,10 +47,16 @@ jobs:
         run: npm run build
 
       - name: Generate IndexNow verification key file
-        if: github.event_name != 'pull_request' && env.INDEXNOW_KEY != ''
+        if: github.event_name != 'pull_request'
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-        run: printf '%s' "$INDEXNOW_KEY" > "./dist/${INDEXNOW_KEY}.txt"
+        run: |
+          if [ -n "$INDEXNOW_KEY" ]; then
+            printf '%s' "$INDEXNOW_KEY" > "./dist/${INDEXNOW_KEY}.txt"
+            echo "✅ Archivo de verificación de IndexNow generado en dist/."
+          else
+            echo "ℹ️ INDEXNOW_KEY no está configurada; se omite el archivo de verificación."
+          fi
         
       - name: Upload artifact
         if: github.event_name != 'pull_request'
