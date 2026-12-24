@@ -3,6 +3,7 @@ title: "Antes del Umbral, el último golpe del Escuadrón Blitzkrieg"
 description: "Actual Play en SHI Replay Script de Superhéroes INC.: el Escuadrón Blitzkrieg asalta un laboratorio en el año 2000 antes de cruzar hacia Hijos del Eje."
 category: "actual-plays"
 type: "actual-play"
+image: "/lore/escuadron-blitzkrieg.webp"
 system: "Superhéroes INC. 3ª Edición"
 arc: "Saga Guerras Gamadas"
 session: 1
