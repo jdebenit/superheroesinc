@@ -1,13 +1,61 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const channels = [
+  {
+    code: "CANAL 01 · TIEMPO REAL",
+    badge: "CHAT Y MESAS",
+    title: "Servidor Oficial de Discord",
+    description:
+      "El punto de encuentro en directo de la comunidad para resolver dudas de reglas al momento, compartir fichas y personajes, debatir sobre el lore, encontrar mesa o proponer mejoras para la web.",
+    primaryCta: {
+      label: "Unirse al Discord Oficial ↗",
+      href: "https://discord.gg/MWsxGGFyCv",
+      external: true,
+    },
+    secondaryCta: null,
+  },
+  {
+    code: "CANAL 02 · AUDIOVISUAL",
+    badge: "ACTUAL PLAYS",
+    title: "Canal de YouTube (@Ogomos)",
+    description:
+      "Partidas grabadas, campañas completas y demostraciones en mesa de Superhéroes INC. Tercera Edición. Ideal si quieres ver el sistema d100 en acción o seguir los arcos narrativos del universo.",
+    primaryCta: {
+      label: "Ver Canal de YouTube ↗",
+      href: "https://www.youtube.com/@Ogomos",
+      external: true,
+    },
+    secondaryCta: {
+      label: "Hub de Actual Plays",
+      href: "/lore/actual-plays/",
+    },
+  },
+  {
+    code: "CANAL 03 · SINDICACIÓN",
+    badge: "SIN REDES SOCIALES",
+    title: "Feed RSS del Blog",
+    description:
+      "Suscríbete directamente desde tu lector RSS favorito para recibir todos los artículos del blog, novedades de herramientas, guías para Guionistas y actualizaciones del archivo sin algoritmos.",
+    primaryCta: {
+      label: "Suscribirse al RSS",
+      href: "/rss.xml",
+      external: false,
+    },
+    secondaryCta: {
+      label: "Leer el Blog",
+      href: "/blog/",
+    },
+  },
+];
+
 const books = [
   {
     title: "Superhéroes INC. Tercera Edición",
     badge: "MANUAL BÁSICO",
     publisher: "Suseya Ediciones",
     description:
-      "El reglamento completo del juego de rol de superhéroes en español: sistema d100, 10 tipos de orígenes, creación libre por Puntos de Creación (PC), catálogo completo de poderes, magia, tecnología y ambientación.",
+      "El reglamento completo del juego de rol de superhéroes en español, con sistema d100, 10 tipos de orígenes, creación libre por Puntos de Creación (PC), catálogo completo de poderes, magia, tecnología y ambientación.",
     url: "https://suseyaediciones.com/producto/superheroes-inc-3a/",
     cta: "Comprar en Suseya Ediciones →",
   },
@@ -24,21 +72,117 @@ const books = [
 ---
 
 <Layout
-  title="Línea Editorial y Contacto"
-  description="Dónde comprar los libros oficiales de Superhéroes INC. Tercera Edición en Suseya Ediciones, información sobre el proyecto y canales de contacto con la comunidad."
-  keywords="comprar superheroes inc, suseya ediciones superheroes inc, heroe agenda sobrenaturales y arcanos, contacto superheroes inc, linea editorial superheroes inc"
+  title="Contacto, Comunidad y Línea Editorial"
+  description="Todos los canales de comunicación oficiales de Superhéroes INC. Tercera Edición (Buzón Euroman Responde, Discord, YouTube y RSS) y dónde comprar los libros oficiales en Suseya Ediciones."
+  keywords="contacto superheroes inc, comunidad superheroes inc, euroman responde, discord superheroes inc, youtube ogomos, comprar superheroes inc, suseya ediciones superheroes inc"
 >
   <section class="editorial-page">
     <div class="editorial-header paper-card">
-      <div class="stamp-classified editorial-stamp">DOSSIER EDITORIAL</div>
-      <h1 class="page-title">Línea Editorial y Contacto</h1>
+      <div class="stamp-classified editorial-stamp">CENTRO DE COMUNICACIONES</div>
+      <h1 class="page-title">Contacto y Comunidad</h1>
       <p class="intro-text">
-        <strong>Superhéroes INC. Tercera Edición</strong> es un juego de rol de
-        superhéroes creado en español y publicado por{" "}
-        <strong>Suseya Ediciones</strong>. Esta web reúne herramientas
-        gratuitas, archivo de lore, fichas y muestras de reglas para apoyar tus
-        partidas.
+        Todos los medios de comunicación oficiales de{" "}
+        <strong>Superhéroes INC. Tercera Edición</strong> reunidos en un mismo
+        lugar, junto a la línea editorial publicada por{" "}
+        <strong>Suseya Ediciones</strong> y la información sobre este portal.
       </p>
+    </div>
+
+    <div class="section-block" id="euroman-responde">
+      <article class="mailbox-card paper-card">
+        <div class="mailbox-airmail-bar" aria-hidden="true"></div>
+        <div class="mailbox-inner">
+          <div class="mailbox-header">
+            <div class="mailbox-title-group">
+              <span class="mailbox-eyebrow">
+                CORREO DE LOS LECTORES · ESPÍRITU NOVENTERO
+              </span>
+              <h2 class="mailbox-title">Buzón «Euroman Responde»</h2>
+            </div>
+            <div class="mailbox-stamp" aria-hidden="true">
+              <span class="mailbox-stamp-top">CORREO AÉREO</span>
+              <span class="mailbox-stamp-mid">S.H.I.</span>
+              <span class="mailbox-stamp-bot">BUZÓN OFICIAL</span>
+            </div>
+          </div>
+
+          <p class="mailbox-lead">
+            Al más puro estilo de los manuales de rol y cómics clásicos de los
+            años noventa, cuando podías enviar tu carta al apartado de correos
+            para escribirle a Euroman, abrimos nuestro buzón oficial.
+          </p>
+          <p class="mailbox-body">
+            Si prefieres el correo electrónico antes que el chat, escríbenos con
+            calma para consultar dudas del sistema d100, avisar de erratas,
+            proponer mejoras para las herramientas web o contarnos qué tal fue
+            tu última partida.
+          </p>
+
+          <div class="mailbox-address-row">
+            <a
+              href="mailto:euroman.responde@gmail.com?subject=Carta%20para%20Euroman%20Responde"
+              class="mailbox-email-pill"
+            >
+              ✉ euroman.responde@gmail.com
+            </a>
+            <div class="mailbox-actions">
+              <a
+                href="mailto:euroman.responde@gmail.com?subject=Carta%20para%20Euroman%20Responde"
+                class="comic-button"
+              >
+                Escribir a Euroman
+              </a>
+              <button
+                type="button"
+                class="comic-button secondary-btn copy-email-btn"
+                data-email="euroman.responde@gmail.com"
+              >
+                Copiar correo
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-heading">Canales Oficiales de la Comunidad</h2>
+      <div class="channels-grid">
+        {
+          channels.map((channel) => (
+            <article class="channel-card">
+              <div class="channel-top">
+                <span class="channel-code">{channel.code}</span>
+                <span class="channel-badge">{channel.badge}</span>
+              </div>
+              <h3>{channel.title}</h3>
+              <p>{channel.description}</p>
+              <div class="channel-actions">
+                <a
+                  href={channel.primaryCta.href}
+                  target={channel.primaryCta.external ? "_blank" : undefined}
+                  rel={
+                    channel.primaryCta.external
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  class="comic-button channel-cta"
+                >
+                  {channel.primaryCta.label}
+                </a>
+                {channel.secondaryCta && (
+                  <a
+                    href={channel.secondaryCta.href}
+                    class="comic-button secondary-btn channel-cta"
+                  >
+                    {channel.secondaryCta.label}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
 
     <div class="section-block">
@@ -67,54 +211,19 @@ const books = [
       </div>
     </div>
 
-    <div class="info-grid">
-      <div class="info-box">
-        <h2>Contacto y Comunidad</h2>
-        <p>
-          ¿Tienes dudas de reglas, has detectado una errata, quieres proponer
-          mejoras para el generador de fichas o buscas mesa para jugar?
-        </p>
-        <p>
-          El punto de encuentro principal es el servidor oficial de Discord,
-          donde participan jugadores, Guionistas y el responsable de la web.
-        </p>
-        <div class="contact-actions">
-          <a
-            href="https://discord.gg/MWsxGGFyCv"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="comic-button"
-          >
-            Unirse al Discord Oficial
-          </a>
-          <a
-            href="https://www.youtube.com/@Ogomos"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="comic-button secondary-btn"
-          >
-            Canal de YouTube (@Ogomos)
-          </a>
-          <a href="/rss.xml" class="comic-button secondary-btn">
-            Suscribirse al RSS
-          </a>
-        </div>
-      </div>
-
-      <div class="info-box">
-        <h2>Sobre esta Web</h2>
-        <p>
-          Este portal (<code>www.superheroes-inc.es</code>) está mantenido por{" "}
-          <strong>Jorge Francisco de Benito Montoya</strong> como centro de
-          recursos oficial para la Tercera Edición.
-        </p>
-        <p>
-          Las herramientas interactivas (Generador de Fichas, Visor y Terminales
-          Tácticas) funcionan 100 % en tu navegador sin registros ni cookies de
-          rastreo. Puedes consultar todos los detalles en nuestra{" "}
-          <a href="/politica-privacidad/">Política de Privacidad y Aviso Legal</a>.
-        </p>
-      </div>
+    <div class="info-box">
+      <h2>Sobre esta Web</h2>
+      <p>
+        Este portal (<code>www.superheroes-inc.es</code>) está mantenido por{" "}
+        <strong>Jorge Francisco de Benito Montoya</strong> como centro de
+        recursos oficial para la Tercera Edición.
+      </p>
+      <p>
+        Las herramientas interactivas (Generador de Fichas, Visor y Terminales
+        Tácticas) funcionan 100 % en tu navegador sin registros ni cookies de
+        rastreo. Puedes consultar todos los detalles en nuestra{" "}
+        <a href="/politica-privacidad/">Política de Privacidad y Aviso Legal</a>.
+      </p>
     </div>
   </section>
 </Layout>
@@ -137,7 +246,7 @@ const books = [
     position: absolute;
     top: 1.75rem;
     right: 1.75rem;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
   .page-title {
@@ -167,6 +276,207 @@ const books = [
     margin-bottom: var(--spacing-lg);
   }
 
+  /* Buzón «Euroman Responde» */
+  .mailbox-card {
+    background: #fffdf7;
+    border: 3px solid var(--color-secondary);
+    box-shadow: 6px 6px 0px var(--color-secondary);
+    overflow: hidden;
+  }
+
+  .mailbox-airmail-bar {
+    height: 10px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-primary) 0px,
+      var(--color-primary) 14px,
+      #fffdf7 14px,
+      #fffdf7 22px,
+      var(--color-accent) 22px,
+      var(--color-accent) 36px,
+      #fffdf7 36px,
+      #fffdf7 44px
+    );
+    border-bottom: 2px solid var(--color-secondary);
+  }
+
+  .mailbox-inner {
+    padding: var(--spacing-xl);
+  }
+
+  .mailbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .mailbox-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .mailbox-title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin: 0;
+    color: var(--color-secondary);
+    border-bottom: 2px dashed var(--color-secondary);
+    padding-bottom: 0.35rem;
+    display: inline-block;
+  }
+
+  .mailbox-stamp {
+    flex-shrink: 0;
+    border: 2px dashed var(--color-primary);
+    color: var(--color-primary);
+    padding: 0.45rem 0.75rem;
+    text-align: center;
+    transform: rotate(4deg);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: rgba(196, 30, 58, 0.04);
+  }
+
+  .mailbox-stamp-top,
+  .mailbox-stamp-bot {
+    display: block;
+    font-size: 0.65rem;
+  }
+
+  .mailbox-stamp-mid {
+    display: block;
+    font-size: 1.05rem;
+    margin: 0.1rem 0;
+  }
+
+  .mailbox-lead,
+  .mailbox-body {
+    line-height: 1.7;
+    color: var(--color-text-light);
+    max-width: 58rem;
+    margin: 0 0 0.85rem 0;
+  }
+
+  .mailbox-lead {
+    font-size: 1.05rem;
+    color: var(--color-secondary);
+  }
+
+  .mailbox-address-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.35rem;
+    padding-top: 1.15rem;
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .mailbox-email-pill {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    background: var(--color-background);
+    border: 2px solid var(--color-secondary);
+    padding: 0.55rem 1rem;
+    text-decoration: none;
+    word-break: break-all;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mailbox-email-pill:hover {
+    background: var(--color-secondary);
+    color: #ffffff;
+  }
+
+  .mailbox-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .copy-email-btn {
+    cursor: pointer;
+    background: transparent;
+    font-family: inherit;
+  }
+
+  /* Canales oficiales */
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .channel-card {
+    background: #ffffff;
+    border: 3px solid var(--color-secondary);
+    box-shadow: 6px 6px 0px var(--color-secondary);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .channel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .channel-code {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    letter-spacing: 0.06em;
+  }
+
+  .channel-badge {
+    background: var(--color-secondary);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.06em;
+  }
+
+  .channel-card h3 {
+    font-size: 1.35rem;
+    margin: 0;
+    color: var(--color-secondary);
+  }
+
+  .channel-card p {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--color-text-light);
+    flex: 1;
+  }
+
+  .channel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+  }
+
+  .channel-cta {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.05rem;
+  }
+
+  /* Manuales oficiales */
   .books-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -226,12 +536,7 @@ const books = [
     padding: 0.65rem 1.25rem;
   }
 
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-lg);
-  }
-
+  /* Sobre esta web */
   .info-box {
     background: #ffffff;
     border: 3px solid var(--color-secondary);
@@ -252,11 +557,8 @@ const books = [
     color: var(--color-text-light);
   }
 
-  .contact-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
+  .info-box p:last-child {
+    margin-bottom: 0;
   }
 
   .secondary-btn {
@@ -269,15 +571,51 @@ const books = [
     color: #ffffff;
   }
 
+  @media (max-width: 980px) {
+    .channels-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 820px) {
     .editorial-stamp {
       position: static;
       margin-bottom: 1rem;
     }
 
-    .books-grid,
-    .info-grid {
+    .books-grid {
       grid-template-columns: 1fr;
+    }
+
+    .mailbox-inner {
+      padding: var(--spacing-lg);
+    }
+
+    .mailbox-header {
+      flex-direction: column;
+    }
+
+    .mailbox-stamp {
+      transform: none;
     }
   }
 </style>
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>(".copy-email-btn");
+  if (copyBtn) {
+    const originalText = copyBtn.textContent || "Copiar correo";
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email || "euroman.responde@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = "¡Correo copiado!";
+        window.setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 2200);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

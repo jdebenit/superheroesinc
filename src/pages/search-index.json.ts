@@ -89,10 +89,10 @@ const STATIC_TOOLS_AND_GUIDES = [
         type: 'tool'
     },
     {
-        title: 'Línea Editorial y Contacto',
-        description: 'Dónde comprar Superhéroes INC. Tercera Edición y Héroe Agenda en Suseya Ediciones, contacto y Discord oficial.',
+        title: 'Contacto, Comunidad y Línea Editorial',
+        description: 'Canales de comunicación oficiales de Superhéroes INC. (Buzón Euroman Responde euroman.responde@gmail.com, Discord, YouTube @Ogomos y RSS) y dónde comprar los manuales en Suseya Ediciones.',
         url: '/contacto/',
-        category: 'Información',
+        category: 'Comunidad',
         type: 'tool'
     }
 ];
