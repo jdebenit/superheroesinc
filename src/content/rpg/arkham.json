@@ -244,5 +244,6 @@
     "legalStatus": "sin_antecedentes",
     "socialStatus": "anonimo",
     "friendsAndAssociates": "conocido"
-  }
+  },
+  "icon": "/icons/rpg/arkham.webp"
 }

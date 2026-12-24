@@ -57,5 +57,6 @@
   "notes": [
     "Su inteligencia y percepción representan la coordinación de su tripulación de 4 soldados dentro del habitáculo blindado.",
     "En combate urbano sufre -15 a Percepción contra objetivos flanqueando desde pisos altos o ruinas cercanas."
-  ]
+  ],
+  "icon": "/icons/rpg/blindado-t-34.webp"
 }

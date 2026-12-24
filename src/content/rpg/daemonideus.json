@@ -372,5 +372,6 @@
   "meta": {
     "version": "Beta 0.15.2",
     "generator": "SHI Wizard"
-  }
+  },
+  "icon": "/icons/rpg/daemonideus.webp"
 }

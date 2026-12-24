@@ -359,5 +359,6 @@
   "sexualIdentity": "Hombre",
   "traumas": {
     "Manipulador": "Debido a tener que moverse políticamente entre varios reinos aprendió desde joven que la palabra adecuada en el momento adecuado es el hechizo más poderoso"
-  }
+  },
+  "icon": "/icons/rpg/hijo-de-isis.webp"
 }

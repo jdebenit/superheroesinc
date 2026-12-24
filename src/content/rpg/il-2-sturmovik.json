@@ -57,5 +57,6 @@
   "notes": [
     "Velocidad de crucero en pasada rasante: ~380 km/h. Tras realizar un ataque aéreo necesita 2 asaltos para dar la vuelta y volver a entrar en la plaza.",
     "Los ataques desde tierra contra el aparato en pleno vuelo sufren un penalizador de -20 salvo con poderes de vuelo o control climático."
-  ]
+  ],
+  "icon": "/icons/rpg/il-2-sturmovik.webp"
 }

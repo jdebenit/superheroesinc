@@ -247,5 +247,6 @@
   "meta": {
     "version": "Beta 0.15.1",
     "generator": "SHI Wizard"
-  }
+  },
+  "icon": "/icons/rpg/pesanta.webp"
 }

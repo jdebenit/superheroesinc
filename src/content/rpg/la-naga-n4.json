@@ -7,7 +7,7 @@
     "El Khopesh se ilumina al colpear cuando esta cargado con chi",
     "Suele usar el Sheng Biao como ayuda para moverse entre azoteas y zonas elevadas"
   ],
-  "icon": "icons/la-naga-icon.png",
+  "icon": "/icons/la-naga-icon.webp",
   "meta": {
     "version": "Beta 0.10.5",
     "generator": "SHI Wizard"

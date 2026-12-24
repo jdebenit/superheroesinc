@@ -216,5 +216,6 @@
       "divisor": 4,
       "pcCost": 0
     }
-  }
+  },
+  "icon": "/icons/rpg/alice.webp"
 }

@@ -254,5 +254,6 @@
     "version": "Beta 0.15.1",
     "generator": "SHI Wizard"
   },
-  "level": 1
+  "level": 1,
+  "icon": "/icons/rpg/penumbra.webp"
 }

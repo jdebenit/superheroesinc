@@ -257,5 +257,6 @@
     "legalStatus": "sin_antecedentes",
     "socialStatus": "anonimo",
     "friendsAndAssociates": "conocido"
-  }
+  },
+  "icon": "/icons/rpg/cu-chulainn.webp"
 }

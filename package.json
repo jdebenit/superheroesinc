@@ -9,6 +9,7 @@
     "astro": "astro",
     "check": "astro check",
     "validate": "node scripts/validate-content.js",
+    "thumbnails:rpg": "node scripts/generate-rpg-thumbnails.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepare": "git config core.hooksPath .githooks",

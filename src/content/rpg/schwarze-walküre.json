@@ -332,5 +332,6 @@
   "meta": {
     "version": "Beta 0.15.3",
     "generator": "SHI Wizard"
-  }
+  },
+  "icon": "/icons/rpg/schwarze-walküre.webp"
 }

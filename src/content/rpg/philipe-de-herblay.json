@@ -245,5 +245,6 @@
     "legalStatus": "sin_antecedentes",
     "socialStatus": "anonimo",
     "friendsAndAssociates": "conocido"
-  }
+  },
+  "icon": "/icons/rpg/philipe-de-herblay.webp"
 }
