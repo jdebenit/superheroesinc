@@ -1,0 +1,127 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import MarkdownIt from "markdown-it";
+import Layout from "../layouts/Layout.astro";
+import { normalizeInternalUrl } from "../utils/url.mjs";
+import { version } from "../../package.json";
+
+const md = new MarkdownIt({
+  html: false,
+  linkify: true,
+  typographer: true,
+});
+
+const defaultLinkOpen =
+  md.renderer.rules.link_open ||
+  ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+
+md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+  const href = tokens[idx].attrGet("href");
+  if (typeof href === "string") {
+    tokens[idx].attrSet("href", normalizeInternalUrl(href));
+  }
+  return defaultLinkOpen(tokens, idx, options, env, self);
+};
+
+const changelogPath = path.join(process.cwd(), "CHANGELOG.md");
+const rawChangelog = fs.existsSync(changelogPath)
+  ? fs.readFileSync(changelogPath, "utf8")
+  : "# Registro de cambios\n\nSin cambios registrados todavía.";
+
+const renderedChangelog = md.render(rawChangelog);
+---
+
+<Layout
+  title={`Registro de cambios (v${version})`}
+  description="Historial técnico de mejoras, correcciones y actualizaciones de la web oficial de Superhéroes INC."
+  noindex={true}
+>
+  <article class="changelog-page">
+    <div class="changelog-meta">
+      <span>VERSIÓN ACTUAL: v{version}</span>
+      <a href="/" class="back-home">← Volver al inicio</a>
+    </div>
+    <div class="changelog-content" set:html={renderedChangelog} />
+  </article>
+</Layout>
+
+<style>
+  .changelog-page {
+    max-width: 820px;
+    margin: 1rem auto 3rem;
+    padding: 2rem;
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .changelog-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--color-border);
+  }
+
+  .back-home {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .back-home:hover {
+    color: var(--color-primary);
+  }
+
+  .changelog-content :global(h1) {
+    font-size: 2rem;
+    margin: 0 0 0.75rem 0;
+    color: var(--color-secondary);
+  }
+
+  .changelog-content :global(h2) {
+    font-size: 1.35rem;
+    margin: 2rem 0 0.75rem 0;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--color-primary);
+    color: var(--color-secondary);
+  }
+
+  .changelog-content :global(h3) {
+    font-size: 1rem;
+    margin: 1.25rem 0 0.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+  }
+
+  .changelog-content :global(ul) {
+    padding-left: 1.4rem;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .changelog-content :global(li) {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .changelog-content :global(code) {
+    background: var(--color-background);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 640px) {
+    .changelog-page {
+      margin: 0.5rem 0.75rem 2rem;
+      padding: 1.25rem;
+    }
+  }
+</style>

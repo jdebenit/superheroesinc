@@ -362,7 +362,7 @@ const Search: React.FC<SearchProps> = ({ mode = 'dropdown' }) => {
           ))}
           {!isPageMode && allMatches.length > displayedResults.length && (
             <a
-              href={`/buscar?q=${encodeURIComponent(query.trim())}`}
+              href={`/buscar/?q=${encodeURIComponent(query.trim())}`}
               className="search-view-all"
             >
               Ver todos los {allMatches.length} resultados &rarr;

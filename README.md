@@ -13,7 +13,7 @@ Sitio web oficial del juego de rol **Superheroes INC. Tercera Edición** (public
 - **Catálogos filtrables**: Poderes, hechizos, módulos tecnológicos, FAQs y cronología interactiva (Timeline)
 - **Búsqueda global integrada**: Índice en tiempo real (`/search-index.json`) con atajo `Ctrl+K` / `/` y página dedicada `/buscar`
 - **Diseño temático**: Estética de documentos clasificados con tipografía monoespaciada (`Courier Prime`) y diseño responsive
-- **SEO, GEO y sindicación**: Meta tags, JSON-LD (`Schema.astro`), sitemap, feed RSS (`/rss.xml`) y `/llms.txt`
+- **SEO, GEO y sindicación**: Meta tags, JSON-LD (`Schema.astro`), sitemap con `lastmod` real (frontmatter + historial Git), IndexNow post-despliegue, feed RSS (`/rss.xml`) y `/llms.txt`
 
 ## 🚀 Estructura del Proyecto
 
@@ -110,6 +110,8 @@ Descripción detallada...
 - **Colores y tokens**: Edita las variables CSS en `src/styles/global.css` y `src/styles/tokens.css`
 - **Tipografía**: Configurada con `Courier Prime` para el tema de documentos clasificados
 - **Arquitectura del Generador de Fichas (Wizard)**: Consulta [docs/WIZARD_ARCHITECTURE.md](./docs/WIZARD_ARCHITECTURE.md)
+- **Registro de cambios**: Consulta [CHANGELOG.md](./CHANGELOG.md) (también accesible de forma discreta en `/cambios/` desde la versión del pie de página)
+- **IndexNow en CI**: Para activar la notificación automática tras el despliegue en GitHub Pages, configura el secreto `INDEXNOW_KEY` (clave alfanumérica/hexadecimal de 8–128 caracteres) en **GitHub → Settings → Secrets and variables → Actions**
 
 ## 📦 Tecnologías
 

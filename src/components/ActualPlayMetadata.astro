@@ -83,7 +83,7 @@ if (typeof item.body === "string") {
                 item.data.datePlayed && (
                     <div class="detail-item">
                         <span class="detail-label">Fecha:</span>
-                        <time class="detail-value">
+                        <time class="detail-value" datetime={new Date(item.data.datePlayed).toISOString()}>
                             {new Date(item.data.datePlayed).toLocaleDateString(
                                 "es-ES",
                                 {
@@ -117,7 +117,7 @@ if (typeof item.body === "string") {
                     {item.data.players.map((player: any) => {
                         const hasRpg = player.rpgId && rpgDataMap[player.rpgId];
                         const charUrl = player.characterSlug
-                            ? `/personajes/${player.characterSlug}`
+                            ? `/personajes/${player.characterSlug}/`
                             : null;
                         return (
                             <>
@@ -277,7 +277,7 @@ if (typeof item.body === "string") {
                     {item.data.npcs.map((npc: any) => {
                         const hasRpg = npc.rpgId && rpgDataMap[npc.rpgId];
                         const charUrl = npc.characterSlug
-                            ? `/personajes/${npc.characterSlug}`
+                            ? `/personajes/${npc.characterSlug}/`
                             : null;
                         return (
                             <>

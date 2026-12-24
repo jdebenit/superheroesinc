@@ -5,6 +5,8 @@ import { defineConfig } from 'astro/config';
 
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { buildSitemapLastmodMap, getSitemapLastmodForUrl } from './src/utils/editorialDates.mjs';
+import { trailingSlashLinksIntegration } from './src/utils/trailingSlashIntegration.mjs';
 
 function getDraftAdventurePaths() {
   const dir = path.resolve('./src/content/adventures');
@@ -17,6 +19,7 @@ function getDraftAdventurePaths() {
 }
 
 const draftAdventurePaths = getDraftAdventurePaths();
+const sitemapLastmodMap = buildSitemapLastmodMap();
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,15 +27,25 @@ export default defineConfig({
   prefetch: true,
   integrations: [
     react(),
+    trailingSlashLinksIntegration(),
     sitemap({
       filter: (page) =>
         !page.includes('/search-index.json') &&
         !page.includes('/buscar') &&
+        !page.includes('/cambios') &&
         !page.includes('/recursos/wizard-fullscreen') &&
         !draftAdventurePaths.some((p) => page.includes(p)),
       changefreq: 'weekly',
       priority: 0.7,
-      lastmod: new Date(),
+      serialize(item) {
+        const lastmod = getSitemapLastmodForUrl(item.url, sitemapLastmodMap);
+        if (lastmod) {
+          item.lastmod = lastmod;
+        } else {
+          delete item.lastmod;
+        }
+        return item;
+      },
     })
   ],
   compressHTML: true,

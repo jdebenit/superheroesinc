@@ -1,8 +1,17 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import MarkdownIt from 'markdown-it';
+import { normalizeInternalUrl } from '../utils/url.mjs';
 
 const parser = new MarkdownIt();
+const defaultLinkOpen =
+  parser.renderer.rules.link_open ||
+  ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+parser.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+  const href = tokens[idx].attrGet('href');
+  if (href) tokens[idx].attrSet('href', normalizeInternalUrl(href));
+  return defaultLinkOpen(tokens, idx, options, env, self);
+};
 
 function getImageMimeType(imagePath = '') {
   const lower = imagePath.toLowerCase();

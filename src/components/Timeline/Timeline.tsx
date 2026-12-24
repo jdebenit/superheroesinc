@@ -4,12 +4,20 @@ import 'react-vertical-timeline-component/style.min.css';
 import './Timeline.css';
 import ListControls from '../shared/ListControls';
 import MarkdownIt from 'markdown-it';
+import { normalizeInternalUrl } from '../../utils/url.mjs';
 
 const md = new MarkdownIt({
     html: true,
     linkify: true,
     typographer: true,
 });
+
+const defaultLinkOpen = md.renderer.rules.link_open || ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+    const href = tokens[idx].attrGet('href');
+    if (typeof href === 'string') tokens[idx].attrSet('href', normalizeInternalUrl(href));
+    return defaultLinkOpen(tokens, idx, options, env, self);
+};
 
 export interface TimelineEvent {
     id: string;
@@ -485,7 +493,7 @@ export const Timeline: React.FC<TimelineProps> = ({ events }) => {
                         {event.slug && (
                             <div className="timeline-link-row">
                                 <a
-                                    href={`/lore/${event.slug}`}
+                                    href={`/lore/${event.slug}/`}
                                     className="timeline-detail-link"
                                 >
                                     VER ARCHIVO &rarr;
@@ -496,7 +504,7 @@ export const Timeline: React.FC<TimelineProps> = ({ events }) => {
                         {event.characterSlug && (
                             <div className="timeline-link-row">
                                 <a
-                                    href={`/personajes/${event.characterSlug}`}
+                                    href={`/personajes/${event.characterSlug}/`}
                                     className="timeline-detail-link"
                                 >
                                     VER PERFIL &rarr;

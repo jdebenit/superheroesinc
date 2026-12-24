@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
         
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -43,6 +45,12 @@ jobs:
         
       - name: Build with Astro
         run: npm run build
+
+      - name: Generate IndexNow verification key file
+        if: github.event_name != 'pull_request' && env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: printf '%s' "$INDEXNOW_KEY" > "./dist/${INDEXNOW_KEY}.txt"
         
       - name: Upload artifact
         if: github.event_name != 'pull_request'
@@ -61,3 +69,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Checkout for IndexNow diff
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node for IndexNow
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Notify IndexNow (added, modified or removed URLs only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_BEFORE_SHA: ${{ github.event.before }}
+          INDEXNOW_AFTER_SHA: ${{ github.sha }}
+          SITE_URL: https://www.superheroes-inc.es
+        run: node scripts/indexnow-submit.mjs

@@ -136,7 +136,7 @@ export function openPlayerTerminal(entry: TmtCharacterEntry): void {
         .replace(/[^a-z0-9]/gi, '_')
         .toLowerCase();
 
-    const url = '/recursos/tactic-player-terminal';
+    const url = '/recursos/tactic-player-terminal/';
     const win = window.open(url, `tpt_${windowId}`);
 
     // Some browsers prevent programmatic focus, but we try

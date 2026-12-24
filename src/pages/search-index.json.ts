@@ -21,77 +21,77 @@ const STATIC_TOOLS_AND_GUIDES = [
     {
         title: 'Generador de Fichas (Wizard)',
         description: 'Crea personajes metahumanos paso a paso, calcula Puntos de Creación (PC) y exporta tu ficha en JSON.',
-        url: '/recursos/generador-fichas',
+        url: '/recursos/generador-fichas/',
         category: 'Herramientas',
         type: 'tool'
     },
     {
         title: 'Visor de Fichas',
         description: 'Visualiza y consulta fichas de personaje en formato JSON o explora las fichas oficiales.',
-        url: '/recursos/visor-fichas',
+        url: '/recursos/visor-fichas/',
         category: 'Herramientas',
         type: 'tool'
     },
     {
         title: 'Guía Rápida de Reglas',
         description: 'Resumen del sistema d100, resolución de acciones, combate, iniciativas y reglas esenciales.',
-        url: '/recursos/reglas',
+        url: '/recursos/reglas/',
         category: 'Reglas',
         type: 'tool'
     },
     {
         title: 'Guía de Iniciación',
         description: 'Punto de partida para nuevos jugadores y Guionistas en el universo de Superhéroes INC.',
-        url: '/iniciacion',
+        url: '/iniciacion/',
         category: 'Guías',
         type: 'tool'
     },
     {
         title: 'Timeline Completo del Universo SHI',
         description: 'Cronología histórica interactiva con todos los eventos del universo Superhéroes INC.',
-        url: '/lore/timeline',
+        url: '/lore/timeline/',
         category: 'Lore',
         type: 'tool'
     },
     {
         title: 'Actual Plays (Partidas en Vídeo y SHI Replay Script)',
         description: 'Hub de partidas jugadas de Superhéroes INC.: grabaciones en YouTube (@Ogomos), transcripciones interactivas en formato SHI Replay Script y campañas.',
-        url: '/lore/actual-plays',
+        url: '/lore/actual-plays/',
         category: 'Actual Plays',
         type: 'tool'
     },
     {
         title: 'SHI Tactic Master Terminal',
         description: 'Terminal táctica para Directores de Juego (Guionistas): gestión de combates, iniciativas y grupos.',
-        url: '/recursos/tactic-master-terminal',
+        url: '/recursos/tactic-master-terminal/',
         category: 'Herramientas',
         type: 'tool'
     },
     {
         title: 'SHI Tactic Player Terminal',
         description: 'Terminal táctica para jugadores: control de estadísticas, acciones y tiradas en partida.',
-        url: '/recursos/tactic-player-terminal',
+        url: '/recursos/tactic-player-terminal/',
         category: 'Herramientas',
         type: 'tool'
     },
     {
         title: 'Aventuras Interactivas',
         description: 'Escenarios y partidas listas para dirigir en formato web con índice por escenas, checklists y PJs pregenerados.',
-        url: '/recursos/aventuras',
+        url: '/recursos/aventuras/',
         category: 'Aventuras',
         type: 'tool'
     },
     {
         title: 'Anexos y Descargas',
         description: 'Acuerdo de mesa, guía breve del mundo, preguntas sobre el personaje y mapas descargables para tus partidas.',
-        url: '/anexos-shi',
+        url: '/anexos-shi/',
         category: 'Recursos',
         type: 'tool'
     },
     {
         title: 'Línea Editorial y Contacto',
         description: 'Dónde comprar Superhéroes INC. Tercera Edición y Héroe Agenda en Suseya Ediciones, contacto y Discord oficial.',
-        url: '/contacto',
+        url: '/contacto/',
         category: 'Información',
         type: 'tool'
     }
@@ -127,7 +127,7 @@ export const GET: APIRoute = async () => {
         ...blogPosts.map(post => ({
             title: post.data.title,
             description: post.data.description,
-            url: `/blog/${post.id}`,
+            url: `/blog/${post.id}/`,
             category: 'Blog',
             type: 'blog'
         })),
@@ -146,7 +146,7 @@ export const GET: APIRoute = async () => {
             return {
                 title: entry.data.title,
                 description,
-                url: `/lore/${entry.data.category}/${filename}`,
+                url: `/lore/${entry.data.category}/${filename}/`,
                 category: LORE_CATEGORY_LABELS[entry.data.category] || 'Lore',
                 type: 'lore',
                 source: entry.data.source || entry.data.arc
@@ -155,7 +155,7 @@ export const GET: APIRoute = async () => {
         ...characters.map(char => ({
             title: char.data.name,
             description: char.data.description,
-            url: `/personajes/${char.id}`,
+            url: `/personajes/${char.id}/`,
             category: 'Personajes',
             type: 'character',
             alias: char.data.alias
@@ -166,7 +166,7 @@ export const GET: APIRoute = async () => {
             return {
                 title: faq.data.question,
                 description: cleanBody ? `${prefix}${cleanBody.slice(0, 180)}` : `${prefix}Preguntas Frecuentes`,
-                url: `/recursos/faqs#${faq.id}`,
+                url: `/recursos/faqs/#${faq.id}`,
                 category: 'FAQs',
                 type: 'faq'
             };
@@ -174,7 +174,7 @@ export const GET: APIRoute = async () => {
         ...POWERS.map(power => ({
             title: power.name,
             description: `Coste: ${power.cost} PC · Orígenes: ${power.origins.join(', ')} · Tipos: ${power.types.join(', ')}${power.options?.length ? ' · Opciones: ' + power.options.join(', ') : ''}`,
-            url: `/recursos/poderes?q=${encodeURIComponent(power.name)}`,
+            url: `/recursos/poderes/?q=${encodeURIComponent(power.name)}`,
             category: 'Poderes',
             type: 'power'
         })),
@@ -184,7 +184,7 @@ export const GET: APIRoute = async () => {
             return {
                 title: spell.name,
                 description: `Coste: ${spell.cost} EM/rango${spell.requirements ? ' · Req: ' + spell.requirements : ''}${descText}`,
-                url: `/recursos/hechizos?q=${encodeURIComponent(spell.name)}`,
+                url: `/recursos/hechizos/?q=${encodeURIComponent(spell.name)}`,
                 category: 'Hechizos',
                 type: 'spell'
             };
@@ -192,7 +192,7 @@ export const GET: APIRoute = async () => {
         ...TECH_MODULES.map(mod => ({
             title: mod.name,
             description: `Coste: ${mod.cost} PC · Tipo: ${mod.type || 'General'} · Loc: ${(mod.locations || []).join(', ')}${mod.description ? ' — ' + stripMarkdown(mod.description).slice(0, 140) : ''}`,
-            url: `/recursos/modulos-tecnologicos?q=${encodeURIComponent(mod.name)}`,
+            url: `/recursos/modulos-tecnologicos/?q=${encodeURIComponent(mod.name)}`,
             category: 'Módulos Tech',
             type: 'tech'
         }))

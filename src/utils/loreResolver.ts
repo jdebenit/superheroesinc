@@ -28,7 +28,7 @@ export function resolveRealityUrl(
     );
     if (!match) return null;
     const slug = match.id.split("/").pop() || match.id;
-    return `/lore/${match.data.category}/${slug}`;
+    return `/lore/${match.data.category}/${slug}/`;
 }
 
 export function resolveCharacterGroups(
@@ -50,14 +50,14 @@ export function resolveCharacterGroups(
         if (groupEntry) {
             return {
                 title: groupEntry.data.title,
-                url: `/lore/${groupEntry.data.category}/${groupName}`,
+                url: `/lore/${groupEntry.data.category}/${groupName}/`,
             };
         }
         return {
             title: groupName
                 .replace(/-/g, " ")
                 .replace(/\b\w/g, (c) => c.toUpperCase()),
-            url: `/lore/grupos/${groupName}`,
+            url: `/lore/grupos/${groupName}/`,
         };
     });
 }
@@ -169,7 +169,7 @@ export function resolveCharacterActualPlays(
             const slug = item.id.split("/").pop() || item.id;
             return {
                 title: item.data.title,
-                url: `/lore/actual-plays/${slug}`,
+                url: `/lore/actual-plays/${slug}/`,
                 arc: item.data.arc,
                 hasVideo: Boolean(item.data.videos && item.data.videos.length > 0),
                 hasReplay: detectReplayScript(item.body, item.data.hasReplayScript),

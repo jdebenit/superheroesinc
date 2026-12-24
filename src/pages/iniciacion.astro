@@ -35,7 +35,7 @@ const allInitiationPosts = [
           year: "numeric",
         })
       : "",
-    link: `/blog/${post.id}`,
+    link: `/blog/${post.id}/`,
     image: post.data.image,
     category: "Blog",
     categoryLink: "/blog",
@@ -51,7 +51,7 @@ const allInitiationPosts = [
           year: "numeric",
         })
       : "",
-    link: `/lore/${entry.id}`,
+    link: `/lore/${entry.id}/`,
     image: entry.data.image,
     category: entry.data.category,
     categoryLink: `/lore/${entry.data.category}`,
@@ -212,22 +212,22 @@ const howToSchema = [
         <ul>
           <li>
             Empieza por consultar la{" "}
-            <a href="/recursos/reglas">Guia rápida de reglas</a>.
+            <a href="/recursos/reglas/">Guia rápida de reglas</a>.
           </li>
           <li>
             Consulta el catálogo completo de{" "}
-            <a href="/recursos/poderes">Poderes Metahumanos</a>.
+            <a href="/recursos/poderes/">Poderes Metahumanos</a>.
           </li>
           <li>
             Revisa las mejoras de implantes en la{" "}
-            <a href="/recursos/modulos-tecnologicos">
+            <a href="/recursos/modulos-tecnologicos/">
               Lista de Módulos Tecnológicos
             </a>
             .
           </li>
           <li>
             Estudia el misticismo en la{" "}
-            <a href="/recursos/hechizos">Lista de Hechizos</a>.
+            <a href="/recursos/hechizos/">Lista de Hechizos</a>.
           </li>
         </ul>
       </div>
@@ -241,14 +241,14 @@ const howToSchema = [
         </p>
         <p>
           El{" "}
-          <a href="/recursos/generador-fichas">Generador de Fichas Oficial</a>{" "}
+          <a href="/recursos/generador-fichas/">Generador de Fichas Oficial</a>{" "}
           te guiará a través de la elección de origen, reparto de atributos,
           selección de habilidades y poderes, y te permitirá exportar tu ficha
           en PDF o en JSON listo para visualizar en la web.
         </p>
         <p>
           Inspirate explorando el extenso catálogo de{" "}
-          <a href="/personajes">Personajes Oficiales</a>
+          <a href="/personajes/">Personajes Oficiales</a>
         </p>
       </div>
 
@@ -263,21 +263,21 @@ const howToSchema = [
         <ul>
           <li>
             Empieza con{" "}
-            <a href="/lore/eventos/bienvenido-al-universo">
+            <a href="/lore/eventos/bienvenido-al-universo/">
               Bienvenido al universo de Superhéroes INC.
             </a>
           </li>
           <li>
             Sigue con la{" "}
-            <a href="/lore/eventos/cronologia-resumida">Cronología resumida</a>
+            <a href="/lore/eventos/cronologia-resumida/">Cronología resumida</a>
           </li>
           <li>
             Descubre los principales{" "}
-            <a href="/lore/grupos">Grupos de Superhéroes</a> del mundo.
+            <a href="/lore/grupos/">Grupos de Superhéroes</a> del mundo.
           </li>
           <li>
             Investiga a las misteriosas{" "}
-            <a href="/lore/organizaciones">Organizaciones</a>.
+            <a href="/lore/organizaciones/">Organizaciones</a>.
           </li>
         </ul>
       </div>
@@ -304,7 +304,7 @@ const howToSchema = [
         </p>
         <p>
           ¿Prefieres ver primero cómo se juega en mesa? Explora nuestros{" "}
-          <a href="/lore/actual-plays">
+          <a href="/lore/actual-plays/">
             Actual Plays (vídeo y SHI Replay Script)
           </a>{" "}
           o pásate por el{" "}

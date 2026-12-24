@@ -155,7 +155,7 @@ export default function BlogList({ posts }: BlogListProps) {
                 day: "numeric",
               })}
               image={post.data.image}
-              link={`/blog/${post.id}`}
+              link={`/blog/${post.id}/`}
               readingTime={post.readingTime}
             />
           ))}

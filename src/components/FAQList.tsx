@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import MarkdownIt from 'markdown-it';
+import { normalizeInternalUrl } from '../utils/url.mjs';
 
 const md = new MarkdownIt({
   html: true,
@@ -7,6 +8,12 @@ const md = new MarkdownIt({
   typographer: true,
 });
 
+const defaultLinkOpen = md.renderer.rules.link_open || ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+  const href = tokens[idx].attrGet('href');
+  if (typeof href === 'string') tokens[idx].attrSet('href', normalizeInternalUrl(href));
+  return defaultLinkOpen(tokens, idx, options, env, self);
+};
 interface FAQ {
   id: string;
   question: string;

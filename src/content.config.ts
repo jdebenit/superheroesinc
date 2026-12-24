@@ -28,6 +28,7 @@ const blogCollection = defineCollection({
     schema: z.object({
         title: z.string(),
         pubDate: z.date(),
+        updatedDate: z.date().optional(),
         description: z.string(),
         author: z.string(),
         image: z.string().optional(),
@@ -220,6 +221,7 @@ const charactersCollection = defineCollection({
         image: z.string().optional(),
         powers: z.array(z.string()).optional(),
         source: z.string().optional(),
+        pubDate: z.date().optional(),
         updatedDate: z.date().optional(),
         // Reference to RPG data
         rpgId: z.string().optional(),
@@ -293,6 +295,7 @@ const adventuresCollection = defineCollection({
             })),
         }).optional(),
         tags: z.array(z.string()).optional(),
+        pubDate: z.date().optional(),
         updatedDate: z.date().optional(),
     }),
 });

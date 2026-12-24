@@ -3,18 +3,19 @@ import Search from "../components/Search";
 
 const links = [
   { name: "Inicio", href: "/" },
-  { name: "Iniciación", href: "/iniciacion" },
-  { name: "Blog", href: "/blog" },
-  { name: "Archivo del Lore", href: "/lore" },
-  { name: "Personajes", href: "/personajes" },
-  { name: "Recursos", href: "/recursos" },
-  { name: "Anexos", href: "/anexos-shi" },
+  { name: "Iniciación", href: "/iniciacion/" },
+  { name: "Blog", href: "/blog/" },
+  { name: "Archivo del Lore", href: "/lore/" },
+  { name: "Personajes", href: "/personajes/" },
+  { name: "Recursos", href: "/recursos/" },
+  { name: "Anexos", href: "/anexos-shi/" },
 ];
 
-const currentPath = Astro.url.pathname;
+const normalizePath = (p: string) => (p === "/" ? "/" : p.endsWith("/") ? p : `${p}/`);
+const currentPath = normalizePath(Astro.url.pathname);
 const isActiveLink = (href: string) => {
   if (href === "/") return currentPath === "/";
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  return currentPath === href || currentPath.startsWith(href);
 };
 ---
 

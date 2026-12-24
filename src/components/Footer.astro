@@ -17,29 +17,29 @@ const year = new Date().getFullYear();
       <div class="footer-col">
         <h3>Explorar</h3>
         <ul>
-          <li><a href="/iniciacion">Guía de Iniciación</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/lore">Archivo del Lore</a></li>
-          <li><a href="/lore/actual-plays">Actual Plays (Vídeo y Replay)</a></li>
-          <li><a href="/lore/timeline">Cronología (Timeline)</a></li>
-          <li><a href="/personajes">Personajes</a></li>
+          <li><a href="/iniciacion/">Guía de Iniciación</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/lore/">Archivo del Lore</a></li>
+          <li><a href="/lore/actual-plays/">Actual Plays (Vídeo y Replay)</a></li>
+          <li><a href="/lore/timeline/">Cronología (Timeline)</a></li>
+          <li><a href="/personajes/">Personajes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h3>Herramientas</h3>
         <ul>
-          <li><a href="/recursos/reglas">Guía Rápida de Reglas</a></li>
-          <li><a href="/recursos/aventuras">Aventuras Interactivas</a></li>
-          <li><a href="/recursos/generador-fichas">Generador de Fichas</a></li>
-          <li><a href="/recursos/visor-fichas">Visor de Fichas</a></li>
-          <li><a href="/recursos/tactic-player-terminal">Terminal del Jugador</a></li>
-          <li><a href="/recursos/tactic-master-terminal">Terminal del Guionista</a></li>
-          <li><a href="/recursos/poderes">Lista de Poderes</a></li>
-          <li><a href="/recursos/hechizos">Lista de Hechizos</a></li>
-          <li><a href="/recursos/modulos-tecnologicos">Módulos Tecnológicos</a></li>
-          <li><a href="/recursos/faqs">FAQs</a></li>
-          <li><a href="/anexos-shi">Anexos</a></li>
+          <li><a href="/recursos/reglas/">Guía Rápida de Reglas</a></li>
+          <li><a href="/recursos/aventuras/">Aventuras Interactivas</a></li>
+          <li><a href="/recursos/generador-fichas/">Generador de Fichas</a></li>
+          <li><a href="/recursos/visor-fichas/">Visor de Fichas</a></li>
+          <li><a href="/recursos/tactic-player-terminal/">Terminal del Jugador</a></li>
+          <li><a href="/recursos/tactic-master-terminal/">Terminal del Guionista</a></li>
+          <li><a href="/recursos/poderes/">Lista de Poderes</a></li>
+          <li><a href="/recursos/hechizos/">Lista de Hechizos</a></li>
+          <li><a href="/recursos/modulos-tecnologicos/">Módulos Tecnológicos</a></li>
+          <li><a href="/recursos/faqs/">FAQs</a></li>
+          <li><a href="/anexos-shi/">Anexos</a></li>
         </ul>
       </div>
 
@@ -82,7 +82,7 @@ const year = new Date().getFullYear();
               YouTube · Partidas (@Ogomos) ↗
             </a>
           </li>
-          <li><a href="/contacto">Línea Editorial y Contacto</a></li>
+          <li><a href="/contacto/">Línea Editorial y Contacto</a></li>
         </ul>
       </div>
     </div>
@@ -90,7 +90,7 @@ const year = new Date().getFullYear();
     <div class="footer-bottom">
       <p class="legal-line">
         &copy; {year} Superhéroes INC. Todos los derechos reservados. |{" "}
-        <a href="/politica-privacidad" class="footer-inline-link">
+        <a href="/politica-privacidad/" class="footer-inline-link">
           Privacidad y Aviso Legal
         </a>{" "}
         |{" "}
@@ -102,7 +102,16 @@ const year = new Date().getFullYear();
           llms.txt
         </a>
       </p>
-      <p class="version">Web oficial de la Tercera Edición · v{version}</p>
+      <p class="version">
+        Web oficial de la Tercera Edición ·{" "}
+        <a
+          href="/cambios/"
+          class="version-link"
+          title="Ver registro de últimos cambios"
+        >
+          v{version}
+        </a>
+      </p>
     </div>
   </div>
 </footer>
@@ -209,6 +218,19 @@ const year = new Date().getFullYear();
     color: rgba(255, 255, 255, 0.55);
     margin: 0;
     font-family: var(--font-body);
+  }
+
+  .version-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .version-link:hover {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: transparent;
   }
 
   .footer-inline-link {

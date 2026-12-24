@@ -39,7 +39,7 @@ const latestLore = sortedLore.slice(0, 3).map((entry) => {
           year: "numeric",
         })
       : "",
-    link: `/lore/${entry.id}`,
+    link: `/lore/${entry.id}/`,
     category: entry.data.category,
     categoryLink: `/lore/${entry.data.category}`,
     readingTime: getReadingTime(entry.body),
@@ -65,7 +65,7 @@ const latestActualPlays = allLore
       title: entry.data.title,
       description: entry.data.description,
       arc: entry.data.arc,
-      url: `/lore/actual-plays/${slug}`,
+      url: `/lore/actual-plays/${slug}/`,
       hasVideo,
       hasReplay,
       videoCount: videos.length,
@@ -143,7 +143,7 @@ const news = latestPosts.map((post) => ({
     month: "short",
     year: "numeric",
   }),
-  link: `/blog/${post.id}`,
+  link: `/blog/${post.id}/`,
   readingTime: getReadingTime(post.body),
 }));
 ---
@@ -178,9 +178,9 @@ const news = latestPosts.map((post) => ({
           <strong>10 tipos de orígenes</strong>, tono versátil (del cómic
           clásico a la investigación o el terror) y ambientación propia en
           España y Europa. Pruébalo gratis con la{" "}
-          <a href="/iniciacion">guía de iniciación</a>, las{" "}
-          <a href="/recursos/reglas">reglas rápidas</a> y el{" "}
-          <a href="/recursos/generador-fichas">generador de fichas</a>.
+          <a href="/iniciacion/">guía de iniciación</a>, las{" "}
+          <a href="/recursos/reglas/">reglas rápidas</a> y el{" "}
+          <a href="/recursos/generador-fichas/">generador de fichas</a>.
         </p>
       </div>
 
@@ -188,7 +188,7 @@ const news = latestPosts.map((post) => ({
         <div class="access-divider-label">OPCIONES DE ACCESO</div>
 
         <div class="access-option">
-          <a href="/iniciacion" class="comic-button recruit-button-wrapper">
+          <a href="/iniciacion/" class="comic-button recruit-button-wrapper">
             <span class="priority-badge accent-badge">EMPEZAR AQUÍ</span>
             ¿NUEVO EN EL JUEGO?
           </a>
@@ -196,7 +196,7 @@ const news = latestPosts.map((post) => ({
         </div>
 
         <div class="access-option">
-          <a href="/lore" class="comic-button recruit-button-wrapper">
+          <a href="/lore/" class="comic-button recruit-button-wrapper">
             ACCEDER AL ARCHIVO
           </a>
           <span class="access-note">Consulta de datos históricos</span>
@@ -204,7 +204,7 @@ const news = latestPosts.map((post) => ({
 
         <div class="access-option">
           <a
-            href="/recursos/generador-fichas"
+            href="/recursos/generador-fichas/"
             class="comic-button recruit-button-wrapper"
           >
             <span class="priority-badge">PRIORIDAD ALPHA</span>
@@ -240,7 +240,7 @@ const news = latestPosts.map((post) => ({
       ))}
     </div>
     <div class="section-footer">
-      <a href="/blog" class="comic-button small">
+      <a href="/blog/" class="comic-button small">
         Ver todas las entradas
       </a>
     </div>
@@ -254,7 +254,7 @@ const news = latestPosts.map((post) => ({
       ))}
     </div>
     <div class="section-footer">
-      <a href="/lore" class="comic-button small">
+      <a href="/lore/" class="comic-button small">
         Explorar el Archivo
       </a>
     </div>
@@ -305,7 +305,7 @@ const news = latestPosts.map((post) => ({
           ))}
         </div>
         <div class="section-footer ap-section-actions">
-          <a href="/lore/actual-plays" class="comic-button small">
+          <a href="/lore/actual-plays/" class="comic-button small">
             Ver todos los Actual Plays
           </a>
           <a
@@ -329,7 +329,7 @@ const news = latestPosts.map((post) => ({
       ))}
     </div>
     <div class="section-footer">
-      <a href="/personajes" class="comic-button small">
+      <a href="/personajes/" class="comic-button small">
         Ver Galería de Personajes
       </a>
     </div>
@@ -357,9 +357,9 @@ const news = latestPosts.map((post) => ({
               Creación libre por Puntos de Creación (PC) y 10 tipos de orígenes
               distintos (Vigilantes, Mutantes, Alterados, Tecnológicos, Arcanos,
               Sobrenaturales, Cósmicos, Divinos, Parahumanos y Guardianes) con
-              catálogos completos de <a href="/recursos/poderes">poderes</a>,{" "}
-              <a href="/recursos/hechizos">hechizos</a> y{" "}
-              <a href="/recursos/modulos-tecnologicos">módulos tecnológicos</a>.
+              catálogos completos de <a href="/recursos/poderes/">poderes</a>,{" "}
+              <a href="/recursos/hechizos/">hechizos</a> y{" "}
+              <a href="/recursos/modulos-tecnologicos/">módulos tecnológicos</a>.
             </p>
           </div>
           <div class="geo-highlight-card">
@@ -367,9 +367,9 @@ const news = latestPosts.map((post) => ({
             <p>
               Más de treinta años de historia compartida con organizaciones y
               grupos como Los Campeones de Europa o Los Irregulares, recogidos
-              en el <a href="/lore">archivo del lore</a>, la{" "}
-              <a href="/lore/timeline">cronología interactiva</a> y más de cien{" "}
-              <a href="/personajes">fichas de personajes</a>.
+              en el <a href="/lore/">archivo del lore</a>, la{" "}
+              <a href="/lore/timeline/">cronología interactiva</a> y más de cien{" "}
+              <a href="/personajes/">fichas de personajes</a>.
             </p>
           </div>
           <div class="geo-highlight-card">
@@ -384,13 +384,13 @@ const news = latestPosts.map((post) => ({
             <h3>Pruébalo gratis desde el navegador</h3>
             <p>
               Empieza sin barreras usando la{" "}
-              <a href="/iniciacion">guía de iniciación</a>, las{" "}
-              <a href="/recursos/reglas">reglas rápidas</a>, el{" "}
-              <a href="/recursos/generador-fichas">
+              <a href="/iniciacion/">guía de iniciación</a>, las{" "}
+              <a href="/recursos/reglas/">reglas rápidas</a>, el{" "}
+              <a href="/recursos/generador-fichas/">
                 generador de fichas con exportación PDF/JSON
               </a>
-              , las <a href="/recursos/faqs">FAQs oficiales</a> y los{" "}
-              <a href="/anexos-shi">anexos descargables</a>.
+              , las <a href="/recursos/faqs/">FAQs oficiales</a> y los{" "}
+              <a href="/anexos-shi/">anexos descargables</a>.
             </p>
           </div>
         </div>

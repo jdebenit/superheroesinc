@@ -1,4 +1,6 @@
 ---
+import { normalizeInternalUrl } from "../../utils/url.mjs";
+
 export interface ResolvedPj {
   slug: string;
   name: string;
@@ -39,7 +41,7 @@ const { pregeneratedGroup, pjs, npcs } = Astro.props;
         <span class="collapse-chevron" aria-hidden="true">▾</span>
       </button>
       {pregeneratedGroup && (
-        <a href={pregeneratedGroup.url} class="group-link">
+        <a href={normalizeInternalUrl(pregeneratedGroup.url)} class="group-link">
           Ver grupo: {pregeneratedGroup.name} →
         </a>
       )}

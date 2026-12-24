@@ -9,6 +9,8 @@ import YouTubeFacade from "../../../components/YouTubeFacade.astro";
 import ShareButtons from "../../../components/ShareButtons.astro";
 import CharacterCard from "../../../components/CharacterCard";
 import { getReadingTime } from "../../../utils/readingTime";
+import { resolveContentFileDates } from "../../../utils/editorialDates.mjs";
+import { buildCanonicalUrl, normalizeInternalUrl } from "../../../utils/url.mjs";
 import { adaptWebCharacter } from "../../../utils/characterAdapter";
 import {
   buildRpgDataLookup,
@@ -139,11 +141,14 @@ const seoImage =
     ? `https://i.ytimg.com/vi/${item.data.videos[0].youtubeId}/hqdefault.jpg`
     : undefined);
 
-const publishedDateObj =
-  item.data.datePlayed ?? item.data.pubDate ?? item.data.updatedDate;
-const modifiedDateObj = item.data.updatedDate ?? publishedDateObj;
-const publishedTime = publishedDateObj ? publishedDateObj.toISOString() : undefined;
-const modifiedTime = modifiedDateObj ? modifiedDateObj.toISOString() : undefined;
+const { publishedTime, modifiedTime } = resolveContentFileDates(
+  `src/content/lore/${item.id}.md`,
+  {
+    pubDate: item.data.pubDate,
+    datePlayed: item.data.datePlayed,
+    updatedDate: item.data.updatedDate,
+  },
+);
 
 const seoKeywords = Array.from(
   new Set(
@@ -159,7 +164,7 @@ const seoKeywords = Array.from(
 ).join(", ");
 
 const siteUrl = Astro.site?.toString() || "https://www.superheroes-inc.es/";
-const canonicalURL = new URL(Astro.url.pathname, siteUrl).toString();
+const canonicalURL = buildCanonicalUrl(Astro.url.pathname, siteUrl);
 
 const videoSchemas: Record<string, any>[] =
   isActualPlay && item.data.videos && item.data.videos.length > 0
@@ -172,7 +177,7 @@ const videoSchemas: Record<string, any>[] =
           `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
           `https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg`,
         ],
-        uploadDate: publishedTime || new Date().toISOString(),
+        uploadDate: publishedTime || modifiedTime,
         embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
         contentUrl: `https://www.youtube.com/watch?v=${v.youtubeId}`,
         inLanguage: "es-ES",
@@ -195,7 +200,7 @@ const videoSchemas: Record<string, any>[] =
 >
   <article class="lore-item-container">
     <div class="breadcrumb">
-      <a href={`/lore/${item.data.category}`} class="back-link"
+      <a href={`/lore/${item.data.category}/`} class="back-link"
         >← Volver a {item.data.category}</a
       >
     </div>
@@ -242,7 +247,7 @@ const videoSchemas: Record<string, any>[] =
               {item.data.updatedDate && (
                 <div class="metadata-item">
                   <span class="label">Actualizado:</span>
-                  <time class="value">
+                  <time class="value" datetime={new Date(item.data.updatedDate).toISOString()}>
                     {new Date(item.data.updatedDate).toLocaleDateString(
                       "es-ES",
                       {
@@ -257,7 +262,7 @@ const videoSchemas: Record<string, any>[] =
               {item.data.pubDate && (
                 <div class="metadata-item">
                   <span class="label">Publicado:</span>
-                  <time class="value">
+                  <time class="value" datetime={new Date(item.data.pubDate).toISOString()}>
                     {new Date(item.data.pubDate).toLocaleDateString(
                       "es-ES",
                       {
@@ -362,7 +367,7 @@ const videoSchemas: Record<string, any>[] =
                   {item.data.relatedLore.map((rel) => {
                     const meta = rel.kind ? LORE_KIND_LABELS[rel.kind] : null;
                     return (
-                      <a href={rel.url} class="related-lore-card">
+                      <a href={normalizeInternalUrl(rel.url)} class="related-lore-card">
                         {meta && (
                           <span class="related-lore-kind">
                             {meta.icon} {meta.label}
@@ -381,7 +386,7 @@ const videoSchemas: Record<string, any>[] =
         {isActualPlay && (prevArcEntry || nextArcEntry) && (
           <nav class="arc-navigation" aria-label={`Navegación de ${item.data.arc}`}>
             {prevArcEntry ? (
-              <a href={`/lore/actual-plays/${prevArcEntry.slug}`} class="arc-nav-card prev">
+              <a href={`/lore/actual-plays/${prevArcEntry.slug}/`} class="arc-nav-card prev">
                 <span class="arc-nav-label">← Episodio anterior</span>
                 <span class="arc-nav-title">{prevArcEntry.title}</span>
               </a>
@@ -389,7 +394,7 @@ const videoSchemas: Record<string, any>[] =
               <div />
             )}
             {nextArcEntry && (
-              <a href={`/lore/actual-plays/${nextArcEntry.slug}`} class="arc-nav-card next">
+              <a href={`/lore/actual-plays/${nextArcEntry.slug}/`} class="arc-nav-card next">
                 <span class="arc-nav-label">Siguiente episodio →</span>
                 <span class="arc-nav-title">{nextArcEntry.title}</span>
               </a>

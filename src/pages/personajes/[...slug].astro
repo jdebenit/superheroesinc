@@ -5,6 +5,7 @@ import { getCollection, render } from "astro:content";
 import CharacterSheet from "../../components/character/CharacterSheet";
 import ShareButtons from "../../components/ShareButtons.astro";
 import { adaptWebCharacter } from "../../utils/characterAdapter";
+import { resolveContentFileDates } from "../../utils/editorialDates.mjs";
 import {
     buildRpgDataLookup,
     resolveCharacterActualPlays,
@@ -73,6 +74,13 @@ const {
     actualPlays,
 } = Astro.props;
 const { Content } = await render(entry);
+const { publishedTime, modifiedTime } = resolveContentFileDates(
+    `src/content/characters/${entry.id}.md`,
+    {
+        pubDate: entry.data.pubDate,
+        updatedDate: entry.data.updatedDate,
+    },
+);
 
 const characterKeywords = [
     entry.data.alias || entry.data.name,
@@ -92,11 +100,12 @@ const characterKeywords = [
     image={entry.data.image}
     type="profile"
     alias={entry.data.name !== entry.data.alias ? entry.data.name : entry.data.alias}
-    modifiedTime={entry.data.updatedDate?.toISOString()}
+    publishedTime={publishedTime}
+    modifiedTime={modifiedTime}
 >
     <article class="character-detail">
         <div class="breadcrumb">
-            <a href="/personajes">← Volver a Personajes</a>
+            <a href="/personajes/">← Volver a Personajes</a>
         </div>
 
         <div class="content-grid">
@@ -166,7 +175,7 @@ const characterKeywords = [
                         entry.data.updatedDate && (
                             <div class="metadata-item">
                                 <span class="label">Actualizado:</span>
-                                <time class="value">
+                                <time class="value" datetime={new Date(entry.data.updatedDate).toISOString()}>
                                     {new Date(
                                         entry.data.updatedDate,
                                     ).toLocaleDateString("es-ES", {
@@ -207,7 +216,7 @@ const characterKeywords = [
                                     const cleanPower = power.replace(/\s*\(.*?\)\s*/g, "").trim();
                                     return (
                                         <li>
-                                            <a href={`/recursos/poderes?q=${encodeURIComponent(cleanPower)}`} title={`Buscar "${cleanPower}" en el catálogo de poderes`}>
+                                            <a href={`/recursos/poderes/?q=${encodeURIComponent(cleanPower)}`} title={`Buscar "${cleanPower}" en el catálogo de poderes`}>
                                                 {power}
                                             </a>
                                         </li>
@@ -224,7 +233,7 @@ const characterKeywords = [
                     {
                         prevChar && (
                             <a
-                                href={`/personajes/${prevChar.id}`}
+                                href={`/personajes/${prevChar.id}/`}
                                 class="nav-link prev"
                             >
                                 <span class="nav-label">← Anterior</span>
@@ -237,7 +246,7 @@ const characterKeywords = [
                     {
                         nextChar && (
                             <a
-                                href={`/personajes/${nextChar.id}`}
+                                href={`/personajes/${nextChar.id}/`}
                                 class="nav-link next"
                             >
                                 <span class="nav-label">Siguiente →</span>

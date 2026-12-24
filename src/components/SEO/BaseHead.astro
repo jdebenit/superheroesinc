@@ -1,5 +1,6 @@
 ---
 import Schema from "./Schema.astro";
+import { buildCanonicalUrl } from "../../utils/url.mjs";
 
 export interface Props {
 	title: string;
@@ -29,17 +30,11 @@ const {
 	extraSchema = [],
 } = Astro.props;
 
-const normalizeMetaDescription = (raw: string, maxLen = 160): string => {
-	const clean = raw.replace(/\s+/g, " ").trim();
-	if (clean.length <= maxLen) return clean;
-	const sliced = clean.slice(0, maxLen - 1);
-	const lastSpace = sliced.lastIndexOf(" ");
-	const base = lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced;
-	return `${base.replace(/[,;:\-–—]+$/, "").trim()}…`;
-};
+const normalizeMetaDescription = (raw: string): string =>
+	raw.replace(/\s+/g, " ").trim();
 
 const metaDescription = normalizeMetaDescription(description);
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = buildCanonicalUrl(Astro.url.pathname, Astro.site);
 const ogImage = /^https?:\/\//i.test(image)
 	? image
 	: new URL(image, Astro.site).toString();
@@ -145,7 +140,7 @@ const fullTitle = `${title} | Superhéroes INC.`;
 
 <Schema
 	title={title}
-	description={description}
+	description={metaDescription}
 	image={image}
 	type={type}
 	publishDate={publishedTime}

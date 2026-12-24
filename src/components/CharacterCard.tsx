@@ -27,7 +27,7 @@ const CharacterCard: React.FC<CharacterCardProps> = ({ slug, data, compact = fal
             .slice(0, 3);
 
         return (
-            <a href={`/personajes/${slug}`} className="character-card-compact">
+            <a href={`/personajes/${slug}/`} className="character-card-compact">
                 {data.image && (
                     <img
                         src={data.image}
@@ -76,7 +76,7 @@ const CharacterCard: React.FC<CharacterCardProps> = ({ slug, data, compact = fal
     }
 
     return (
-        <a href={`/personajes/${slug}`} className="character-card">
+        <a href={`/personajes/${slug}/`} className="character-card">
             <div className="card-inner">
                 <div className="card-front">
                     {data.rpgId && (

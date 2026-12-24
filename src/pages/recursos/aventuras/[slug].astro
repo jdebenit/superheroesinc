@@ -6,6 +6,8 @@ import AdventureSidebar from "../../../components/adventures/AdventureSidebar.as
 import AdventureRoster from "../../../components/adventures/AdventureRoster.astro";
 import AdventureRandomEvents from "../../../components/adventures/AdventureRandomEvents.astro";
 import { getCollection, render } from "astro:content";
+import { resolveContentFileDates } from "../../../utils/editorialDates.mjs";
+import { normalizeInternalUrl } from "../../../utils/url.mjs";
 
 export async function getStaticPaths() {
   const [adventures, allCharacters, allLore] = await Promise.all([
@@ -43,8 +45,11 @@ export async function getStaticPaths() {
       return {
         ...npc,
         image: charEntry?.data.image || loreEntry?.data.image,
-        href:
-          npc.loreUrl || (npc.slug ? `/personajes/${npc.slug}/` : undefined),
+        href: npc.loreUrl
+          ? normalizeInternalUrl(npc.loreUrl)
+          : npc.slug
+            ? `/personajes/${npc.slug}/`
+            : undefined,
         hasRpgSheet: Boolean(
           charEntry?.data.rpgId ||
             loreEntry?.data.rpgId ||
@@ -65,16 +70,25 @@ const { Content, headings } = await render(adventure);
 const tocHeadings = headings.filter((h) => h.depth === 2);
 const isDraft = Boolean(adventure.data.draft);
 const randomEventsItems = adventure.data.randomEvents?.items || [];
+const { publishedTime, modifiedTime } = resolveContentFileDates(
+  `src/content/adventures/${adventure.id}.md`,
+  {
+    pubDate: adventure.data.pubDate,
+    updatedDate: adventure.data.updatedDate,
+  },
+);
 const tmtSessionUrl = adventure.data.tmtSessionUrl;
 const tmtHref = tmtSessionUrl
-  ? `/recursos/tactic-master-terminal?session=${encodeURIComponent(tmtSessionUrl)}`
-  : "/recursos/tactic-master-terminal";
+  ? `/recursos/tactic-master-terminal/?session=${encodeURIComponent(tmtSessionUrl)}`
+  : "/recursos/tactic-master-terminal/";
 ---
 
 <Layout
   title={`${adventure.data.title} - Aventura`}
   description={adventure.data.description}
   keywords={adventure.data.tags?.join(", ")}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
   noindex={isDraft}
 >
   <DraftModeController />
@@ -88,7 +102,7 @@ const tmtHref = tmtSessionUrl
           Esta aventura se encuentra actualmente en fase de borrador y
           refinamiento por parte del Guionista.
         </p>
-        <a href="/recursos/aventuras" class="comic-button small">
+        <a href="/recursos/aventuras/" class="comic-button small">
           ← Volver a Aventuras
         </a>
       </div>
@@ -102,7 +116,7 @@ const tmtHref = tmtSessionUrl
     data-scene-times={JSON.stringify(adventure.data.sceneTimes || {})}
   >
     <div class="adventure-topbar">
-      <a href="/recursos/aventuras" class="back-link">
+      <a href="/recursos/aventuras/" class="back-link">
         ← Volver a Aventuras
       </a>
       <div class="topbar-actions">
