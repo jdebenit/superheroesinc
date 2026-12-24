@@ -8,7 +8,7 @@ const rpgCharacters = await getCollection("rpg");
 const webCharacters = rpgCharacters.map((char) => ({
     id: `web_${char.id}`,
     data: char.data,
-    addedAt: Date.now(), // Not used for sorting web chars but required by type
+    addedAt: Date.now(),
     source: "web" as const,
 }));
 ---
@@ -19,11 +19,16 @@ const webCharacters = rpgCharacters.map((char) => ({
     keywords="visor fichas superheroes inc, hoja personaje superheroes inc, fichas oficiales superheroes inc, json ficha rol"
 >
     <section class="viewer-page">
-        <div class="header-content">
-            <h1 class="page-title">Visor de Fichas ({APP_VERSIONS.CHARACTER_VIEWER})</h1>
+        <div class="viewer-hero paper-card">
+            <div class="stamp-classified viewer-stamp">ARCHIVO DE EXPEDIENTES</div>
+            <div class="viewer-hero-top">
+                <h1 class="page-title">Visor de Fichas</h1>
+                <span class="viewer-version-pill">{APP_VERSIONS.CHARACTER_VIEWER}</span>
+            </div>
             <p class="intro-text">
-                Visualiza y consulta fichas de personaje generadas previamente.
-                Sube tu archivo JSON o explora las fichas oficiales de la web.
+                Consulta al instante las <strong>{webCharacters.length} fichas oficiales</strong> del
+                archivo o arrastra tus propios archivos <code>.json</code> para inspeccionarlos,
+                exportarlos a PDF y enviarlos directamente al Generador o a las Terminales Tácticas.
             </p>
         </div>
 
@@ -32,42 +37,72 @@ const webCharacters = rpgCharacters.map((char) => ({
         </div>
 
         <div class="back-link">
-            <a href="/recursos/">⬅ Volver a Recursos</a>
+            <a href="/recursos/" class="comic-button secondary-btn">⬅ Volver a Recursos</a>
         </div>
     </section>
 </Layout>
 
 <style>
     .viewer-page {
-        padding: 2rem 1rem;
-        max-width: 1200px;
+        padding: var(--spacing-lg) var(--spacing-md);
+        max-width: 1440px;
         width: 100%;
         box-sizing: border-box;
         margin: 0 auto;
         min-height: 80vh;
     }
 
-    .header-content {
-        text-align: center;
-        margin-bottom: 2rem;
+    .viewer-hero {
+        border: 3px solid var(--color-secondary);
+        padding: var(--spacing-lg) var(--spacing-xl);
+        margin-bottom: var(--spacing-lg);
+        position: relative;
+        background: #ffffff;
+        box-shadow: 6px 6px 0px var(--color-secondary);
+    }
+
+    .viewer-stamp {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    .viewer-hero-top {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-bottom: 0.75rem;
     }
 
     .page-title {
-        font-size: 3rem;
-        margin-bottom: 1rem;
+        font-size: clamp(1.85rem, 4vw, 2.85rem);
+        margin: 0;
         color: var(--color-secondary);
-        text-shadow: 2px 2px 0px var(--color-primary);
+        text-shadow: 3px 3px 0px var(--color-primary);
+    }
+
+    .viewer-version-pill {
+        font-family: var(--font-display);
+        font-size: 0.8rem;
+        font-weight: 700;
+        background: var(--color-secondary);
+        color: #ffffff;
+        padding: 0.2rem 0.6rem;
+        letter-spacing: 0.05em;
     }
 
     .intro-text {
-        font-size: 1.2rem;
-        color: var(--color-text);
-        max-width: 600px;
-        margin: 0 auto;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--color-text-light);
+        max-width: 58rem;
+        margin: 0;
     }
 
     .viewer-container {
-        margin-bottom: 3rem;
+        margin-bottom: 2.5rem;
     }
 
     .back-link {
@@ -75,15 +110,28 @@ const webCharacters = rpgCharacters.map((char) => ({
         margin-top: 2rem;
     }
 
-    .back-link a {
-        color: var(--color-secondary);
-        font-weight: bold;
-        text-decoration: none;
-        font-size: 1.1rem;
+    .secondary-btn {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
     }
 
-    .back-link a:hover {
-        text-decoration: underline;
-        color: var(--color-primary);
+    .secondary-btn:hover {
+        background-color: var(--color-accent);
+        color: #ffffff;
+    }
+
+    @media (max-width: 820px) {
+        .viewer-page {
+            padding: 1rem 0.75rem;
+        }
+
+        .viewer-hero {
+            padding: 1.25rem;
+        }
+
+        .viewer-stamp {
+            position: static;
+            margin-bottom: 0.75rem;
+        }
     }
 </style>

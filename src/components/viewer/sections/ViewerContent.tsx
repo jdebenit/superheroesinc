@@ -1,107 +1,154 @@
-import React from 'react';
-import type { StoredCharacter } from '../types';
+import React, { useMemo } from 'react';
+import type { StoredCharacter, ViewerToast } from '../types';
 import CharacterSheet from '../../character/CharacterSheet';
 import { adaptWebCharacter } from '../../../utils/characterAdapter';
 import { getStatDisplayValue } from '../../../utils/characterCalculations';
-import { getCharacterDisplayName } from '../../../utils/characterDisplay';
+import {
+    getCharacterDisplayName,
+    getInitials,
+    normalizeCharacterIconUrl,
+} from '../../../utils/characterDisplay';
+import { extractPrimaryOrigin } from '../CharacterViewer';
 import { ViewerToolbar } from './ViewerToolbar';
 
 export interface ViewerContentProps {
     selectedCharacter?: StoredCharacter;
     onEditInWizard: () => void;
     onDownloadJson: () => void;
+    onCloneToLocal: () => void;
+    onCopyLink: () => void;
+    onShowToast: (message: string, type?: ViewerToast['type']) => void;
 }
 
 export const ViewerContent: React.FC<ViewerContentProps> = ({
     selectedCharacter,
     onEditInWizard,
-    onDownloadJson
+    onDownloadJson,
+    onCloneToLocal,
+    onCopyLink,
+    onShowToast,
 }) => {
-    if (!selectedCharacter) {
+    const adaptedCharacter = useMemo(
+        () => (selectedCharacter ? adaptWebCharacter(selectedCharacter.data) : null),
+        [selectedCharacter]
+    );
+
+    if (!selectedCharacter || !adaptedCharacter) {
         return (
             <div className="viewer-content">
                 <div className="empty-viewer">
-                    <div className="empty-icon">👈</div>
-                    <h3 className="empty-title">Selecciona un personaje</h3>
+                    <div className="empty-icon" aria-hidden="true">📁</div>
+                    <h3 className="empty-title">Selecciona un expediente</h3>
                     <p className="empty-text">
-                        Selecciona una ficha oficial de la web o importa tus propios archivos JSON.
+                        Elige una ficha del archivo oficial en el panel izquierdo o arrastra tus
+                        propios archivos <code>.json</code> para inspeccionarlos al instante.
                     </p>
                 </div>
             </div>
         );
     }
 
-    const displayName = getCharacterDisplayName(selectedCharacter.data);
-    const originName = selectedCharacter.data?.origin?.items?.[0]
-        ? Object.keys(selectedCharacter.data.origin.items[0])[0]
-        : 'Desconocido';
+    const displayName = getCharacterDisplayName(adaptedCharacter);
+    const originName = extractPrimaryOrigin(adaptedCharacter);
+    const iconUrl = normalizeCharacterIconUrl(adaptedCharacter?.icon);
+    const pv = getStatDisplayValue(adaptedCharacter?.combatstats?.['Puntos de Vida']);
+    const em = getStatDisplayValue(adaptedCharacter?.combatstats?.['Equilibrio Mental']);
+    const ini = getStatDisplayValue(adaptedCharacter?.combatstats?.['Iniciativa y Reflejos']);
+    const actions = getStatDisplayValue(adaptedCharacter?.combatstats?.['Acciones por asalto']);
 
     return (
         <div className="viewer-content">
-            <div className="content-card">
-                {/* Cabecera del Personaje */}
-                <div className="content-header">
-                    <h2 className="content-title">
-                        {displayName}
-                        {selectedCharacter.data?.alias && selectedCharacter.data?.name && (
-                            <div className="content-subtitle">
-                                {selectedCharacter.data.name}
-                            </div>
-                        )}
-                    </h2>
-                    <span className="content-source-badge">
-                        {selectedCharacter.source === 'web'
-                            ? '🌐 Ficha Oficial de la Web'
-                            : `Añadido: ${new Date(selectedCharacter.addedAt).toLocaleDateString()}`}
-                    </span>
-                </div>
-
-                {/* Resumen de Ficha */}
-                <div className="character-summary">
-                    <div className="summary-header">
-                        <h4 className="summary-title">Resumen de Ficha</h4>
-                        <CharacterSheet
-                            character={adaptWebCharacter(selectedCharacter.data)}
-                            totalPCs={selectedCharacter.data.totalCost}
-                            renderTrigger={(open) => (
-                                <button onClick={open} className="expand-summary-btn" title="Ver ficha completa">
-                                    🔍 Ficha Completa
-                                </button>
+            {/* Cabecera de expediente + KPIs rápidos + Acciones */}
+            <div className="content-header-card">
+                <div className="content-header-top">
+                    <div className="content-identity">
+                        <div
+                            className={`content-avatar ${selectedCharacter.source === 'local' ? 'local' : 'web'}`}
+                        >
+                            {iconUrl ? (
+                                <img src={iconUrl} alt={displayName} />
+                            ) : (
+                                getInitials(displayName)
                             )}
-                        />
-                    </div>
-                    <div className="summary-grid">
-                        <div>
-                            <strong>Nivel:</strong> {selectedCharacter.data?.level || 1}
                         </div>
-                        <div>
-                            <strong>Alias:</strong> {selectedCharacter.data?.alias || '-'}
-                        </div>
-                        <div>
-                            <strong>Nombre:</strong> {selectedCharacter.data?.name || '-'}
-                        </div>
-                        <div>
-                            <strong>Puntos de Vida:</strong> {getStatDisplayValue(selectedCharacter.data?.combatstats?.["Puntos de Vida"])}
-                        </div>
-                        <div>
-                            <strong>Equilibrio Mental:</strong> {getStatDisplayValue(selectedCharacter.data?.combatstats?.["Equilibrio Mental"])}
-                        </div>
-                        <div>
-                            <strong>Origen:</strong> {originName}
-                        </div>
-                        {selectedCharacter.data?.meta?.version && (
-                            <div>
-                                <strong>Versión Wizard:</strong> <span className="version-badge">{selectedCharacter.data.meta.version}</span>
+                        <div className="content-title-block">
+                            <div className="content-badges">
+                                <span
+                                    className={`content-source-pill ${selectedCharacter.source === 'local' ? 'is-local' : 'is-web'}`}
+                                >
+                                    {selectedCharacter.source === 'web'
+                                        ? 'ARCHIVO OFICIAL S.H.I.'
+                                        : 'FICHA LOCAL'}
+                                </span>
+                                <span className="content-origin-pill">{originName}</span>
+                                <span className="content-level-pill">
+                                    Nivel {adaptedCharacter.level || 1}
+                                </span>
                             </div>
-                        )}
+                            <h2 className="content-title">{displayName}</h2>
+                            {adaptedCharacter.alias && adaptedCharacter.name && (
+                                <div className="content-subtitle">
+                                    Identidad civil: {adaptedCharacter.name}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {adaptedCharacter.meta?.version && (
+                        <span className="version-badge" title="Versión del Generador">
+                            {adaptedCharacter.meta.version}
+                        </span>
+                    )}
+                </div>
+
+                {/* KPIs rápidos de mesa */}
+                <div className="kpi-strip">
+                    <div className="kpi-item">
+                        <span className="kpi-label">Puntos de Vida</span>
+                        <span className="kpi-value">{pv}</span>
+                    </div>
+                    <div className="kpi-item">
+                        <span className="kpi-label">Equilibrio Mental</span>
+                        <span className="kpi-value">{em}</span>
+                    </div>
+                    <div className="kpi-item">
+                        <span className="kpi-label">Iniciativa</span>
+                        <span className="kpi-value">{ini}</span>
+                    </div>
+                    <div className="kpi-item">
+                        <span className="kpi-label">Acciones / Asalto</span>
+                        <span className="kpi-value">{actions}</span>
                     </div>
                 </div>
 
-                {/* Barra de Acciones */}
-                <ViewerToolbar
-                    character={selectedCharacter}
-                    onEditInWizard={onEditInWizard}
-                    onDownloadJson={onDownloadJson}
+                {/* Barra de acciones con trigger modal integrado */}
+                <CharacterSheet
+                    character={adaptedCharacter}
+                    totalPCs={adaptedCharacter.totalCost}
+                    mode="modal"
+                    onShowToast={onShowToast}
+                    renderTrigger={(openModal) => (
+                        <ViewerToolbar
+                            character={selectedCharacter}
+                            onEditInWizard={onEditInWizard}
+                            onDownloadJson={onDownloadJson}
+                            onCloneToLocal={onCloneToLocal}
+                            onCopyLink={onCopyLink}
+                            onOpenFullscreen={openModal}
+                            onShowToast={onShowToast}
+                        />
+                    )}
+                />
+            </div>
+
+            {/* Ficha completa interactiva integrada */}
+            <div className="inline-sheet-frame">
+                <CharacterSheet
+                    key={selectedCharacter.id}
+                    character={adaptedCharacter}
+                    totalPCs={adaptedCharacter.totalCost}
+                    mode="inline"
+                    onShowToast={onShowToast}
                 />
             </div>
         </div>
