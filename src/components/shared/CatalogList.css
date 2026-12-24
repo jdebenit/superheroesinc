@@ -1,0 +1,432 @@
+/* Shared styles for catalog list views (PowerList, SpellList, TechModuleList) */
+
+.catalog-list-container {
+  font-family: var(--font-body, system-ui, sans-serif);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Controls panel */
+.catalog-controls {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: #fff;
+  padding: 1.5rem;
+  border: 2px solid var(--color-secondary, #000);
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+}
+
+.catalog-filters-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.catalog-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.catalog-filter-label {
+  font-weight: bold;
+  font-family: var(--font-comic, sans-serif);
+  font-size: 1.1rem;
+  color: var(--color-primary, #000);
+}
+
+.catalog-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.catalog-filter-button {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-secondary, #000);
+  background: white;
+  font-family: var(--font-comic, sans-serif);
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.catalog-filter-button:hover {
+  background: #f5f5f5;
+  transform: translateY(-1px);
+}
+
+.catalog-filter-button.active {
+  background: var(--color-secondary, #000);
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.catalog-filter-button.variant-type.active {
+  background: #4a4a4a;
+}
+
+.catalog-search-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.catalog-search-input {
+  padding: 0.8rem 1.2rem;
+  border: 2px solid var(--color-secondary, #000);
+  font-family: var(--font-body, sans-serif);
+  width: 100%;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.catalog-view-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+}
+
+.catalog-view-controls.has-extra {
+  justify-content: space-between;
+}
+
+.catalog-view-toggles {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.catalog-view-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-secondary, #000);
+  background: white;
+  cursor: pointer;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.catalog-view-button.active {
+  background: var(--color-secondary, #000);
+  color: white;
+}
+
+/* Range reference table (PowerList) */
+.catalog-range-toggle {
+  padding: 0.6rem 1.2rem;
+  background: var(--color-primary, #c41e3a);
+  color: white;
+  border: 2px solid var(--color-secondary, #000);
+  font-family: var(--font-comic, sans-serif);
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 2px 2px 0px var(--color-secondary, #000);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.catalog-range-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0px var(--color-secondary, #000);
+}
+
+.catalog-range-table-container {
+  background: #f9f9f9;
+  border: 2px solid var(--color-secondary, #000);
+  padding: 1rem;
+  max-width: 600px;
+  margin: 0.5rem auto 0;
+  border-radius: 8px;
+}
+
+.catalog-range-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono, monospace);
+}
+
+.catalog-range-table th,
+.catalog-range-table td {
+  border: 1px solid #ddd;
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.catalog-range-table th {
+  background: #eee;
+  font-weight: bold;
+}
+
+.catalog-range-note {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Grid view */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.catalog-grid.wide {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.catalog-card {
+  border: 2px solid var(--color-secondary, #000);
+  padding: 1.2rem;
+  background: white;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.catalog-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.1);
+}
+
+.catalog-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.5rem;
+}
+
+.catalog-card-header h3 {
+  margin: 0;
+  font-family: var(--font-comic, sans-serif);
+  color: var(--color-primary, #000);
+  font-size: 1.2rem;
+}
+
+.catalog-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Info trigger button */
+.catalog-info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.catalog-info-button.table-info-btn {
+  width: 26px;
+  height: 26px;
+}
+
+.catalog-info-button.has-details {
+  background: var(--color-primary, #c41e3a);
+  color: #fff;
+  border-color: var(--color-secondary, #000);
+}
+
+.catalog-info-button:hover {
+  background: var(--color-secondary, #000);
+  color: #fff;
+  border-color: var(--color-secondary, #000);
+  transform: scale(1.06);
+}
+
+/* Badges, tags and metadata */
+.catalog-cost-badge {
+  font-weight: bold;
+  color: #444;
+  background: #f0f0f0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  align-self: flex-start;
+  font-size: 0.9rem;
+}
+
+.catalog-cost-badge.compact {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.78rem;
+}
+
+.catalog-meta-text {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.catalog-source-tag {
+  font-size: 0.78rem;
+  color: #475569;
+  margin-top: 0.25rem;
+}
+
+.catalog-tags-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.catalog-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.catalog-tag {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+}
+
+.catalog-tag.origin {
+  background: #e8e8e8;
+  border: 1px solid #ccc;
+  font-weight: 500;
+}
+
+.catalog-tag.type {
+  background: #e3f2fd;
+  border: 1px solid #90caf9;
+  color: #1565c0;
+  font-weight: 600;
+}
+
+.catalog-tag.type-internal {
+  background: #fce7f3;
+  border: 1px solid #fbcfe8;
+  color: #be123c;
+  font-weight: 600;
+}
+
+.catalog-tag.location {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  font-style: italic;
+}
+
+.catalog-tag.tiny {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+}
+
+/* Table view */
+.catalog-table-wrapper {
+  overflow-x: auto;
+  border: 2px solid var(--color-secondary, #000);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.catalog-table th {
+  background: var(--color-secondary, #000);
+  color: white;
+  padding: 1rem;
+  font-family: var(--font-comic, sans-serif);
+  letter-spacing: 0.5px;
+}
+
+.catalog-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.catalog-table tr:last-child td {
+  border-bottom: none;
+}
+
+.catalog-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.catalog-col-name {
+  font-weight: bold;
+  color: var(--color-primary, #000);
+}
+
+.catalog-col-name-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.catalog-col-mono {
+  font-family: var(--font-mono, monospace);
+  color: #444;
+}
+
+.catalog-col-center {
+  text-align: center;
+}
+
+.catalog-col-muted {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.catalog-col-italic {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .catalog-controls {
+    padding: 1rem;
+  }
+
+  .catalog-view-controls {
+    justify-content: center;
+  }
+
+  .catalog-view-controls.has-extra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .catalog-view-toggles {
+    justify-content: center;
+  }
+}
