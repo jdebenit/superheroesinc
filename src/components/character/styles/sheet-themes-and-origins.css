@@ -1,0 +1,540 @@
+/* CharacterSheet.css */
+/* Styles extracted from CharacterSheet.tsx */
+
+/* Weapons Section */
+/* Shared Preview Styles & Themes */
+.preview-section-grid {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.preview-card {
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+}
+
+.preview-card-title {
+    font-weight: bold;
+    color: var(--card-text);
+    margin-bottom: 0.5rem;
+}
+
+.preview-stats-grid {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.preview-stats-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.preview-stats-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.preview-stat-label {
+    font-weight: bold;
+}
+
+.preview-notes {
+    font-size: 0.85rem;
+    color: #666;
+    /* Default gray for notes */
+    font-style: italic;
+    margin-top: 0.5rem;
+    grid-column: 1 / -1;
+}
+
+/* Base Themes */
+.theme-weapon {
+    --card-bg: #fef2f2;
+    --card-border: #fecaca;
+    --card-text: #b91c1c;
+}
+
+.theme-artifact {
+    --card-bg: #f5f3ff;
+    --card-border: #ede9fe;
+    --card-text: #7c3aed;
+}
+
+.theme-magic {
+    --card-bg: #faf5ff;
+    --card-border: #f3e8ff;
+    --card-text: #9333ea;
+}
+
+.theme-vehicle {
+    --card-bg: #ecfeff;
+    --card-border: #cffafe;
+    --card-text: #0891b2;
+}
+
+.theme-magic-table {
+    --card-bg: #e0f2fe;
+    --card-border: #bae6fd;
+    --card-text: #0369a1;
+}
+
+
+
+.magic-table-cost {
+    font-size: 0.85rem;
+    font-weight: bold;
+    background-color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #0284c7;
+}
+
+
+
+/* Origin Section - Cleaned up */
+.origin-category-name {
+    font-weight: bold;
+    color: #8B4513;
+    margin-bottom: 0.25rem;
+}
+
+.origin-item {
+    margin-bottom: 0.75rem;
+}
+
+.origin-detail-item {
+    margin-bottom: 0.25rem;
+    position: relative;
+}
+
+.origin-detail-item.subtype {
+    margin-top: 0.5rem;
+}
+
+.origin-subtype-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0.5rem 0;
+    border-left: 2px solid #fee2e2;
+    padding-left: 0.75rem;
+}
+
+.origin-detail-label {
+    padding-right: 0.5rem;
+}
+
+.origin-detail-label.subtype-header {
+    font-weight: bold;
+    color: #b91c1c;
+    font-size: 1rem;
+}
+
+.origin-detail-row {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+}
+
+/* Compressed Origin View */
+.origin.collapsed.clickable {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.origin.collapsed.clickable:hover {
+    background-color: #fdf2f2;
+    /* Light reddish tint matching theme */
+}
+
+.origin-compressed {
+    padding: 0.25rem 0;
+    font-style: italic;
+    opacity: 0.9;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.toggle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.8em;
+    opacity: 0.7;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.toggle-icon:hover {
+    background-color: rgba(139, 69, 19, 0.1);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.hybrid-condition-label {
+    padding-right: 0.5rem;
+    font-weight: bold;
+    color: #be185d;
+}
+
+/* Alterado Section */
+.agent-label {
+    padding-right: 0.5rem;
+    font-weight: bold;
+    color: #15803d;
+}
+
+.agent-cost {
+    color: #16a34a;
+}
+
+/* Sequels Section */
+.sequels-container {
+    margin-top: 0.5rem;
+}
+
+.sequels-header {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+}
+
+.sequels-header.alterado {
+    color: #15803d;
+}
+
+.sequels-header.mutante {
+    color: #86198f;
+}
+
+.sequels-list {
+    padding-left: 0.5rem;
+    margin: 0;
+    list-style: none;
+}
+
+.sequels-list.alterado {
+    border-left: 2px solid #bbf7d0;
+}
+
+.sequels-list.mutante {
+    border-left: 2px solid #e879f9;
+}
+
+.sequel-item {
+    margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
+}
+
+.sequel-name {
+    font-weight: bold;
+    color: #374151;
+    font-size: 0.9rem;
+}
+
+.sequel-cost {
+    font-size: 0.85rem;
+}
+
+.sequel-cost.alterado {
+    color: #16a34a;
+}
+
+.sequel-cost.mutante {
+    color: #c026d3;
+}
+
+.sequel-description {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Ente Section */
+.ente-label {
+    padding-right: 0.5rem;
+    font-weight: bold;
+    color: #7e22ce;
+}
+
+/* Poseído Section */
+.poseido-form-label {
+    font-weight: bold;
+    color: #be185d;
+}
+
+.poseido-description {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 0.25rem;
+}
+
+/* Guardian Section */
+.guardian-label {
+    padding-right: 0.5rem;
+    font-weight: bold;
+    color: #1e40af;
+    flex-shrink: 0;
+}
+
+.guardian-value {
+    font-weight: bold;
+    color: #8B4513;
+    text-align: right;
+}
+
+/* Divine Section */
+.divine-label {
+    padding-right: 0.5rem;
+    font-weight: bold;
+    color: #b45309;
+}
+
+/* Skills Section */
+.skill-item {
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.skill-row {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+}
+
+.skill-name {
+    padding-right: 0.5rem;
+}
+
+.skill-math {
+    font-size: 0.7em;
+    color: #999;
+    margin-left: 0.5ch;
+    font-family: monospace;
+}
+
+
+
+.skill-value {
+    font-weight: bold;
+    color: #8B4513;
+    white-space: nowrap;
+}
+
+/* Maldito Section */
+.maldito-label {
+    padding-right: 0.5rem;
+    font-weight: bold;
+    color: #c2410c;
+}
+
+
+/* Liberado Section */
+.liberado-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.liberado-card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #7c3aed;
+    border-radius: 4px;
+    padding: 0.6rem 0.75rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: all 0.15s ease;
+}
+
+.liberado-card.liberado-card-entropia {
+    border-left-color: #8b5cf6;
+    background: linear-gradient(to right, rgba(245, 243, 255, 0.65), rgba(255, 255, 255, 0.85));
+}
+
+.liberado-card.liberado-card-unidad {
+    border-left-color: #0ea5e9;
+    background: linear-gradient(to right, rgba(240, 249, 255, 0.65), rgba(255, 255, 255, 0.85));
+}
+
+.liberado-card.liberado-card-equidad {
+    border-left-color: #f59e0b;
+    background: linear-gradient(to right, rgba(255, 251, 235, 0.65), rgba(255, 255, 255, 0.85));
+}
+
+.liberado-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+    gap: 0.5rem;
+}
+
+.liberado-card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1f2937;
+}
+
+.liberado-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.liberado-badge-innate {
+    background: #ede9fe;
+    color: #6d28d9;
+    border: 1px solid #ddd6fe;
+}
+
+.liberado-badge-cost {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.liberado-card-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #4b5563;
+    line-height: 1.45;
+}
+
+.liberado-subchoice-box {
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px dashed #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.liberado-subchoice-label {
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+}
+
+.liberado-subchoice-val {
+    color: #1e293b;
+    font-weight: 500;
+}
+
+/* Background Section */
+.background.collapsed.clickable {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.background.collapsed.clickable:hover {
+    background-color: #eff6ff;
+}
+
+.background-compressed {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.background-compressed-label {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #1e40af;
+}
+
+.background-compressed-value {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #333;
+}
+
+.background-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.background-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: bold;
+}
+
+.background-value {
+    font-size: 0.9rem;
+    color: #1f2937;
+}
+
+.background-description {
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 0.25rem;
+}
+
+.bg-notes-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.bg-notes-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #374151;
+    font-size: 0.9rem;
+}
+
+.prejudice-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eff6ff;
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #bfdbfe;
+}
+
+.prejudice-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.prejudice-value {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.prejudice-cost {
+    font-size: 0.85rem;
+    color: #3b82f6;
+    font-weight: bold;
+}
+

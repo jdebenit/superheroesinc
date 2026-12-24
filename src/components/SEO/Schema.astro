@@ -33,7 +33,7 @@ const resolvedImage = image
         : new URL(image, Astro.site).toString()
     : undefined;
 
-let schema: any = {
+const schema: { "@context": string; "@graph": Record<string, unknown>[] } = {
     "@context": "https://schema.org",
     "@graph": [],
 };

@@ -1,0 +1,189 @@
+/* ========================================
+   Powers Panel
+   ======================================== */
+.powers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.75rem;
+    justify-content: stretch;
+}
+
+.power-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s;
+}
+
+.power-card.clickable {
+    cursor: pointer;
+}
+
+.power-card.clickable:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.power-card.clickable:active {
+    transform: translateY(0);
+}
+
+.power-card.non-clickable {
+    opacity: 0.85;
+}
+
+.power-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.power-details {
+    font-size: 0.8rem;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.power-rank {
+    font-weight: 500;
+}
+
+.power-origin {
+    color: #9ca3af;
+}
+
+.power-skill-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2563eb;
+    margin-top: 0.5rem;
+    text-align: right;
+}
+
+/* ========================================
+   Notes Panel
+   ======================================== */
+.terminal-section-title .notes-clear-btn,
+.notes-clear-btn {
+    background: none;
+    border: 1px solid #e5e7eb;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 0.72rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 0.75rem;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    line-height: 1.4;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+.notes-clear-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.notes-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #111827;
+    background: white;
+    resize: vertical;
+    min-height: 90px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    line-height: 1.6;
+    outline: none;
+    display: block;
+}
+
+.notes-textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.notes-textarea::placeholder {
+    color: #d1d5db;
+    font-style: italic;
+}
+
+/* ========================================
+   Chi Counter
+   ======================================== */
+.chi-center-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.chi-side-btn {
+    border: none;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.chi-side-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.chi-side-btn--recover {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.chi-side-btn--recover:hover:not(:disabled) {
+    background: #ddd6fe;
+    transform: scale(1.08);
+}
+
+.chi-side-btn--use {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.chi-side-btn--use:hover:not(:disabled) {
+    background: #fde68a;
+    transform: scale(1.08);
+}
+
+/* ========================================
+   Form Utilities
+   ======================================== */
+/* Remove spinners from number inputs */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+

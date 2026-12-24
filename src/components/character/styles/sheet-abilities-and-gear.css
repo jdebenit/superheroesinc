@@ -1,0 +1,394 @@
+/* Tech Modules Section */
+.tech-module-item {
+    list-style: none;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+}
+
+.tech-module-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 0.25rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tech-module-name {
+    font-weight: bold;
+    color: #1f2937;
+}
+
+.tech-type-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.tech-type-internal {
+    border: 1px solid #fbcfe8;
+    background: #fce7f3;
+    color: #be123c;
+}
+
+.tech-type-external {
+    border: 1px solid #90caf9;
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.tech-location {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-style: italic;
+    margin-right: 0.5rem;
+}
+
+.tech-cost {
+    font-weight: bold;
+    color: #4f46e5;
+    font-size: 0.875rem;
+}
+
+/* Exoskeleton Section */
+.exoskeleton-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    margin-bottom: 1rem;
+}
+
+.exoskeleton-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.exoskeleton-header {
+    font-weight: bold;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.exoskeleton-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1rem;
+}
+
+.exoskeleton-stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.exoskeleton-stat-label {
+    font-size: 0.7rem;
+    color: #64748b;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.exoskeleton-stat-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.exoskeleton-stat-value.mono {
+    font-family: monospace;
+}
+
+.exoskeleton-stat-value.highlight {
+    color: #7c3aed;
+    font-family: monospace;
+}
+
+/* Tech Armor & Strength Section */
+.tech-container {
+    background-color: #f0f9ff;
+    border: 2px solid #bae6fd;
+    border-radius: 8px;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.tech-card {
+    padding: 0.5rem;
+    background-color: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.tech-card-header {
+    font-weight: bold;
+    color: #0369a1;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #e0f2fe;
+    padding-bottom: 0.25rem;
+}
+
+.tech-card-stats {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.tech-stat-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tech-stat-label {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.tech-stat-value {
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.tech-stat-value.alert {
+    color: #ef4444;
+}
+
+/* Cyborg Implants */
+.cyborg-container {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+}
+
+.cyborg-container:first-child {
+    margin-top: 0;
+}
+
+.cyborg-item {
+    display: flex;
+    justify-content: space-between;
+    background-color: white;
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #e0e7ff;
+    font-size: 0.9rem;
+}
+
+.cyborg-name {
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.cyborg-details {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.cyborg-cost {
+    display: block;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+/* Powers Section */
+.power-item {
+    list-style: none;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+}
+
+.power-row {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    margin-bottom: 0.25rem;
+}
+
+.power-name-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.power-name {
+    font-weight: bold;
+    color: #059669;
+    flex-shrink: 1;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.sheet-catalog-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+    transition: border-color 0.2s, opacity 0.2s;
+}
+
+.sheet-catalog-btn {
+    background: none;
+    border: none;
+    border-bottom: 1px dotted transparent;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sheet-catalog-link:hover {
+    border-bottom-color: currentColor;
+    opacity: 0.85;
+}
+
+.power-option {
+    font-weight: normal;
+    color: #047857;
+    font-size: 0.9em;
+    margin-left: 0.25rem;
+}
+
+.power-customizations {
+    font-size: 0.75rem;
+    color: #065f46;
+    margin-top: 0.15rem;
+    font-style: italic;
+    padding-left: 0.75rem;
+    display: block;
+    line-height: 1.25;
+}
+
+.power-rank {
+    font-weight: bold;
+    color: #8B4513;
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+.power-rank-value {
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+.power-skill-value {
+    font-size: 0.85rem;
+    color: #d97706;
+    font-weight: 500;
+    margin-left: 0.5rem;
+}
+
+/* Spells Section */
+.spells-em-cost {
+    color: #4f46e5;
+    font-weight: bold;
+}
+
+.spell-item {
+    list-style: none;
+    margin-bottom: 0.5rem;
+}
+
+.spell-name {
+    font-weight: bold;
+    color: #4f46e5;
+}
+
+.spell-option {
+    font-weight: normal;
+    color: #4338ca;
+    font-size: 0.9em;
+    margin-left: 0.25rem;
+}
+
+.spell-rank {
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.spell-rank.normal {
+    color: #8B4513;
+    font-weight: normal;
+}
+
+.spell-rank.master {
+    color: #a855f7;
+    font-weight: bold;
+}
+
+/* Traumas Section */
+.trauma-item {
+    margin-bottom: 1rem;
+}
+
+.trauma-header {
+    font-weight: bold;
+    color: #991b1b;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.trauma-description {
+    font-style: italic;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding-left: 0.5rem;
+    border-left: 3px solid #fee2e2;
+}
+
+/* Varios Section */
+.varios-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.varios-item-block {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.varios-item-block:last-child {
+    border-bottom: none;
+}
+
+.varios-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #334155;
+    white-space: pre-wrap;
+    /* Respect newlines from textarea */
+}
+
+.varios-item-cost {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #64748b;
+    margin-top: 0.25rem;
+    text-align: right;
+}
+
+/* Notes Section */
+.notes-content {
+    white-space: pre-wrap;
+    font-style: italic;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.notes-array-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.notes-paragraph {
+    margin: 0;
+}
+

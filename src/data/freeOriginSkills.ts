@@ -20,17 +20,19 @@ export const FREE_ORIGIN_SKILLS: FreeOriginSkills = {
     // "Atlante": ['conducir'], // Si Atlante diera Conducir gratis
 };
 
+type OriginRecord = Record<string, string[] | undefined>;
+
 /**
  * Obtiene todas las habilidades gratuitas para un conjunto de orígenes
  */
-export function getFreeSkillsForOrigins(origins: any[]): string[] {
+export function getFreeSkillsForOrigins(origins: OriginRecord[]): string[] {
     const freeSkills: string[] = [];
 
     if (!origins || origins.length === 0) return freeSkills;
 
     origins.forEach(item => {
         const originName = Object.keys(item)[0];
-        const content = item[originName] as string[];
+        const content = item[originName];
 
         // Buscar en origen principal
         if (FREE_ORIGIN_SKILLS[originName]) {

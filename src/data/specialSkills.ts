@@ -384,17 +384,28 @@ export function getSkillsByCategory() {
 }
 
 
+type OriginRecord = Record<string, string[] | undefined>;
+
+interface CharacterOriginLike {
+    origin?: { items?: OriginRecord[] };
+    origins?: OriginRecord[];
+    liberadoParams?: {
+        gifts?: string[];
+        gift?: string;
+    };
+}
+
 /**
  * Comprueba si el personaje es un Liberado y tiene el don "Conocimiento de las esferas"
  */
-export function hasConocimientoEsferas(characterData?: any): boolean {
+export function hasConocimientoEsferas(characterData?: CharacterOriginLike | null): boolean {
     if (!characterData) return false;
     const origins = characterData.origin?.items || characterData.origins || [];
-    const isLiberado = origins.some((item: any) => {
+    const isLiberado = origins.some((item) => {
         const originName = Object.keys(item)[0];
         if (typeof originName === 'string' && originName.startsWith('Liberado')) return true;
         const content = item[originName];
-        return Array.isArray(content) && content.some((s: string) => typeof s === 'string' && s.startsWith('Liberado'));
+        return Array.isArray(content) && content.some((s) => typeof s === 'string' && s.startsWith('Liberado'));
     });
     if (!isLiberado) return false;
 
@@ -408,7 +419,12 @@ export function hasConocimientoEsferas(characterData?: any): boolean {
 /**
  * Determina si una habilidad especial está permitida según los orígenes y condiciones especiales del personaje
  */
-export function isSkillAllowed(skill: any, originItems: any[] = [], characterData?: any): boolean {
+export function isSkillAllowed(
+    skill: Pick<SpecialSkillDefinition, 'id' | 'allowedCriteria'> | null | undefined,
+    originItems: OriginRecord[] = [],
+    characterData?: CharacterOriginLike | null,
+): boolean {
+    if (!skill) return false;
     // Si la habilidad es Magia y el personaje es un Liberado con Conocimiento de las esferas, tiene acceso
     if (skill.id === 'magia' && characterData && hasConocimientoEsferas(characterData)) {
         return true;
@@ -416,7 +432,7 @@ export function isSkillAllowed(skill: any, originItems: any[] = [], characterDat
 
     if (!skill.allowedCriteria || skill.allowedCriteria.length === 0) return true;
 
-    return skill.allowedCriteria.some((criteria: any) => {
+    return skill.allowedCriteria.some((criteria) => {
         if (criteria.origin) {
             const hasOrigin = originItems.some(item => Object.keys(item)[0] === criteria.origin);
             if (!hasOrigin) return false;
@@ -427,7 +443,7 @@ export function isSkillAllowed(skill: any, originItems: any[] = [], characterDat
                 const originName = Object.keys(item)[0];
                 const subtypes = item[originName];
                 return Array.isArray(subtypes) && (
-                    subtypes.includes(criteria.subtype)
+                    subtypes.includes(criteria.subtype!)
                 );
             });
             if (!hasSubtype) return false;

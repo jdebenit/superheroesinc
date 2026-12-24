@@ -57,7 +57,16 @@ export const initialCharacterState = {
             percepcion: { base: 40, originMod: 0, specialtyMod: 0, powerMod: 0 },
             apariencia: { base: 40, originMod: 0, specialtyMod: 0, powerMod: 0 },
             voluntad: { base: 40, originMod: 0, specialtyMod: 0, powerMod: 0 }
-        }
+        },
+        manualBonuses: {
+            "Fuerza": 0,
+            "Constitución": 0,
+            "Agilidad": 0,
+            "Inteligencia": 0,
+            "Percepción": 0,
+            "Apariencia": 0,
+            "Voluntad": 0
+        } as Record<string, number>
     },
     skills: {
         generalItems: [],

@@ -6,7 +6,7 @@ import type { TechModule } from '../types/character';
  * - Objetos legacy (`{ installed: [...] }`, `{ items: [...] }`)
  * - Clave legacy en minúsculas (`techmodules: { items: [...] }` o `techmodules: [...]`)
  */
-export function extractRawTechModules(raw: unknown, legacyLower?: unknown): any[] {
+export function extractRawTechModules(raw: unknown, legacyLower?: unknown): unknown[] {
     if (Array.isArray(raw)) return raw;
     if (raw && typeof raw === 'object') {
         const obj = raw as Record<string, unknown>;
@@ -27,23 +27,30 @@ export function extractRawTechModules(raw: unknown, legacyLower?: unknown): any[
  */
 export function normalizeTechModules(raw: unknown, legacyLower?: unknown): TechModule[] {
     return extractRawTechModules(raw, legacyLower)
-        .filter((tm): tm is Record<string, any> => Boolean(tm && typeof tm === 'object'))
-        .map((tm, idx) => ({
-            id:
-                tm.id ||
-                `tm_${idx}_${(tm.definitionId || tm.name || 'mod')
-                    .toString()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]/g, '')}`,
-            definitionId: tm.definitionId || tm.id || '',
-            name: tm.name || '',
-            location: tm.location || '',
-            notes: tm.notes || '',
-            pcCost:
-                typeof tm.pcCost === 'number'
-                    ? tm.pcCost
-                    : typeof tm.cost === 'number'
-                      ? tm.cost
-                      : 0,
-        }));
+        .filter((tm): tm is Record<string, unknown> => Boolean(tm && typeof tm === 'object'))
+        .map((tm, idx) => {
+            const idStr = typeof tm.id === 'string' ? tm.id : '';
+            const defIdStr = typeof tm.definitionId === 'string' ? tm.definitionId : '';
+            const nameStr = typeof tm.name === 'string' ? tm.name : '';
+            const locationStr = typeof tm.location === 'string' ? tm.location : '';
+            const notesStr = typeof tm.notes === 'string' ? tm.notes : '';
+
+            return {
+                id:
+                    idStr ||
+                    `tm_${idx}_${(defIdStr || nameStr || 'mod')
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]/g, '')}`,
+                definitionId: defIdStr || idStr,
+                name: nameStr,
+                location: locationStr,
+                notes: notesStr,
+                pcCost:
+                    typeof tm.pcCost === 'number'
+                        ? tm.pcCost
+                        : typeof tm.cost === 'number'
+                          ? tm.cost
+                          : 0,
+            };
+        });
 }

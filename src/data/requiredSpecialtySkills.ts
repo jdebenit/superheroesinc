@@ -29,18 +29,20 @@ export const REQUIRED_SPECIALTY_SKILLS: RequiredSpecialtySkills = {
     "Pistolero": ['armas_cortas'],
 };
 
+type OriginRecord = Record<string, string[] | undefined>;
+
 /**
  * Obtiene todas las habilidades obligatorias para un conjunto de orígenes
  * Solo aplica a especialidades de Vigilante
  */
-export function getRequiredSkillsForOrigins(origins: any[]): string[] {
+export function getRequiredSkillsForOrigins(origins: OriginRecord[]): string[] {
     const requiredSkills: string[] = [];
 
     if (!origins || origins.length === 0) return requiredSkills;
 
     origins.forEach(item => {
         const originName = Object.keys(item)[0];
-        const content = item[originName] as string[];
+        const content = item[originName];
 
         // Solo procesar si es Vigilante
         if (originName === 'Vigilante' && Array.isArray(content)) {

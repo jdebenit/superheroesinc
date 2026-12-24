@@ -21,19 +21,19 @@ class Logger {
         this.isEnabled = false;
     }
 
-    static log(...args: any[]) {
+    static log(...args: unknown[]) {
         if (this.isEnabled) {
             console.log(...args);
         }
     }
 
-    static info(...args: any[]) {
+    static info(...args: unknown[]) {
         if (this.isEnabled) {
             console.info(...args);
         }
     }
 
-    static warn(...args: any[]) {
+    static warn(...args: unknown[]) {
         if (this.isEnabled) {
             console.warn(...args);
         }
@@ -51,13 +51,13 @@ class Logger {
     // OR create a `debugError` vs `systemError`.
     // Let's stick to safe defaults: Logger.log is for debug noise.
     
-    static error(...args: any[]) {
+    static error(...args: unknown[]) {
         // Always log errors, or maybe toggle?
         // Let's assume user wants to silence "logs". Errors usually shouldn't be silenced.
         console.error(...args); 
     }
 
-    static debug(...args: any[]) {
+    static debug(...args: unknown[]) {
        if (this.isEnabled) {
             console.debug(...args);
        }

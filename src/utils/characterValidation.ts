@@ -151,10 +151,11 @@ export function validateAndSanitizeCharacter(
             warnings,
             character: adaptedCharacter
         };
-    } catch (err: any) {
+    } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Error desconocido';
         return {
             isValid: false,
-            errors: [`Error adaptando la estructura del personaje: ${err?.message || 'Error desconocido'}`],
+            errors: [`Error adaptando la estructura del personaje: ${message}`],
             warnings
         };
     }
