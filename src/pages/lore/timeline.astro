@@ -100,6 +100,34 @@ const allEvents = [
             </p>
 
             <TimelineComponent client:only="react" events={allEvents} />
+
+            <noscript>
+                <ol class="timeline-noscript-list">
+                    {allEvents.map((event) => {
+                        const labelDate =
+                            "displayDate" in event && event.displayDate
+                                ? event.displayDate
+                                : formatDate(event.date);
+                        const href =
+                            "slug" in event && event.slug
+                                ? `/lore/${event.slug}/`
+                                : "characterSlug" in event && event.characterSlug
+                                  ? `/personajes/${event.characterSlug}/`
+                                  : undefined;
+                        return (
+                            <li>
+                                <strong>{labelDate}</strong> ({event.reality}) —{" "}
+                                {href ? (
+                                    <a href={href}>{event.title}</a>
+                                ) : (
+                                    <span>{event.title}</span>
+                                )}
+                                : {event.description}
+                            </li>
+                        );
+                    })}
+                </ol>
+            </noscript>
         </div>
     </section>
 </Layout>

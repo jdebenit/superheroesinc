@@ -88,6 +88,10 @@ schema["@graph"].push({
     isPartOf: {
         "@id": `${siteUrl}#website`,
     },
+    mainEntity:
+        type === "profile"
+            ? { "@id": `${canonicalURL}#person` }
+            : undefined,
     inLanguage: "es-ES",
     datePublished: publishDate,
     dateModified: modifiedDate || publishDate,
@@ -173,15 +177,23 @@ if (Astro.url.pathname === "/" || Astro.url.pathname === "/index.html") {
     });
 }
 
-// Profile/Character Schema (custom logic for characters)
+// Profile/Character Schema (fictional RPG character linked to #game)
 if (type === "profile") {
     schema["@graph"].push({
         "@type": "Person",
         "@id": `${canonicalURL}#person`,
+        additionalType: "https://www.wikidata.org/wiki/Q95074",
         name: title,
         alternateName: alias && alias !== title ? alias : undefined,
         description: description,
+        disambiguatingDescription:
+            "Personaje ficticio del juego de rol Superhéroes INC. Tercera Edición",
         image: resolvedImage,
+        subjectOf: {
+            "@type": "Game",
+            "@id": `${siteUrl}#game`,
+            name: "Superhéroes INC. Tercera Edición",
+        },
         mainEntityOfPage: {
             "@id": `${canonicalURL}#webpage`,
         },

@@ -2,7 +2,7 @@
 
 Todos los cambios relevantes de la web de **Superhéroes INC.** se documentan en este archivo.
 
-## [2026-12-24] — Auditoría SEO, fechas editoriales, enlaces e IndexNow
+## [2.12.3] — 2026-12-24 — Auditoría SEO, fechas editoriales, enlaces e IndexNow
 
 ### Corregido
 - **Sitemap (`lastmod` real)**: eliminada la fecha fija de build (`new Date()`) en `@astrojs/sitemap`. Ahora cada URL usa su fecha real de modificación (frontmatter `updatedDate` o último commit Git en `src/`) y omite `<lastmod>` si no existe una fecha real conocida.
@@ -14,5 +14,6 @@ Todos los cambios relevantes de la web de **Superhéroes INC.** se documentan en
 ### Añadido
 - **IndexNow en GitHub Actions**: integración post-despliegue en `.github/workflows/deploy.yml` (`scripts/indexnow-submit.mjs`) que notifica únicamente URLs añadidas, modificadas, renombradas o eliminadas (requiere el secreto `INDEXNOW_KEY` en el repositorio).
 - **Historial Git completo en CI**: configurado `fetch-depth: 0` en el checkout de despliegue para disponer de fechas reales de modificación.
-- **Pruebas de regresión SEO**: nueva suite `tests/seoRegression.test.ts` para validar normalización de URLs, fechas editoriales, sitemap, metadatos, IndexNow y salida HTML generada.
+- **Pruebas de regresión SEO**: nueva suite `tests/seoRegression.test.ts` para validar normalización de URLs, fechas editoriales, sitemap, metadatos, títulos/descripciones únicos, JSON-LD parseable, atributos `alt` en imágenes, enlaces rotos, IndexNow y salida HTML generada.
+- **Semántica, rendimiento y CI**: diferenciados los personajes ficticios en JSON-LD (`additionalType` Wikidata Q95074 + vínculo a `#game`), añadido fallback `<noscript>` en `/lore/timeline/`, hidratación diferida (`client:idle`) en listas SSR, parcheo seguro de `semver` y actualización de GitHub Actions Pages a `v5` (Node 24).
 - **Página discreta de cambios (`/cambios/`)**: enlazada desde la versión en el pie de página y marcada como `noindex`.

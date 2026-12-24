@@ -374,4 +374,58 @@ describe.skipIf(!hasBuiltDist)('Built dist/ SEO regression checks', () => {
     expect(dupTitles).toEqual([]);
     expect(dupDescs).toEqual([]);
   });
+
+  it('all built HTML pages have valid JSON-LD, accessible img alt attributes, fictional character schema, and timeline fallback', () => {
+    const htmlFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.html')) htmlFiles.push(full);
+      }
+    };
+    walk(DIST_DIR);
+
+    const invalidJsonLd: string[] = [];
+    const missingAlt: string[] = [];
+    const jsonLdRe = /<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
+    const imgRe = /<img\b[^>]*>/gi;
+
+    for (const file of htmlFiles) {
+      const html = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(DIST_DIR, file);
+
+      let jm: RegExpExecArray | null;
+      while ((jm = jsonLdRe.exec(html)) !== null) {
+        try {
+          const parsed = JSON.parse(jm[1]);
+          if (parsed['@context'] !== 'https://schema.org') {
+            invalidJsonLd.push(`${rel}: unexpected @context`);
+          }
+        } catch {
+          invalidJsonLd.push(`${rel}: invalid JSON`);
+        }
+      }
+
+      let im: RegExpExecArray | null;
+      while ((im = imgRe.exec(html)) !== null) {
+        if (!/\balt=/i.test(im[0])) {
+          missingAlt.push(`${rel}: ${im[0].slice(0, 80)}`);
+        }
+      }
+    }
+
+    expect(invalidJsonLd).toEqual([]);
+    expect(missingAlt).toEqual([]);
+
+    // Verify character profile marks fictional character linked to #game
+    const charHtml = fs.readFileSync(path.join(DIST_DIR, 'personajes/alpha-woman/index.html'), 'utf8');
+    expect(charHtml).toContain('https://www.wikidata.org/wiki/Q95074');
+    expect(charHtml).toContain('https://www.superheroes-inc.es/#game');
+
+    // Verify timeline has initial HTML fallback content without requiring JS
+    const timelineHtml = fs.readFileSync(path.join(DIST_DIR, 'lore/timeline/index.html'), 'utf8');
+    expect(timelineHtml).toContain('<noscript>');
+    expect(timelineHtml).toContain('timeline-noscript-list');
+  });
 });

@@ -17,7 +17,7 @@ const posts = (await getCollection("blog"))
 	<section class="blog-container">
 		<h1 class="page-title">Blog y novedades</h1>
 
-		<BlogList posts={posts} client:load />
+		<BlogList posts={posts} client:idle />
 	</section>
 </Layout>
 
