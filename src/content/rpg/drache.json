@@ -1,6 +1,10 @@
 {
   "name": "Enrique Alvarez",
   "alias": "Drache",
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  },
   "level": 4,
   "origin": {
     "items": [
@@ -13,23 +17,70 @@
   },
   "combatstats": {
     "Acciones por asalto": "2",
-    "Iniciativa y Reflejos": "41",
-    "Puntos de Vida": "70",
-    "Equilibrio Mental": "65"
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 41,
+      "habilidades": 0,
+      "total": 41
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 49,
+      "total": 49,
+      "personalizado": 70
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 65,
+      "total": 65
+    }
   },
   "otherstats": {
-    "Inconsciencia": "7",
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4,
+      "personalizado": 7
+    },
     "Recuperación": "1 PV/h",
-    "Resistencia a gases y venenos": "33%",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 33,
+      "total": "33%"
+    },
     "Modificador de fuerza": "1d100+50",
     "Peso Levantado": "50 t",
-    "Daño absorbido físico": "0",
-    "Daño absorbido mental": "0",
-    "Modificador de impacto": "0",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
     "Modificador Psionico": "-10",
-    "Parada Fisica": "21",
-    "Parada mental": "0",
-    "Salto (alto / largo)": "25,8m / 77,3m"
+    "Parada Fisica": {
+      "base": 21,
+      "habilidades": 0,
+      "total": 21
+    },
+    "Parada mental": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Salto (alto / largo)": {
+      "formula": "(AGI/11)*10",
+      "multiplicadorFuerza": 10,
+      "alto": "25,8m",
+      "largo": "77,3m",
+      "total": "25,8m / 77,3m"
+    }
   },
   "attributes": {
     "values": {
@@ -94,12 +145,12 @@
     },
     "manualBonuses": {
       "Fuerza": 0,
-      "Agilidad": 0,
       "Constitución": 0,
+      "Agilidad": 0,
       "Inteligencia": 0,
       "Percepción": 0,
-      "Voluntad": 0,
-      "Apariencia": 0
+      "Apariencia": 0,
+      "Voluntad": 0
     }
   },
   "skills": {
@@ -232,7 +283,8 @@
         "id": "emision_de_energia",
         "origin": "Alterado",
         "rank": 41,
-        "skillValue": 55
+        "skillValue": 55,
+        "selectedOption": "Microondas"
       }
     ]
   },
@@ -241,19 +293,9 @@
   },
   "profession": "Terrorista",
   "sexualIdentity": "Hombre",
+  "icon": "/icons/rpg/drache.webp",
   "uiState": {
     "unlockCombatStats": true,
     "unlockOtherStats": true
-  },
-  "meta": {
-    "version": "Beta 0.15.3",
-    "generator": "SHI Wizard"
-  },
-  "spells": {
-    "emFormula": {
-      "divisor": 4,
-      "pcCost": 0
-    }
-  },
-  "icon": "/icons/rpg/drache.webp"
+  }
 }
