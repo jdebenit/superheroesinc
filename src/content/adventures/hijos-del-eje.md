@@ -34,10 +34,12 @@ pregeneratedPjs:
   - slug: "schwarze-walküre"
     role: "Irmgard Weiss · Arcanista del Proyecto Schwelle (1942)"
     optional: true
+    badgeLabel: "Opcional (5–6 jug.)"
     agenda: "Su magia necronáutica alimenta Die Schwelle (basada en su propio Contenedor de Alma). Quiere sostener el vínculo entre esferas y proteger a Krauss; desconfía de los intrusos del futuro."
   - slug: "eisengeist"
     role: "Klaus Richter · Guardia del Proyecto Schwelle (1942)"
     optional: true
+    badgeLabel: "Opcional (5–6 jug.)"
     agenda: "Unido a su cuerpo reconstruido mediante el Contenedor de Alma de Irmgard Weiss. Cumple órdenes para defender el complejo y a Valquiria Negra; chocará frontalmente con Blitzkrieg si intentan sabotear Die Schwelle o huir."
 npcs:
   - name: "Heinrich Krauss"

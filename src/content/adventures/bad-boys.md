@@ -16,24 +16,24 @@ sceneTimes:
   epilogo-y-consecuencias: "~15 min"
 pregeneratedPjs:
   - slug: "heroe-tanque"
-    role: "Semidiós · Primera línea y fuerza bruta (opcional)"
-    optional: true
+    role: "Semidiós · Primera línea y fuerza bruta"
+    badgeLabel: "Plantilla base"
     agenda: "Una aseguradora le reclama dos vehículos y una farola destrozados durante una pelea callejera; busca saldar la cuenta sin renunciar a proteger a la gente."
   - slug: "heroe-velocista"
-    role: "Alterado · Movilidad extrema y bajos fondos (opcional)"
-    optional: true
+    role: "Alterado · Movilidad extrema y bajos fondos"
+    badgeLabel: "Plantilla base"
     agenda: "Arrastra varias faltas por desorden público y una redada policial arruinada sin querer; conoce la calle mejor que nadie pero desconfía de las placas."
   - slug: "heroe-telequinetico"
-    role: "Mutante · Control telequinético y medicina (opcional)"
-    optional: true
+    role: "Mutante · Control telequinético y medicina"
+    badgeLabel: "Plantilla base"
     agenda: "Usó sus poderes en público para evitar un accidente y provocó destrozos municipales; quiere limpiar su expediente antes de perder su residencia médica."
   - slug: "heroe-tecnologico"
-    role: "Tecnológico · Inventor, informática e ingeniería (opcional)"
-    optional: true
+    role: "Tecnológico · Inventor, informática e ingeniería"
+    badgeLabel: "Plantilla base"
     agenda: "Una prueba no autorizada de un prototipo le dejó una multa administrativa importante; le intriga descifrar la tecnología imposible del polígono."
   - slug: "heroe-mistico"
-    role: "Arcano · Magia, protección y ocultismo (opcional)"
-    optional: true
+    role: "Arcano · Magia, protección y ocultismo"
+    badgeLabel: "Plantilla base"
     agenda: "Interrumpió un operativo policial tras detectar un rastro sobrenatural en la ciudad; sus sentidos arcanos perciben que algo muy antiguo ha cruzado un umbral."
 npcs:
   - name: "Inspector Toro (Juan Castro)"

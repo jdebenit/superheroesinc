@@ -273,6 +273,7 @@ const adventuresCollection = defineCollection({
             slug: z.string(),
             role: z.string().optional(),
             optional: z.boolean().optional(),
+            badgeLabel: z.string().optional(),
             agenda: z.string().optional(),
         })).optional(),
         npcs: z.array(z.object({

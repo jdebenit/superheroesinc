@@ -7,6 +7,7 @@ export interface ResolvedPj {
   alias?: string;
   role?: string;
   optional?: boolean;
+  badgeLabel?: string;
   agenda?: string;
   image?: string;
   hasRpgSheet: boolean;
@@ -63,7 +64,7 @@ const { pregeneratedGroup, pjs, npcs } = Astro.props;
               <div>
                 <div class="pj-badges">
                   <span class={`pj-tag ${pj.optional ? "optional" : "core"}`}>
-                    {pj.optional ? "Opcional (5–6 jug.)" : "Base"}
+                    {pj.badgeLabel || (pj.optional ? "Opcional" : "Base")}
                   </span>
                   {pj.hasRpgSheet && (
                     <span class="pj-tag sheet">🎲 Ficha lista</span>
