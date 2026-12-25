@@ -4,7 +4,7 @@ name: Mikhail Antonov
 description: Villano Inventor de origen Ruso, actualmente recluido.
 image: "/personajes/master-machine.webp"
 source: Partida Oficial - Una Nueva Era
-updatedDate: 2026-05-17
+updatedDate: 2026-12-26
 rpgId: master-machine
 tags:
   - Secundario
