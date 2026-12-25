@@ -52,7 +52,7 @@ npcs:
     role: "Blindado caminante dieselpunk (Escena 3)"
     loreUrl: "/lore/criaturas/mecatanque/"
     stats: "PV 220 · DA Físico 150 · Cañón 1d100+75 · 2 acc."
-    summary: "Cruza el Volga helado en el clímax para arrasar la instalación. Su núcleo energético puede servir para realimentar Die Schwelle."
+    summary: "Blindado experimental de Vadín Antonov que cruza el Volga helado en el clímax para arrasar la instalación. Su núcleo energético de Diésel X puede servir para realimentar Die Schwelle."
   - name: "Soldado del Ejército Rojo"
     type: "pnj"
     slug: "soldado"
@@ -217,11 +217,11 @@ Usa la batalla en la Plaza Barmaley como una olla a presión para las agendas pe
 
 ### El clímax: reparar Die Schwelle bajo fuego
 
-El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que el reactor dieselpunk que alimenta al coloso blindado desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poder de emisión de energía puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, pudiendo provocar su explosión).
+El **Mecatanque** no es solo el jefe final de la partida: **es también la solución al problema energético**. En sus entrañas arde un **núcleo energético de Diésel X**, un reactor alimentado por el combustible experimental desarrollado en secreto por el ingeniero soviético **Vadín Antonov**, cuya potencia y rendimiento superan con creces a cualquier motor convencional. Krauss o cualquier PJ con conocimientos técnicos percibe de inmediato que ese núcleo de Diésel X desprende la carga exacta necesaria para reactivar **Die Schwelle** (alternativamente, un PJ con poder de emisión de energía puede sobrecargar la máquina a costa de quedar exhausto, o **Schwarze Walküre** puede drenar hasta el límite el **Contenedor de Alma**, pudiendo provocar su explosión).
 
 Para abrir el portal antes de que el complejo se derrumbe, el grupo debe completar **tres hitos** en mitad del combate:
 1. **Reparación física:** puentear las bobinas dañadas de **Die Schwelle** (tirada de Ciencia / Mecánica o asistencia directa a Krauss durante 2 asaltos sin que reciba daño).
-2. **Aporte de energía:** arrancar y conectar el núcleo del **Mecatanque** abatido (o canalizar una fuente equivalente de energía/necronáutica).
+2. **Aporte de energía:** extraer el **núcleo energético de Diésel X** del **Mecatanque** abatido y acoplarlo a los conductos de **Die Schwelle**, requiere una tirada de Mecánica o Fuerza controlada para desenganchar el reactor sin provocar una fuga térmica explosiva, (o canalizar una fuente equivalente de energía/necronáutica).
 3. **Sintonización del salto:** coordinar el poder de **Blinker** con los cálculos de **Krauss** y la magia necronáutica de **Schwarze Walküre** para fijar el destino temporal (año 2000).
 
 ### La decisión definitiva
@@ -238,6 +238,7 @@ Con el vórtice abriéndose entre relámpagos violetas, los escombros cayendo de
 
 - **1942 — Desaparición de Heinrich Krauss:** tras el colapso del complejo del **Proyecto Schwelle** en Stalingrado, Krauss desaparece sin dejar rastro. Nadie encuentra su cuerpo, y la destrucción del Sexto Ejército sepulta la mayoría de los informes. *(Ver archivo de la [Ahnenerbe](/lore/organizaciones/ahnenerbe/) y los hitos de la saga en la [Cronología: Guerras Gamadas](/lore/timeline/?tag=guerras-gamadas))*.
 - **1944 — Nacimiento de la Sociedad de los Susurros:** los fragmentos de documentación recuperados entre las ruinas del proyecto alimentan las tramas ocultistas de los años finales de la guerra y el surgimiento de la Sociedad de los Susurros.
+- **Legado del Diésel X:** los diseños de Vadín Antonov tras el [Mecatanque](/lore/criaturas/mecatanque/) y su núcleo energético permanecieron bajo secreto de Estado tras la guerra, pero décadas después reaparecerían en manos de su nieto, Mikhail Antonov ([Master Machine](/personajes/master-machine/)).
 - **Destino del Escuadrón Blitzkrieg:** si logran regresar al futuro —o si el salto deja secuelas en Blinker y en el escuadrón—, la historia enlaza directamente con su rastro en los archivos modernos de [Escuadrón Blitzkrieg](/lore/grupos/escuadron-blitzkrieg/).
 
 ---

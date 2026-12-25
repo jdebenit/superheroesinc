@@ -1,0 +1,368 @@
+{
+  "name": "Mikhail Antonov",
+  "alias": "Master Machine",
+  "notes": "Mikhail es un hombre corpulento de mediana edad, de hombros anchos, rostro cuadrado y pómulos pronunciados. Tiene los ojos azul grisáceo, el cabello entrecano cortado al estilo militar y un bigote espeso.\n\nSuele vestir una chaqueta de cuero marrón oscuro con cuello de piel, un jersey negro de cuello alto, pantalones grises y botas robustas. Conserva un antiguo reloj de pulsera soviético que perteneció a su abuelo.\n\nNo posee implantes cibernéticos, armadura ni modificaciones corporales. Su aspecto recuerda más al de un ingeniero industrial ruso que al de un supervillano.\n\nSus creaciones, en cambio, resultan fácilmente reconocibles. Predominan los blindajes angulosos de color verde militar, las piezas de acero, las inscripciones en cirílico y los sensores ópticos rojizos. Muchas conservan elementos de diseño propios de la ingeniería soviética, aunque incorporan tecnologías muy superiores a las de aquella época.\n\nMaster Machine encuentra cierta belleza en las máquinas industriales. No le interesa que sus creaciones parezcan futuristas, sino que funcionen, sean fiables y puedan repararse. Para él, una máquina bien diseñada no necesita esconder su naturaleza bajo una carcasa.",
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  },
+  "origin": {
+    "items": [
+      {
+        "Tecnológico": [
+          "Inventor o forjador"
+        ]
+      },
+      {
+        "Vigilante": [
+          "Disponibilidad de armamento a dificultad reducida",
+          "Recarga rápida",
+          "Recuerdos dolorosos",
+          "Voluntad férrea",
+          "Mente Maestra"
+        ]
+      }
+    ]
+  },
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 39,
+      "habilidades": 0,
+      "total": 39
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 45,
+      "total": 45
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 100,
+      "total": 100
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 30,
+      "total": "30%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "65kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 20,
+      "habilidades": 0,
+      "total": 20
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/11",
+      "multiplicadorFuerza": 1,
+      "alto": "2,4m",
+      "largo": "7,3m",
+      "total": "2,4m / 7,3m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 65,
+      "Constitución": 90,
+      "Agilidad": 80,
+      "Inteligencia": 100,
+      "Percepción": 77,
+      "Apariencia": 50,
+      "Voluntad": 88
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "constitucion": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "agilidad": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "inteligencia": {
+        "base": 50,
+        "originMod": 0,
+        "specialtyMod": 50,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "percepcion": {
+        "base": 77,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "apariencia": {
+        "base": 50,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "voluntad": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      }
+    },
+    "manualBonuses": {
+      "Fuerza": 0,
+      "Constitución": 0,
+      "Agilidad": 0,
+      "Inteligencia": 0,
+      "Percepción": 0,
+      "Apariencia": 0,
+      "Voluntad": 0
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "78%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "78%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "53%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "39%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "70%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "75%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "100%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "79%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "71%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "41%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "80%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Computadoras / Comunicaciones",
+        "math": "INT/2",
+        "value": "70%"
+      },
+      {
+        "name": "Explosivos",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Trampas",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Cibernética",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Mecánica",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Forjador de Artefactos",
+        "math": "(INT+VOL)/3",
+        "value": "62%"
+      },
+      {
+        "name": "Ciencia: Ingenieria",
+        "math": "INT/3",
+        "value": "33%"
+      },
+      {
+        "name": "Otro idioma: Inglés",
+        "math": "INT/3",
+        "value": "33%"
+      },
+      {
+        "name": "Otro idioma: Español",
+        "math": "INT/3",
+        "value": "33%"
+      },
+      {
+        "name": "Otro idioma: Alemán",
+        "math": "INT/3",
+        "value": "33%"
+      }
+    ],
+    "selected": {
+      "computadoras": {
+        "isFree": false,
+        "isRequired": true,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "explosivos": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "trampas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "cibernetica": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "mecanica": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "forjador_artefactos": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    },
+    "specified": {
+      "ciencia_1798235627853": {
+        "skillId": "ciencia",
+        "specification": "Ingenieria",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "otro_idioma_1798235639399": {
+        "skillId": "otro_idioma",
+        "specification": "Inglés",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "otro_idioma_1798235640003": {
+        "skillId": "otro_idioma",
+        "specification": "Español",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "otro_idioma_1798235642631": {
+        "skillId": "otro_idioma",
+        "specification": "Alemán",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    }
+  },
+  "background": {
+    "prejudiceResistance": 60,
+    "economicStatus": "multimillonario",
+    "legalStatus": "enemigo_publico",
+    "socialStatus": "supervillano",
+    "friendsAndAssociates": "solitario",
+    "baseCoverage": "independiente_altas_prestaciones"
+  },
+  "techParams": {
+    "incomeSource": "propios"
+  },
+  "traumas": {
+    "Mente Maestra": "Recuperar el legado de su familia, vengar la muerte de su padre y alcanzar una independencia tecnológica que le permita no volver a estar sometido a nadie."
+  },
+  "profession": "Ingeniero, Innovador y CEO",
+  "sexualIdentity": "Hombre Herosexual",
+  "level": 1
+}
