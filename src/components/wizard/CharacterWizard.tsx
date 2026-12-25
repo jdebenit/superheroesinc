@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useMemo, type ReactNode } from 'react';
+import { useState, useRef, useCallback, useMemo, useEffect, type ReactNode } from 'react';
 import Step1_OriginSelection from './steps/Step1_OriginSelection/index';
 import Step2_Characteristics from './steps/Step2_Characteristics/index';
 import Step3_Especials from './steps/Step3_Especials/index';
@@ -10,6 +10,8 @@ import { STEPS } from '../../data/wizardConfig';
 import { useCharacterCalculations } from '../../hooks/wizard/useCharacterCalculations';
 import { useCharacterState } from '../../hooks/wizard/useCharacterState';
 import { useCharacterIO } from '../../hooks/wizard/useCharacterIO';
+import { validateAndSanitizeCharacter } from '../../utils/characterAdapter';
+import Logger from '../../utils/Logger';
 import './CharacterWizard.css';
 
 import { WizardHelpModal } from './shared/ui/WizardHelpModal';
@@ -89,6 +91,54 @@ export default function CharacterWizard() {
 
     // Calculate total PCs using custom hook
     const { totalPCs } = useCharacterCalculations(character);
+
+    // Load starter template from URL query param (?template=<rpgId>)
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const params = new URLSearchParams(window.location.search);
+        const templateId = params.get('template')?.trim();
+        if (!templateId) return;
+
+        let cancelled = false;
+
+        (async () => {
+            try {
+                const res = await fetch('/rpg-catalog.json');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const catalog: Array<{ id?: string; name?: string; characterData?: any }> = await res.json();
+                const targetKey = templateId.toLowerCase();
+                const match = catalog.find((entry) => entry.id?.toLowerCase() === targetKey);
+                if (!match || !match.characterData) {
+                    if (!cancelled) showToast(`No se encontró la plantilla "${templateId}".`, 'error');
+                    return;
+                }
+
+                const validation = validateAndSanitizeCharacter(match.characterData, `${templateId}.json`);
+                if (!validation.isValid || !validation.character) {
+                    if (!cancelled) showToast(`Error al cargar la plantilla "${templateId}".`, 'error');
+                    return;
+                }
+
+                if (!cancelled) {
+                    loadCharacter(validation.character);
+                    setCurrentStep(1);
+                    showToast(`Plantilla "${validation.character.name}" cargada. ¡Personalízala a tu gusto!`, 'success');
+
+                    params.delete('template');
+                    const cleanSearch = params.toString();
+                    const cleanUrl = `${window.location.pathname}${cleanSearch ? `?${cleanSearch}` : ''}${window.location.hash}`;
+                    window.history.replaceState({}, '', cleanUrl);
+                }
+            } catch (error) {
+                Logger.error('Error loading starter template:', error);
+                if (!cancelled) showToast('No se pudo cargar la plantilla seleccionada.', 'error');
+            }
+        })();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [loadCharacter, showToast]);
 
     const goToStep = useCallback((nextStep: number) => {
         if (contentRef.current) {

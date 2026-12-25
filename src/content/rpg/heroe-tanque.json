@@ -1,0 +1,255 @@
+{
+  "name": "Héroe Tanque",
+  "alias": "Héroe Tanque",
+  "notes": "Personaje genérico listo para usar en tus partidas o personalizar abriéndolo en el Generador de Fichas.",
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  },
+  "origin": {
+    "items": [
+      {
+        "Divino": [
+          "Semidios"
+        ]
+      }
+    ]
+  },
+  "combatstats": {
+    "Acciones por asalto": "3",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 57,
+      "habilidades": 0,
+      "total": 57
+    },
+    "Puntos de Vida": {
+      "formula": "CON-30",
+      "base": 110,
+      "total": 110
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 65,
+      "total": 65
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 11,
+      "total": 11
+    },
+    "Recuperación": "10 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 46,
+      "total": "46%"
+    },
+    "Modificador de fuerza": "1d100+30",
+    "Peso Levantado": "30 t",
+    "Daño absorbido físico": {
+      "base": 60,
+      "total": 60
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 10,
+      "origen": 0,
+      "total": 10
+    },
+    "Modificador Psionico": "-10",
+    "Parada Fisica": {
+      "base": 30,
+      "habilidades": 0,
+      "total": 30
+    },
+    "Parada mental": {
+      "base": 0,
+      "origen": {
+        "Divino": 25
+      },
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "(AGI/10)*5",
+      "multiplicadorFuerza": 5,
+      "alto": "18,3m",
+      "largo": "55,0m",
+      "total": "18,3m / 55,0m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 130,
+      "Constitución": 140,
+      "Agilidad": 110,
+      "Inteligencia": 65,
+      "Percepción": 120,
+      "Apariencia": 100,
+      "Voluntad": 65
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 70,
+        "originMod": 60,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "constitucion": {
+        "base": 80,
+        "originMod": 60,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "agilidad": {
+        "base": 80,
+        "originMod": 30,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "inteligencia": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "percepcion": {
+        "base": 90,
+        "originMod": 30,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "apariencia": {
+        "base": 100,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "voluntad": {
+        "base": 65,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      }
+    },
+    "manualBonuses": {
+      "Fuerza": 0,
+      "Constitución": 0,
+      "Agilidad": 0,
+      "Inteligencia": 0,
+      "Percepción": 0,
+      "Apariencia": 0,
+      "Voluntad": 0
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "115%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "115%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "21%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "57%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "32%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "82%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "65%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "61%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "125%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "32%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "46%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "110%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Mecánica",
+        "math": "INT/2",
+        "value": "32%"
+      },
+      {
+        "name": "Conducir: Moto",
+        "math": "(INT+PER)/4",
+        "value": "46%"
+      }
+    ],
+    "selected": {
+      "mecanica": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    },
+    "specified": {
+      "conducir_1798172507012": {
+        "skillId": "conducir",
+        "specification": "Moto",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    }
+  },
+  "background": {
+    "prejudiceResistance": 30
+  },
+  "profession": "Mecánico de motos",
+  "level": 1
+}

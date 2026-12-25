@@ -1,0 +1,285 @@
+{
+  "name": "Héroe Velocista",
+  "alias": "Héroe Velocista",
+  "notes": "Personaje genérico listo para usar en tus partidas o personalizar abriéndolo en el Generador de Fichas.",
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  },
+  "origin": {
+    "items": [
+      {
+        "Alterado": [
+          "Acceso a poderes de alterados"
+        ]
+      }
+    ]
+  },
+  "combatstats": {
+    "Acciones por asalto": "4",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 59,
+      "habilidades": 0,
+      "total": 59
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 38,
+      "total": 38
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 80,
+      "total": 80
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 3,
+      "total": 3
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 25,
+      "total": "25%"
+    },
+    "Modificador de fuerza": "1d4",
+    "Peso Levantado": "74kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 65,
+      "origen": 0,
+      "total": 65
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 60,
+      "habilidades": 0,
+      "total": 60
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/8",
+      "multiplicadorFuerza": 1,
+      "alto": "6,9m",
+      "largo": "20,6m",
+      "total": "6,9m / 20,6m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 74,
+      "Constitución": 76,
+      "Agilidad": 165,
+      "Inteligencia": 80,
+      "Percepción": 74,
+      "Apariencia": 84,
+      "Voluntad": 86
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 74,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "constitucion": {
+        "base": 76,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "agilidad": {
+        "base": 100,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 65,
+        "otherMod": 0
+      },
+      "inteligencia": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "percepcion": {
+        "base": 74,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "apariencia": {
+        "base": 84,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "voluntad": {
+        "base": 86,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      }
+    },
+    "manualBonuses": {
+      "Fuerza": 0,
+      "Constitución": 0,
+      "Agilidad": 0,
+      "Inteligencia": 0,
+      "Percepción": 0,
+      "Apariencia": 0,
+      "Voluntad": 0
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "119%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "119%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "26%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "59%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "82%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "80%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "51%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "74%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "40%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "40%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "165%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Robar",
+        "math": "AGI/2",
+        "value": "82%"
+      },
+      {
+        "name": "Supervivencia: Bajos fondos",
+        "math": "INT/2",
+        "value": "40%"
+      }
+    ],
+    "selected": {
+      "robar": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    },
+    "specified": {
+      "supervivencia_1798171978951": {
+        "skillId": "supervivencia",
+        "specification": "Bajos fondos",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    }
+  },
+  "background": {
+    "prejudiceResistance": 30
+  },
+  "powers": {
+    "selected": [
+      {
+        "id": "supervelocidad",
+        "origin": "Alterado",
+        "rank": 1,
+        "isCrossType": false,
+        "isCrossOrigin": false,
+        "isCrossOriginMaldito": false,
+        "isCrossOriginDivino": false,
+        "powerMod": 65
+      },
+      {
+        "id": "regeneracion_de_tejidos",
+        "origin": "Alterado",
+        "rank": 1,
+        "isCrossType": false,
+        "isCrossOrigin": false,
+        "isCrossOriginMaldito": false,
+        "isCrossOriginDivino": false
+      }
+    ]
+  },
+  "alteradoParams": {
+    "agent": "treatment",
+    "sequels": [
+      {
+        "id": "dependency",
+        "description": "Necesita comer grandes cantidades de comida para poder usar sus poderes"
+      }
+    ]
+  },
+  "profession": "Profesional de labores dudosas",
+  "level": 1
+}

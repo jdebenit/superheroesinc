@@ -1,0 +1,348 @@
+{
+  "name": "Héroe Tecnológico",
+  "alias": "Héroe Tecnológico",
+  "meta": {
+    "version": "Beta 0.31.0",
+    "generator": "SHI Wizard"
+  },
+  "origin": {
+    "items": [
+      {
+        "Tecnológico": [
+          "Inventor o forjador"
+        ]
+      }
+    ]
+  },
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": {
+      "formula": "(AGI+PER)/4",
+      "base": 46,
+      "habilidades": 0,
+      "total": 46
+    },
+    "Puntos de Vida": {
+      "formula": "CON/2",
+      "base": 46,
+      "total": 46
+    },
+    "Equilibrio Mental": {
+      "formula": "INT",
+      "base": 100,
+      "total": 100
+    }
+  },
+  "otherstats": {
+    "Inconsciencia": {
+      "formula": "PV/10",
+      "base": 4,
+      "total": 4
+    },
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": {
+      "formula": "CON/3",
+      "base": 30,
+      "total": "30%"
+    },
+    "Modificador de fuerza": "1d6",
+    "Peso Levantado": "180kg",
+    "Daño absorbido físico": {
+      "base": 0,
+      "total": 0
+    },
+    "Daño absorbido mental": {
+      "base": 0,
+      "total": 0
+    },
+    "Modificador de impacto": {
+      "base": 0,
+      "origen": 0,
+      "total": 0
+    },
+    "Modificador Psionico": "10",
+    "Parada Fisica": {
+      "base": 22,
+      "habilidades": 0,
+      "total": 22
+    },
+    "Parada mental": {
+      "base": 25,
+      "origen": 0,
+      "total": 25
+    },
+    "Salto (alto / largo)": {
+      "formula": "AGI/11",
+      "multiplicadorFuerza": 1,
+      "alto": "2,7m",
+      "largo": "8,0m",
+      "total": "2,7m / 8,0m"
+    }
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 90,
+      "Constitución": 92,
+      "Agilidad": 88,
+      "Inteligencia": 100,
+      "Percepción": 96,
+      "Apariencia": 86,
+      "Voluntad": 88
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "constitucion": {
+        "base": 92,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "agilidad": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "inteligencia": {
+        "base": 100,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "percepcion": {
+        "base": 96,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "apariencia": {
+        "base": 86,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      },
+      "voluntad": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0,
+        "otherMod": 0
+      }
+    },
+    "manualBonuses": {
+      "Fuerza": 0,
+      "Constitución": 0,
+      "Agilidad": 0,
+      "Inteligencia": 0,
+      "Percepción": 0,
+      "Apariencia": 0,
+      "Voluntad": 0
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "math": "(AGI+PER)/2",
+        "value": "92%"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "math": "(AGI+PER)/2",
+        "value": "92%"
+      },
+      {
+        "name": "Conocimientos generales",
+        "math": "INT/3",
+        "value": "33%"
+      },
+      {
+        "name": "Esconderse",
+        "math": "(AGI+PER)/4",
+        "value": "46%"
+      },
+      {
+        "name": "Idea",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Influencia",
+        "math": "(INT+APA)/2",
+        "value": "93%"
+      },
+      {
+        "name": "Idioma nativo",
+        "math": "INT",
+        "value": "100%"
+      },
+      {
+        "name": "Investigar",
+        "math": "(INT+PER)/3",
+        "value": "65%"
+      },
+      {
+        "name": "Lanzar",
+        "math": "(FUE+PER)/2",
+        "value": "93%"
+      },
+      {
+        "name": "Primeros auxilios",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Suerte",
+        "math": "(PER+VOL)/4",
+        "value": "46%"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "math": "AGI",
+        "value": "88%"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Computadoras / Comunicaciones",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Rastrear",
+        "math": "(INT+PER)/4",
+        "value": "49%"
+      },
+      {
+        "name": "Forjador de Artefactos",
+        "math": "(INT+VOL)/3",
+        "value": "62%"
+      },
+      {
+        "name": "Cibernética",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Trampas",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Explosivos",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Mecánica",
+        "math": "INT/2",
+        "value": "50%"
+      },
+      {
+        "name": "Ciencia: Física",
+        "math": "INT/3",
+        "value": "33%"
+      },
+      {
+        "name": "Ciencia: Ingeniería",
+        "math": "INT/3",
+        "value": "33%"
+      },
+      {
+        "name": "Otro idioma: Inglés",
+        "math": "INT/3",
+        "value": "33%"
+      }
+    ],
+    "selected": {
+      "computadoras": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "rastrear": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "forjador_artefactos": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "cibernetica": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "trampas": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "explosivos": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "mecanica": {
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    },
+    "specified": {
+      "ciencia_1798173747817": {
+        "skillId": "ciencia",
+        "specification": "Física",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "ciencia_1798173749798": {
+        "skillId": "ciencia",
+        "specification": "Ingeniería",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      },
+      "otro_idioma_1798173800896": {
+        "skillId": "otro_idioma",
+        "specification": "Inglés",
+        "isFree": false,
+        "isRequired": false,
+        "manualMods": 0,
+        "manualBases": 0
+      }
+    }
+  },
+  "background": {
+    "prejudiceResistance": 20
+  },
+  "techParams": {
+    "incomeSource": "agencia_priv"
+  },
+  "profession": "Jefe de proyecto en una Multinacional Tecnológica",
+  "level": 1,
+  "notes": "Personaje genérico listo para usar en tus partidas o personalizar abriéndolo en el Generador de Fichas."
+}

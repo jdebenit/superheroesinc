@@ -1,5 +1,58 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+
+const starterTemplates = [
+    {
+        id: "heroe-tanque",
+        slug: "heroe-tanque",
+        icon: "🛡️",
+        name: "Héroe Tanque",
+        origin: "Divino · Semidiós",
+        stats: "PV 110 · DA Físico 60 · Fuerza 130 · 3 acc.",
+        summary:
+            "Primera línea imparable con gran aguante, saltos de 55 m y oficio de mecánico de motos.",
+    },
+    {
+        id: "heroe-velocista",
+        slug: "heroe-velocista",
+        icon: "⚡",
+        name: "Héroe Velocista",
+        origin: "Alterado · Supervelocidad",
+        stats: "PV 38 · Agilidad 165 · Parada 60 · 4 acc.",
+        summary:
+            "Movilidad extrema, regeneración de tejidos y soltura en bajos fondos.",
+    },
+    {
+        id: "heroe-telequinetico",
+        slug: "heroe-telequinetico",
+        icon: "🧠",
+        name: "Héroe Telequinético",
+        origin: "Mutante · Telequinesis",
+        stats: "PV 40 · EQM 75 · Percepción 94 · 2 acc.",
+        summary:
+            "Control telequinético del campo de batalla combinado con formación en medicina.",
+    },
+    {
+        id: "heroe-tecnologico",
+        slug: "heroe-tecnologico",
+        icon: "⚙️",
+        name: "Héroe Tecnológico",
+        origin: "Tecnológico · Inventor",
+        stats: "PV 46 · INT 100 · Percepción 96 · 2 acc.",
+        summary:
+            "Especialista en computadoras, cibernética, forja de artefactos, ingeniería y rastreo.",
+    },
+    {
+        id: "heroe-mistico",
+        slug: "heroe-mistico",
+        icon: "✨",
+        name: "Héroe Místico",
+        origin: "Arcano · Mago",
+        stats: "PV 23 · Magia 86% · 263 EM · Parada Mental 70",
+        summary:
+            "Adepto de la Orden Hermes Trimegisto con escudos místicos, energía mágica, curación e ilusiones.",
+    },
+];
 ---
 
 <Layout
@@ -25,9 +78,62 @@ import Layout from "../../layouts/Layout.astro";
                 rel="noopener noreferrer"
                 class="fullscreen-btn"
             >
-                ⛶ Abrir generador de fichas
+                ⛶ Empezar personaje desde cero
             </a>
         </div>
+
+        <section class="templates-section" aria-labelledby="templates-heading">
+            <div class="templates-header">
+                <h2 id="templates-heading" class="card-title">
+                    O elige una plantilla base para no empezar de cero
+                </h2>
+                <p class="templates-intro">
+                    Estos <strong>5 héroes genéricos (70–80 PC)</strong> cubren
+                    los arquetipos clásicos de Superhéroes INC. Al pulsar en
+                    cualquiera, el generador se abre con la ficha ya precargada
+                    para que cambies su nombre, trasfondo, habilidades, poderes
+                    o equipo a tu gusto y exportes tu propio PDF o JSON (sin
+                    modificar la plantilla original).
+                </p>
+            </div>
+            <div class="templates-grid">
+                {
+                    starterTemplates.map((tpl) => (
+                        <article class="template-card">
+                            <div class="template-top">
+                                <span class="template-icon" aria-hidden="true">
+                                    {tpl.icon}
+                                </span>
+                                <div>
+                                    <h3 class="template-name">{tpl.name}</h3>
+                                    <span class="template-origin">
+                                        {tpl.origin}
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="template-stats">{tpl.stats}</p>
+                            <p class="template-summary">{tpl.summary}</p>
+                            <div class="template-actions">
+                                <a
+                                    href={`/recursos/wizard-fullscreen/?template=${tpl.id}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="template-primary-btn"
+                                >
+                                    Personalizar en el generador →
+                                </a>
+                                <a
+                                    href={`/personajes/${tpl.slug}/`}
+                                    class="template-secondary-link"
+                                >
+                                    Ver ficha
+                                </a>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </section>
 
         <div class="info-grid">
             <div class="steps-card">
@@ -140,7 +246,7 @@ import Layout from "../../layouts/Layout.astro";
                         <strong>Vista previa en vivo</strong>
                         <p>
                             Una ficha del personaje se genera al instante en el
-                            boton en la parte superior para que veas el
+                            botón de la parte superior para que veas el
                             resultado final mientras rellenas cada apartado.
                         </p>
                     </div>
@@ -261,6 +367,139 @@ import Layout from "../../layouts/Layout.astro";
         transform: scale(1.03);
     }
 
+    /* ── Templates section ─────────────────────── */
+    .templates-section {
+        margin-bottom: 3rem;
+    }
+
+    .templates-header {
+        margin-bottom: 1.25rem;
+    }
+
+    .templates-header .card-title {
+        margin-bottom: 0.45rem;
+    }
+
+    .templates-intro {
+        margin: 0;
+        font-size: 0.96rem;
+        line-height: 1.55;
+        opacity: 0.85;
+        max-width: 100%;
+    }
+
+    .templates-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .template-card {
+        background: #ffffff;
+        border: 2px solid var(--color-secondary);
+        box-shadow: 4px 4px 0px var(--color-secondary);
+        border-radius: 10px;
+        padding: 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    .template-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 6px 6px 0px var(--color-secondary);
+    }
+
+    .template-top {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
+
+    .template-icon {
+        font-size: 1.65rem;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .template-name {
+        margin: 0;
+        font-size: 1.08rem;
+        color: var(--color-secondary);
+        line-height: 1.2;
+    }
+
+    .template-origin {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .template-stats {
+        margin: 0;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--color-secondary);
+        background: var(--color-background);
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        padding: 0.3rem 0.5rem;
+    }
+
+    .template-summary {
+        margin: 0;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        color: var(--color-text-light);
+        flex: 1;
+    }
+
+    .template-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-top: 0.35rem;
+        padding-top: 0.6rem;
+        border-top: 1px dashed var(--color-border);
+    }
+
+    .template-primary-btn {
+        display: block;
+        text-align: center;
+        padding: 0.5rem 0.7rem;
+        background: var(--color-primary);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: opacity 0.2s;
+    }
+
+    .template-primary-btn:hover {
+        opacity: 0.88;
+        color: #ffffff;
+    }
+
+    .template-secondary-link {
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--color-secondary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .template-secondary-link:hover {
+        color: var(--color-primary);
+    }
+
     /* ── Info grid ─────────────────────────────── */
     .info-grid {
         display: grid;
@@ -372,6 +611,12 @@ import Layout from "../../layouts/Layout.astro";
     }
 
     /* ── Responsive ────────────────────────────── */
+    @media (max-width: 1120px) {
+        .templates-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+    }
+
     @media (max-width: 900px) {
         .info-grid {
             grid-template-columns: 1fr;
