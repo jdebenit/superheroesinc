@@ -76,8 +76,7 @@ const publishedCount = sortedAdventures.filter((a) => !a.data.draft).length;
           <div class="adventure-footer">
             <a
               href={`/recursos/aventuras/${adv.id}/`}
-              class="comic-button small open-adventure-trigger"
-              data-adventure-title={adv.data.title}
+              class="comic-button small"
             >
               ABRIR AVENTURA →
             </a>
@@ -86,103 +85,7 @@ const publishedCount = sortedAdventures.filter((a) => !a.data.draft).length;
       ))}
     </div>
   </section>
-
-  <!-- Modal de advertencia de spoilers para Guionistas -->
-  <div
-    id="spoiler-warning-modal"
-    class="spoiler-modal-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="spoiler-modal-title"
-    hidden
-  >
-    <div class="spoiler-modal-card">
-      <div class="spoiler-modal-header">
-        <span class="spoiler-modal-badge">⚠️ ZONA DE GUIONISTAS</span>
-        <button
-          type="button"
-          id="spoiler-modal-close"
-          class="spoiler-modal-close"
-          aria-label="Cerrar aviso"
-        >
-          &times;
-        </button>
-      </div>
-      <div class="spoiler-modal-body">
-        <h2 id="spoiler-modal-title">
-          ¿Seguro que quieres abrir esta aventura?
-        </h2>
-        <p>
-          Estás a punto de entrar en{" "}
-          <strong id="spoiler-adventure-name">esta partida</strong>. Al
-          continuar verás la{" "}
-          <strong>trama completa, giros, enemigos y secretos</strong> preparados
-          para el Guionista.
-        </p>
-        <p class="spoiler-modal-tip">
-          Si crees que algún día podrías jugarla como jugador, mejor cierra este
-          expediente: ¡después ya no será igual de divertida!
-        </p>
-        <div class="spoiler-modal-actions">
-          <button
-            type="button"
-            id="spoiler-cancel-btn"
-            class="spoiler-btn-cancel"
-          >
-            ← Mejor no, volver
-          </button>
-          <a id="spoiler-confirm-btn" href="#" class="spoiler-btn-confirm">
-            Soy el Guionista, abrir aventura →
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
 </Layout>
-
-<script is:inline>
-  (function () {
-    const modal = document.getElementById("spoiler-warning-modal");
-    const closeBtn = document.getElementById("spoiler-modal-close");
-    const cancelBtn = document.getElementById("spoiler-cancel-btn");
-    const confirmBtn = document.getElementById("spoiler-confirm-btn");
-    const nameEl = document.getElementById("spoiler-adventure-name");
-    const triggers = document.querySelectorAll(".open-adventure-trigger");
-
-    if (!modal || !confirmBtn || !nameEl) return;
-
-    function openModal(href, title) {
-      confirmBtn.setAttribute("href", href);
-      nameEl.textContent = title || "esta partida";
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
-      cancelBtn?.focus();
-    }
-
-    function closeModal() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-    }
-
-    triggers.forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        const href = link.getAttribute("href") || "#";
-        const title = link.getAttribute("data-adventure-title") || "";
-        openModal(href, title);
-      });
-    });
-
-    closeBtn?.addEventListener("click", closeModal);
-    cancelBtn?.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hidden) closeModal();
-    });
-  })();
-</script>
 
 <style>
   .adventures-page {
