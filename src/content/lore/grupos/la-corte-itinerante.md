@@ -3,6 +3,7 @@ id: "la-corte-itinerante"
 title: La Corte Itinerante
 description: La Corte Itinerante es una organización infernal estructurada como una corporación, formada por demonios, entidades y humanos poseídos, que opera en las sombras para sembrar el caos y preparar la llegada de las reinas de Nigalión a la Tierra.
 category: grupos
+image: "/lore/la-corte-itinerante.webp"
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
 updatedDate: 2025-12-13
 ---
@@ -41,18 +42,3 @@ Los castigos pueden ir desde la confiscación de habilidades hasta condenas eter
 
 ## Finalidad
 Otro de sus cometidos es asignar estratégicamente a los nuevos miembros a los departamentos donde sus habilidades resulten más útiles. Todo debe servir a un objetivo común. Sembrar el caos, debilitar la resistencia humana y preparar el terreno para la llegada de las reinas.
-
-## Miembros
- - [Alice](/personajes/alice)
- - [El Terror de Mangel](/personajes/el-terror-mangel)
- - [Las Ishara](/personajes/las-ishara)
- - [El Devorador](/personajes/el-devorador)
- - [Aescotan](/personajes/aescotan)
- - [El Arquitecto](/personajes/el-arquitecto)
- - [Emiago](/personajes/emiago)
- - [La bruja Verca](/personajes/la-bruja-verca)
- - [Lenapis](/personajes/lenapis)
- - [La Luz de Cadollo](/personajes/la-luz-de-cadollo)
- - [Hecsani](/personajes/hecsani)
- - [La Torre Jocar](/personajes/la-torre-jocar)
- - [El Seductor](/personajes/el-seductor)

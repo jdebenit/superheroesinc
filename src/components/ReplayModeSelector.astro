@@ -305,6 +305,15 @@ const characterData = JSON.stringify({
                     "characters",
                 );
 
+                const wrapReplayBody = (p: Element, labelEl: Node) => {
+                    const bodySpan = document.createElement("span");
+                    bodySpan.className = "replay-body";
+                    while (labelEl.nextSibling) {
+                        bodySpan.appendChild(labelEl.nextSibling);
+                    }
+                    p.appendChild(bodySpan);
+                };
+
                 // Process CHAR, PLAYER, and ROLL paragraphs to add icons
                 paragraphs.forEach((p) => {
                     const dataType = p.getAttribute("data-type");
@@ -406,6 +415,7 @@ const characterData = JSON.stringify({
                                             "",
                                         );
                                 }
+                                wrapReplayBody(p, iconSpan);
                             }
                         }
                     }
@@ -435,6 +445,7 @@ const characterData = JSON.stringify({
                                         "",
                                     );
                             }
+                            wrapReplayBody(p, labelSpan);
                         }
                     }
                 });
@@ -504,6 +515,7 @@ const characterData = JSON.stringify({
                                         "",
                                     );
                             }
+                            wrapReplayBody(p, iconSpan);
 
                             // Append interactive FAQ pill link if a matching FAQ exists
                             if (!p.querySelector("a.rule-faq-link")) {

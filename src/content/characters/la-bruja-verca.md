@@ -3,7 +3,8 @@ alias: "La Bruja Verca"
 name: Verca
 description: "Verca es la especialista de la Corte en convertir los deseos humanos en condenas perfectamente formuladas."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
-updatedDate: 2025-12-13
+updatedDate: 2026-12-26
+image: "/personajes/la-bruja-verca.webp"
 tags:
   - Principal
   - Poseído

@@ -3,6 +3,7 @@ title: "Nueva ciudad, nueva aventura"
 description: "Actual Play de iniciación en SHI Replay Script (Superhéroes INC. 3ª Ed.): Asha, recién llegada a Valladolid, interviene contra una banda de moteros."
 category: "actual-plays"
 type: "actual-play"
+image: "/lore/actual-plays.webp"
 system: "Superhéroes INC. 3ª Edición"
 arc: "Origenes"
 session: 1

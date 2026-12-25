@@ -3,7 +3,8 @@ alias: "La Torre Jocar"
 name: Jocar
 description: "La Torre Jocar es el pilar inmóvil sobre el que se sostienen las operaciones materiales de la Corte."
 source: "Héroe Agenda: Sobrenaturales y Arcanos"
-updatedDate: 2025-12-13
+updatedDate: 2026-12-26
+image: "/personajes/la-torre-jocar.webp"
 tags:
   - Principal
   - Alterado
