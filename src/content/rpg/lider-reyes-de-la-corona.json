@@ -1,0 +1,198 @@
+{
+  "name": "Líder de Los Reyes de la Corona",
+  "level": 3,
+  "combatstats": {
+    "Acciones por asalto": "2",
+    "Iniciativa y Reflejos": "42",
+    "Puntos de Vida": "55",
+    "Equilibrio Mental": "80"
+  },
+  "otherstats": {
+    "Inconsciencia": "5",
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": "30%",
+    "Resistencia a prejuicios": "55%",
+    "Modificador de fuerza": "1d8",
+    "Peso Levantado": "248Kg",
+    "Daño absorbido físico": "0",
+    "Daño absorbido mental": "0",
+    "Modificador de impacto": "0",
+    "Modificador Psionico": "-10",
+    "Parada Fisica": "20",
+    "Parada mental": "0",
+    "Salto (alto / largo)": "2,4m/7,4m"
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 88,
+      "Constitución": 90,
+      "Agilidad": 82,
+      "Inteligencia": 80,
+      "Percepción": 86,
+      "Apariencia": 76,
+      "Voluntad": 74
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 88,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 90,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 82,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 80,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 86,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 76,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 74,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    },
+    "manualBonuses": {
+      "Fuerza": 0,
+      "Agilidad": 0,
+      "Constitución": 0,
+      "Inteligencia": 0,
+      "Percepción": 0,
+      "Voluntad": 0,
+      "Apariencia": 0
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "value": "84%",
+        "math": "(AGI+PER)/2"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "value": "88%",
+        "math": "(AGI+PER)/2"
+      },
+      {
+        "name": "Conocimientos generales",
+        "value": "26%",
+        "math": "(INT/3)"
+      },
+      {
+        "name": "Esconderse",
+        "value": "42%",
+        "math": "(AGI+PER)/4"
+      },
+      {
+        "name": "Idea",
+        "value": "40%",
+        "math": "(INT)/2"
+      },
+      {
+        "name": "Influencia",
+        "value": "85%",
+        "math": "(INT+APA)/2"
+      },
+      {
+        "name": "Idioma nativo",
+        "value": "80%",
+        "math": "(INT)"
+      },
+      {
+        "name": "Investigar",
+        "value": "55%",
+        "math": "(INT+PER)/3"
+      },
+      {
+        "name": "Lanzar",
+        "value": "87%",
+        "math": "(FUE+PER)/2"
+      },
+      {
+        "name": "Primeros auxilios",
+        "value": "40%",
+        "math": "(INT)/2"
+      },
+      {
+        "name": "Suerte",
+        "value": "40%",
+        "math": "(PER+VOL)/4"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "value": "82%",
+        "math": "(AGI)"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas blancas",
+        "value": "75%"
+      },
+      {
+        "name": "Armas cortas",
+        "value": "68%"
+      },
+      {
+        "name": "Supervivencia: Bajos fondos",
+        "value": "65%"
+      },
+      {
+        "name": "Conducir: Coche",
+        "value": "55%"
+      }
+    ]
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Machete",
+        "value": "75%",
+        "notes": "Daño 2d6+15+Mod Fue"
+      },
+      {
+        "name": "Pistola 9 mm",
+        "value": "68%",
+        "notes": "Daño 1d10x2 - Pot 15 - DxA 2 - Car 12"
+      }
+    ]
+  },
+  "background": {
+    "prejudiceResistance": 55,
+    "economicStatus": "clase_baja",
+    "legalStatus": "antecedentes",
+    "socialStatus": "anonimo",
+    "friendsAndAssociates": "conocido"
+  },
+  "spells": {
+    "emFormula": {
+      "divisor": 4,
+      "pcCost": 0
+    }
+  }
+}

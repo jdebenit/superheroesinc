@@ -1,0 +1,194 @@
+{
+  "name": "Matón de Los Reyes de la Corona",
+  "level": 1,
+  "combatstats": {
+    "Acciones por asalto": "1",
+    "Iniciativa y Reflejos": "34",
+    "Puntos de Vida": "38",
+    "Equilibrio Mental": "60"
+  },
+  "otherstats": {
+    "Inconsciencia": "3",
+    "Recuperación": "1 PV/h",
+    "Resistencia a gases y venenos": "25%",
+    "Resistencia a prejuicios": "50%",
+    "Modificador de fuerza": "1d6",
+    "Peso Levantado": "150Kg",
+    "Daño absorbido físico": "0",
+    "Daño absorbido mental": "0",
+    "Modificador de impacto": "0",
+    "Modificador Psionico": "-40",
+    "Parada Fisica": "15",
+    "Parada mental": "-20",
+    "Salto (alto / largo)": "1,8m/5,4m"
+  },
+  "attributes": {
+    "values": {
+      "Fuerza": 78,
+      "Constitución": 76,
+      "Agilidad": 60,
+      "Inteligencia": 60,
+      "Percepción": 78,
+      "Apariencia": 62,
+      "Voluntad": 56
+    },
+    "breakdown": {
+      "fuerza": {
+        "base": 78,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "constitucion": {
+        "base": 76,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "agilidad": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "inteligencia": {
+        "base": 60,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "percepcion": {
+        "base": 78,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "apariencia": {
+        "base": 62,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      },
+      "voluntad": {
+        "base": 56,
+        "originMod": 0,
+        "specialtyMod": 0,
+        "powerMod": 0
+      }
+    },
+    "manualBonuses": {
+      "Fuerza": 0,
+      "Agilidad": 0,
+      "Constitución": 0,
+      "Inteligencia": 0,
+      "Percepción": 0,
+      "Voluntad": 0,
+      "Apariencia": 0
+    }
+  },
+  "skills": {
+    "generalItems": [
+      {
+        "name": "Acechar/Discrección",
+        "value": "69%",
+        "math": "(AGI+PER)/2"
+      },
+      {
+        "name": "Comb. cuerpo a cuerpo",
+        "value": "69%",
+        "math": "(AGI+PER)/2"
+      },
+      {
+        "name": "Conocimientos generales",
+        "value": "20%",
+        "math": "(INT/3)"
+      },
+      {
+        "name": "Esconderse",
+        "value": "34%",
+        "math": "(AGI+PER)/4"
+      },
+      {
+        "name": "Idea",
+        "value": "30%",
+        "math": "(INT)/2"
+      },
+      {
+        "name": "Influencia",
+        "value": "61%",
+        "math": "(INT+APA)/2"
+      },
+      {
+        "name": "Idioma nativo",
+        "value": "60%",
+        "math": "(INT)"
+      },
+      {
+        "name": "Investigar",
+        "value": "46%",
+        "math": "(INT+PER)/3"
+      },
+      {
+        "name": "Lanzar",
+        "value": "78%",
+        "math": "(FUE+PER)/2"
+      },
+      {
+        "name": "Primeros auxilios",
+        "value": "30%",
+        "math": "(INT)/2"
+      },
+      {
+        "name": "Suerte",
+        "value": "33%",
+        "math": "(PER+VOL)/4"
+      },
+      {
+        "name": "Trepar y Saltar",
+        "value": "60%",
+        "math": "(AGI)"
+      }
+    ],
+    "specialItems": [
+      {
+        "name": "Armas blancas",
+        "value": "55%"
+      },
+      {
+        "name": "Arma especial: bate",
+        "value": "60%"
+      },
+      {
+        "name": "Supervivencia: Bajos fondos",
+        "value": "45%"
+      }
+    ]
+  },
+  "weapons": {
+    "items": [
+      {
+        "name": "Navaja / Machete",
+        "value": "55%",
+        "notes": "Daño 2d6+10+Mod Fue"
+      },
+      {
+        "name": "Bate de béisbol",
+        "value": "60%",
+        "notes": "Daño 2d6+12+Mod Fue"
+      }
+    ]
+  },
+  "background": {
+    "prejudiceResistance": 50,
+    "economicStatus": "clase_baja",
+    "legalStatus": "antecedentes",
+    "socialStatus": "anonimo",
+    "friendsAndAssociates": "conocido"
+  },
+  "spells": {
+    "emFormula": {
+      "divisor": 4,
+      "pcCost": 0
+    }
+  }
+}
