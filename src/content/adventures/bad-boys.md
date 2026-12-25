@@ -2,7 +2,7 @@
 title: "Bad Boys"
 subtitle: "El estreno del nuevo Grupo Operativo Metahumano provincial"
 saga: "Crónicas de los GOM"
-description: "El Inspector Toro recluta a un grupo de metahumanos con cuentas pendientes con la justicia para fundar un nuevo GOM provincial. Sus tres primeros expedientes (chatarra de la Segunda Guerra Mundial en un polígono, un supuesto león atacando a Los Reyes de la Corona y un vagabundo que dice ser el Gran Zortak) esconden el regreso imprevisto del Escuadrón Blitzkrieg."
+description: "El Inspector Toro recluta a un grupo de metahumanos con cuentas pendientes con la justicia para fundar un nuevo GOM provincial. Sus tres primeros expedientes (restos tecnológicos de origen desconocido en un polígono, un supuesto león atacando a Los Reyes de la Corona y un vagabundo que dice ser el Gran Zortak) esconden una amenaza mucho más peligrosa de lo que parece."
 draft: false
 players: "De 3 a 5 jugadores (PJs propios o genéricos · 70 a 80 PC)"
 duration: "1 sesión (de 2,5 a 3 h)"

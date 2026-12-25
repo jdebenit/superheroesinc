@@ -27,12 +27,6 @@ Global
 
 Supuestamente Herman Meyer
 
-## Miembros destacados
-
-[Drache](/personajes/drache)
-[Wirbelsturm](/personajes/wirbelsturm/)
-[Blinker](/personajes/blinker)
-[Löwe](/personajes/lowe/)
 
 ## Dinámica del grupo
 
@@ -51,3 +45,14 @@ Isla no localizada del pacífico.
 ## Estatus
 
 Desconocido
+
+## Guía para el Guionista en combate
+
+El Escuadrón Blitzkrieg golpea muy fuerte en los primeros asaltos, pero no funciona como un comando militar disciplinado, sino como una familia tóxica unida por la violencia y el miedo.
+
+* **Drache** abre el choque por el frente, imponiendo su autoridad a gritos y buscando tumbar rápido al rival más resistente con su fuerza bruta (`1d100+50`).
+* **Löwe** actúa como perro de presa descontrolado (`4 acciones`, `DA Físico 60` y garras devastadoras). Drache lo suelta para destrozar formaciones, aunque su bajo Equilibrio Mental (`35`) permite provocarlo, distraerlo o apelar a Ignacio para frenarlo.
+* **Wirbelsturm** se mantiene a distancia o en el aire (`Volar rango elevado`) manipulando el clima (`Control del Clima rango elevado`) para castigar en área con viento gélido, granizo y penalizadores a los ataques a distancia. Desprecia a sus compañeros y huirá volando por su cuenta en cuanto vea el combate perdido.
+* **Blinker** evita el choque directo (`PV 37`) y usa sus `3 acciones` para flanquear, reposicionar a Drache o Löwe y sacar al grupo de apuros. Al no ser una asesina vocacional y sentir terror hacia Wirbelsturm, es la más propensa a dudar o rendirse si queda aislada.
+
+**Punto débil del equipo.** Si los PJs logran derribar a Drache o explotar la fricción interna entre sus miembros, la cohesión del Escuadrón se desmorona en cuestión de asaltos.
