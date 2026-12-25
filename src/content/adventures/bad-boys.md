@@ -22,7 +22,7 @@ pregeneratedPjs:
   - slug: "heroe-velocista"
     role: "Alterado · Movilidad extrema y bajos fondos"
     badgeLabel: "Plantilla base"
-    agenda: "Arrastra varias faltas por desorden público y una redada policial arruinada sin querer; conoce la calle mejor que nadie pero desconfía de las placas."
+    agenda: "El Inspector Toro le pilló con las manos en la masa durante un trabajo turbio usando su supervelocidad para robar y solo este contrato le libra del calabozo. Conoce los bajos fondos mejor que nadie, pero intenta resolver el caso sin quemar sus contactos callejeros ni caer en la tentación de llevarse algún recuerdo."
   - slug: "heroe-telequinetico"
     role: "Mutante · Control telequinético y medicina"
     badgeLabel: "Plantilla base"
