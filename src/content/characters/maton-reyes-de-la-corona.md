@@ -11,6 +11,6 @@ originReality: "Tierra Zero"
 actualReality: "Tierra Zero"
 ---
 
-Los miembros rasos de **Los Reyes de la Corona** vigilan las esquinas y plazas de su barrio en pequeños grupos, luciendo colores, tatuajes o colgantes con el símbolo de la corona. Suelen portar navajas, machetes o bates y confían en la superioridad numérica para imponerse en la calle.
+Los miembros rasos de **[Los Reyes de la Corona](/lore/organizaciones/los-reyes-de-la-corona/)** vigilan las esquinas y plazas de su barrio en pequeños grupos, luciendo colores, tatuajes o colgantes con el símbolo de la corona. Suelen portar navajas, machetes o bates y confían en la superioridad numérica para imponerse en la calle.
 
 Por separado no suponen un reto serio para un metahumano entrenado, pero en grupo, en su propio territorio y bajo las órdenes de un [líder de la banda](/personajes/lider-reyes-de-la-corona/), pueden complicar rápidamente cualquier intervención.
