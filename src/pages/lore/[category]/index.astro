@@ -10,8 +10,6 @@ export async function getStaticPaths() {
         title: "Localizaciones",
         description:
           "Lugares emblemáticos del universo de Superhéroes INC. Tercera Edición: desde ciudades de España y Europa hasta bases secretas y reinos de Tierra Zero.",
-        keywords:
-          "localizaciones superheroes inc, ciudades universo shi, escenarios juego rol superheroes español",
       },
     },
     {
@@ -20,8 +18,6 @@ export async function getStaticPaths() {
         title: "Organizaciones",
         description:
           "Agencias gubernamentales, corporaciones tecnológicas y sectas secretas que mueven los hilos del universo de Superhéroes INC. Tercera Edición.",
-        keywords:
-          "organizaciones superheroes inc, facciones juego rol superheroes, agencias corporaciones shi",
       },
     },
     {
@@ -30,8 +26,6 @@ export async function getStaticPaths() {
         title: "Grupos",
         description:
           "Equipos oficiales de superhéroes, antihéroes y supervillanos de Superhéroes INC. Tercera Edición, con sus miembros, historia y fichas conectadas.",
-        keywords:
-          "grupos superheroes inc, equipos superhéroes rol, los irregulares, campeones de europa",
       },
     },
     {
@@ -40,8 +34,6 @@ export async function getStaticPaths() {
         title: "Eventos",
         description:
           "Acontecimientos históricos clave que definieron el universo de Superhéroes INC. Tercera Edición: la Tecnoguerra, guerras metahumanas y crisis globales.",
-        keywords:
-          "eventos superheroes inc, historia universo shi, tecnoguerra, cronologia rol superheroes",
       },
     },
     {
@@ -50,8 +42,6 @@ export async function getStaticPaths() {
         title: "Criaturas",
         description:
           "Bestiario y criaturas sobrenaturales, arcanas y alienígenas que habitan el multiverso de Superhéroes INC. Tercera Edición, con fichas para mesa.",
-        keywords:
-          "criaturas superheroes inc, bestiario rol superheroes, monstruos heroe agenda",
       },
     },
     {
@@ -60,8 +50,6 @@ export async function getStaticPaths() {
         title: "Entidades",
         description:
           "Entidades cósmicas, fuerzas primordiales y poderes superiores que rigen la manifestación y el multiverso de Superhéroes INC. Tercera Edición.",
-        keywords:
-          "entidades superheroes inc, cosmologia multiverso shi, fuerzas cosmicas rol",
       },
     },
     {
@@ -70,15 +58,13 @@ export async function getStaticPaths() {
         title: "Crónicas",
         description:
           "Relatos, expedientes y crónicas ficticias ambientadas en el universo de Superhéroes INC. Tercera Edición para inspirar campañas y sesiones de rol.",
-        keywords:
-          "cronicas superheroes inc, relatos rol superheroes español, historias universo shi",
       },
     },
   ];
 }
 
 const { category } = Astro.params;
-const { title, description, keywords } = Astro.props;
+const { title, description } = Astro.props;
 
 const items = (await getCollection("lore"))
   .filter((item) => item.data.category === category)
@@ -88,7 +74,6 @@ const items = (await getCollection("lore"))
 <LoreCategoryLayout
   title={title}
   description={description}
-  keywords={keywords}
   items={items}
   basePath={`/lore/${category}`}
 />

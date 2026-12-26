@@ -81,22 +81,11 @@ const { publishedTime, modifiedTime } = resolveContentFileDates(
         updatedDate: entry.data.updatedDate,
     },
 );
-
-const characterKeywords = [
-    entry.data.alias || entry.data.name,
-    entry.data.name,
-    ...(entry.data.powers || []),
-    "superheroes inc",
-    "personaje",
-]
-    .filter(Boolean)
-    .join(", ");
 ---
 
 <Layout
     title={entry.data.alias || entry.data.name}
     description={entry.data.description}
-    keywords={characterKeywords}
     image={entry.data.image}
     type="profile"
     alias={entry.data.name !== entry.data.alias ? entry.data.name : entry.data.alias}

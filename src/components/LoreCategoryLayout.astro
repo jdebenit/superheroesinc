@@ -5,12 +5,11 @@ import { getReadingTime } from "../utils/readingTime";
 interface Props {
     title: string;
     description: string;
-    keywords?: string;
     items: any[];
     basePath: string;
 }
 
-const { title, description, keywords, items, basePath } = Astro.props;
+const { title, description, items, basePath } = Astro.props;
 
 const siteUrl = (Astro.site?.toString() || "https://www.superheroes-inc.es/").replace(/\/$/, "");
 const categorySchema = [
@@ -41,7 +40,6 @@ const categorySchema = [
 <Layout
     title={title}
     description={description}
-    keywords={keywords}
     extraSchema={categorySchema}
 >
     <div class="category-page">

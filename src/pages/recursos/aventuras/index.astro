@@ -16,7 +16,6 @@ const publishedCount = sortedAdventures.filter((a) => !a.data.draft).length;
 <Layout
   title="Aventuras para Dirigir"
   description="Aventuras y escenarios listos para dirigir en Superhéroes INC. Tercera Edición en formato web interactivo para Guionistas, con escenas, checklists y PJs pregenerados."
-  keywords="aventuras superheroes inc, partidas listas para jugar rol superheroes, one shot superheroes inc, escenarios rol superheroes"
   noindex={publishedCount === 0}
 >
   <DraftModeController />

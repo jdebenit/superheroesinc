@@ -34,7 +34,6 @@ const { publishedTime, modifiedTime } = resolveContentFileDates(
 <Layout
 	title={post.data.title}
 	description={post.data.description}
-	keywords={`${post.data.title}, superheroes inc, ${post.data.tags?.join(", ") || "blog, noticias"}`}
 	type="article"
 	publishedTime={publishedTime}
 	modifiedTime={modifiedTime}
