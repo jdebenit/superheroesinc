@@ -5,7 +5,7 @@ category: "actual-plays"
 type: "actual-play"
 image: "/lore/actual-plays.webp"
 system: "Superhéroes INC. 3ª Edición"
-arc: "Origenes"
+arc: "Orígenes"
 session: 1
 datePlayed: 2025-06-15
 updatedDate: 2025-11-17

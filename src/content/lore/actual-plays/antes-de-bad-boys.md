@@ -5,7 +5,7 @@ category: "actual-plays"
 type: "actual-play"
 image: "/personajes/toro.webp"
 system: "Superhéroes INC. 3ª Edición"
-arc: "Crónicas de los GOM"
+arc: "Orígenes"
 session: 1
 datePlayed: 2026-12-25
 updatedDate: 2026-12-25
@@ -37,7 +37,6 @@ relatedLore:
     kind: "aventura"
 consequences: "El Inspector Toro logra desactivar el bloqueo sindical del Subinspector Carlos Morales apoyándose en el precedente ministerial del GOM 28 y en los partes de los tres incidentes recientes de la provincia. Obtiene luz verde provisional de Jefatura y una tregua de 48 horas por parte de Morales antes de entrar en la sala de reuniones a reclutar a los miembros del nuevo GOM provincial en Bad Boys."
 tags:
-  - "gom"
   - "inspector-toro"
   - "bad-boys"
   - "los-irregulares"
@@ -118,7 +117,7 @@ CHAR[Subinspector Carlos Morales]: "Pues nada, compañeros, ya lo sabéis, desde
 
 NARR: Las conversaciones mueren al instante. Varios agentes miran de reojo a Toro con una mezcla de respeto incómodo y recelo sindical.
 
-GM: Morales ha llevado la pelea a su terreno favorito: la sala de tropa. Quiere aislarte antes de que siquiera entre tu equipo. Vamos a un enfrentamiento de **Influencia**. Morales tiene Influencia 58% y juega en casa con sus compañeros de sindicato (+15% Fácil, sube a 73%). Tú tienes Influencia 62%, pero el ambiente inicial está muy caldeado en tu contra (-25% Poca dificultad, baja a 37%).
+GM: Morales ha llevado la pelea a su terreno favorito, la sala de tropa. Quiere aislarte antes de que siquiera entre tu equipo. Vamos a un enfrentamiento de **Influencia**. Morales tiene Influencia 58% y juega en casa con sus compañeros de sindicato (+15% Fácil, sube a 73%). Tú tienes Influencia 62%, pero el ambiente inicial está muy caldeado en tu contra (-25% Poca dificultad, baja a 37%).
 
 PLAYER[Inspector Toro]: Intento cortar el murmullo rápido recordándoles que yo llevo la misma placa que ellos y que nadie viene a quitarles el trabajo.
 
@@ -130,7 +129,7 @@ RULE[SHI p285]: Resolución de acciones y Dificultad de las acciones, Libro SHI 
 
 GM: Morales te gana el primer pulso dialéctico. Un par de veteranos asienten y murmuran por lo bajo que «bastante tienen ya con patrullar como para hacer de niñeras de fenómenos». Si te vas ahora, los agentes van a boicotear cada aviso que pida tu nuevo GOM.
 
-PLAYER[Inspector Toro]: No me voy a encoger, pero tampoco voy a intimidar a compañeros con mi tamaño. Saco los tres expedientes subrayados de los últimos dos días —las fotos del polígono y el parte de urgencias con los desgarros de garras— y los extiendo sobre la mesa de briefing delante de todos.
+PLAYER[Inspector Toro]: No me voy a encoger, pero tampoco voy a intimidar a compañeros con mi tamaño. Saco los tres expedientes subrayados de los últimos dos días, las fotos del polígono y el parte de urgencias con los desgarros de garras,  y los extiendo sobre la mesa de briefing delante de todos.
 
 CHAR[Inspector Toro]: "Escuchadme bien, porque solo lo voy a decir una vez. A mí también me cerraron la puerta de este cuerpo durante años con excusas legales. Nadie aquí ama esta placa más que yo, y nadie viene a quitaros el turno. Pero mirad estas fotos."
 
@@ -166,7 +165,7 @@ CHAR[Subinspector Carlos Morales]: "Puede. Pero escúchame bien: voy a mirar con
 
 GM: Morales no se va a convertir en tu amigo, pero puedes intentar sacarle al menos un margen de maniobra real antes de que empiece a filtrar tu rastro a concejales o prensa. Haz una última tirada enfrentada de **Influencia** (62% frente a 58%) para sellar una tregua operativa.
 
-PLAYER[Inspector Toro]: Le miro de frente, tranquilo, y le propongo un trato limpio de policía a policía: cuarenta y ocho horas de margen sin zancadillas. Si meten la pata o no traen resultados reales sobre los tres expedientes, yo mismo le firmo el informe de cierre.
+PLAYER[Inspector Toro]: Le miro de frente, tranquilo, y le propongo un trato limpio de policía a policía.
 
 ROLL[Inspector Toro]: Influencia 62%; 1d100 → 27; ÉXITO.
 
@@ -175,6 +174,8 @@ ROLL[Subinspector Carlos Morales]: Influencia 58%; 1d100 → 44; ÉXITO.
 RULE[SHI p287]: Enfrentamiento de habilidades similares, Libro SHI 3ª Edición, página 287.
 
 META: Con una diferencia de 4 puntos (62 frente a 58), Morales necesitaba sacar 23 o menos (27 menos 4). Al obtener un 44, Toro logra arrancar la tregua.
+
+CHAR[Inspector Toro]: "Cuarenta y ocho horas de margen sin zancadillas. Si meten la pata o no traen resultados reales sobre los tres expedientes, yo mismo le firmo el informe de cierre."
 
 NARR: Morales sostiene la mirada del minotauro unos segundos, apura su cortado y deja una moneda sobre la barra.
 
