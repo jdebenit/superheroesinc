@@ -94,6 +94,7 @@ const campaignGroups = Array.from(groupMap.values())
   });
 
 const namedCampaignsCount = campaignGroups.filter((g) => !g.isStandalone).length;
+const ARC_PREVIEW_LIMIT = 3;
 
 const siteUrl = (Astro.site?.toString() || "https://www.superheroes-inc.es/").replace(/\/$/, "");
 const hubSchema = [
@@ -253,17 +254,18 @@ const hubSchema = [
           </div>
 
           <div class="ap-grid">
-            {group.entries.map((entry) => {
+            {group.entries.map((entry, idx) => {
               const formats = [
                 entry.hasVideo ? "video" : null,
                 entry.hasReplay ? "replay" : null,
               ]
                 .filter(Boolean)
                 .join(",");
+              const isInitiallyCollapsed = idx >= ARC_PREVIEW_LIMIT;
 
               return (
                 <article
-                  class="ap-card"
+                  class:list={["ap-card", isInitiallyCollapsed && "collapsed-by-arc"]}
                   data-ap-card
                   data-formats={formats}
                   data-arc={entry.arcSlug}
@@ -347,6 +349,20 @@ const hubSchema = [
               );
             })}
           </div>
+
+          {group.entries.length > ARC_PREVIEW_LIMIT && (
+            <div class="arc-expand-wrap" data-arc-expand-wrap>
+              <button
+                type="button"
+                class="arc-expand-btn"
+                data-arc-expand-btn
+                aria-expanded="false"
+              >
+                Ver más (+{group.entries.length - ARC_PREVIEW_LIMIT}{" "}
+                {group.entries.length - ARC_PREVIEW_LIMIT === 1 ? "partida" : "partidas"})
+              </button>
+            </div>
+          )}
         </section>
       ))}
     </div>
@@ -372,6 +388,8 @@ const hubSchema = [
     const emptyState = document.querySelector<HTMLElement>("[data-ap-empty]");
     const resetBtn = document.querySelector<HTMLButtonElement>("[data-ap-reset]");
 
+    const ARC_PREVIEW_LIMIT = 3;
+    const expandedArcs = new Set<string>();
     let activeFormat = "all";
     let activeArc = "all";
 
@@ -381,26 +399,59 @@ const hubSchema = [
       groups.forEach((group) => {
         const groupSlug = group.dataset.campaignGroup || "";
         const arcMatches = activeArc === "all" || groupSlug === activeArc;
-        let visibleInGroup = 0;
+        const isExpanded = activeArc !== "all" || expandedArcs.has(groupSlug);
+        let matchingInGroup = 0;
 
         const cards = group.querySelectorAll<HTMLElement>("[data-ap-card]");
         cards.forEach((card) => {
           const formats = (card.dataset.formats || "").split(",").filter(Boolean);
           const formatMatches =
             activeFormat === "all" || formats.includes(activeFormat);
-          const shouldShow = arcMatches && formatMatches;
-          card.classList.toggle("hidden", !shouldShow);
-          if (shouldShow) {
-            visibleInGroup++;
+          const shouldMatch = arcMatches && formatMatches;
+
+          card.classList.toggle("hidden", !shouldMatch);
+          if (shouldMatch) {
+            matchingInGroup++;
             totalVisible++;
+            const shouldCollapse = !isExpanded && matchingInGroup > ARC_PREVIEW_LIMIT;
+            card.classList.toggle("collapsed-by-arc", shouldCollapse);
+          } else {
+            card.classList.remove("collapsed-by-arc");
           }
         });
 
-        group.classList.toggle("hidden", visibleInGroup === 0);
+        group.classList.toggle("hidden", matchingInGroup === 0);
+
+        const expandWrap = group.querySelector<HTMLElement>("[data-arc-expand-wrap]");
+        const expandBtn = group.querySelector<HTMLButtonElement>("[data-arc-expand-btn]");
+        if (expandWrap && expandBtn) {
+          const hiddenCount = Math.max(0, matchingInGroup - ARC_PREVIEW_LIMIT);
+          const showToggle = activeArc === "all" && matchingInGroup > ARC_PREVIEW_LIMIT;
+          expandWrap.classList.toggle("hidden", !showToggle);
+          if (showToggle) {
+            expandBtn.setAttribute("aria-expanded", String(isExpanded));
+            expandBtn.textContent = isExpanded
+              ? "Ver menos"
+              : `Ver más (+${hiddenCount} ${hiddenCount === 1 ? "partida" : "partidas"})`;
+          }
+        }
       });
 
       emptyState?.classList.toggle("hidden", totalVisible > 0);
     };
+
+    groups.forEach((group) => {
+      const groupSlug = group.dataset.campaignGroup || "";
+      const expandBtn = group.querySelector<HTMLButtonElement>("[data-arc-expand-btn]");
+      expandBtn?.addEventListener("click", () => {
+        if (expandedArcs.has(groupSlug)) {
+          expandedArcs.delete(groupSlug);
+        } else {
+          expandedArcs.add(groupSlug);
+        }
+        applyFilters();
+      });
+    });
 
     formatButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -858,6 +909,45 @@ const hubSchema = [
     margin: 0;
     font-size: 1.05rem;
     color: var(--color-text-light);
+  }
+
+  .collapsed-by-arc {
+    display: none !important;
+  }
+
+  .arc-expand-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+
+  .arc-expand-btn {
+    padding: 0.55rem 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-secondary);
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    border-radius: 6px;
+    box-shadow: 3px 3px 0px var(--color-secondary);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .arc-expand-btn:hover {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-secondary);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--color-secondary);
+  }
+
+  .arc-expand-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--color-secondary);
   }
 
   @media (max-width: 768px) {
