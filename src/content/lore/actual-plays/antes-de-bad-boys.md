@@ -5,7 +5,7 @@ category: "actual-plays"
 type: "actual-play"
 image: "/personajes/toro.webp"
 system: "Superhéroes INC. 3ª Edición"
-arc: "Orígenes"
+arc: "Bad Boys"
 session: 1
 datePlayed: 2026-12-25
 updatedDate: 2026-12-25
