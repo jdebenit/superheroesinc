@@ -2,18 +2,19 @@
 
 Todos los cambios relevantes de la web de **Superhéroes INC.** se documentan en este archivo.
 
-## [2.12.3] — 2026-12-24 — Auditoría SEO, fechas editoriales, enlaces e IndexNow
-
-### Corregido
-- **Sitemap (`lastmod` real)**: eliminada la fecha fija de build (`new Date()`) en `@astrojs/sitemap`. Ahora cada URL usa su fecha real de modificación (frontmatter `updatedDate` o último commit Git en `src/`) y omite `<lastmod>` si no existe una fecha real conocida.
-- **Unificación de fechas editoriales**: sincronización de `article:published_time`, `article:modified_time`, JSON-LD (`datePublished`, `dateModified`, `VideoObject.uploadDate`) y `<time datetime>` en blog, lore, personajes y aventuras, preservando siempre la fecha original de publicación (`pubDate` / `datePlayed`).
-- **Descripciones SEO completas y únicas**: eliminado el recorte automático con puntos suspensivos (`…`) en `BaseHead.astro`, retiradas metaetiquetas obsoletas (`keywords`, `language`, `revisit-after`), eliminados `changefreq`/`priority` constantes del sitemap y diferenciadas las descripciones de los 4 personajes del Escuadrón Blitzkrieg.
-- **RSS y `llms.txt`**: añadido `<lastBuildDate>` real al feed RSS, cambiada la expresión «Contenido indexado» por «Contenido publicado» y corregidas las concordancias singular/plural en `llms.txt`.
-- **Enlaces internos normalizados y sin enlaces rotos**: todos los enlaces internos de directorio incluyen barra final `/` para evitar redirecciones `301` en GitHub Pages, se corrigieron 6 enlaces rotos en fichas/lore y se evitó generar enlaces `404` en `loreResolver.ts` para grupos sin entrada de lore creada todavía.
+## [2.12.4] — 2026-12-26 — PWA offline, privacidad, tipografía local y nuevo contenido
 
 ### Añadido
-- **IndexNow en GitHub Actions**: integración post-despliegue en `.github/workflows/deploy.yml` (`scripts/indexnow-submit.mjs`) que notifica únicamente URLs añadidas, modificadas, renombradas o eliminadas (requiere el secreto `INDEXNOW_KEY` en el repositorio).
-- **Historial Git completo en CI**: configurado `fetch-depth: 0` en el checkout de despliegue para disponer de fechas reales de modificación.
-- **Pruebas de regresión SEO**: nueva suite `tests/seoRegression.test.ts` para validar normalización de URLs, fechas editoriales, sitemap, metadatos, títulos/descripciones únicos, JSON-LD parseable, atributos `alt` en imágenes, enlaces rotos, IndexNow y salida HTML generada.
-- **Semántica, rendimiento y CI**: diferenciados los personajes ficticios en JSON-LD (`additionalType` Wikidata Q95074 + vínculo a `#game`), añadido fallback `<noscript>` en `/lore/timeline/`, hidratación diferida (`client:idle`) en listas SSR, parcheo seguro de `semver` y actualización de GitHub Actions Pages a `v5` (Node 24).
-- **Página discreta de cambios (`/cambios/`)**: enlazada desde la versión en el pie de página y marcada como `noindex`.
+- **Soporte PWA y modo offline en mesa**: nuevo Service Worker (`public/sw.js`) con precarga de las herramientas clave (Generador, Visor, Terminales Tácticas, Guía Rápida de Reglas y catálogo RPG), página de respaldo offline e iconos `192×192` y `512×512` (normales y `maskable`) en `manifest.webmanifest`.
+- **Tipografía autoalojada**: sustitución de Google Fonts por `@fontsource/courier-prime` servido desde el propio dominio, eliminando peticiones externas en todas las páginas.
+- **Política de privacidad y créditos ampliados**: detallados alojamiento (GitHub Pages), vídeos de YouTube bajo demanda, caché offline local, cláusula RGPD para el buzón «Euroman Responde», fecha fija de revisión y reconocimiento explícito a los ilustradores en `/politica-privacidad/` y `/contacto/`.
+- **Nuevo contenido y comunidad**: publicada la aventura interactiva *Bad Boys*, nuevo SHI Replay, ficha completa de *Master Machine*, PJs genéricos, buzón «Euroman Responde» y nuevos artículos/ilustraciones.
+
+### Corregido
+- **Aventuras y Actual Plays**: mejoradas las alertas de spoilers en aventuras interactivas, corregidos arcos/metadatos en Actual Plays y ajustes visuales y de CSS.
+
+## [2.12.3] — 2026-12-24 — Auditoría SEO, fechas editoriales, enlaces e IndexNow
+
+- **SEO, sitemap y fechas reales**: `lastmod` real en el sitemap (frontmatter + Git), sincronización de fechas editoriales en Open Graph/JSON-LD, descripciones únicas sin recortes, `<lastBuildDate>` real en RSS y mejoras en `llms.txt`.
+- **Enlaces y semántica**: normalización de barras finales `/`, corrección de enlaces rotos, personajes ficticios en JSON-LD (`Wikidata Q95074`), fallback `<noscript>` en el timeline e hidratación diferida (`client:idle`).
+- **Automatización y calidad**: integración de **IndexNow** en GitHub Actions (Node 24 / Pages v5), nueva suite de regresión SEO (`tests/seoRegression.test.ts`) y página discreta de cambios (`/cambios/`).

@@ -110,7 +110,7 @@ const fullTitle = `${title} | Superhéroes INC.`;
 <!-- Mobile & UI -->
 <meta name="theme-color" content="#1a1a1a" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<link rel="apple-touch-icon" href="/logo_SHI.png" />
+<link rel="apple-touch-icon" href="/icons/icon-192-maskable.png" />
 
 <!-- Geo Tags (Spain) -->
 <meta name="geo.region" content="ES" />
@@ -147,3 +147,12 @@ const fullTitle = `${title} | Superhéroes INC.`;
 	data-goatcounter="https://jdebenit.goatcounter.com/count"
 	async
 	src="//gc.zgo.at/count.js"></script>
+
+<!-- Service Worker (PWA / Modo Offline en mesa) -->
+<script is:inline>
+	if ("serviceWorker" in navigator) {
+		window.addEventListener("load", () => {
+			navigator.serviceWorker.register("/sw.js").catch(() => {});
+		});
+	}
+</script>
