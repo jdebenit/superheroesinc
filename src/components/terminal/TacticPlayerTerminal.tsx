@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './TacticPlayerTerminal.css';
 import './CommonTerminal.css';
 import { adaptWebCharacter } from '../../utils/characterAdapter';
+import { trackEvent } from '../../utils/analytics';
 import TerminalHeader from './components/TerminalHeader';
 import StatCard from './components/StatCard';
 import HistoryModal from './components/HistoryModal';
@@ -234,6 +235,7 @@ export default function TacticPlayerTerminal() {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        trackEvent('export/json/tpt', 'Exportación: Tactic Player Terminal JSON');
     };
 
     const handleImportWrapper = (event: React.ChangeEvent<HTMLInputElement>) => {

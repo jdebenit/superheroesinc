@@ -6,6 +6,7 @@ import { calculateDerivedStats, formatDerivedStats, applyStatsOverrides } from '
 import { calculateEM } from '../utils/calculations/magicCalculations';
 import { hasSubtype } from '../utils/calculations/originFlags';
 import Logger from '../utils/Logger';
+import { trackEvent } from '../utils/analytics';
 
 /**
  * Custom hook for handling JSON export functionality
@@ -154,6 +155,7 @@ export const useJsonExport = (
                 const writable = await handle.createWritable();
                 await writable.write(jsonStr);
                 await writable.close();
+                trackEvent('export/json/ficha', 'Exportación: Ficha JSON');
                 if (onShowToast) onShowToast('¡Personaje exportado correctamente!', 'success');
                 return;
             } catch (err: any) {
@@ -173,6 +175,7 @@ export const useJsonExport = (
         document.body.appendChild(downloadAnchorNode);
         downloadAnchorNode.click();
         downloadAnchorNode.remove();
+        trackEvent('export/json/ficha', 'Exportación: Ficha JSON');
         if (onShowToast) onShowToast('¡Personaje exportado correctamente!', 'success');
     }, [character, onShowToast]);
 

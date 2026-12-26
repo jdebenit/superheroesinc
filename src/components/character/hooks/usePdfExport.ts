@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import Logger from '../../../utils/Logger';
+import { trackEvent } from '../../../utils/analytics';
 
 interface SheetData {
     derivedStats: any;
@@ -55,6 +56,7 @@ export const usePdfExport = (
                 .replace(/\s+/g, '_'); // Spaces to underscores
 
             downloadPDF(pdfBytes, `Ficha_SHI_${sanitizedName}.pdf`);
+            trackEvent('export/pdf', 'Exportación: Ficha PDF');
         } catch (error) {
             Logger.error('Error generando PDF:', error);
             alert('Error al generar el PDF. Asegúrate de que el template "ficha_template.pdf" está en la carpeta public.');

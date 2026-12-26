@@ -147,6 +147,38 @@ const fullTitle = `${title} | Superhéroes INC.`;
 	async
 	src="//gc.zgo.at/count.js"></script>
 
+<!-- Eventos de conversión sin cookies (enlaces salientes a Suseya Ediciones) -->
+<script is:inline>
+	document.addEventListener("click", (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+		const link = target.closest("a[href]");
+		if (!link) return;
+		const href = link.getAttribute("href") || "";
+		if (!/^https?:\/\/([^/]*\.)?suseyaediciones\.com\b/i.test(href)) return;
+		if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
+
+		let eventPath = "outbound/suseya/otros";
+		let eventTitle = "Clic Suseya: Tienda";
+		if (/superheroes-inc-3a/i.test(href)) {
+			eventPath = "outbound/suseya/manual-basico";
+			eventTitle = "Clic Suseya: Manual Básico";
+		} else if (/heroe-agenda/i.test(href)) {
+			eventPath = "outbound/suseya/heroe-agenda";
+			eventTitle = "Clic Suseya: Héroe Agenda";
+		} else if (/\.pdf(\?|$)/i.test(href) || /fichas-de-superheroes/i.test(href)) {
+			eventPath = "outbound/suseya/fichas-pdf";
+			eventTitle = "Clic Suseya: Fichas PDF";
+		}
+
+		window.goatcounter.count({
+			path: eventPath,
+			title: eventTitle,
+			event: true,
+		});
+	});
+</script>
+
 <!-- Service Worker (PWA / Modo Offline en mesa) -->
 <script is:inline>
 	if ("serviceWorker" in navigator) {

@@ -9,6 +9,7 @@ import {
     isSafeSessionUrl
 } from '../utils/tmtStorage';
 import { tmtReducer, type TmtAction, type TmtStatType } from './tmtReducer';
+import { trackEvent } from '../../../utils/analytics';
 
 import { 
     type TmtStore, 
@@ -104,6 +105,7 @@ export function useTmtStore() {
         a.href = url; a.download = fileName;
         document.body.appendChild(a); a.click();
         document.body.removeChild(a); URL.revokeObjectURL(url);
+        trackEvent('export/json/tmt', 'Exportación: Tactic Master Terminal JSON');
     }, [store]);
 
     const importStore = useCallback((file: File) => {

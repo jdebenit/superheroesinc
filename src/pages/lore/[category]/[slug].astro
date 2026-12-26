@@ -124,17 +124,6 @@ const LORE_KIND_LABELS: Record<string, { label: string; icon: string }> = {
   aventura: { label: "Aventura", icon: "📖" },
 };
 
-const LORE_CATEGORY_SEO_LABELS: Record<string, string> = {
-  localizaciones: "localizaciones superheroes inc, escenarios rol superheroes",
-  organizaciones: "organizaciones superheroes inc, facciones juego rol",
-  grupos: "grupos superheroes inc, equipos superhéroes rol",
-  eventos: "eventos historia superheroes inc, cronologia lore",
-  criaturas: "criaturas superheroes inc, bestiario rol superheroes",
-  entidades: "entidades cosmicas superheroes inc, multiverso rol",
-  cronicas: "cronicas superheroes inc, relatos universo shi",
-  "actual-plays": "actual play superheroes inc, partida rol superheroes, shi replay script, rol youtube español",
-};
-
 const seoImage =
   item.data.image ||
   (hasVideos && item.data.videos?.[0]?.youtubeId
@@ -149,19 +138,6 @@ const { publishedTime, modifiedTime } = resolveContentFileDates(
     updatedDate: item.data.updatedDate,
   },
 );
-
-const seoKeywords = Array.from(
-  new Set(
-    [
-      item.data.title,
-      item.data.arc,
-      ...(item.data.tags || []),
-      LORE_CATEGORY_SEO_LABELS[item.data.category] || "lore superheroes inc",
-      "superheroes inc tercera edicion",
-      "juego de rol superheroes español",
-    ].filter(Boolean),
-  ),
-).join(", ");
 
 const siteUrl = Astro.site?.toString() || "https://www.superheroes-inc.es/";
 const canonicalURL = buildCanonicalUrl(Astro.url.pathname, siteUrl);
@@ -190,7 +166,6 @@ const videoSchemas: Record<string, any>[] =
 <Layout
   title={item.data.title}
   description={item.data.description}
-  keywords={seoKeywords}
   image={seoImage}
   type="article"
   publishedTime={publishedTime}
