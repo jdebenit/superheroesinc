@@ -179,7 +179,58 @@ import Layout from "../layouts/Layout.astro";
                     >.
                 </p>
 
-                <h2 class="privacy-subtitle">6. Contacto y Soporte</h2>
+                <h2 class="privacy-subtitle">
+                    6. Servicios de Terceros e Infraestructura Técnica
+                </h2>
+                <p>
+                    Aunque este portal no instala cookies de rastreo ni gestiona
+                    cuentas de usuario, para su correcto funcionamiento técnico
+                    se apoya en determinados servicios externos que, por el
+                    propio funcionamiento de Internet, reciben datos técnicos de
+                    conexión (como la dirección IP o la cabecera del navegador):
+                </p>
+                <ul class="legal-list">
+                    <li>
+                        <strong>Alojamiento web (GitHub Pages):</strong> la web se
+                        aloja en la infraestructura de GitHub, Inc. (Estados Unidos),
+                        que puede registrar direcciones IP de forma temporal con fines
+                        de seguridad, prevención de abusos y disponibilidad del servicio,
+                        conforme a su{" "}
+                        <a
+                            href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="privacy-link"
+                            >Declaración de Privacidad de GitHub</a
+                        >.
+                    </li>
+                    <li>
+                        <strong>Tipografías web:</strong> las fuentes del sitio se
+                        sirven de forma autoalojada desde este mismo dominio, sin
+                        peticiones a servidores externos como Google Fonts.
+                    </li>
+                    <li>
+                        <strong>Vídeos de partidas (YouTube):</strong> en la portada
+                        y en la sección de Actual Plays se muestran miniaturas de
+                        vídeo servidas desde <code>i.ytimg.com</code>. El reproductor
+                        de vídeo <strong>no se carga automáticamente</strong> al visitar
+                        la página: solo cuando usted pulsa expresamente en reproducir
+                        se inserta el reproductor en modo de privacidad mejorada (
+                        <code>youtube-nocookie.com</code>), momento a partir del cual
+                        aplica la{" "}
+                        <a
+                            href="https://policies.google.com/privacy?hl=es"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="privacy-link"
+                            >Política de Privacidad de Google/YouTube</a
+                        >.
+                    </li>
+                </ul>
+
+                <h2 class="privacy-subtitle">
+                    7. Contacto, Buzón «Euroman Responde» y Derechos RGPD
+                </h2>
                 <p>
                     Si le surge cualquier duda sobre nuestra política o sobre el
                     funcionamiento técnico de las herramientas de la web,
@@ -197,11 +248,47 @@ import Layout from "../layouts/Layout.astro";
                         >euroman.responde@gmail.com</a
                     >.
                 </p>
+                <p>
+                    En caso de enviarnos un correo electrónico a dicha
+                    dirección, le informamos conforme al RGPD de lo siguiente:
+                </p>
+                <ul class="legal-list">
+                    <li>
+                        <strong>Responsable del tratamiento:</strong> Jorge Francisco
+                        de Benito Montoya.
+                    </li>
+                    <li>
+                        <strong>Finalidad y base legitimadora:</strong> atender consultas
+                        sobre el juego, avisos de erratas, soporte técnico o propuestas
+                        comunitarias, sobre la base de su consentimiento al enviarnos
+                        voluntariamente el mensaje (art. 6.1.a del RGPD).
+                    </li>
+                    <li>
+                        <strong>Conservación y cesiones:</strong> los mensajes se
+                        conservan únicamente el tiempo necesario para gestionar su
+                        consulta y no se ceden a terceros salvo obligación legal.
+                    </li>
+                    <li>
+                        <strong>Derechos del interesado:</strong> puede ejercer sus
+                        derechos de acceso, rectificación, supresión, oposición,
+                        limitación del tratamiento y portabilidad escribiendo a{" "}
+                        <a
+                            href="mailto:euroman.responde@gmail.com"
+                            class="privacy-link"
+                            >euroman.responde@gmail.com</a
+                        >, así como presentar una reclamación ante la{" "}
+                        <a
+                            href="https://www.aepd.es/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="privacy-link"
+                            >Agencia Española de Protección de Datos (AEPD)</a
+                        >.
+                    </li>
+                </ul>
 
                 <div class="document-footer text-right">
-                    [ LOG ENTRADA REVISADA: {
-                        new Date().toLocaleDateString("es-ES")
-                    } ]
+                    [ LOG ENTRADA REVISADA: 26/12/2026 ]
                 </div>
             </div>
         </div>
@@ -365,6 +452,28 @@ import Layout from "../layouts/Layout.astro";
     .warning-list li {
         margin-bottom: 0.75rem; /* space-y-3 */
         line-height: 1.5;
+    }
+
+    .legal-list {
+        list-style-type: disc;
+        padding-left: var(--spacing-xl);
+        margin-top: 0;
+        margin-bottom: var(--spacing-lg);
+        color: var(--color-text-light);
+        font-size: var(--text-lg);
+    }
+
+    .legal-list li {
+        margin-bottom: 0.85rem;
+        line-height: 1.625;
+    }
+
+    .legal-list code {
+        font-family: var(--font-display);
+        font-size: 0.92em;
+        background-color: var(--color-background);
+        padding: 0.1rem 0.35rem;
+        border-radius: 2px;
     }
 
     .privacy-link {
