@@ -27,7 +27,7 @@ Al salir del estado de Furia:
 
 - El personaje queda **aturdido** durante tantos asaltos como haya durado la Furia (aplicando su penalizador normal por aturdimiento).
 - Adicionalmente, en las actividades relacionadas con las características que incrementó, sufre un **modificador negativo igual al aumento elegido para esa característica concreta**.
-- No se toma la subida más alta para aplicarla a todas las acciones: cada característica arrastra únicamente su propio penalizador, y las características que no se incrementaron (o en las que se eligió `+0`) solo sufren el penalizador normal de aturdimiento.
+- No se toma la subida más alta para aplicarla a todas las acciones, cada característica arrastra únicamente su propio penalizador, y las características que no se incrementaron (o en las que se eligió `+0`) solo sufren el penalizador normal de aturdimiento.
 
 ### 3. Matiz en caso de Descontrol
 
