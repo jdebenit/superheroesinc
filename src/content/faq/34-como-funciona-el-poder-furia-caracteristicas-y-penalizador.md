@@ -47,4 +47,4 @@ Al terminar la Furia, permanecerá **aturdido durante 4 asaltos**. Durante esos 
 - **`-25`** a las actividades relacionadas con **CON**.
 - **`0` adicional** en actividades relacionadas con **AGI** o con el resto de características.
 
-**Referencias:** Poder «Furia», páginas **146–147**.
+**Referencias:** _Heroe Agenda: Sobrenaturales y arcanos_, Poder «Furia», páginas **146–147**.
