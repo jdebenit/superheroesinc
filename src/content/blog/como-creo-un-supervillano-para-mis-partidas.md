@@ -1,6 +1,6 @@
 ---
 title: "Cómo creo un supervillano para mis partidas"
-pubDate: 2026-12-28
+pubDate: 2026-12-27
 description: "Mi proceso para diseñar supervillanos memorables en Superhéroes INC., desde las escenas iniciales y los epílogos fuera de plano hasta Joseph Campbell y el uso creativo de los poderes."
 author: Jorge Francisco de Benito Montoya
 image: "/personajes/syriel.webp"
